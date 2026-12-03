@@ -84,6 +84,15 @@ export function CanvasRoot({ graph }: { graph: Graph }) {
   const [focus, setFocus] = useState<Focus | null>(null);
 
   const byId = useMemo(() => new Map(graph.pages.map((p) => [p.id, p])), [graph.pages]);
+
+  /* The page a bare `/` opens on. Chosen by kind, not by id or by position:
+   * the origin of the plane is a coordinate decision and the first page in
+   * reading order is an authoring one, and neither of them has to stay the
+   * front door. */
+  const homeId = useMemo(
+    () => (graph.pages.find((page) => page.kind === 'home') ?? graph.pages[0])?.id ?? null,
+    [graph.pages],
+  );
   const colors = useMemo(() => assignColors(graph.pages.map((p) => p.id)), [graph.pages]);
 
   /* Mount the destination before the camera leaves, so nothing is ever seen
@@ -210,26 +219,35 @@ export function CanvasRoot({ graph }: { graph: Graph }) {
   /* Deep link on load. Either a page — /?p=offerings&a=explore-a-possibility —
    * or, when the camera came to rest somewhere that is not a page, the camera
    * itself: /?c=x,y,scale. Both are what the address bar was last left at, so
-   * a copied URL reopens the view it was copied from. */
+   * a copied URL reopens the view it was copied from.
+   *
+   * With neither — a bare `/`, or coordinates that do not parse — the canvas
+   * opens on the home page. The plane is still the first thing you see,
+   * because the opening flight departs from the overview; it just no longer
+   * stops there, which left the front door on a map with no way in. */
   useEffect(() => {
     setReady(true);
     const params = new URLSearchParams(window.location.search);
     const p = params.get('p');
     if (p && byId.has(p)) { goTo(p, params.get('a')); return; }
+
     const c = params.get('c');
-    if (!c) return;
-    const [x, y, z] = c.split(',').map(Number);
-    if (![x, y, z].every(Number.isFinite)) return;
-    tokenRef.current += 1;
-    bridge.current.command = {
-      token: tokenRef.current,
-      target: {
-        x,
-        y,
-        scale: Math.min(graph.camera.maxZoom, Math.max(graph.camera.minZoom, z)),
-      },
-    };
-  }, [byId, goTo, graph.camera.maxZoom, graph.camera.minZoom]);
+    const [x, y, z] = (c ?? '').split(',').map(Number);
+    if (c && [x, y, z].every(Number.isFinite)) {
+      tokenRef.current += 1;
+      bridge.current.command = {
+        token: tokenRef.current,
+        target: {
+          x,
+          y,
+          scale: Math.min(graph.camera.maxZoom, Math.max(graph.camera.minZoom, z)),
+        },
+      };
+      return;
+    }
+
+    if (homeId) goTo(homeId, null);
+  }, [byId, goTo, homeId, graph.camera.maxZoom, graph.camera.minZoom]);
 
   /* Changing measure changes every frame on the plane, so whatever the reader
    * was looking at has moved out from under them. Re-frame it. Skipped on the
