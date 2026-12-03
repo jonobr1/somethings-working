@@ -1,11 +1,21 @@
 /**
  * Camera flights.
  *
- * Every move is a single continuous arc: zoom out far enough that the whole
- * journey is on screen, travel, zoom back in. Linear interpolation of the
- * transform reads as a slide and is never used. The scale curve is a quadratic
- * through three points in log space, which is the cheap version of van Wijk's
- * smooth-and-efficient zooming — enough to feel authored without a solver.
+ * A move is one monotonic zoom: the scale goes from where it is to where it is
+ * going and never doubles back. The scale curve used to be a quadratic through
+ * three points in log space — the cheap version of van Wijk's
+ * smooth-and-efficient zooming, which pulls the camera out far enough to see
+ * the whole journey before diving back in. It is the right idea for a map you
+ * are crossing and the wrong one for a page you are going to: a Bezier made to
+ * pass through a midpoint has to put its control point past that midpoint, so
+ * even a move with no retreat to make began by pulling away from you, which
+ * reads as anticipation — a flinch before the move rather than the move.
+ *
+ * Crossing the plane with its context intact is what `planFollow` below is
+ * for, and it does it by riding the link rather than by rising above it.
+ *
+ * Scale is interpolated in log space, because that is the space zoom is
+ * uniform in: halving twice should take as long as doubling twice.
  */
 
 export type Viewport = { width: number; height: number };
@@ -46,7 +56,7 @@ export function planFlight(
   from: CameraState,
   target: Target,
   view: Viewport,
-  opts: { minZoom: number; maxZoom: number; padding?: number } = { minZoom: 0.06, maxZoom: 3 },
+  opts: { minZoom: number; maxZoom: number } = { minZoom: 0.06, maxZoom: 3 },
 ): Flight {
   const origin = focusOf(from, view);
   const dx = target.x - origin.x;
@@ -54,41 +64,29 @@ export function planFlight(
   const travel = Math.hypot(dx, dy);
 
   const endScale = clamp(target.scale, opts.minZoom, opts.maxZoom);
-  const padding = opts.padding ?? 1.35;
-
-  // The scale at which the whole journey, plus some air, fits on screen.
-  const fitScale = travel > 1
-    ? Math.min(view.width, view.height) / (travel * padding + 1)
-    : Math.min(from.scale, endScale);
-
-  // Only dip if the dip is actually a zoom out; short hops stay flat.
-  const midScale = clamp(Math.min(from.scale, endScale, fitScale), opts.minZoom, opts.maxZoom);
-
   const logStart = Math.log(from.scale);
   const logEnd = Math.log(endScale);
-  const logMid = Math.log(midScale);
 
-  // Distance drives duration, but sub-linearly, and it is always bounded.
-  const dip = Math.max(0, Math.min(logStart, logEnd) - logMid);
-  const duration = clamp(620 + Math.sqrt(travel) * 26 + dip * 190, 620, 2100);
+  // Distance drives duration, sub-linearly and always bounded. Short enough
+  // that the move is over before it can be watched.
+  const duration = clamp(480 + Math.sqrt(travel) * 16, 480, 1200);
 
   return {
     duration,
     at(t: number) {
+      /* One curve for both. Position and zoom used to be eased separately,
+       * which put the camera's fastest travel in the middle of its slowest
+       * zoom; a single parameter keeps the frame coherent, so what is at the
+       * centre of the screen at the start is still there on the way. */
       const e = ease(clamp(t, 0, 1));
-
-      // Quadratic Bezier through the three log-scale values.
-      const control = 2 * logMid - (logStart + logEnd) / 2;
-      const log = (1 - e) * (1 - e) * logStart + 2 * (1 - e) * e * control + e * e * logEnd;
-      const scale = Math.exp(log);
-
-      // Travel is weighted toward the zoomed-out middle, so the camera covers
-      // ground while it is cheap to read and slows as detail returns.
-      const p = e * e * (3 - 2 * e);
-      const fx = origin.x + dx * p;
-      const fy = origin.y + dy * p;
-
-      return centreOn({ x: fx, y: fy, scale }, view);
+      return centreOn(
+        {
+          x: origin.x + dx * e,
+          y: origin.y + dy * e,
+          scale: Math.exp(logStart + (logEnd - logStart) * e),
+        },
+        view,
+      );
     },
   };
 }

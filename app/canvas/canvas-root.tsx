@@ -51,11 +51,12 @@ const LEGIBLE = 11;
 /** Blocks beyond the preview arrive in sequence rather than all at once. */
 const STAGGER = 42;
 const STAGGER_MAX = 560;
-/* Measurement waits out that sequence. Both the line boxes and the refined
- * endpoints come from `getClientRects`, which includes transforms — and a
- * block part-way through its reveal is still ten pixels low. The first pass
- * lands early so the wires reach for their headings promptly; the second
- * corrects both once nothing is moving. The wires ease, so it is invisible. */
+/* Measurement waits out that sequence. The line boxes come from
+ * `getClientRects`, which includes transforms — and a block part-way through
+ * its reveal is still ten pixels low. The first pass lands early so a page
+ * that is zoomed away from immediately still has its texture; the second
+ * corrects it once nothing is moving. Nothing visible depends on the first
+ * one being right, because texture only appears well below reading size. */
 const MEASURE_EARLY = 60;
 const MEASURE_SETTLED = STAGGER_MAX + 640;
 
@@ -72,7 +73,6 @@ export function CanvasRoot({ graph }: { graph: Graph }) {
 
   const bridge = useRef<SceneBridge>({
     command: null,
-    refinements: new Map(),
     texture: new Map(),
     highlight: null,
     scale: 1,
@@ -278,48 +278,25 @@ export function CanvasRoot({ graph }: { graph: Graph }) {
     bridge.current.highlight = el?.dataset.edgeId ?? null;
   }, []);
 
-  /* One measurement pass, two consumers.
-   *
-   * Endpoints: a mounted heading's row, handed to the scene so the curve can
-   * ease to it. The boundary socket remains the truth until then.
-   *
-   * Line boxes: a rectangle per line of set type, taken from the browser's own
+  /* Line boxes: a rectangle per line of set type, taken from the browser's own
    * layout with a Range over each text node, in scene units. This is what the
    * canvas draws instead of prose once a line is too small to be a line — and
    * because it *is* the layout rather than a guess at it, it cannot drift from
-   * the text the way a drawn skeleton did. */
+   * the text the way a drawn skeleton did.
+   *
+   * It is the only thing measured. The wires used to be measured here too,
+   * and a socket that is measured is a socket that moves: it sat at its baked
+   * place until the page it points into mounted, then slid to wherever that
+   * load's text had put the heading. The plane does not work that way — a
+   * page is at the same coordinates every time — so the sockets are baked
+   * from the estimated anchor rows and nothing on screen revises them. */
   useEffect(() => {
     const host = surface.current;
     if (!host) return;
 
-    const remeasure = () => {
+    const measureTexture = () => {
       const scale = bridge.current.scale || 1;
       const origin = host.getBoundingClientRect();
-
-      for (const edge of layout.edges) {
-        if (!edge.to.anchor || !open.has(edge.to.pageId)) {
-          bridge.current.refinements.delete(edge.id);
-          continue;
-        }
-        const node = host.querySelector<HTMLElement>(
-          `[data-page-node="${edge.to.pageId}"] [id="${edge.to.anchor}"]`,
-        );
-        const place = layout.pages[edge.to.pageId];
-        if (!node || !place) continue;
-        const rect = node.getBoundingClientRect();
-        const y = (rect.top + rect.height / 2 - origin.top) / scale;
-        // Stay on the node boundary, at the anchor's row. The curve indicates
-        // the heading without crossing the prose.
-        const x =
-          edge.to.side === 'w'
-            ? place.x
-            : edge.to.side === 'e'
-              ? place.x + place.width
-              : rect.left - origin.left < 0
-                ? place.x
-                : place.x + place.width;
-        bridge.current.refinements.set(edge.id, { x, y });
-      }
 
       const texture = new Map<string, Float32Array>();
       const range = document.createRange();
@@ -350,13 +327,13 @@ export function CanvasRoot({ graph }: { graph: Graph }) {
       bridge.current.texture = texture;
     };
 
-    const early = window.setTimeout(remeasure, MEASURE_EARLY);
-    const settled = window.setTimeout(remeasure, MEASURE_SETTLED);
-    window.addEventListener('resize', remeasure);
+    const early = window.setTimeout(measureTexture, MEASURE_EARLY);
+    const settled = window.setTimeout(measureTexture, MEASURE_SETTLED);
+    window.addEventListener('resize', measureTexture);
     return () => {
       window.clearTimeout(early);
       window.clearTimeout(settled);
-      window.removeEventListener('resize', remeasure);
+      window.removeEventListener('resize', measureTexture);
     };
   }, [open, layout]);
 

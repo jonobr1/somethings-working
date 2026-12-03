@@ -24,8 +24,6 @@ export type FlightCommand = {
 export type SceneBridge = {
   /** Set by the host to request a flight. Consumed on the next frame. */
   command: FlightCommand;
-  /** Edge ids whose endpoint has been measured inside a mounted page. */
-  refinements: Map<string, { x: number; y: number }>;
   /** Line boxes measured from mounted prose, per page, in scene units. */
   texture: Texture;
   /** Edge id under the pointer, or null. */
@@ -109,9 +107,6 @@ const REVEAL = {
   share: 0.05,
 };
 
-/** Below this on-screen body size the prose is drawn as texture instead. */
-const DISTANT = 5;
-
 export function Scene({
   graph,
   layout,
@@ -172,6 +167,7 @@ export function Scene({
   // Last values actually written to the DOM. NaN forces the first frame.
   const wrote = useRef({
     transform: '',
+    prose: -1,
     distant: null as boolean | null,
     moving: false,
     labels: -1,
@@ -324,8 +320,8 @@ export function Scene({
       const opts = { minZoom: graph.camera.minZoom, maxZoom: graph.camera.maxZoom };
       const wire = cmd.viaEdge ? overlay.edges.find((L) => L.id === cmd.viaEdge) : undefined;
       flight.current = {
-        // Following uses the wire's *live* geometry, refined endpoint and all,
-        // so the camera rides the curve that is actually on screen.
+        // The wire's own four points — the same ones being drawn, and the
+        // same ones on the last load — so the camera rides what you clicked.
         flight: wire
           ? planFollow(state, wire, cmd.target, viewport, opts)
           : planFlight(state, cmd.target, viewport, opts),
@@ -378,6 +374,7 @@ export function Scene({
     const after = zui.state.current;
     const s = after.scale;
     const bodyPx = BODY * s;
+    const labelAlpha = labelOpacity(bodyPx);
 
     /* 2 — mirror the camera onto the DOM layer, same frame, same values.
      *     Replaced by jonobr1/react-two.js#41: with <ForeignObject> the HTML
@@ -407,8 +404,21 @@ export function Scene({
           dom.classList.remove('is-moving');
         }
       }
-      // Hand the prose over to the canvas once a line stops being a line.
-      const distant = bodyPx < DISTANT;
+      /* Hand the prose over to the canvas as a line stops being a line —
+       * across exactly the band the map labels rise on, so that a page's own
+       * heading and its pill, which are the same word in the same place,
+       * dissolve into one another rather than both being legible at once.
+       * One custom property on the surface, inherited by every page, written
+       * only when it changes: tied to the camera the crossfade belongs to the
+       * zoom, where a timed transition at a threshold ran on its own clock
+       * and arrived after the zoom that triggered it had finished. */
+      const prose = Math.round((1 - labelAlpha) * 1000) / 1000;
+      if (prose !== wrote.current.prose) {
+        wrote.current.prose = prose;
+        dom.style.setProperty('--prose', String(prose));
+      }
+      // Gone, rather than invisible: it should not still be taking the clicks.
+      const distant = prose <= 0;
       if (distant !== wrote.current.distant) {
         wrote.current.distant = distant;
         dom.classList.toggle('is-distant', distant);
@@ -452,7 +462,6 @@ export function Scene({
      *      be if you could read it, and the way you get there from the map. */
     const labels = labelsEl.current;
     if (labels) {
-      const alpha = labelOpacity(bodyPx);
       const kids = labels.children;
       for (let i = 0; i < overlay.frames.length; i++) {
         const el = kids[i] as HTMLElement | undefined;
@@ -461,7 +470,7 @@ export function Scene({
         const x = f.x * s + after.x;
         const y = f.y * s + after.y;
         const off =
-          alpha <= 0.004 ||
+          labelAlpha <= 0.004 ||
           x > viewport.width || y > viewport.height ||
           x + f.w * s < 0 || y + f.h * s < 0;
         if (off) {
@@ -470,9 +479,9 @@ export function Scene({
         }
         if (el.style.display === 'none') el.style.display = '';
         el.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y) - 30}px, 0)`;
-        el.style.opacity = alpha.toFixed(3);
+        el.style.opacity = labelAlpha.toFixed(3);
       }
-      wrote.current.labels = alpha;
+      wrote.current.labels = labelAlpha;
     }
 
     /* 3c — and the address bar, once the camera has come to rest. Google
@@ -517,7 +526,7 @@ export function Scene({
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     resizeOverlay(canvas, viewport.width, viewport.height, dpr);
 
-    stepOverlay(overlay, delta, bridge.current.refinements, bridge.current.highlight);
+    stepOverlay(overlay, delta, bridge.current.highlight);
     /* This redraws every frame now, where before a parked camera over a
      * settled graph drew nothing. Travelling pulses are what cost it: there is
      * no longer any such thing as a settled graph. The bill is one clear plus

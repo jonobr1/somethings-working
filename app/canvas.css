@@ -134,7 +134,55 @@
  * sit once the rest arrives. */
 .prose.is-preview > .block:last-of-type > .lede { margin-bottom: 0; }
 .prose.is-preview .open-page { margin-top: 24px; }
-.block { position: relative; }
+
+/* ------------------------------------------------------- setting to the rule */
+
+/* Every line of type in the column rests on a ruled line.
+ *
+ * The column was already on the baseline grid: every line box and every
+ * vertical margin is a whole number of 30-unit baselines. But a line box is
+ * not a line. The baseline falls wherever the font's half-leading and ascent
+ * put it inside that box — 21.5 units down for the body text — so the rule
+ * landed three units under the descenders of the line above and eight above
+ * the capitals of the line below. It read as an underline for the previous
+ * line rather than as a rule for the next one, which is the whole trouble: a
+ * ruled plane should be the paper the text is written on.
+ *
+ * So each kind of type is dropped by the remainder of its own first baseline.
+ * The numbers are measured from the fonts as they actually render — probed
+ * with a zero-height inline box at `vertical-align: baseline`, which is the
+ * only thing that reports a real baseline — and not computed from the
+ * metrics CSS exposes, which do not include the ones that decide this.
+ *
+ * The drop is painted, not laid out: `top` on a relatively positioned element
+ * moves nothing around it. The flow, the block heights, the frame and the
+ * build's estimate of all three are untouched, and the text moves onto the
+ * line. An entry keeps its own drop at zero so that the rule it is ruled off
+ * by stays on the grid; the type inside it is dropped one level down. */
+.block {
+  position: relative;
+  --drop: 8.5px;               /* 18px Instrument Sans, the body of the column */
+  top: var(--drop);
+}
+.block[data-block='h1'] { --drop: 16.5px; }
+.block[data-block='h2'] { --drop: 6px; }
+.block[data-block='h3'] { --drop: 10.5px; }
+.block[data-block='lede'] { --drop: 7.5px; }
+.block[data-block='eyebrow'] { --drop: 11px; }
+.block[data-block='pull'] { --drop: 7.5px; }
+.block[data-block='caption'] { --drop: 10px; }
+.block[data-block='cta'] { --drop: 10.5px; }
+/* Ruled containers and gutter material: dropped from the inside, or not at
+ * all. The gutter is set two-thirds of a baseline and is off the grid on
+ * purpose, the way marginalia has always been. */
+.block[data-block='offering'],
+.block[data-block='project'],
+.block[data-block='meta'],
+.block[data-block='note'],
+.block[data-block='sources'] { --drop: 0px; }
+.entry h3 { position: relative; top: 6.5px; }
+.field dt { position: relative; top: 11.5px; }
+.field dd { position: relative; top: 9.5px; }
 
 .prose h1 {
   margin: calc(var(--line) * 2) 0 var(--line);
@@ -266,16 +314,15 @@
   animation: block-in 480ms cubic-bezier(0.2, 0.75, 0.2, 1) both;
 }
 
-/* Below five on-screen pixels of body text, the prose hands over to the
- * canvas, which draws the line boxes that this very text laid out. One
- * property on seven elements, crossfading against the texture rising
- * underneath it; the glyphs are not replaced by a stand-in, they are replaced
- * by a measurement of themselves. */
-.page-node { transition: opacity 220ms linear; }
-.surface.is-distant .page-node {
-  opacity: 0;
-  pointer-events: none;
-}
+/* As body text falls below five on-screen pixels, the prose hands over to the
+ * canvas, which draws the line boxes that this very text laid out. The glyphs
+ * are not replaced by a stand-in; they are replaced by a measurement of
+ * themselves, crossfading against the texture rising underneath them and
+ * against the map labels coming up over them. `--prose` is written on the
+ * surface by the scene, once per frame that it changes, from the same rule
+ * the labels are drawn from — one property for the whole plane. */
+.page-node { opacity: var(--prose, 1); }
+.surface.is-distant .page-node { pointer-events: none; }
 
 /* -------------------------------------------------------------- map labels */
 
@@ -309,7 +356,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .block.is-fresh { animation-duration: 1ms; animation-delay: 0ms !important; }
-  .page-node { transition: none; }
 }
 
 /* ------------------------------------------------------------- the measure */
@@ -324,6 +370,8 @@
 .surface[data-measure='phone'] .field { grid-template-columns: 1fr; }
 .surface[data-measure='phone'] .page-name { font-size: 38px; }
 .surface[data-measure='phone'] .prose h1 { font-size: 32px; }
+/* A smaller face in the same 60-unit box puts its baseline three units higher. */
+.surface[data-measure='phone'] .block[data-block='h1'] { --drop: 19.5px; }
 /* Size only — the margins stay on the baseline the desktop measure sets. */
 .surface[data-measure='phone'] .prose .pull { font-size: 23px; }
 .surface[data-measure='phone'] .in-text-mark { left: -16px; }

@@ -78,8 +78,9 @@ export type Placement = {
  * that are fanned across those heights differ.
  *
  * Ports are not here. A socket is the end of a wire, and the renderer reads
- * it off the wire; a separate record of the same point is a second truth that
- * drifts the moment a mounted page refines an endpoint.
+ * it off the wire; a separate record of the same point is a second truth.
+ * Both are permanent: an edge's four points are decided here, at build time,
+ * and nothing in the browser revises them.
  */
 export type Layout = {
   measure: number;

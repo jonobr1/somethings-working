@@ -21,11 +21,11 @@
  * curve because that is what a Two.Path holds; `bezierCurveTo` takes the curve
  * itself and stays smooth at any zoom.
  *
- * Nothing here touches the DOM or React. The camera, the measured endpoints
- * and the measured line boxes are the only input.
+ * Nothing here touches the DOM or React. The camera, the baked geometry and
+ * the measured line boxes are the only input.
  */
 
-import type { Edge, Graph, Layout, Side } from '@/lib/graph';
+import type { Edge, Graph, Layout } from '@/lib/graph';
 import { assignColors } from '@/lib/palette';
 
 const INK = '#020202';
@@ -47,7 +47,7 @@ function approach(current: number, target: number, k: number) {
   return Math.abs(target - next) < 1e-4 ? target : next;
 }
 
-/** Deterministic [0, 1) from a string, for per-edge phase and bow direction. */
+/** Deterministic [0, 1) from a string, for per-edge dash phase. */
 function jitter(s: string): number {
   let h = 0x811c9dc5;
   for (let i = 0; i < s.length; i++) {
@@ -56,8 +56,6 @@ function jitter(s: string): number {
   }
   return ((h >>> 0) % 1000) / 1000;
 }
-
-const NORMALS: Record<Side, [number, number]> = { n: [0, -1], e: [1, 0], s: [0, 1], w: [-1, 0] };
 
 /* The world grid. A grid at one fixed spacing either vanishes or fills in
  * solid within a single octave of zoom, and this plane spans six. So the
@@ -98,14 +96,30 @@ const FLOW = { dash: 15, gap: 10, speed: 233, visibleAt: [1, 2.6] };
  * experiences, and a phone and a desktop sit at very different scales while
  * reading the same column. */
 export const BODY = 18;
-/** Prose becomes texture once a line is too small to be a line. */
-const TEXTURE = { on: 5, full: 2.8, alpha: 0.46 };
-/** Map labels take over from the page's own heading as it stops rendering. */
-const LABEL = { on: 12, full: 7 };
 
-/** How present the map labels should be at this zoom. Full once the page's
- *  own 44-unit heading has stopped being readable, gone by the time it is —
- *  the scene reads this so the DOM labels and the canvas agree on one rule. */
+/* The one body size the prose hands over at. Above it a page is set type;
+ * below it the canvas draws the line boxes that type laid out. Three things
+ * have to agree on that moment — the texture rises here, the DOM nodes fade
+ * out here, and the map labels cross over here — so they read it from one
+ * place rather than each naming its own number. */
+export const HANDOVER = 5;
+
+/** Prose becomes texture once a line is too small to be a line. */
+const TEXTURE = { on: HANDOVER, full: 2.8, alpha: 0.46 };
+
+/** The band the page's title changes hands in. A pill and the page's own
+ *  heading are the same word in the same place — both sit just above the
+ *  frame — so this is a dissolve between two drawings of one thing, and the
+ *  scene fades the DOM out across exactly this band as the pill comes up.
+ *  Keyed to the handover rather than to a band of its own: stated on its own
+ *  it drifted, because it was set against body text while the heading is 44
+ *  units, so the heading became readable while the pill was still at full
+ *  opacity and the title appeared twice. */
+const LABEL = { on: HANDOVER + 1.2, full: HANDOVER - 0.8 };
+
+/** How present the map labels should be at this zoom. The scene reads this,
+ *  so the DOM labels and the canvas agree on one rule — and the prose takes
+ *  the complement of it. */
 export function labelOpacity(bodyPx: number) {
   return fall(bodyPx, LABEL.full, LABEL.on);
 }
@@ -122,12 +136,6 @@ type LiveEdge = {
   bx: number; by: number;
   c1x: number; c1y: number;
   c2x: number; c2y: number;
-  fromN: [number, number];
-  toN: [number, number];
-  /** The boundary socket, which is the truth until the target page mounts. */
-  restB: [number, number];
-  /** Signed sideways push for wires with no curve left in them. */
-  bow: number;
   /** Fraction of a dash period, so neighbours do not pulse in lockstep. */
   phase: number;
   opacity: number;
@@ -148,34 +156,14 @@ export type Overlay = {
   colors: Map<string, string>;
 };
 
-/** Control points are derived, not authored: each end leaves its page along
- *  that edge's outward normal, by a reach that grows with the span. */
-function controls(L: LiveEdge) {
-  const dx = L.bx - L.ax, dy = L.by - L.ay;
-  const span = Math.hypot(dx, dy) || 1;
-  const reach = Math.min(1900, Math.max(240, span * 0.46));
-  let c1x = L.ax + L.fromN[0] * reach, c1y = L.ay + L.fromN[1] * reach;
-  let c2x = L.bx + L.toN[0] * reach, c2y = L.by + L.toN[1] * reach;
-
-  /* A wire whose two ends both face along the chord has no curve left in it:
-   * every control point lands on the straight line between the endpoints. Two
-   * pages stacked in one column produce a handful of these at once and they
-   * collapse into a ladder. Bow them out, perpendicular to the chord, by a
-   * signed amount that is stable per edge so neighbours separate instead of
-   * overlapping. */
-  const ux = dx / span, uy = dy / span;
-  const straight = Math.min(
-    Math.abs(L.fromN[0] * uy - L.fromN[1] * ux),
-    Math.abs(L.toN[0] * uy - L.toN[1] * ux),
-  );
-  if (straight < 0.3) {
-    const bow = (1 - straight / 0.3) * span * 0.19 * L.bow;
-    c1x += -uy * bow; c1y += ux * bow;
-    c2x += -uy * bow; c2y += ux * bow;
-  }
-
-  L.c1x = c1x; L.c1y = c1y; L.c2x = c2x; L.c2y = c2y;
-}
+/* Control points are not computed here. They are derived at build time from
+ * the sockets — each end leaves its page along the outward normal of the side
+ * its socket sits on, by a reach that grows with the span and is capped so
+ * the two handles can never pass each other — and written into the graph
+ * beside the endpoints. The rule lives in `scripts/build-graph.mjs`; this
+ * file draws what it decided. Nothing on screen recomputes a curve, because
+ * nothing on screen moves one.
+ */
 
 export function buildOverlay(graph: Graph, layout: Layout): Overlay {
   const colors = assignColors(graph.pages.map((p) => p.id));
@@ -191,17 +179,13 @@ export function buildOverlay(graph: Graph, layout: Layout): Overlay {
       color,
       ax: edge.path.a[0], ay: edge.path.a[1],
       bx: edge.path.b[0], by: edge.path.b[1],
-      c1x: 0, c1y: 0, c2x: 0, c2y: 0,
-      fromN: NORMALS[edge.from.side],
-      toN: NORMALS[edge.to.side],
-      restB: [edge.path.b[0], edge.path.b[1]],
-      bow: j < 0.5 ? -1 + j : 0.5 + j,
+      c1x: edge.path.c1[0], c1y: edge.path.c1[1],
+      c2x: edge.path.c2[0], c2y: edge.path.c2[1],
       phase: j,
       opacity: base,
       weight: WEIGHT.rest,
       hot: false,
     };
-    controls(L);
     return L;
   });
 
@@ -220,29 +204,13 @@ export function buildOverlay(graph: Graph, layout: Layout): Overlay {
   };
 }
 
-/** Advance the model one frame. The pulses mean there is always something
- *  moving, so this no longer gates the redraw; it still gates the control
- *  point recomputation, which is the part worth skipping. */
-export function stepOverlay(
-  overlay: Overlay,
-  delta: number,
-  refinements: Map<string, { x: number; y: number }>,
-  highlight: string | null,
-) {
+/** Advance the model one frame. Geometry is fixed, so this is only the
+ *  highlight easing in and out; the pulses mean there is always something
+ *  moving, so it does not gate the redraw either. */
+export function stepOverlay(overlay: Overlay, delta: number, highlight: string | null) {
   const k = 1 - Math.exp(-delta / 130);
 
   for (const L of overlay.edges) {
-    /* Ease toward the endpoint's current truth: the measured heading if the
-     * target page is mounted, the boundary socket otherwise. Never a swap. */
-    const refined = refinements.get(L.id);
-    const bx = refined ? refined.x : L.restB[0];
-    const by = refined ? refined.y : L.restB[1];
-    if (Math.abs(bx - L.bx) > 0.05 || Math.abs(by - L.by) > 0.05) {
-      L.bx += (bx - L.bx) * k;
-      L.by += (by - L.by) * k;
-      controls(L);
-    }
-
     L.hot = highlight === L.id;
     L.opacity = approach(L.opacity, L.hot ? ALPHA.hot : L.base, k);
     L.weight = approach(L.weight, L.hot ? WEIGHT.hot : WEIGHT.rest, k);
@@ -426,12 +394,10 @@ export function drawOverlay(
   }
 
   /* --------------------------------------------------------------- sockets *
-   * Derived from the wires rather than from the graph file. A socket used to
-   * be its own record at its own coordinates, which agreed with the curve
-   * until a page mounted and the curve's endpoint eased to a measured
-   * heading — at which point the dots stayed behind and the wires appeared to
-   * miss them. A socket is not a thing a wire happens to meet; it is the
-   * wire's end.                                                             */
+   * Drawn from the wires rather than from a record of their own: a socket is
+   * not a thing a wire happens to meet, it is the wire's end. Both are the
+   * same baked pair of numbers at every zoom and on every load, so a socket
+   * sits exactly where it sat last time, the way the frame it is on does.   */
   const t = clamp(s / PORT.fullAt, 0, 1);
   const rOut = lerp(PORT.out[0], PORT.out[1], t);
   const rIn = lerp(PORT.in[0], PORT.in[1], t);

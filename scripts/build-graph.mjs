@@ -174,10 +174,14 @@ const slugify = (s) =>
 /* Block heights at a given measure. The constants were tuned at the desktop
  * column, and `d` is this layout's measure as a fraction of it: a narrower
  * column fits proportionally fewer words on a line, so the same page is
- * taller. It is an estimate and it is allowed to be one — the frame is all it
- * draws, the mounted node carries `min-height` rather than `height`, and
- * every curve aimed inside a page is re-measured against the real text the
- * moment that page mounts. */
+ * taller. It is an estimate, and the plane is built on it rather than on the
+ * browser's own layout, because an estimate computed here is the same number
+ * on every load and in every viewport, and a measurement is not. The frame
+ * takes it as a floor — the mounted node carries `min-height`, so real text
+ * running long lengthens the column without moving anything else — and the
+ * anchor rows it yields are where both the wires end and the camera lands.
+ * Over-estimating costs a little air inside a frame; under-estimating puts
+ * prose outside one, so every constant below is rounded the safe way. */
 const WORDS_PER_LINE = 11;
 /* Words a line holds at the base measure, per kind of type. Not guessed:
  * measured off the rendered pages with every block landing on a whole number
@@ -310,10 +314,25 @@ const rawLinks = parsed.flatMap((p) => p.links).filter((l) => known.has(l.to));
 
 /* ------------------------------------------------------------------ geometry */
 
-/** Wires for one set of placed frames. Which side a wire leaves from is the
- *  dominant axis between the two page centres; where along that side is an
- *  even fan, ordered by angle so the fan does not cross itself. Both depend
- *  on the frames, so both are recomputed per layout. */
+/* Wires for one set of placed frames. Which side a wire leaves from is the
+ * dominant axis between the two page centres; where along that side is an
+ * even fan, ordered by angle so the fan does not cross itself. Both follow
+ * from the frames and from nothing else, so both are recomputed per layout —
+ * and neither is ever recomputed again. A socket is a permanent feature of
+ * the plane, like the frame it sits on: these numbers are what the renderer
+ * draws, and it measures nothing.
+ *
+ * A socket deliberately does not aim at the row of the heading a link points
+ * into, which is the obvious thing to want and the thing the browser used to
+ * be asked for at runtime. The build has an estimate of that row — it is
+ * what the camera flies to — but the estimate runs long and the error
+ * compounds down a page: measured against the real text, the last anchor in
+ * `offerings` is seventeen baselines below where the estimate puts it. A
+ * socket placed there would point at empty frame, which is a worse answer
+ * than an honest fan, and the only way to do better is to ask the browser —
+ * which is how the sockets came to move in the first place. The fan says
+ * which wire this is, not where in the page it lands; the colour and the
+ * direction of the pulse say the rest. */
 function edgesFor(placed) {
   const slots = new Map();
   const meta = new Map();
@@ -347,8 +366,11 @@ function edgesFor(placed) {
     const m = meta.get(link);
     const from = portPoint(placed[link.from], m.fromSide, slotT(link.from, m.fromSide, link));
     const to = portPoint(placed[link.to], m.toSide, slotT(link.to, m.toSide, link));
-    const span = Math.hypot(to.x - from.x, to.y - from.y);
-    const reach = Math.min(1900, Math.max(240, span * 0.46));
+    const dx = to.x - from.x, dy = to.y - from.y;
+    const span = Math.hypot(dx, dy) || 1;
+    // Matches `controls` in app/canvas/overlay.ts; see the note there.
+    const push = ((from.nx - to.nx) * dx + (from.ny - to.ny) * dy) / span;
+    const reach = Math.min(1900, push > 0 ? span / push : Infinity, Math.max(240, span * 0.46));
     return {
       id: link.id,
       label: link.label,
@@ -365,11 +387,8 @@ function edgesFor(placed) {
   });
 }
 
-/* Ports are not emitted. They used to be their own records at their own
- * coordinates, which agreed with the curves until a page mounted and a
- * curve's endpoint eased to a measured heading — and then the dots stayed
- * behind. A socket is the end of a wire, so the renderer reads it off the
- * wire and there is nothing left to disagree. */
+/* Ports are not emitted. A socket is the end of a wire, so the renderer reads
+ * it off the wire; a second record of the same point is a second truth. */
 
 function geometryFor(measure, gutter) {
   const d = measure / BASE;
@@ -380,7 +399,22 @@ function geometryFor(measure, gutter) {
     let rows = 1;                               // the rule above the column
     let prevAfter = 0;
     const anchors = {};
-    for (const b of blocks) {
+    /* The column the browser will actually set, not the blocks as authored.
+     * A leading eyebrow that only repeats the page's own name is dropped
+     * there (see `PageNode` in app/canvas/canvas-root.tsx) and has to be
+     * dropped here too: counted, it put every row on these pages a baseline
+     * low, and every wire and camera that aims at one with it. */
+    const said = new Set(
+      [fm.title, fm.shortTitle ?? fm.title, fm.kind.replace('-', ' ')]
+        .map((t) => String(t).trim().toLowerCase()),
+    );
+    const column = blocks.filter((b) => blockBox(b, d).rows > 0);
+    const first = column[0];
+    const set =
+      first && first.type === 'eyebrow' && said.has(runsToText(first.runs).trim().toLowerCase())
+        ? column.slice(1)
+        : column;
+    for (const b of set) {
       const box = blockBox(b, d);
       if (box.rows === 0) continue;             // gutter material costs the column nothing
       // Collapsed margins: the gap between two blocks is the larger of the

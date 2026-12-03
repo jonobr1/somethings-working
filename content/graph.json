@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-03T04:25:03.083Z",
+  "generatedAt": "2026-12-03T23:35:57.199Z",
   "source": {
     "kind": "google-doc",
     "documentId": "1uANOTinoeWcaUaQ9Im08fZ5qUlIZumx6-9Y3pZ5k3PI"
@@ -3070,35 +3070,35 @@
           "y": -2280,
           "width": 720,
           "height": 2400,
-          "contentHeight": 2190,
+          "contentHeight": 2160,
           "anchors": {
             "about-the-studio": {
-              "y": 120,
+              "y": 90,
               "docId": null,
               "title": "A small, independent studio designed for close collaboration, senior attention, and fewer layers between idea and execution."
             },
             "based-in-los-angeles": {
-              "y": 300,
+              "y": 270,
               "docId": null,
               "title": "Based in Los Angeles"
             },
             "where-do-you-start": {
-              "y": 600,
+              "y": 570,
               "docId": null,
               "title": "Where do you start when the questions feel daunting?"
             },
             "our-founder": {
-              "y": 990,
+              "y": 960,
               "docId": null,
               "title": "Our founder"
             },
             "trusted-by": {
-              "y": 1410,
+              "y": 1380,
               "docId": null,
               "title": "Trusted by"
             },
             "making-tools-for-everyone": {
-              "y": 1620,
+              "y": 1590,
               "docId": null,
               "title": "Making tools for everyone"
             }
@@ -3281,50 +3281,50 @@
           "y": 1920,
           "width": 720,
           "height": 3360,
-          "contentHeight": 3300,
+          "contentHeight": 3270,
           "anchors": {
             "what-does-your-idea-need-next": {
-              "y": 120,
+              "y": 90,
               "docId": null,
               "title": "What does your idea need next?"
             },
             "choose-a-starting-point": {
-              "y": 390,
+              "y": 360,
               "docId": null,
               "title": "Choose a starting point"
             },
             "explore-a-possibility": {
-              "y": 600,
+              "y": 570,
               "docId": "h.2hnp94gi04wm",
               "title": "Explore a Possibility"
             },
             "build-the-proof": {
-              "y": 930,
+              "y": 900,
               "docId": "h.3k4d6achfrbt",
               "title": "Build the Proof"
             },
             "bring-it-to-life": {
-              "y": 1350,
+              "y": 1320,
               "docId": null,
               "title": "Bring it to Life"
             },
             "signature-interaction": {
-              "y": 1770,
+              "y": 1740,
               "docId": "h.3hirjfikwstx",
               "title": "Signature Interaction"
             },
             "emerging-technology-survey": {
-              "y": 2160,
+              "y": 2130,
               "docId": "h.1lr1kdfnk1zt",
               "title": "Emerging Technology Survey"
             },
             "a-shared-way-of-working": {
-              "y": 2580,
+              "y": 2550,
               "docId": null,
               "title": "A shared way of working"
             },
             "lets-find-the-right-starting-point": {
-              "y": 2910,
+              "y": 2880,
               "docId": null,
               "title": "Let's find the right starting point"
             }
@@ -3335,50 +3335,50 @@
           "y": 1320,
           "width": 720,
           "height": 1920,
-          "contentHeight": 1890,
+          "contentHeight": 1860,
           "anchors": {
             "projects-intro": {
-              "y": 120,
+              "y": 90,
               "docId": null,
               "title": "Work selected to show the method, not the logo wall."
             },
             "dataland": {
-              "y": 360,
+              "y": 330,
               "docId": null,
               "title": "Dataland"
             },
             "miami-city-ballet": {
-              "y": 570,
+              "y": 540,
               "docId": null,
               "title": "Miami City Ballet"
             },
             "write-with-open-access": {
-              "y": 810,
+              "y": 780,
               "docId": null,
               "title": "Cooper Hewitt / The Smithsonian"
             },
             "future-projects": {
-              "y": 1050,
+              "y": 1020,
               "docId": null,
               "title": "Future projects to showcase"
             },
             "clockshop": {
-              "y": 1140,
+              "y": 1110,
               "docId": null,
               "title": "Clockshop / Rosten Woo"
             },
             "github": {
-              "y": 1290,
+              "y": 1260,
               "docId": null,
               "title": "GitHub / Secure Open Source Fund"
             },
             "tate": {
-              "y": 1440,
+              "y": 1410,
               "docId": null,
               "title": "The Tate"
             },
             "chroma": {
-              "y": 1590,
+              "y": 1560,
               "docId": null,
               "title": "Chroma Studios"
             }
@@ -4758,35 +4758,35 @@
           "y": -2280,
           "width": 440,
           "height": 2880,
-          "contentHeight": 2790,
+          "contentHeight": 2760,
           "anchors": {
             "about-the-studio": {
-              "y": 120,
+              "y": 90,
               "docId": null,
               "title": "A small, independent studio designed for close collaboration, senior attention, and fewer layers between idea and execution."
             },
             "based-in-los-angeles": {
-              "y": 420,
+              "y": 390,
               "docId": null,
               "title": "Based in Los Angeles"
             },
             "where-do-you-start": {
-              "y": 750,
+              "y": 720,
               "docId": null,
               "title": "Where do you start when the questions feel daunting?"
             },
             "our-founder": {
-              "y": 1230,
+              "y": 1200,
               "docId": null,
               "title": "Our founder"
             },
             "trusted-by": {
-              "y": 1800,
+              "y": 1770,
               "docId": null,
               "title": "Trusted by"
             },
             "making-tools-for-everyone": {
-              "y": 2040,
+              "y": 2010,
               "docId": null,
               "title": "Making tools for everyone"
             }
@@ -4969,50 +4969,50 @@
           "y": 1920,
           "width": 440,
           "height": 4800,
-          "contentHeight": 4800,
+          "contentHeight": 4770,
           "anchors": {
             "what-does-your-idea-need-next": {
-              "y": 120,
+              "y": 90,
               "docId": null,
               "title": "What does your idea need next?"
             },
             "choose-a-starting-point": {
-              "y": 540,
+              "y": 510,
               "docId": null,
               "title": "Choose a starting point"
             },
             "explore-a-possibility": {
-              "y": 810,
+              "y": 780,
               "docId": "h.2hnp94gi04wm",
               "title": "Explore a Possibility"
             },
             "build-the-proof": {
-              "y": 1350,
+              "y": 1320,
               "docId": "h.3k4d6achfrbt",
               "title": "Build the Proof"
             },
             "bring-it-to-life": {
-              "y": 2010,
+              "y": 1980,
               "docId": null,
               "title": "Bring it to Life"
             },
             "signature-interaction": {
-              "y": 2610,
+              "y": 2580,
               "docId": "h.3hirjfikwstx",
               "title": "Signature Interaction"
             },
             "emerging-technology-survey": {
-              "y": 3240,
+              "y": 3210,
               "docId": "h.1lr1kdfnk1zt",
               "title": "Emerging Technology Survey"
             },
             "a-shared-way-of-working": {
-              "y": 3900,
+              "y": 3870,
               "docId": null,
               "title": "A shared way of working"
             },
             "lets-find-the-right-starting-point": {
-              "y": 4290,
+              "y": 4260,
               "docId": null,
               "title": "Let's find the right starting point"
             }
@@ -5023,50 +5023,50 @@
           "y": 1320,
           "width": 440,
           "height": 2880,
-          "contentHeight": 2610,
+          "contentHeight": 2580,
           "anchors": {
             "projects-intro": {
-              "y": 120,
+              "y": 90,
               "docId": null,
               "title": "Work selected to show the method, not the logo wall."
             },
             "dataland": {
-              "y": 420,
+              "y": 390,
               "docId": null,
               "title": "Dataland"
             },
             "miami-city-ballet": {
-              "y": 810,
+              "y": 780,
               "docId": null,
               "title": "Miami City Ballet"
             },
             "write-with-open-access": {
-              "y": 1170,
+              "y": 1140,
               "docId": null,
               "title": "Cooper Hewitt / The Smithsonian"
             },
             "future-projects": {
-              "y": 1530,
+              "y": 1500,
               "docId": null,
               "title": "Future projects to showcase"
             },
             "clockshop": {
-              "y": 1620,
+              "y": 1590,
               "docId": null,
               "title": "Clockshop / Rosten Woo"
             },
             "github": {
-              "y": 1830,
+              "y": 1800,
               "docId": null,
               "title": "GitHub / Secure Open Source Fund"
             },
             "tate": {
-              "y": 2040,
+              "y": 2010,
               "docId": null,
               "title": "The Tate"
             },
             "chroma": {
-              "y": 2250,
+              "y": 2220,
               "docId": null,
               "title": "Chroma Studios"
             }
