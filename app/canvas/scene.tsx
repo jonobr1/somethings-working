@@ -7,6 +7,7 @@ import { centreOn, planFlight, planFollow, type Flight, type Target } from '@/li
 import {
   BODY,
   buildOverlay,
+  labelOpacity,
   drawOverlay,
   resizeOverlay,
   stepOverlay,
@@ -34,6 +35,18 @@ export type SceneBridge = {
   /** Pages the camera has come close enough to that they should mount. */
   onReveal?: (ids: string[]) => void;
   onSettle?: () => void;
+  /** Where the camera came to rest, once it has. Drives the address bar. */
+  onPlace?: (at: Place) => void;
+};
+
+/** A camera at rest, as the URL understands it: a page if you are looking at
+ *  one, and the viewport centre either way. */
+export type Place = {
+  pageId: string | null;
+  anchor: string | null;
+  x: number;
+  y: number;
+  scale: number;
 };
 
 /** Inertia. A pan that stops dead the instant the finger lifts feels like the
@@ -60,6 +73,26 @@ const GLIDE = {
   /** A flick should not cross the plane. */
   ceiling: 4.5,
 };
+
+/** The same throw, for zoom. Velocity is measured in log-scale per
+ *  millisecond, which is the space ZUI's own `zoomBy` works in and the space
+ *  zooming is even in: a constant velocity here doubles the scale in a
+ *  constant time, whatever the scale happens to be. A pinch and a wheel both
+ *  feed it, and both are judged by the same staleness rule as a pan — hold
+ *  the pinch still before letting go and it stops where you left it. */
+const ZOOM = {
+  /** Below this the glide is over: 230ms of it moves the scale under a tenth
+   *  of a percent. */
+  floor: 0.00004,
+  /** A flick should not cross the zoom range: e^(0.005 × 230) ≈ 3.2x. */
+  ceiling: 0.005,
+};
+
+/** The camera has to be this still before the prose is re-rastered and the
+ *  address bar is rewritten. */
+const SETTLE = 180;
+
+const clampTo = (v: number, max: number) => Math.max(-max, Math.min(max, v));
 /** Mounting is decided per page against the frustum, not by a zoom level the
  *  whole plane crosses at once. A page arrives when its own frame is actually
  *  in view and big enough to read — so coming in over one page mounts that
@@ -86,6 +119,7 @@ export function Scene({
   surfaceEl,
   viewportEl,
   overlayEl,
+  labelsEl,
 }: {
   graph: Graph;
   layout: Layout;
@@ -93,6 +127,7 @@ export function Scene({
   surfaceEl: React.RefObject<HTMLDivElement | null>;
   viewportEl: React.RefObject<HTMLDivElement | null>;
   overlayEl: React.RefObject<HTMLCanvasElement | null>;
+  labelsEl: React.RefObject<HTMLDivElement | null>;
 }) {
   /* The two.js scene graph is deliberately empty. react-two.js is here for the
    * camera — ZUI's input model and the frame clock — and the group it drives is
@@ -120,13 +155,27 @@ export function Scene({
   const ctx = useRef<CanvasRenderingContext2D | null>(null);
 
   const drag = useRef(false);
-  const trail = useRef<{ t: number; x: number; y: number }[]>([]);
-  const glide = useRef({ vx: 0, vy: 0 });
+  const trail = useRef<{ t: number; x: number; y: number; z: number }[]>([]);
+  const glide = useRef({ vx: 0, vy: 0, vz: 0, ax: 0, ay: 0 });
+  /** Live pointers, so a pinch is only released when the last finger lifts. */
+  const touches = useRef(new Map<number, { x: number; y: number }>());
+  const centre = useRef({ x: 0, y: 0 });
+  /** A wheel gesture has no end event; this is how we notice it stopped. */
+  const wheel = useRef({ last: 0, x: 0, y: 0, live: false });
+  const still = useRef(0);
+  const placed = useRef(false);
+  /** Set by the listener effect, called by the frame loop. */
+  const stopWheel = useRef<() => void>(() => {});
   const revealed = useRef<Set<string>>(new Set());
   const opened = useRef(false);
 
   // Last values actually written to the DOM. NaN forces the first frame.
-  const wrote = useRef({ transform: '', distant: null as boolean | null });
+  const wrote = useRef({
+    transform: '',
+    distant: null as boolean | null,
+    moving: false,
+    labels: -1,
+  });
 
   /* ZUI owns the drag itself; these listeners only decide when a release
    * should become momentum. They never preventDefault or stop propagation, so
@@ -140,26 +189,11 @@ export function Scene({
     const view = viewportEl.current;
     if (!view) return;
 
-    const down = () => {
-      drag.current = true;
-      trail.current.length = 0;
-      glide.current.vx = 0;
-      glide.current.vy = 0;
-    };
-
-    /* Registered after ZUI's own pointermove, so the camera has already been
-     * moved by this event by the time the sample is taken. */
-    const move = () => {
-      if (!drag.current) return;
-      const cam = zuiRef.current.state.current;
-      const arr = trail.current;
-      arr.push({ t: performance.now(), x: cam.x, y: cam.y });
-      while (arr.length > 2 && arr[arr.length - 1].t - arr[0].t > GLIDE.window * 2) arr.shift();
-    };
-
-    const up = () => {
-      if (!drag.current) return;
-      drag.current = false;
+    /* The release velocity of whichever gesture just ended. A wheel moves the
+     * camera's translation too — an anchored zoom slides the plane under the
+     * cursor — so only a pointer release is allowed to throw a pan, or every
+     * scroll would end in a sideways skid. */
+    const launch = (withPan: boolean) => {
       const arr = trail.current;
       const last = arr[arr.length - 1];
       // Nothing moved, or nothing moved recently: a placement, not a throw.
@@ -171,31 +205,108 @@ export function Scene({
       }
       const dt = last.t - first.t;
       if (dt < 8) return;
-      let vx = (last.x - first.x) / dt;
-      let vy = (last.y - first.y) / dt;
-      const speed = Math.hypot(vx, vy);
-      if (speed < GLIDE.floor) return;
-      if (speed > GLIDE.ceiling) {
-        vx = (vx / speed) * GLIDE.ceiling;
-        vy = (vy / speed) * GLIDE.ceiling;
+
+      if (withPan) {
+        let vx = (last.x - first.x) / dt;
+        let vy = (last.y - first.y) / dt;
+        const speed = Math.hypot(vx, vy);
+        if (speed > GLIDE.ceiling) {
+          vx = (vx / speed) * GLIDE.ceiling;
+          vy = (vy / speed) * GLIDE.ceiling;
+        }
+        if (speed >= GLIDE.floor) {
+          glide.current.vx = vx;
+          glide.current.vy = vy;
+        }
       }
-      glide.current.vx = vx;
-      glide.current.vy = vy;
+
+      // And the pinch half of the same gesture.
+      const vz = clampTo((last.z - first.z) / dt, ZOOM.ceiling);
+      if (Math.abs(vz) >= ZOOM.floor) {
+        glide.current.vz = vz;
+        glide.current.ax = centre.current.x;
+        glide.current.ay = centre.current.y;
+      }
     };
 
-    const stop = () => { glide.current.vx = 0; glide.current.vy = 0; };
+    const down = (event: PointerEvent) => {
+      drag.current = true;
+      trail.current.length = 0;
+      touches.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      centre.current = { x: event.clientX, y: event.clientY };
+      glide.current.vx = 0;
+      glide.current.vy = 0;
+      glide.current.vz = 0;
+    };
+
+    /* Registered after ZUI's own pointermove, so the camera has already been
+     * moved by this event by the time the sample is taken. */
+    const move = (event: PointerEvent) => {
+      if (!drag.current) return;
+      if (touches.current.has(event.pointerId)) {
+        touches.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      }
+      // Two fingers zoom about the point between them, so that is where the
+      // zoom glide has to carry on from.
+      let cx = 0, cy = 0;
+      for (const t of touches.current.values()) { cx += t.x; cy += t.y; }
+      const n = touches.current.size || 1;
+      centre.current = { x: cx / n, y: cy / n };
+
+      const cam = zuiRef.current.state.current;
+      const arr = trail.current;
+      arr.push({ t: performance.now(), x: cam.x, y: cam.y, z: Math.log(cam.scale) });
+      while (arr.length > 2 && arr[arr.length - 1].t - arr[0].t > GLIDE.window * 2) arr.shift();
+    };
+
+    const up = (event: PointerEvent) => {
+      if (!drag.current) return;
+      touches.current.delete(event.pointerId);
+      // One finger of a pinch lifting is not the end of the gesture; the
+      // other is still driving the camera, and throwing now would fight it.
+      if (touches.current.size > 0) {
+        trail.current.length = 0;
+        return;
+      }
+      drag.current = false;
+      launch(true);
+    };
+
+    /* ZUI has already applied this event's zoom by the time this runs, so the
+     * sample is of the camera and not of the deltas — which means trackpad,
+     * mouse wheel and pinch all measure the same quantity in the same units. */
+    const spin = (event: WheelEvent) => {
+      glide.current.vx = 0;
+      glide.current.vy = 0;
+      glide.current.vz = 0;
+      const cam = zuiRef.current.state.current;
+      const arr = trail.current;
+      const now = performance.now();
+      if (!wheel.current.live) arr.length = 0;
+      arr.push({ t: now, x: cam.x, y: cam.y, z: Math.log(cam.scale) });
+      while (arr.length > 2 && arr[arr.length - 1].t - arr[0].t > GLIDE.window * 2) arr.shift();
+      wheel.current = { last: now, x: event.clientX, y: event.clientY, live: true };
+    };
+
+    /* A wheel gesture ends by going quiet. The frame loop watches for that and
+     * calls this; a trackpad's own momentum has already decayed to nothing by
+     * then, so what this adds is a tail on a gesture that stopped abruptly. */
+    stopWheel.current = () => {
+      centre.current = { x: wheel.current.x, y: wheel.current.y };
+      launch(false);
+    };
 
     view.addEventListener('pointerdown', down, { passive: true });
     window.addEventListener('pointermove', move, { passive: true });
     window.addEventListener('pointerup', up, { passive: true });
     window.addEventListener('pointercancel', up, { passive: true });
-    view.addEventListener('wheel', stop, { passive: true });
+    view.addEventListener('wheel', spin, { passive: true });
     return () => {
       view.removeEventListener('pointerdown', down);
       window.removeEventListener('pointermove', move);
       window.removeEventListener('pointerup', up);
       window.removeEventListener('pointercancel', up);
-      view.removeEventListener('wheel', stop);
+      view.removeEventListener('wheel', spin);
     };
   }, [viewportEl]);
 
@@ -223,6 +334,15 @@ export function Scene({
       };
       glide.current.vx = 0;
       glide.current.vy = 0;
+      glide.current.vz = 0;
+      wheel.current.live = false;
+    }
+
+    // A wheel gesture that has gone quiet is a wheel gesture that ended.
+    if (wheel.current.live && !drag.current && !flight.current &&
+        performance.now() - wheel.current.last > GLIDE.stale) {
+      wheel.current.live = false;
+      stopWheel.current();
     }
 
     if (flight.current) {
@@ -236,18 +356,23 @@ export function Scene({
         bridge.current.command = null;
         bridge.current.onSettle?.();
       }
-    } else if (!drag.current && (glide.current.vx !== 0 || glide.current.vy !== 0)) {
+    } else if (!drag.current && (glide.current.vx !== 0 || glide.current.vy !== 0 || glide.current.vz !== 0)) {
       const g = glide.current;
       // Integrate against a bounded step. A dropped frame or a tab waking up
       // hands back a delta of hundreds of milliseconds, and `v × delta` would
       // fling the plane across the scene in one jump; losing a little
       // distance on a hitch is the better failure.
       const step = Math.min(delta, 48);
-      zui.panBy(g.vx * step, g.vy * step);
+      if (g.vx !== 0 || g.vy !== 0) zui.panBy(g.vx * step, g.vy * step);
+      // Zoom carries on about the point the gesture was centred on, so the
+      // thing under the cursor stays under the cursor as it coasts.
+      if (g.vz !== 0) zui.zoomBy(g.vz * step, g.ax, g.ay);
       const decay = Math.exp(-step / GLIDE.tau);
       g.vx *= decay;
       g.vy *= decay;
+      g.vz *= decay;
       if (Math.hypot(g.vx, g.vy) < GLIDE.floor) { g.vx = 0; g.vy = 0; }
+      if (Math.abs(g.vz) < ZOOM.floor) g.vz = 0;
     }
 
     const after = zui.state.current;
@@ -263,6 +388,24 @@ export function Scene({
       if (tf !== wrote.current.transform) {
         wrote.current.transform = tf;
         dom.style.transform = tf;
+        still.current = 0;
+        placed.current = false;
+        /* Promote the prose to its own layer for the duration of the move.
+         * While it is promoted the browser reuses one raster, which is what
+         * makes the move cheap and what makes the type soft at any scale it
+         * was not rastered at. */
+        if (!wrote.current.moving) {
+          wrote.current.moving = true;
+          dom.classList.add('is-moving');
+        }
+      } else if (wrote.current.moving) {
+        still.current += delta;
+        // Stopped. Hand the layer back and let the text be painted at the
+        // size it is actually being read at.
+        if (still.current >= SETTLE) {
+          wrote.current.moving = false;
+          dom.classList.remove('is-moving');
+        }
       }
       // Hand the prose over to the canvas once a line stops being a line.
       const distant = bodyPx < DISTANT;
@@ -302,6 +445,65 @@ export function Scene({
         added = true;
       }
       if (added) bridge.current.onReveal([...revealed.current]);
+    }
+
+    /* 3b — the map labels. Real anchors in the DOM, placed from this same
+     *      camera at a constant size: the page's name where its heading would
+     *      be if you could read it, and the way you get there from the map. */
+    const labels = labelsEl.current;
+    if (labels) {
+      const alpha = labelOpacity(bodyPx);
+      const kids = labels.children;
+      for (let i = 0; i < overlay.frames.length; i++) {
+        const el = kids[i] as HTMLElement | undefined;
+        if (!el) continue;
+        const f = overlay.frames[i];
+        const x = f.x * s + after.x;
+        const y = f.y * s + after.y;
+        const off =
+          alpha <= 0.004 ||
+          x > viewport.width || y > viewport.height ||
+          x + f.w * s < 0 || y + f.h * s < 0;
+        if (off) {
+          if (el.style.display !== 'none') el.style.display = 'none';
+          continue;
+        }
+        if (el.style.display === 'none') el.style.display = '';
+        el.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y) - 30}px, 0)`;
+        el.style.opacity = alpha.toFixed(3);
+      }
+      wrote.current.labels = alpha;
+    }
+
+    /* 3c — and the address bar, once the camera has come to rest. Google
+     *      Maps' arrangement: the URL is the camera, plus the place you are
+     *      looking at when you are looking at one. Written on settle rather
+     *      than per frame, and replaced rather than pushed, so Back leaves
+     *      the canvas instead of unwinding every pan. */
+    if (bridge.current.onPlace && opened.current && !flight.current &&
+        !placed.current && still.current >= SETTLE) {
+      placed.current = true;
+      const cx = (viewport.width / 2 - after.x) / s;
+      const cy = (viewport.height / 2 - after.y) / s;
+      let pageId: string | null = null;
+      for (const f of overlay.frames) {
+        if (cx >= f.x && cx <= f.x + f.w && cy >= f.y && cy <= f.y + f.h) { pageId = f.id; break; }
+      }
+      // Being over a page is not the same as reading it; from the map the
+      // centre of the viewport is over something most of the time.
+      if (pageId && bodyPx < REVEAL.bodyPx) pageId = null;
+      let anchor: string | null = null;
+      if (pageId) {
+        const place = layout.pages[pageId];
+        // The last heading above the top third of the view — the one whose
+        // section you are in, which is what an anchor in a URL means.
+        const probe = (viewport.height / 3 - after.y) / s - place.y;
+        let best = -Infinity;
+        for (const [id, a] of Object.entries(place.anchors)) {
+          if (a.y <= probe && a.y > best) { best = a.y; anchor = id; }
+        }
+      }
+      bridge.current.onPlace({ pageId, anchor, x: Math.round(cx), y: Math.round(cy), scale: s });
     }
 
     /* 4 — and onto the canvas layer, from the same three numbers. */

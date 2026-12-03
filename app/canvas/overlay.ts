@@ -65,8 +65,13 @@ const NORMALS: Record<Side, [number, number]> = { n: [0, -1], e: [1, 0], s: [0, 
  * base unit whose cell is still at least `min` pixels across, which keeps a
  * cell between 40 and 160 pixels at every zoom. Two levels are drawn: that
  * one, and its enclosing fourfold. The fine level fades up from nothing as
- * its cell grows, so crossing a level is a dissolve and not a pop. */
-const GRID = { base: 160, min: 40, fadeTo: 82 };
+ * its cell grows, so crossing a level is a dissolve and not a pop.
+ *
+ * The base is one baseline of prose. Every line box and every margin in the
+ * column is a whole number of those (`--line` in app/canvas.css), and every
+ * frame's height is sixteen, so the lines the grid draws are the lines the
+ * text already sits on rather than a second, unrelated rhythm laid over it. */
+const GRID = { base: 30, min: 40, fadeTo: 82 };
 
 /** Sockets are a connector affordance, not a landmark: constant on-screen size
  *  while a page is readable, receding with the plane after that. Pinned at a
@@ -77,15 +82,16 @@ const PORT = { fullAt: 0.45, out: [1.3, 3.6], in: [1.0, 2.6], stroke: [0.5, 1.1]
 const WEIGHT = { rest: 1.15, hot: 2.4 };
 const ALPHA = { cta: 0.62, quiet: 0.34, hot: 1 };
 
-/* Dash geometry follows wiremarks: a dash and a gap in the ratio 1 : 1.5,
+/* Dash geometry after wiremarks, at a 3 : 2 ratio — the gap shorter than the
+ * dash, so the train reads as a moving line rather than a row of ticks.
  * travelling at a little under seven periods a second. Those numbers are
- * stated there against a `unit` of 200 — `[6, 9]` moving at 100 a second —
- * and these are the same proportions taken against a 720-unit column. They
+ * Its own numbers are stated against a `unit` of 200; these are taken
+ * against a 720-unit column and tightened. They
  * are world units, so the pulse train attenuates with the plane rather than
  * holding a fixed size on screen, and a wire seen from far enough away
  * resolves back into the continuous line it is. Below about a pixel a dash is
  * shimmer rather than a mark, so the pulse pass fades out and leaves the wire. */
-const FLOW = { dash: 14, gap: 21, speed: 233, visibleAt: [1, 2.6] };
+const FLOW = { dash: 15, gap: 10, speed: 233, visibleAt: [1, 2.6] };
 
 /* Everything below is keyed to the on-screen size of body text — 18 scene
  * units — rather than to raw scale, because that is the quantity the reader
@@ -94,8 +100,15 @@ const FLOW = { dash: 14, gap: 21, speed: 233, visibleAt: [1, 2.6] };
 export const BODY = 18;
 /** Prose becomes texture once a line is too small to be a line. */
 const TEXTURE = { on: 5, full: 2.8, alpha: 0.46 };
-/** Frame labels take over from the page's own heading as it stops rendering. */
+/** Map labels take over from the page's own heading as it stops rendering. */
 const LABEL = { on: 12, full: 7 };
+
+/** How present the map labels should be at this zoom. Full once the page's
+ *  own 44-unit heading has stopped being readable, gone by the time it is —
+ *  the scene reads this so the DOM labels and the canvas agree on one rule. */
+export function labelOpacity(bodyPx: number) {
+  return fall(bodyPx, LABEL.full, LABEL.on);
+}
 
 export type Camera = { x: number; y: number; scale: number };
 /** Measured line boxes, per page, flattened as x, y, w, h in scene units. */
@@ -270,19 +283,21 @@ function gridLevel(
   ctx.lineWidth = 1;
   ctx.beginPath();
 
-  // Half-pixel offsets, so a one-pixel line lands on a pixel instead of
-  // across two and reading as grey.
+  /* Drawn at the exact transformed position, with no pixel snapping.
+   * Rounding each line to the nearest device pixel buys a crisper hairline
+   * and costs the only thing the grid is for: a snapped line slides up to
+   * half a pixel against the page it is supposed to be measuring, so the
+   * whole field creeps as you pan and shivers as you zoom. A soft line that
+   * stays locked to the plane beats a sharp one that drifts off it. */
   const firstX = Math.ceil(-tx / px) * px + tx;
   for (let x = firstX; x <= width; x += px) {
-    const gx = Math.round(x) + 0.5;
-    ctx.moveTo(gx, 0);
-    ctx.lineTo(gx, height);
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, height);
   }
   const firstY = Math.ceil(-ty / px) * px + ty;
   for (let y = firstY; y <= height; y += px) {
-    const gy = Math.round(y) + 0.5;
-    ctx.moveTo(0, gy);
-    ctx.lineTo(width, gy);
+    ctx.moveTo(0, y);
+    ctx.lineTo(width, y);
   }
   ctx.stroke();
 }
@@ -461,19 +476,9 @@ export function drawOverlay(
     }
   }
 
-  /* ---------------------------------------------------------------- labels *
-   * A page's own heading is 44 units of serif, which is four pixels at the
-   * overview and unreadable at any zoom where the plane is legible as a map.
-   * This is the Figma answer: a name pinned at a constant size outside the
-   * frame, fading in exactly as the heading inside it stops rendering.      */
-  const labelAlpha = fall(bodyPx, LABEL.full, LABEL.on);
-  if (labelAlpha > 0.004) {
-    ctx.globalAlpha = labelAlpha;
-    ctx.font = '500 11px "Instrument Sans", system-ui, -apple-system, sans-serif';
-    ctx.textBaseline = 'alphabetic';
-    for (const f of onScreen) {
-      ctx.fillStyle = f.color;
-      ctx.fillText(f.title, f.x * s + tx, f.y * s + ty - 7);
-    }
-  }
+  /* Labels are not drawn here any more. They are real anchors in the DOM
+   * (`.page-label`), positioned by the scene from this same camera: a label
+   * you can click, tab to, and middle-click, which a canvas glyph is not.
+   * `LABEL` still states when they belong on screen, and the scene reads it
+   * from here so the two layers agree. */
 }

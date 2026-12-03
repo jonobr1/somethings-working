@@ -15,7 +15,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PAGES_DIR = join(ROOT, 'content/pages');
 const layout = JSON.parse(readFileSync(join(ROOT, 'content/layout.json'), 'utf8'));
 
-const { baseColumn: BASE, heightBandStep: BAND } = layout.units;
+const { baseColumn: BASE, baseline: LINE, heightBandStep: BAND, gutterGap: GAP } = layout.units;
 const MEASURES = layout.measures;
 
 /* ------------------------------------------------------------------ parsing */
@@ -178,8 +178,13 @@ const slugify = (s) =>
  * draws, the mounted node carries `min-height` rather than `height`, and
  * every curve aimed inside a page is re-measured against the real text the
  * moment that page mounts. */
-const LINE = 30;
-const WORDS_PER_LINE = 11.5;
+const WORDS_PER_LINE = 11;
+/* Words a line holds at the base measure, per kind of type. Not guessed:
+ * measured off the rendered pages with every block landing on a whole number
+ * of baselines, then rounded down to the largest value that never
+ * under-counts a real line — an over-estimate leaves air inside the frame,
+ * an under-estimate puts prose outside it. */
+const CAP = { h1: 8.5, h2: 9, lede: 13, pull: 10, caption: 14 };
 /** The label column of a field, plus its gap, in base-measure units. */
 const LABEL_COLUMN = 128;
 /** Words per line in a field value at the base measure: fewer than in prose,
@@ -195,38 +200,48 @@ function fieldWords(f) {
   return wordsIn((f.label ? f.label + ' ' : '') + runs);
 }
 
-function blockHeight(block, d) {
+/* A block's box, in baselines.
+ *
+ * `rows` is how many baselines the block's own content occupies; `before` and
+ * `after` are the margins above and below it, also in baselines. They are
+ * kept separate because CSS collapses adjacent vertical margins — the gap
+ * between two blocks is the larger of the two, not their sum — and summing
+ * them here is how the estimate used to run tall. Every number below is read
+ * straight off `app/canvas.css`: one baseline is `--line`, a heading sets two
+ * per text line, everything else sets one. */
+function blockBox(block, d) {
   const words = countWords(block);
-  const rows = (perLine) => Math.max(1, Math.ceil(words / (perLine * d)));
-  // A field is a label column beside a value that wraps; count the rows the
-  // values take rather than assuming every field is the same height. At the
-  // phone measure the label sits on its own line above the value instead
+  const lines = (perLine) => Math.max(1, Math.ceil(words / (perLine * d)));
+  // A field is a label column beside a value that wraps. At the phone measure
+  // the label sits on its own baseline above the value instead
   // (`.surface[data-measure='phone'] .field`), which costs a line and hands
   // the value the whole column back — so the wrap point is the value column's
   // real width either way, not a constant.
   const stacked = d < 1;
   const valueWidth = stacked ? BASE * d : BASE * d - LABEL_COLUMN;
   const perLine = (FIELD_WORDS / (BASE - LABEL_COLUMN)) * valueWidth;
-  const fieldHeight = (list) =>
+  const fieldRows = (list) =>
     (list ?? []).reduce(
-      (h, f) => h + Math.max(1, Math.ceil(fieldWords(f) / perLine)) * 28 + (stacked ? 22 : 0),
+      (n, f) => n + Math.max(1, Math.ceil(fieldWords(f) / perLine)) + (stacked ? 1 : 0),
       0,
     );
   switch (block.type) {
-    case 'eyebrow': return 44;
-    case 'h1': return rows(5.5) * 58 + 36;
-    case 'h2': return rows(7) * 40 + 28;
-    case 'h3': return 36 + 16;
-    case 'lede': return rows(WORDS_PER_LINE) * 36 + 28;
-    case 'pull': return rows(7) * 44 + 40;
-    case 'cta': return 60 + 24;
-    case 'caption': return rows(WORDS_PER_LINE) * 24 + 24;
-    case 'note': return 0;      // lives in the gutter, costs the column nothing
-    case 'sources': return 0;   // ditto
-    case 'meta': return fieldHeight(block.items) + 32;
+    case 'eyebrow': return { rows: 1, before: 0, after: 1 };
+    case 'h1': return { rows: lines(CAP.h1) * 2, before: 2, after: 1 };
+    case 'h2': return { rows: lines(CAP.h2), before: 2, after: 1 };
+    case 'h3': return { rows: 1, before: 1, after: 0 };
+    case 'lede': return { rows: lines(CAP.lede), before: 0, after: 1 };
+    case 'pull': return { rows: lines(CAP.pull), before: 1, after: 1 };
+    case 'cta': return { rows: 1, before: 1, after: 1 };
+    case 'caption': return { rows: lines(CAP.caption), before: 0, after: 1 };
+    case 'note': return { rows: 0, before: 0, after: 0 };     // lives in the gutter
+    case 'sources': return { rows: 0, before: 0, after: 0 };  // ditto
+    case 'meta': return { rows: fieldRows(block.items), before: 0, after: 1 };
+    // An entry rules off above itself: a baseline of padding, then its
+    // heading, then its fields.
     case 'offering':
-    case 'project': return 56 + fieldHeight(block.fields) + 32;
-    default: return rows(WORDS_PER_LINE) * LINE + 20;
+    case 'project': return { rows: 1 + 1 + fieldRows(block.fields), before: 1, after: 1 };
+    default: return { rows: lines(WORDS_PER_LINE), before: 0, after: 1 };
   }
 }
 
@@ -362,16 +377,26 @@ function geometryFor(measure, gutter) {
 
   for (const { fm, blocks } of parsed) {
     const place = layout.pages[fm.slug];
-    let cursor = 0;
+    let rows = 1;                               // the rule above the column
+    let prevAfter = 0;
     const anchors = {};
     for (const b of blocks) {
-      const top = cursor;
-      cursor += blockHeight(b, d);
+      const box = blockBox(b, d);
+      if (box.rows === 0) continue;             // gutter material costs the column nothing
+      // Collapsed margins: the gap between two blocks is the larger of the
+      // two, not their sum. The first block keeps its own, because the rule
+      // and the padding above it stop that one collapsing out.
+      rows += Math.max(prevAfter, box.before);
+      const top = rows * LINE;
+      rows += box.rows;
+      prevAfter = box.after;
       if (b.anchor) {
         anchors[b.anchor] = { y: top, docId: b.docId ?? null, title: b.title || runsToText(b.runs) };
       }
     }
-    const contentHeight = cursor + 160;
+    // Plus air below the last line. The last block's own bottom margin
+    // collapses out of the column, so it is not counted.
+    const contentHeight = (rows + 4) * LINE;
     placed[fm.slug] = {
       x: place.x,
       y: place.y,
@@ -383,7 +408,7 @@ function geometryFor(measure, gutter) {
   }
 
   // The gutter is part of the page, so it counts toward the plane.
-  const span = 56 + gutter;
+  const span = GAP + gutter;
   const all = Object.values(placed);
   const xs = all.flatMap((p) => [p.x, p.x + p.width + span]);
   const ys = all.flatMap((p) => [p.y, p.y + p.height]);
@@ -406,7 +431,7 @@ const graph = {
   version: 2,
   generatedAt: new Date().toISOString(),
   source: { kind: 'google-doc', documentId: '1uANOTinoeWcaUaQ9Im08fZ5qUlIZumx6-9Y3pZ5k3PI' },
-  units: { baseColumn: BASE, heightBandStep: BAND },
+  units: { baseColumn: BASE, baseline: LINE, cell: layout.units.cell, heightBandStep: BAND, gutterGap: GAP },
   camera: layout.camera,
   pages,
   layouts,

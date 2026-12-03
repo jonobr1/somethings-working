@@ -11,12 +11,11 @@ import {
 } from 'react';
 import { Canvas } from 'react-two.js';
 import type { Graph, Layout, LayoutName, Page, Placement } from '@/lib/graph';
-import { splitMarginalia } from '@/lib/graph';
+import { runsToText, splitMarginalia } from '@/lib/graph';
 import { assignColors } from '@/lib/palette';
 import { BlockView, CitationBlock, MarginNote } from './blocks';
 import { Playback } from './playback';
-import { Scene, type SceneBridge } from './scene';
-import { scaleToFit } from '@/lib/camera';
+import { Scene, type Place, type SceneBridge } from './scene';
 
 type Focus = { pageId: string; anchor: string | null };
 
@@ -64,6 +63,7 @@ export function CanvasRoot({ graph }: { graph: Graph }) {
   const viewport = useRef<HTMLDivElement | null>(null);
   const surface = useRef<HTMLDivElement | null>(null);
   const overlayEl = useRef<HTMLCanvasElement | null>(null);
+  const labels = useRef<HTMLDivElement | null>(null);
   const scaleRef = useRef(1);
   const tokenRef = useRef(1);
 
@@ -110,6 +110,24 @@ export function CanvasRoot({ graph }: { graph: Graph }) {
     return () => { bridge.current.onReveal = undefined; };
   }, []);
 
+  /* The address bar follows the camera, the way a map's does: the URL names
+   * the page you are looking at, or the camera itself when you are not
+   * looking at one. Written when the camera stops rather than while it moves,
+   * and replaced rather than pushed — Back should leave the canvas, not
+   * unwind every pan. A page URL stays `/?p=…`, which is the canvas; `/…` is
+   * the same page as a plain document, and both are in the sitemap. */
+  useEffect(() => {
+    bridge.current.onPlace = (at: Place) => {
+      const url = at.pageId
+        ? `/?p=${at.pageId}${at.anchor ? `&a=${at.anchor}` : ''}`
+        : `/?c=${at.x},${at.y},${Number(at.scale.toPrecision(3))}`;
+      if (url === window.location.pathname + window.location.search) return;
+      window.history.replaceState(null, '', url);
+      setFocus(at.pageId ? { pageId: at.pageId, anchor: at.anchor } : null);
+    };
+    return () => { bridge.current.onPlace = undefined; };
+  }, []);
+
   /* A layout effect, not a frame callback: the destination is already in the
    * DOM by the time this runs, so the flight can begin in the same commit with
    * no frame of latency and nothing a throttled rAF can defer. */
@@ -130,7 +148,7 @@ export function CanvasRoot({ graph }: { graph: Graph }) {
      * met both edges exactly would put the first glyph of every line on the
      * bezel and push the in-text marks, which hang to the left of the measure,
      * off the screen entirely. */
-    const spread = place.width + 56 + layout.gutter;
+    const spread = place.width + graph.units.gutterGap + layout.gutter;
     const wide = (view.clientWidth * 0.88 * BODY) / spread >= LEGIBLE;
     const framed = wide ? spread : place.width;
     const scale = Math.min(
@@ -155,25 +173,23 @@ export function CanvasRoot({ graph }: { graph: Graph }) {
 
     const url = `/?p=${pending.pageId}${pending.anchor ? `&a=${pending.anchor}` : ''}`;
     window.history.replaceState(null, '', url);
-  }, [pending, open, layout, graph.camera.maxZoom]);
+  }, [pending, open, layout, graph.camera.maxZoom, graph.units.gutterGap]);
 
-  const overview = useCallback(() => {
-    const view = viewport.current;
-    if (!view) return;
-    const { minX, minY, maxX, maxY } = layout.bounds;
-    const scale = scaleToFit(
-      { width: maxX - minX, height: maxY - minY },
-      { width: view.clientWidth, height: view.clientHeight },
-      graph.camera.overviewPadding / 4,
-    );
-    tokenRef.current += 1;
-    bridge.current.command = {
-      token: tokenRef.current,
-      target: { x: (minX + maxX) / 2, y: (minY + maxY) / 2, scale },
-    };
-    setFocus(null);
-    window.history.replaceState(null, '', '/');
-  }, [layout, graph.camera.overviewPadding]);
+  /* The scale the whole plane sits at. The padding is in *scene* units, not
+   * screen pixels: a fixed pixel inset eats a short viewport's height long
+   * before it eats its width, which would frame the same map differently
+   * depending on which axis happened to be tighter. */
+  const fitAll = useCallback(
+    (view: HTMLElement) => {
+      const { minX, minY, maxX, maxY } = layout.bounds;
+      const pad = graph.camera.overviewPadding;
+      return Math.min(
+        view.clientWidth / (maxX - minX + pad * 2),
+        view.clientHeight / (maxY - minY + pad * 2),
+      );
+    },
+    [layout, graph.camera.overviewPadding],
+  );
 
   /* Place the surface at the overview before anything renders. Two.js owns
    * the transform from its first tick onward, but that tick is a frame away —
@@ -184,24 +200,36 @@ export function CanvasRoot({ graph }: { graph: Graph }) {
     const dom = surface.current;
     if (!view || !dom || dom.style.transform) return;
     const { minX, minY, maxX, maxY } = layout.bounds;
-    const pad = graph.camera.overviewPadding;
-    const scale = Math.min(
-      view.clientWidth / (maxX - minX + pad * 2),
-      view.clientHeight / (maxY - minY + pad * 2),
-    );
+    const scale = fitAll(view);
     dom.style.transform =
       `translate3d(${view.clientWidth / 2 - ((minX + maxX) / 2) * scale}px, ` +
       `${view.clientHeight / 2 - ((minY + maxY) / 2) * scale}px, 0) scale(${scale})`;
     bridge.current.scale = scale;
-  }, [layout, graph.camera.overviewPadding]);
+  }, [layout, fitAll]);
 
-  /* Deep link on load: /?p=offerings&a=signature-interaction */
+  /* Deep link on load. Either a page — /?p=offerings&a=explore-a-possibility —
+   * or, when the camera came to rest somewhere that is not a page, the camera
+   * itself: /?c=x,y,scale. Both are what the address bar was last left at, so
+   * a copied URL reopens the view it was copied from. */
   useEffect(() => {
     setReady(true);
     const params = new URLSearchParams(window.location.search);
     const p = params.get('p');
-    if (p && byId.has(p)) goTo(p, params.get('a'));
-  }, [byId, goTo]);
+    if (p && byId.has(p)) { goTo(p, params.get('a')); return; }
+    const c = params.get('c');
+    if (!c) return;
+    const [x, y, z] = c.split(',').map(Number);
+    if (![x, y, z].every(Number.isFinite)) return;
+    tokenRef.current += 1;
+    bridge.current.command = {
+      token: tokenRef.current,
+      target: {
+        x,
+        y,
+        scale: Math.min(graph.camera.maxZoom, Math.max(graph.camera.minZoom, z)),
+      },
+    };
+  }, [byId, goTo, graph.camera.maxZoom, graph.camera.minZoom]);
 
   /* Changing measure changes every frame on the plane, so whatever the reader
    * was looking at has moved out from under them. Re-frame it. Skipped on the
@@ -337,6 +365,7 @@ export function CanvasRoot({ graph }: { graph: Graph }) {
               surfaceEl={surface}
               viewportEl={viewport}
               overlayEl={overlayEl}
+              labelsEl={labels}
             />
           </Canvas>
         )}
@@ -358,7 +387,23 @@ export function CanvasRoot({ graph }: { graph: Graph }) {
         ))}
       </div>
 
-      <Hud graph={graph} colors={colors} focus={focus} onOverview={overview} onGo={goTo} />
+      {/* The map's own labels, placed every frame by the scene. Anchors, so
+        * they are crawlable and middle-clickable; the click handler above
+        * turns a plain click into a camera move. */}
+      <div className="labels" ref={labels}>
+        {graph.pages.map((page) => (
+          <a
+            key={page.id}
+            className="page-label"
+            href={`/${page.id}`}
+            data-page={page.id}
+            data-anchor=""
+            style={{ ['--page' as string]: colors.get(page.id), display: 'none' }}
+          >
+            {page.shortTitle}
+          </a>
+        ))}
+      </div>
     </div>
   );
 }
@@ -383,7 +428,23 @@ function PageNode({
   onOpen: () => void;
 }) {
   const article = useRef<HTMLElement | null>(null);
-  const { column, notes } = useMemo(() => splitMarginalia(page), [page]);
+  const { column, notes } = useMemo(() => {
+    const split = splitMarginalia(page);
+    /* The map label, the page's own heading and a leading eyebrow that only
+     * repeats one of them are three ways of saying the same word. Keep the
+     * heading — it is the one that is set, anchored and read aloud — and drop
+     * the eyebrow when it adds nothing. */
+    const said = new Set([page.title, page.shortTitle, page.kind.replace('-', ' ')]
+      .map((t) => t.trim().toLowerCase()));
+    const column = split.column.filter(
+      (b, i) => !(i === 0 && b.type === 'eyebrow' && said.has(runsToText(b.runs).trim().toLowerCase())),
+    );
+    return { column, notes: split.notes };
+  }, [page]);
+  /* Likewise the kicker: it names the kind of page this is, which is worth
+   * saying for a case study and is noise when it is the title again. */
+  const kind = page.kind.replace('-', ' ');
+  const kicker = kind.toLowerCase() === page.title.trim().toLowerCase() ? '' : kind;
   /* The closed state shows a prefix of the column — never a filtered subset.
    * Same blocks, same order, same container, same type scale as the open
    * state, so opening a page only ever appends below; nothing already on
@@ -413,7 +474,7 @@ function PageNode({
     >
       <header className="page-head" data-no-speech>
         <div className="page-head-row">
-          <span className="page-kind">{page.kind.replace('-', ' ')}</span>
+          <span className="page-kind">{kicker}</span>
           <span className="page-tab">{page.tabId}</span>
         </div>
         <h2 className="page-name">
@@ -469,45 +530,6 @@ function PageNode({
           </button>
         )}
       </article>
-    </div>
-  );
-}
-
-function Hud({
-  graph,
-  colors,
-  focus,
-  onOverview,
-  onGo,
-}: {
-  graph: Graph;
-  colors: Map<string, string>;
-  focus: Focus | null;
-  onOverview: () => void;
-  onGo: (pageId: string, anchor: string | null) => void;
-}) {
-  return (
-    <div className="hud">
-      <nav className="hud-nav" aria-label="Pages">
-        <button type="button" className="hud-btn" onClick={onOverview}>
-          Overview
-        </button>
-        {graph.pages.map((page) => (
-          <button
-            key={page.id}
-            type="button"
-            className={`hud-btn has-chip${focus?.pageId === page.id ? ' is-on' : ''}`}
-            style={{ ['--page' as string]: colors.get(page.id) }}
-            onClick={() => onGo(page.id, null)}
-          >
-            {page.shortTitle}
-          </button>
-        ))}
-      </nav>
-      <p className="hud-meta">
-        {graph.pages.length} pages · {graph.layouts.desktop.edges.length} links ·{' '}
-        {graph.pages.reduce((n, p) => n + p.citation.words, 0).toLocaleString('en-US')} words
-      </p>
     </div>
   );
 }

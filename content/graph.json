@@ -1,13 +1,16 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-03T03:48:55.611Z",
+  "generatedAt": "2026-12-03T04:25:03.083Z",
   "source": {
     "kind": "google-doc",
     "documentId": "1uANOTinoeWcaUaQ9Im08fZ5qUlIZumx6-9Y3pZ5k3PI"
   },
   "units": {
     "baseColumn": 720,
-    "heightBandStep": 480
+    "baseline": 30,
+    "cell": 120,
+    "heightBandStep": 480,
+    "gutterGap": 60
   },
   "camera": {
     "minZoom": 0.02,
@@ -3054,117 +3057,117 @@
   "layouts": {
     "desktop": {
       "measure": 720,
-      "gutter": 320,
+      "gutter": 360,
       "bounds": {
-        "minX": -2720,
-        "minY": -2240,
-        "maxX": 10216,
-        "maxY": 5320
+        "minX": -2760,
+        "minY": -2280,
+        "maxX": 10260,
+        "maxY": 5280
       },
       "pages": {
         "about": {
-          "x": -2720,
-          "y": -2240,
+          "x": -2760,
+          "y": -2280,
           "width": 720,
           "height": 2400,
-          "contentHeight": 2132,
+          "contentHeight": 2190,
           "anchors": {
             "about-the-studio": {
-              "y": 44,
+              "y": 120,
               "docId": null,
               "title": "A small, independent studio designed for close collaboration, senior attention, and fewer layers between idea and execution."
             },
             "based-in-los-angeles": {
-              "y": 312,
+              "y": 300,
               "docId": null,
               "title": "Based in Los Angeles"
             },
             "where-do-you-start": {
-              "y": 590,
+              "y": 600,
               "docId": null,
               "title": "Where do you start when the questions feel daunting?"
             },
             "our-founder": {
-              "y": 966,
+              "y": 990,
               "docId": null,
               "title": "Our founder"
             },
             "trusted-by": {
-              "y": 1340,
+              "y": 1410,
               "docId": null,
               "title": "Trusted by"
             },
             "making-tools-for-everyone": {
-              "y": 1518,
+              "y": 1620,
               "docId": null,
               "title": "Making tools for everyone"
             }
           }
         },
         "dataland": {
-          "x": 4640,
+          "x": 4680,
           "y": -1680,
           "width": 720,
-          "height": 6240,
-          "contentHeight": 6106,
+          "height": 6720,
+          "contentHeight": 6480,
           "anchors": {
             "dataland-beyond-the-museum-walls": {
-              "y": 44,
+              "y": 120,
               "docId": null,
               "title": "Dataland, Beyond the Museum Walls"
             },
             "a-website-with-a-larger-role": {
-              "y": 854,
+              "y": 990,
               "docId": null,
               "title": "A website with a larger role"
             },
             "emerging-technology-survey": {
-              "y": 1316,
+              "y": 1470,
               "docId": null,
               "title": "Emerging Technology Survey"
             },
             "evaluate-through-the-visitor": {
-              "y": 1410,
+              "y": 1590,
               "docId": null,
               "title": "Evaluate the technology through the visitor's experience"
             },
             "build-the-proof": {
-              "y": 2152,
+              "y": 2400,
               "docId": null,
               "title": "Build the Proof"
             },
             "before-the-building-opens": {
-              "y": 2246,
+              "y": 2520,
               "docId": null,
               "title": "Let people encounter the idea before the building opens"
             },
             "revise-around-what-people-need": {
-              "y": 3034,
+              "y": 3330,
               "docId": null,
               "title": "Revise the experience around what people need"
             },
             "carry-the-design-into-everyday-use": {
-              "y": 3606,
+              "y": 3930,
               "docId": null,
               "title": "Carry the design into everyday use"
             },
             "a-graphic-system-to-publish-with": {
-              "y": 3898,
+              "y": 4200,
               "docId": null,
               "title": "A graphic system that staff could publish with"
             },
             "connect-the-visit-afterward": {
-              "y": 4286,
+              "y": 4590,
               "docId": null,
               "title": "Connect the visit to what happens afterward"
             },
             "what-the-collaboration-produced": {
-              "y": 4914,
+              "y": 5310,
               "docId": null,
               "title": "What the collaboration produced"
             },
             "credits": {
-              "y": 5542,
+              "y": 5970,
               "docId": null,
               "title": "Credits"
             }
@@ -3175,207 +3178,207 @@
           "y": 0,
           "width": 720,
           "height": 2400,
-          "contentHeight": 2166,
+          "contentHeight": 2280,
           "anchors": {
             "closing-the-gap": {
-              "y": 44,
+              "y": 120,
               "docId": null,
               "title": "Closing the gap between what's imagined and what's real."
             },
             "trusted-by": {
-              "y": 416,
+              "y": 480,
               "docId": null,
               "title": "Trusted by"
             },
             "hard-to-categorize": {
-              "y": 564,
+              "y": 660,
               "docId": null,
               "title": "Designed for work that's hard to categorize."
             },
             "tools-worth-building-on": {
-              "y": 826,
+              "y": 900,
               "docId": null,
               "title": "Tools worth building on"
             },
             "how-we-work": {
-              "y": 1304,
+              "y": 1410,
               "docId": null,
               "title": "How we work"
             },
             "define": {
-              "y": 1398,
+              "y": 1530,
               "docId": null,
               "title": "Define"
             },
             "iterate": {
-              "y": 1546,
+              "y": 1710,
               "docId": null,
               "title": "Iterate"
             },
             "deliver": {
-              "y": 1804,
+              "y": 2010,
               "docId": null,
               "title": "Deliver"
             }
           }
         },
         "miami-city-ballet": {
-          "x": 6880,
-          "y": 520,
+          "x": 6840,
+          "y": 480,
           "width": 720,
           "height": 4800,
-          "contentHeight": 4396,
+          "contentHeight": 4620,
           "anchors": {
             "art-and-technology-wayfinding": {
-              "y": 44,
+              "y": 120,
               "docId": null,
               "title": "Art and Technology Wayfinding"
             },
             "the-question-behind-the-engagement": {
-              "y": 828,
+              "y": 960,
               "docId": null,
               "title": "The question behind the engagement"
             },
             "start-with-the-experience": {
-              "y": 1330,
+              "y": 1440,
               "docId": null,
               "title": "Start with the experience, then describe the technology"
             },
             "give-the-possibilities-a-specific-form": {
-              "y": 1902,
+              "y": 2010,
               "docId": null,
               "title": "Give the possibilities a specific form"
             },
             "broadcasting-swan-lake": {
-              "y": 2304,
+              "y": 2400,
               "docId": null,
               "title": "Broadcasting Swan Lake to the sky"
             },
             "writing-a-message-through-ballet": {
-              "y": 2512,
+              "y": 2640,
               "docId": null,
               "title": "Writing a message through ballet"
             },
             "connect-the-ideas-to-production": {
-              "y": 2920,
+              "y": 3090,
               "docId": null,
               "title": "Connect the ideas to production"
             },
             "what-the-engagement-delivered": {
-              "y": 3294,
+              "y": 3540,
               "docId": null,
               "title": "What the engagement delivered"
             },
             "credits": {
-              "y": 3862,
+              "y": 4140,
               "docId": null,
               "title": "Credits"
             }
           }
         },
         "offerings": {
-          "x": -2720,
+          "x": -2760,
           "y": 1920,
           "width": 720,
           "height": 3360,
-          "contentHeight": 3306,
+          "contentHeight": 3300,
           "anchors": {
             "what-does-your-idea-need-next": {
-              "y": 44,
+              "y": 120,
               "docId": null,
               "title": "What does your idea need next?"
             },
             "choose-a-starting-point": {
-              "y": 404,
+              "y": 390,
               "docId": null,
               "title": "Choose a starting point"
             },
             "explore-a-possibility": {
-              "y": 612,
+              "y": 600,
               "docId": "h.2hnp94gi04wm",
               "title": "Explore a Possibility"
             },
             "build-the-proof": {
-              "y": 924,
+              "y": 930,
               "docId": "h.3k4d6achfrbt",
               "title": "Build the Proof"
             },
             "bring-it-to-life": {
-              "y": 1320,
+              "y": 1350,
               "docId": null,
               "title": "Bring it to Life"
             },
             "signature-interaction": {
-              "y": 1716,
+              "y": 1770,
               "docId": "h.3hirjfikwstx",
               "title": "Signature Interaction"
             },
             "emerging-technology-survey": {
-              "y": 2084,
+              "y": 2160,
               "docId": "h.1lr1kdfnk1zt",
               "title": "Emerging Technology Survey"
             },
             "a-shared-way-of-working": {
-              "y": 2452,
+              "y": 2580,
               "docId": null,
               "title": "A shared way of working"
             },
             "lets-find-the-right-starting-point": {
-              "y": 2770,
+              "y": 2910,
               "docId": null,
               "title": "Let's find the right starting point"
             }
           }
         },
         "projects": {
-          "x": 2560,
-          "y": 1360,
+          "x": 2520,
+          "y": 1320,
           "width": 720,
           "height": 1920,
-          "contentHeight": 1874,
+          "contentHeight": 1890,
           "anchors": {
             "projects-intro": {
-              "y": 44,
+              "y": 120,
               "docId": null,
               "title": "Work selected to show the method, not the logo wall."
             },
             "dataland": {
-              "y": 332,
+              "y": 360,
               "docId": null,
               "title": "Dataland"
             },
             "miami-city-ballet": {
-              "y": 532,
+              "y": 570,
               "docId": null,
               "title": "Miami City Ballet"
             },
             "write-with-open-access": {
-              "y": 760,
+              "y": 810,
               "docId": null,
               "title": "Cooper Hewitt / The Smithsonian"
             },
             "future-projects": {
-              "y": 960,
+              "y": 1050,
               "docId": null,
               "title": "Future projects to showcase"
             },
             "clockshop": {
-              "y": 1054,
+              "y": 1140,
               "docId": null,
               "title": "Clockshop / Rosten Woo"
             },
             "github": {
-              "y": 1198,
+              "y": 1290,
               "docId": null,
               "title": "GitHub / Secure Open Source Fund"
             },
             "tate": {
-              "y": 1342,
+              "y": 1440,
               "docId": null,
               "title": "The Tate"
             },
             "chroma": {
-              "y": 1486,
+              "y": 1590,
               "docId": null,
               "title": "Chroma Studios"
             }
@@ -3383,58 +3386,58 @@
         },
         "write-with-open-access": {
           "x": 9120,
-          "y": -920,
+          "y": -960,
           "width": 720,
           "height": 4800,
-          "contentHeight": 4418,
+          "contentHeight": 4650,
           "anchors": {
             "write-with-open-access": {
-              "y": 44,
+              "y": 120,
               "docId": null,
               "title": "Write with Open Access"
             },
             "the-question-behind-the-experience": {
-              "y": 800,
+              "y": 900,
               "docId": null,
               "title": "The question behind the experience"
             },
             "juxtaposition-as-the-methodology": {
-              "y": 1382,
+              "y": 1500,
               "docId": null,
               "title": "Juxtaposition as the methodology"
             },
             "the-decisions-that-gave-it-character": {
-              "y": 1866,
+              "y": 2040,
               "docId": null,
               "title": "The decisions that gave it character"
             },
             "keep-the-words-connected": {
-              "y": 2018,
+              "y": 2160,
               "docId": null,
               "title": "Keep the words and their visual response connected"
             },
             "let-the-canvas-behave": {
-              "y": 2406,
+              "y": 2550,
               "docId": null,
               "title": "Let the canvas behave like a collection of objects"
             },
             "build-in-testable-parts": {
-              "y": 2764,
+              "y": 2940,
               "docId": null,
               "title": "Build the relationship in testable parts"
             },
             "the-resulting-experience": {
-              "y": 3082,
+              "y": 3300,
               "docId": null,
               "title": "The resulting experience"
             },
             "what-the-project-established": {
-              "y": 3456,
+              "y": 3720,
               "docId": null,
               "title": "What the project established"
             },
             "credits": {
-              "y": 3914,
+              "y": 4200,
               "docId": null,
               "title": "Credits"
             }
@@ -3449,31 +3452,31 @@
           "from": {
             "pageId": "about",
             "side": "s",
-            "x": -2240,
-            "y": 160
+            "x": -2280,
+            "y": 120
           },
           "to": {
             "pageId": "offerings",
             "side": "n",
             "anchor": null,
-            "x": -2240,
+            "x": -2280,
             "y": 1920
           },
           "path": {
             "a": [
-              -2240,
-              160
+              -2280,
+              120
             ],
             "c1": [
-              -2240,
-              969.6
+              -2280,
+              948
             ],
             "c2": [
-              -2240,
-              1110.4
+              -2280,
+              1092
             ],
             "b": [
-              -2240,
+              -2280,
               1920
             ]
           }
@@ -3485,32 +3488,32 @@
           "from": {
             "pageId": "about",
             "side": "e",
-            "x": -2000,
-            "y": -1040
+            "x": -2040,
+            "y": -1080
           },
           "to": {
             "pageId": "write-with-open-access",
             "side": "w",
             "anchor": "juxtaposition-as-the-methodology",
             "x": 9120,
-            "y": 2508.5714285714284
+            "y": 2468.5714285714284
           },
           "path": {
             "a": [
-              -2000,
-              -1040
+              -2040,
+              -1080
             ],
             "c1": [
-              -100,
-              -1040
+              -140,
+              -1080
             ],
             "c2": [
               7220,
-              2508.5714285714284
+              2468.5714285714284
             ],
             "b": [
               9120,
-              2508.5714285714284
+              2468.5714285714284
             ]
           }
         },
@@ -3521,32 +3524,32 @@
           "from": {
             "pageId": "about",
             "side": "e",
-            "x": -2000,
-            "y": -240
+            "x": -2040,
+            "y": -280
           },
           "to": {
             "pageId": "miami-city-ballet",
             "side": "w",
             "anchor": "give-the-possibilities-a-specific-form",
-            "x": 6880,
-            "y": 3262.8571428571427
+            "x": 6840,
+            "y": 3222.8571428571427
           },
           "path": {
             "a": [
-              -2000,
-              -240
+              -2040,
+              -280
             ],
             "c1": [
-              -100,
-              -240
+              -140,
+              -280
             ],
             "c2": [
-              4980,
-              3262.8571428571427
+              4940,
+              3222.8571428571427
             ],
             "b": [
-              6880,
-              3262.8571428571427
+              6840,
+              3222.8571428571427
             ]
           }
         },
@@ -3557,32 +3560,32 @@
           "from": {
             "pageId": "about",
             "side": "e",
-            "x": -2000,
-            "y": -640
+            "x": -2040,
+            "y": -680
           },
           "to": {
             "pageId": "dataland",
             "side": "w",
             "anchor": "build-the-proof",
-            "x": 4640,
-            "y": 2064
+            "x": 4680,
+            "y": 2352
           },
           "path": {
             "a": [
-              -2000,
-              -640
+              -2040,
+              -680
             ],
             "c1": [
-              -100,
-              -640
+              -140,
+              -680
             ],
             "c2": [
-              2740,
-              2064
+              2780,
+              2352
             ],
             "b": [
-              4640,
-              2064
+              4680,
+              2352
             ]
           }
         },
@@ -3593,31 +3596,31 @@
           "from": {
             "pageId": "dataland",
             "side": "w",
-            "x": 4640,
-            "y": 2688
+            "x": 4680,
+            "y": 3024
           },
           "to": {
             "pageId": "offerings",
             "side": "e",
             "anchor": "emerging-technology-survey",
-            "x": -2000,
+            "x": -2040,
             "y": 3088.695652173913
           },
           "path": {
             "a": [
-              4640,
-              2688
+              4680,
+              3024
             ],
             "c1": [
-              2740,
-              2688
+              2780,
+              3024
             ],
             "c2": [
-              -100,
+              -140,
               3088.695652173913
             ],
             "b": [
-              -2000,
+              -2040,
               3088.695652173913
             ]
           }
@@ -3629,31 +3632,31 @@
           "from": {
             "pageId": "dataland",
             "side": "w",
-            "x": 4640,
-            "y": 3312
+            "x": 4680,
+            "y": 3696
           },
           "to": {
             "pageId": "offerings",
             "side": "e",
             "anchor": "build-the-proof",
-            "x": -2000,
+            "x": -2040,
             "y": 3234.782608695652
           },
           "path": {
             "a": [
-              4640,
-              3312
+              4680,
+              3696
             ],
             "c1": [
-              2740,
-              3312
+              2780,
+              3696
             ],
             "c2": [
-              -100,
+              -140,
               3234.782608695652
             ],
             "b": [
-              -2000,
+              -2040,
               3234.782608695652
             ]
           }
@@ -3665,31 +3668,31 @@
           "from": {
             "pageId": "dataland",
             "side": "w",
-            "x": 4640,
-            "y": 3936
+            "x": 4680,
+            "y": 4368
           },
           "to": {
             "pageId": "offerings",
             "side": "e",
             "anchor": "emerging-technology-survey",
-            "x": -2000,
+            "x": -2040,
             "y": 3380.869565217391
           },
           "path": {
             "a": [
-              4640,
-              3936
+              4680,
+              4368
             ],
             "c1": [
-              2740,
-              3936
+              2780,
+              4368
             ],
             "c2": [
-              -100,
+              -140,
               3380.869565217391
             ],
             "b": [
-              -2000,
+              -2040,
               3380.869565217391
             ]
           }
@@ -3708,8 +3711,8 @@
             "pageId": "projects",
             "side": "w",
             "anchor": null,
-            "x": 2560,
-            "y": 1680
+            "x": 2520,
+            "y": 1640
           },
           "path": {
             "a": [
@@ -3717,16 +3720,16 @@
               1920
             ],
             "c1": [
-              1573.5696339490996,
+              1557.9578987037476,
               1920
             ],
             "c2": [
-              1706.4303660509004,
-              1680
+              1682.0421012962524,
+              1640
             ],
             "b": [
-              2560,
-              1680
+              2520,
+              1640
             ]
           }
         },
@@ -3744,7 +3747,7 @@
             "pageId": "offerings",
             "side": "e",
             "anchor": null,
-            "x": -2000,
+            "x": -2040,
             "y": 2942.608695652174
           },
           "path": {
@@ -3753,15 +3756,15 @@
               1600
             ],
             "c1": [
-              -1108.0747989192787,
+              -1123.3985579481578,
               1600
             ],
             "c2": [
-              -891.9252010807213,
+              -916.6014420518422,
               2942.608695652174
             ],
             "b": [
-              -2000,
+              -2040,
               2942.608695652174
             ]
           }
@@ -3780,8 +3783,8 @@
             "pageId": "about",
             "side": "e",
             "anchor": "where-do-you-start",
-            "x": -2000,
-            "y": -1440
+            "x": -2040,
+            "y": -1480
           },
           "path": {
             "a": [
@@ -3789,16 +3792,16 @@
               800
             ],
             "c1": [
-              -1381.3486743034866,
+              -1407.3293857516087,
               800
             ],
             "c2": [
-              -618.6513256965134,
-              -1440
+              -632.6706142483913,
+              -1480
             ],
             "b": [
-              -2000,
-              -1440
+              -2040,
+              -1480
             ]
           }
         },
@@ -3816,8 +3819,8 @@
             "pageId": "dataland",
             "side": "w",
             "anchor": null,
-            "x": 4640,
-            "y": 1440
+            "x": 4680,
+            "y": 1680
           },
           "path": {
             "a": [
@@ -3825,16 +3828,16 @@
               960
             ],
             "c1": [
-              2536.66807094747,
+              2571.464285369826,
               960
             ],
             "c2": [
-              2823.33192905253,
-              1440
+              2828.535714630174,
+              1680
             ],
             "b": [
-              4640,
-              1440
+              4680,
+              1680
             ]
           }
         },
@@ -3852,8 +3855,8 @@
             "pageId": "miami-city-ballet",
             "side": "w",
             "anchor": null,
-            "x": 6880,
-            "y": 2577.142857142857
+            "x": 6840,
+            "y": 2537.142857142857
           },
           "path": {
             "a": [
@@ -3865,12 +3868,12 @@
               1440
             ],
             "c2": [
-              4980,
-              2577.142857142857
+              4940,
+              2537.142857142857
             ],
             "b": [
-              6880,
-              2577.142857142857
+              6840,
+              2537.142857142857
             ]
           }
         },
@@ -3889,7 +3892,7 @@
             "side": "w",
             "anchor": null,
             "x": 9120,
-            "y": 1822.8571428571427
+            "y": 1782.8571428571427
           },
           "path": {
             "a": [
@@ -3902,11 +3905,11 @@
             ],
             "c2": [
               7220,
-              1822.8571428571427
+              1782.8571428571427
             ],
             "b": [
               9120,
-              1822.8571428571427
+              1782.8571428571427
             ]
           }
         },
@@ -3917,31 +3920,31 @@
           "from": {
             "pageId": "miami-city-ballet",
             "side": "w",
-            "x": 6880,
-            "y": 3948.5714285714284
+            "x": 6840,
+            "y": 3908.5714285714284
           },
           "to": {
             "pageId": "offerings",
             "side": "e",
             "anchor": "explore-a-possibility",
-            "x": -2000,
+            "x": -2040,
             "y": 4987.826086956522
           },
           "path": {
             "a": [
-              6880,
-              3948.5714285714284
+              6840,
+              3908.5714285714284
             ],
             "c1": [
-              4980,
-              3948.5714285714284
+              4940,
+              3908.5714285714284
             ],
             "c2": [
-              -100,
+              -140,
               4987.826086956522
             ],
             "b": [
-              -2000,
+              -2040,
               4987.826086956522
             ]
           }
@@ -3953,31 +3956,31 @@
           "from": {
             "pageId": "miami-city-ballet",
             "side": "w",
-            "x": 6880,
-            "y": 4634.285714285714
+            "x": 6840,
+            "y": 4594.285714285714
           },
           "to": {
             "pageId": "offerings",
             "side": "e",
             "anchor": "choose-a-starting-point",
-            "x": -2000,
+            "x": -2040,
             "y": 5133.913043478261
           },
           "path": {
             "a": [
-              6880,
-              4634.285714285714
+              6840,
+              4594.285714285714
             ],
             "c1": [
-              4980,
-              4634.285714285714
+              4940,
+              4594.285714285714
             ],
             "c2": [
-              -100,
+              -140,
               5133.913043478261
             ],
             "b": [
-              -2000,
+              -2040,
               5133.913043478261
             ]
           }
@@ -3989,32 +3992,32 @@
           "from": {
             "pageId": "offerings",
             "side": "e",
-            "x": -2000,
+            "x": -2040,
             "y": 2066.086956521739
           },
           "to": {
             "pageId": "dataland",
             "side": "w",
             "anchor": null,
-            "x": 4640,
-            "y": -432
+            "x": 4680,
+            "y": -336
           },
           "path": {
             "a": [
-              -2000,
+              -2040,
               2066.086956521739
             ],
             "c1": [
-              -100,
+              -140,
               2066.086956521739
             ],
             "c2": [
-              2740,
-              -432
+              2780,
+              -336
             ],
             "b": [
-              4640,
-              -432
+              4680,
+              -336
             ]
           }
         },
@@ -4025,32 +4028,32 @@
           "from": {
             "pageId": "offerings",
             "side": "e",
-            "x": -2000,
+            "x": -2040,
             "y": 2796.521739130435
           },
           "to": {
             "pageId": "miami-city-ballet",
             "side": "w",
             "anchor": null,
-            "x": 6880,
-            "y": 1205.7142857142858
+            "x": 6840,
+            "y": 1165.7142857142858
           },
           "path": {
             "a": [
-              -2000,
+              -2040,
               2796.521739130435
             ],
             "c1": [
-              -100,
+              -140,
               2796.521739130435
             ],
             "c2": [
-              4980,
-              1205.7142857142858
+              4940,
+              1165.7142857142858
             ],
             "b": [
-              6880,
-              1205.7142857142858
+              6840,
+              1165.7142857142858
             ]
           }
         },
@@ -4061,32 +4064,32 @@
           "from": {
             "pageId": "offerings",
             "side": "e",
-            "x": -2000,
+            "x": -2040,
             "y": 2212.173913043478
           },
           "to": {
             "pageId": "dataland",
             "side": "w",
             "anchor": "build-the-proof",
-            "x": 4640,
-            "y": 192
+            "x": 4680,
+            "y": 336
           },
           "path": {
             "a": [
-              -2000,
+              -2040,
               2212.173913043478
             ],
             "c1": [
-              -100,
+              -140,
               2212.173913043478
             ],
             "c2": [
-              2740,
-              192
+              2780,
+              336
             ],
             "b": [
-              4640,
-              192
+              4680,
+              336
             ]
           }
         },
@@ -4097,7 +4100,7 @@
           "from": {
             "pageId": "offerings",
             "side": "e",
-            "x": -2000,
+            "x": -2040,
             "y": 2650.4347826086955
           },
           "to": {
@@ -4105,24 +4108,24 @@
             "side": "w",
             "anchor": null,
             "x": 9120,
-            "y": 451.42857142857133
+            "y": 411.42857142857133
           },
           "path": {
             "a": [
-              -2000,
+              -2040,
               2650.4347826086955
             ],
             "c1": [
-              -100,
+              -140,
               2650.4347826086955
             ],
             "c2": [
               7220,
-              451.42857142857133
+              411.42857142857133
             ],
             "b": [
               9120,
-              451.42857142857133
+              411.42857142857133
             ]
           }
         },
@@ -4133,32 +4136,32 @@
           "from": {
             "pageId": "offerings",
             "side": "e",
-            "x": -2000,
+            "x": -2040,
             "y": 2358.2608695652175
           },
           "to": {
             "pageId": "dataland",
             "side": "w",
             "anchor": "emerging-technology-survey",
-            "x": 4640,
-            "y": 816
+            "x": 4680,
+            "y": 1008
           },
           "path": {
             "a": [
-              -2000,
+              -2040,
               2358.2608695652175
             ],
             "c1": [
-              -100,
+              -140,
               2358.2608695652175
             ],
             "c2": [
-              2740,
-              816
+              2780,
+              1008
             ],
             "b": [
-              4640,
-              816
+              4680,
+              1008
             ]
           }
         },
@@ -4169,32 +4172,32 @@
           "from": {
             "pageId": "offerings",
             "side": "n",
-            "x": -2480,
+            "x": -2520,
             "y": 1920
           },
           "to": {
             "pageId": "about",
             "side": "s",
             "anchor": "where-do-you-start",
-            "x": -2480,
-            "y": 160
+            "x": -2520,
+            "y": 120
           },
           "path": {
             "a": [
-              -2480,
+              -2520,
               1920
             ],
             "c1": [
-              -2480,
-              1110.4
+              -2520,
+              1092
             ],
             "c2": [
-              -2480,
-              969.6
+              -2520,
+              948
             ],
             "b": [
-              -2480,
-              160
+              -2520,
+              120
             ]
           }
         },
@@ -4205,32 +4208,32 @@
           "from": {
             "pageId": "offerings",
             "side": "e",
-            "x": -2000,
+            "x": -2040,
             "y": 2504.3478260869565
           },
           "to": {
             "pageId": "projects",
             "side": "w",
             "anchor": null,
-            "x": 2560,
-            "y": 1520
+            "x": 2520,
+            "y": 1480
           },
           "path": {
             "a": [
-              -2000,
+              -2040,
               2504.3478260869565
             ],
             "c1": [
-              -100,
+              -140,
               2504.3478260869565
             ],
             "c2": [
-              660,
-              1520
+              620,
+              1480
             ],
             "b": [
-              2560,
-              1520
+              2520,
+              1480
             ]
           }
         },
@@ -4241,31 +4244,31 @@
           "from": {
             "pageId": "projects",
             "side": "w",
-            "x": 2560,
-            "y": 1840
+            "x": 2520,
+            "y": 1800
           },
           "to": {
             "pageId": "offerings",
             "side": "e",
             "anchor": "build-the-proof",
-            "x": -2000,
+            "x": -2040,
             "y": 3526.9565217391305
           },
           "path": {
             "a": [
-              2560,
-              1840
+              2520,
+              1800
             ],
             "c1": [
-              660,
-              1840
+              620,
+              1800
             ],
             "c2": [
-              -100,
+              -140,
               3526.9565217391305
             ],
             "b": [
-              -2000,
+              -2040,
               3526.9565217391305
             ]
           }
@@ -4277,31 +4280,31 @@
           "from": {
             "pageId": "projects",
             "side": "w",
-            "x": 2560,
-            "y": 2000
+            "x": 2520,
+            "y": 1960
           },
           "to": {
             "pageId": "offerings",
             "side": "e",
             "anchor": "emerging-technology-survey",
-            "x": -2000,
+            "x": -2040,
             "y": 3673.0434782608695
           },
           "path": {
             "a": [
-              2560,
-              2000
+              2520,
+              1960
             ],
             "c1": [
-              660,
-              2000
+              620,
+              1960
             ],
             "c2": [
-              -100,
+              -140,
               3673.0434782608695
             ],
             "b": [
-              -2000,
+              -2040,
               3673.0434782608695
             ]
           }
@@ -4313,32 +4316,32 @@
           "from": {
             "pageId": "projects",
             "side": "e",
-            "x": 3280,
-            "y": 1840
+            "x": 3240,
+            "y": 1800
           },
           "to": {
             "pageId": "dataland",
             "side": "w",
             "anchor": null,
-            "x": 4640,
-            "y": -1056
+            "x": 4680,
+            "y": -1008
           },
           "path": {
             "a": [
-              3280,
-              1840
+              3240,
+              1800
             ],
             "c1": [
-              4751.742377456055,
-              1840
+              4691.623567733729,
+              1800
             ],
             "c2": [
-              3168.257622543945,
-              -1056
+              3228.376432266271,
+              -1008
             ],
             "b": [
-              4640,
-              -1056
+              4680,
+              -1008
             ]
           }
         },
@@ -4349,31 +4352,31 @@
           "from": {
             "pageId": "projects",
             "side": "w",
-            "x": 2560,
-            "y": 2160
+            "x": 2520,
+            "y": 2120
           },
           "to": {
             "pageId": "offerings",
             "side": "e",
             "anchor": "explore-a-possibility",
-            "x": -2000,
+            "x": -2040,
             "y": 3819.1304347826085
           },
           "path": {
             "a": [
-              2560,
-              2160
+              2520,
+              2120
             ],
             "c1": [
-              660,
-              2160
+              620,
+              2120
             ],
             "c2": [
-              -100,
+              -140,
               3819.1304347826085
             ],
             "b": [
-              -2000,
+              -2040,
               3819.1304347826085
             ]
           }
@@ -4385,32 +4388,32 @@
           "from": {
             "pageId": "projects",
             "side": "e",
-            "x": 3280,
-            "y": 2800
+            "x": 3240,
+            "y": 2760
           },
           "to": {
             "pageId": "miami-city-ballet",
             "side": "w",
             "anchor": null,
-            "x": 6880,
-            "y": 1891.4285714285713
+            "x": 6840,
+            "y": 1851.4285714285713
           },
           "path": {
             "a": [
-              3280,
-              2800
+              3240,
+              2760
             ],
             "c1": [
-              4987.926295785838,
-              2800
+              4947.926295785838,
+              2760
             ],
             "c2": [
-              5172.073704214162,
-              1891.4285714285713
+              5132.073704214162,
+              1851.4285714285713
             ],
             "b": [
-              6880,
-              1891.4285714285713
+              6840,
+              1851.4285714285713
             ]
           }
         },
@@ -4421,31 +4424,31 @@
           "from": {
             "pageId": "projects",
             "side": "w",
-            "x": 2560,
-            "y": 2320
+            "x": 2520,
+            "y": 2280
           },
           "to": {
             "pageId": "offerings",
             "side": "e",
             "anchor": "signature-interaction",
-            "x": -2000,
+            "x": -2040,
             "y": 3965.217391304348
           },
           "path": {
             "a": [
-              2560,
-              2320
+              2520,
+              2280
             ],
             "c1": [
-              660,
-              2320
+              620,
+              2280
             ],
             "c2": [
-              -100,
+              -140,
               3965.217391304348
             ],
             "b": [
-              -2000,
+              -2040,
               3965.217391304348
             ]
           }
@@ -4457,32 +4460,32 @@
           "from": {
             "pageId": "projects",
             "side": "e",
-            "x": 3280,
-            "y": 2320
+            "x": 3240,
+            "y": 2280
           },
           "to": {
             "pageId": "write-with-open-access",
             "side": "w",
             "anchor": null,
             "x": 9120,
-            "y": 1137.1428571428569
+            "y": 1097.1428571428569
           },
           "path": {
             "a": [
-              3280,
-              2320
+              3240,
+              2280
             ],
             "c1": [
-              5180,
-              2320
+              5140,
+              2280
             ],
             "c2": [
               7220,
-              1137.1428571428569
+              1097.1428571428569
             ],
             "b": [
               9120,
-              1137.1428571428569
+              1097.1428571428569
             ]
           }
         },
@@ -4493,31 +4496,31 @@
           "from": {
             "pageId": "projects",
             "side": "w",
-            "x": 2560,
-            "y": 2480
+            "x": 2520,
+            "y": 2440
           },
           "to": {
             "pageId": "offerings",
             "side": "e",
             "anchor": "bring-it-to-life",
-            "x": -2000,
+            "x": -2040,
             "y": 4111.304347826087
           },
           "path": {
             "a": [
-              2560,
-              2480
+              2520,
+              2440
             ],
             "c1": [
-              660,
-              2480
+              620,
+              2440
             ],
             "c2": [
-              -100,
+              -140,
               4111.304347826087
             ],
             "b": [
-              -2000,
+              -2040,
               4111.304347826087
             ]
           }
@@ -4529,31 +4532,31 @@
           "from": {
             "pageId": "projects",
             "side": "w",
-            "x": 2560,
-            "y": 2640
+            "x": 2520,
+            "y": 2600
           },
           "to": {
             "pageId": "offerings",
             "side": "e",
             "anchor": "explore-a-possibility",
-            "x": -2000,
+            "x": -2040,
             "y": 4257.391304347826
           },
           "path": {
             "a": [
-              2560,
-              2640
+              2520,
+              2600
             ],
             "c1": [
-              660,
-              2640
+              620,
+              2600
             ],
             "c2": [
-              -100,
+              -140,
               4257.391304347826
             ],
             "b": [
-              -2000,
+              -2040,
               4257.391304347826
             ]
           }
@@ -4565,31 +4568,31 @@
           "from": {
             "pageId": "projects",
             "side": "w",
-            "x": 2560,
-            "y": 2800
+            "x": 2520,
+            "y": 2760
           },
           "to": {
             "pageId": "offerings",
             "side": "e",
             "anchor": "signature-interaction",
-            "x": -2000,
+            "x": -2040,
             "y": 4403.478260869565
           },
           "path": {
             "a": [
-              2560,
-              2800
+              2520,
+              2760
             ],
             "c1": [
-              660,
-              2800
+              620,
+              2760
             ],
             "c2": [
-              -100,
+              -140,
               4403.478260869565
             ],
             "b": [
-              -2000,
+              -2040,
               4403.478260869565
             ]
           }
@@ -4601,31 +4604,31 @@
           "from": {
             "pageId": "projects",
             "side": "w",
-            "x": 2560,
-            "y": 2960
+            "x": 2520,
+            "y": 2920
           },
           "to": {
             "pageId": "offerings",
             "side": "e",
             "anchor": "emerging-technology-survey",
-            "x": -2000,
+            "x": -2040,
             "y": 4549.565217391304
           },
           "path": {
             "a": [
-              2560,
-              2960
+              2520,
+              2920
             ],
             "c1": [
-              660,
-              2960
+              620,
+              2920
             ],
             "c2": [
-              -100,
+              -140,
               4549.565217391304
             ],
             "b": [
-              -2000,
+              -2040,
               4549.565217391304
             ]
           }
@@ -4637,31 +4640,31 @@
           "from": {
             "pageId": "projects",
             "side": "w",
-            "x": 2560,
-            "y": 3120
+            "x": 2520,
+            "y": 3080
           },
           "to": {
             "pageId": "offerings",
             "side": "e",
             "anchor": null,
-            "x": -2000,
+            "x": -2040,
             "y": 4695.652173913044
           },
           "path": {
             "a": [
-              2560,
-              3120
+              2520,
+              3080
             ],
             "c1": [
-              660,
-              3120
+              620,
+              3080
             ],
             "c2": [
-              -100,
+              -140,
               4695.652173913044
             ],
             "b": [
-              -2000,
+              -2040,
               4695.652173913044
             ]
           }
@@ -4674,30 +4677,30 @@
             "pageId": "write-with-open-access",
             "side": "w",
             "x": 9120,
-            "y": 3194.2857142857138
+            "y": 3154.2857142857138
           },
           "to": {
             "pageId": "offerings",
             "side": "e",
             "anchor": "signature-interaction",
-            "x": -2000,
+            "x": -2040,
             "y": 4841.739130434782
           },
           "path": {
             "a": [
               9120,
-              3194.2857142857138
+              3154.2857142857138
             ],
             "c1": [
               7220,
-              3194.2857142857138
+              3154.2857142857138
             ],
             "c2": [
-              -100,
+              -140,
               4841.739130434782
             ],
             "b": [
-              -2000,
+              -2040,
               4841.739130434782
             ]
           }
@@ -4710,31 +4713,31 @@
             "pageId": "write-with-open-access",
             "side": "w",
             "x": 9120,
-            "y": -234.28571428571433
+            "y": -274.28571428571433
           },
           "to": {
             "pageId": "about",
             "side": "e",
             "anchor": "where-do-you-start",
-            "x": -2000,
-            "y": -1840
+            "x": -2040,
+            "y": -1880
           },
           "path": {
             "a": [
               9120,
-              -234.28571428571433
+              -274.28571428571433
             ],
             "c1": [
               7220,
-              -234.28571428571433
+              -274.28571428571433
             ],
             "c2": [
-              -100,
-              -1840
+              -140,
+              -1880
             ],
             "b": [
-              -2000,
-              -1840
+              -2040,
+              -1880
             ]
           }
         }
@@ -4742,117 +4745,117 @@
     },
     "phone": {
       "measure": 440,
-      "gutter": 280,
+      "gutter": 240,
       "bounds": {
-        "minX": -2720,
-        "minY": -2240,
-        "maxX": 9896,
-        "maxY": 6960
+        "minX": -2760,
+        "minY": -2280,
+        "maxX": 9860,
+        "maxY": 7920
       },
       "pages": {
         "about": {
-          "x": -2720,
-          "y": -2240,
+          "x": -2760,
+          "y": -2280,
           "width": 440,
           "height": 2880,
-          "contentHeight": 2842,
+          "contentHeight": 2790,
           "anchors": {
             "about-the-studio": {
-              "y": 44,
+              "y": 120,
               "docId": null,
               "title": "A small, independent studio designed for close collaboration, senior attention, and fewer layers between idea and execution."
             },
             "based-in-los-angeles": {
-              "y": 428,
+              "y": 420,
               "docId": null,
               "title": "Based in Los Angeles"
             },
             "where-do-you-start": {
-              "y": 794,
+              "y": 750,
               "docId": null,
               "title": "Where do you start when the questions feel daunting?"
             },
             "our-founder": {
-              "y": 1288,
+              "y": 1230,
               "docId": null,
               "title": "Our founder"
             },
             "trusted-by": {
-              "y": 1782,
+              "y": 1800,
               "docId": null,
               "title": "Trusted by"
             },
             "making-tools-for-everyone": {
-              "y": 1990,
+              "y": 2040,
               "docId": null,
               "title": "Making tools for everyone"
             }
           }
         },
         "dataland": {
-          "x": 4640,
+          "x": 4680,
           "y": -1680,
           "width": 440,
-          "height": 8640,
-          "contentHeight": 8500,
+          "height": 9600,
+          "contentHeight": 9150,
           "anchors": {
             "dataland-beyond-the-museum-walls": {
-              "y": 44,
+              "y": 120,
               "docId": null,
               "title": "Dataland, Beyond the Museum Walls"
             },
             "a-website-with-a-larger-role": {
-              "y": 1320,
+              "y": 1440,
               "docId": null,
               "title": "A website with a larger role"
             },
             "emerging-technology-survey": {
-              "y": 1962,
+              "y": 2160,
               "docId": null,
               "title": "Emerging Technology Survey"
             },
             "evaluate-through-the-visitor": {
-              "y": 2056,
+              "y": 2280,
               "docId": null,
               "title": "Evaluate the technology through the visitor's experience"
             },
             "build-the-proof": {
-              "y": 3108,
+              "y": 3420,
               "docId": null,
               "title": "Build the Proof"
             },
             "before-the-building-opens": {
-              "y": 3202,
+              "y": 3540,
               "docId": null,
               "title": "Let people encounter the idea before the building opens"
             },
             "revise-around-what-people-need": {
-              "y": 4330,
+              "y": 4740,
               "docId": null,
               "title": "Revise the experience around what people need"
             },
             "carry-the-design-into-everyday-use": {
-              "y": 5152,
+              "y": 5640,
               "docId": null,
               "title": "Carry the design into everyday use"
             },
             "a-graphic-system-to-publish-with": {
-              "y": 5504,
+              "y": 6030,
               "docId": null,
               "title": "A graphic system that staff could publish with"
             },
             "connect-the-visit-afterward": {
-              "y": 6012,
+              "y": 6600,
               "docId": null,
               "title": "Connect the visit to what happens afterward"
             },
             "what-the-collaboration-produced": {
-              "y": 6980,
+              "y": 7650,
               "docId": null,
               "title": "What the collaboration produced"
             },
             "credits": {
-              "y": 7816,
+              "y": 8520,
               "docId": null,
               "title": "Credits"
             }
@@ -4863,207 +4866,207 @@
           "y": 0,
           "width": 440,
           "height": 2880,
-          "contentHeight": 2652,
+          "contentHeight": 2700,
           "anchors": {
             "closing-the-gap": {
-              "y": 44,
+              "y": 120,
               "docId": null,
               "title": "Closing the gap between what's imagined and what's real."
             },
             "trusted-by": {
-              "y": 546,
+              "y": 540,
               "docId": null,
               "title": "Trusted by"
             },
             "hard-to-categorize": {
-              "y": 754,
+              "y": 780,
               "docId": null,
               "title": "Designed for work that's hard to categorize."
             },
             "tools-worth-building-on": {
-              "y": 1134,
+              "y": 1140,
               "docId": null,
               "title": "Tools worth building on"
             },
             "how-we-work": {
-              "y": 1760,
+              "y": 1740,
               "docId": null,
               "title": "How we work"
             },
             "define": {
-              "y": 1854,
+              "y": 1860,
               "docId": null,
               "title": "Define"
             },
             "iterate": {
-              "y": 2002,
+              "y": 2040,
               "docId": null,
               "title": "Iterate"
             },
             "deliver": {
-              "y": 2290,
+              "y": 2430,
               "docId": null,
               "title": "Deliver"
             }
           }
         },
         "miami-city-ballet": {
-          "x": 6880,
-          "y": 520,
+          "x": 6840,
+          "y": 480,
           "width": 440,
-          "height": 6240,
-          "contentHeight": 6238,
+          "height": 6720,
+          "contentHeight": 6450,
           "anchors": {
             "art-and-technology-wayfinding": {
-              "y": 44,
+              "y": 120,
               "docId": null,
               "title": "Art and Technology Wayfinding"
             },
             "the-question-behind-the-engagement": {
-              "y": 1260,
+              "y": 1350,
               "docId": null,
               "title": "The question behind the engagement"
             },
             "start-with-the-experience": {
-              "y": 1940,
+              "y": 2010,
               "docId": null,
               "title": "Start with the experience, then describe the technology"
             },
             "give-the-possibilities-a-specific-form": {
-              "y": 2750,
+              "y": 2850,
               "docId": null,
               "title": "Give the possibilities a specific form"
             },
             "broadcasting-swan-lake": {
-              "y": 3272,
+              "y": 3450,
               "docId": null,
               "title": "Broadcasting Swan Lake to the sky"
             },
             "writing-a-message-through-ballet": {
-              "y": 3610,
+              "y": 3810,
               "docId": null,
               "title": "Writing a message through ballet"
             },
             "connect-the-ideas-to-production": {
-              "y": 4196,
+              "y": 4410,
               "docId": null,
               "title": "Connect the ideas to production"
             },
             "what-the-engagement-delivered": {
-              "y": 4778,
+              "y": 5010,
               "docId": null,
               "title": "What the engagement delivered"
             },
             "credits": {
-              "y": 5584,
+              "y": 5820,
               "docId": null,
               "title": "Credits"
             }
           }
         },
         "offerings": {
-          "x": -2720,
+          "x": -2760,
           "y": 1920,
           "width": 440,
           "height": 4800,
-          "contentHeight": 4484,
+          "contentHeight": 4800,
           "anchors": {
             "what-does-your-idea-need-next": {
-              "y": 44,
+              "y": 120,
               "docId": null,
               "title": "What does your idea need next?"
             },
             "choose-a-starting-point": {
-              "y": 512,
+              "y": 540,
               "docId": null,
               "title": "Choose a starting point"
             },
             "explore-a-possibility": {
-              "y": 780,
+              "y": 810,
               "docId": "h.2hnp94gi04wm",
               "title": "Explore a Possibility"
             },
             "build-the-proof": {
-              "y": 1258,
+              "y": 1350,
               "docId": "h.3k4d6achfrbt",
               "title": "Build the Proof"
             },
             "bring-it-to-life": {
-              "y": 1848,
+              "y": 2010,
               "docId": null,
               "title": "Bring it to Life"
             },
             "signature-interaction": {
-              "y": 2388,
+              "y": 2610,
               "docId": "h.3hirjfikwstx",
               "title": "Signature Interaction"
             },
             "emerging-technology-survey": {
-              "y": 2950,
+              "y": 3240,
               "docId": "h.1lr1kdfnk1zt",
               "title": "Emerging Technology Survey"
             },
             "a-shared-way-of-working": {
-              "y": 3512,
+              "y": 3900,
               "docId": null,
               "title": "A shared way of working"
             },
             "lets-find-the-right-starting-point": {
-              "y": 3918,
+              "y": 4290,
               "docId": null,
               "title": "Let's find the right starting point"
             }
           }
         },
         "projects": {
-          "x": 2560,
-          "y": 1360,
+          "x": 2520,
+          "y": 1320,
           "width": 440,
           "height": 2880,
-          "contentHeight": 2522,
+          "contentHeight": 2610,
           "anchors": {
             "projects-intro": {
-              "y": 44,
+              "y": 120,
               "docId": null,
               "title": "Work selected to show the method, not the logo wall."
             },
             "dataland": {
-              "y": 426,
+              "y": 420,
               "docId": null,
               "title": "Dataland"
             },
             "miami-city-ballet": {
-              "y": 770,
+              "y": 810,
               "docId": null,
               "title": "Miami City Ballet"
             },
             "write-with-open-access": {
-              "y": 1086,
+              "y": 1170,
               "docId": null,
               "title": "Cooper Hewitt / The Smithsonian"
             },
             "future-projects": {
-              "y": 1374,
+              "y": 1530,
               "docId": null,
               "title": "Future projects to showcase"
             },
             "clockshop": {
-              "y": 1526,
+              "y": 1620,
               "docId": null,
               "title": "Clockshop / Rosten Woo"
             },
             "github": {
-              "y": 1714,
+              "y": 1830,
               "docId": null,
               "title": "GitHub / Secure Open Source Fund"
             },
             "tate": {
-              "y": 1902,
+              "y": 2040,
               "docId": null,
               "title": "The Tate"
             },
             "chroma": {
-              "y": 2090,
+              "y": 2250,
               "docId": null,
               "title": "Chroma Studios"
             }
@@ -5071,58 +5074,58 @@
         },
         "write-with-open-access": {
           "x": 9120,
-          "y": -920,
+          "y": -960,
           "width": 440,
           "height": 6720,
-          "contentHeight": 6264,
+          "contentHeight": 6390,
           "anchors": {
             "write-with-open-access": {
-              "y": 44,
+              "y": 120,
               "docId": null,
               "title": "Write with Open Access"
             },
             "the-question-behind-the-experience": {
-              "y": 1208,
+              "y": 1320,
               "docId": null,
               "title": "The question behind the experience"
             },
             "juxtaposition-as-the-methodology": {
-              "y": 2042,
+              "y": 2100,
               "docId": null,
               "title": "Juxtaposition as the methodology"
             },
             "the-decisions-that-gave-it-character": {
-              "y": 2764,
+              "y": 2820,
               "docId": null,
               "title": "The decisions that gave it character"
             },
             "keep-the-words-connected": {
-              "y": 2916,
+              "y": 3000,
               "docId": null,
               "title": "Keep the words and their visual response connected"
             },
             "let-the-canvas-behave": {
-              "y": 3454,
+              "y": 3570,
               "docId": null,
               "title": "Let the canvas behave like a collection of objects"
             },
             "build-in-testable-parts": {
-              "y": 4002,
+              "y": 4110,
               "docId": null,
               "title": "Build the relationship in testable parts"
             },
             "the-resulting-experience": {
-              "y": 4510,
+              "y": 4650,
               "docId": null,
               "title": "The resulting experience"
             },
             "what-the-project-established": {
-              "y": 5034,
+              "y": 5220,
               "docId": null,
               "title": "What the project established"
             },
             "credits": {
-              "y": 5640,
+              "y": 5820,
               "docId": null,
               "title": "Credits"
             }
@@ -5137,31 +5140,31 @@
           "from": {
             "pageId": "about",
             "side": "s",
-            "x": -2426.6666666666665,
-            "y": 640
+            "x": -2466.6666666666665,
+            "y": 600
           },
           "to": {
             "pageId": "offerings",
             "side": "n",
             "anchor": null,
-            "x": -2500,
+            "x": -2540,
             "y": 1920
           },
           "path": {
             "a": [
-              -2426.6666666666665,
-              640
+              -2466.6666666666665,
+              600
             ],
             "c1": [
-              -2426.6666666666665,
-              1229.765527797088
+              -2466.6666666666665,
+              1208.1363151282596
             ],
             "c2": [
-              -2500,
-              1330.234472202912
+              -2540,
+              1311.8636848717404
             ],
             "b": [
-              -2500,
+              -2540,
               1920
             ]
           }
@@ -5173,32 +5176,32 @@
           "from": {
             "pageId": "about",
             "side": "e",
-            "x": -2280,
-            "y": -800
+            "x": -2320,
+            "y": -840
           },
           "to": {
             "pageId": "write-with-open-access",
             "side": "w",
             "anchor": "juxtaposition-as-the-methodology",
             "x": 9120,
-            "y": 3880
+            "y": 3840
           },
           "path": {
             "a": [
-              -2280,
-              -800
+              -2320,
+              -840
             ],
             "c1": [
-              -380,
-              -800
+              -420,
+              -840
             ],
             "c2": [
               7220,
-              3880
+              3840
             ],
             "b": [
               9120,
-              3880
+              3840
             ]
           }
         },
@@ -5209,32 +5212,32 @@
           "from": {
             "pageId": "about",
             "side": "e",
-            "x": -2280,
-            "y": -320
+            "x": -2320,
+            "y": -360
           },
           "to": {
             "pageId": "miami-city-ballet",
             "side": "w",
             "anchor": "give-the-possibilities-a-specific-form",
-            "x": 6880,
-            "y": 4085.7142857142853
+            "x": 6840,
+            "y": 4320
           },
           "path": {
             "a": [
-              -2280,
-              -320
+              -2320,
+              -360
             ],
             "c1": [
-              -380,
-              -320
+              -420,
+              -360
             ],
             "c2": [
-              4980,
-              4085.7142857142853
+              4940,
+              4320
             ],
             "b": [
-              6880,
-              4085.7142857142853
+              6840,
+              4320
             ]
           }
         },
@@ -5245,32 +5248,32 @@
           "from": {
             "pageId": "about",
             "side": "e",
-            "x": -2280,
-            "y": 160
+            "x": -2320,
+            "y": 120
           },
           "to": {
             "pageId": "dataland",
             "side": "w",
             "anchor": "build-the-proof",
-            "x": 4640,
-            "y": 3504
+            "x": 4680,
+            "y": 4080
           },
           "path": {
             "a": [
-              -2280,
-              160
+              -2320,
+              120
             ],
             "c1": [
-              -380,
-              160
+              -420,
+              120
             ],
             "c2": [
-              2740,
-              3504
+              2780,
+              4080
             ],
             "b": [
-              4640,
-              3504
+              4680,
+              4080
             ]
           }
         },
@@ -5281,32 +5284,32 @@
           "from": {
             "pageId": "dataland",
             "side": "w",
-            "x": 4640,
-            "y": 4368
+            "x": 4680,
+            "y": 5040
           },
           "to": {
             "pageId": "offerings",
             "side": "e",
             "anchor": "emerging-technology-survey",
-            "x": -2280,
-            "y": 5410.909090909091
+            "x": -2320,
+            "y": 5629.090909090909
           },
           "path": {
             "a": [
-              4640,
-              4368
+              4680,
+              5040
             ],
             "c1": [
-              2740,
-              4368
+              2780,
+              5040
             ],
             "c2": [
-              -380,
-              5410.909090909091
+              -420,
+              5629.090909090909
             ],
             "b": [
-              -2280,
-              5410.909090909091
+              -2320,
+              5629.090909090909
             ]
           }
         },
@@ -5317,32 +5320,32 @@
           "from": {
             "pageId": "dataland",
             "side": "w",
-            "x": 4640,
-            "y": 5232
+            "x": 4680,
+            "y": 6000
           },
           "to": {
             "pageId": "offerings",
             "side": "e",
             "anchor": "build-the-proof",
-            "x": -2280,
-            "y": 5629.090909090909
+            "x": -2320,
+            "y": 5847.272727272728
           },
           "path": {
             "a": [
-              4640,
-              5232
+              4680,
+              6000
             ],
             "c1": [
-              2740,
-              5232
+              2780,
+              6000
             ],
             "c2": [
-              -380,
-              5629.090909090909
+              -420,
+              5847.272727272728
             ],
             "b": [
-              -2280,
-              5629.090909090909
+              -2320,
+              5847.272727272728
             ]
           }
         },
@@ -5353,32 +5356,32 @@
           "from": {
             "pageId": "dataland",
             "side": "w",
-            "x": 4640,
-            "y": 6096
+            "x": 4680,
+            "y": 6960
           },
           "to": {
             "pageId": "offerings",
             "side": "e",
             "anchor": "emerging-technology-survey",
-            "x": -2280,
-            "y": 5847.272727272728
+            "x": -2320,
+            "y": 6065.454545454546
           },
           "path": {
             "a": [
-              4640,
-              6096
+              4680,
+              6960
             ],
             "c1": [
-              2740,
-              6096
+              2780,
+              6960
             ],
             "c2": [
-              -380,
-              5847.272727272728
+              -420,
+              6065.454545454546
             ],
             "b": [
-              -2280,
-              5847.272727272728
+              -2320,
+              6065.454545454546
             ]
           }
         },
@@ -5396,8 +5399,8 @@
             "pageId": "projects",
             "side": "w",
             "anchor": null,
-            "x": 2560,
-            "y": 1840
+            "x": 2520,
+            "y": 1800
           },
           "path": {
             "a": [
@@ -5405,16 +5408,16 @@
               2304
             ],
             "c1": [
-              1438.2843650984423,
+              1424.4876970282562,
               2304
             ],
             "c2": [
-              1561.7156349015577,
-              1840
+              1535.5123029717438,
+              1800
             ],
             "b": [
-              2560,
-              1840
+              2520,
+              1800
             ]
           }
         },
@@ -5432,7 +5435,7 @@
             "pageId": "offerings",
             "side": "n",
             "anchor": null,
-            "x": -2390,
+            "x": -2430,
             "y": 1920
           },
           "path": {
@@ -5442,14 +5445,14 @@
             ],
             "c1": [
               220,
-              4159.238414057364
+              4176.522872918176
             ],
             "c2": [
-              -2390,
-              640.761585942636
+              -2430,
+              623.4771270818242
             ],
             "b": [
-              -2390,
+              -2430,
               1920
             ]
           }
@@ -5468,8 +5471,8 @@
             "pageId": "about",
             "side": "e",
             "anchor": "where-do-you-start",
-            "x": -2280,
-            "y": -1280
+            "x": -2320,
+            "y": -1320
           },
           "path": {
             "a": [
@@ -5477,16 +5480,16 @@
               1440
             ],
             "c1": [
-              -1632.630662458598,
+              -1658.553586713435,
               1440
             ],
             "c2": [
-              -647.369337541402,
-              -1280
+              -661.4464132865651,
+              -1320
             ],
             "b": [
-              -2280,
-              -1280
+              -2320,
+              -1320
             ]
           }
         },
@@ -5498,31 +5501,31 @@
             "pageId": "home",
             "side": "e",
             "x": 440,
-            "y": 1152
+            "y": 1728
           },
           "to": {
             "pageId": "dataland",
             "side": "w",
             "anchor": null,
-            "x": 4640,
-            "y": 2640
+            "x": 4680,
+            "y": 3120
           },
           "path": {
             "a": [
               440,
-              1152
+              1728
             ],
             "c1": [
               2340,
-              1152
+              1728
             ],
             "c2": [
-              2740,
-              2640
+              2780,
+              3120
             ],
             "b": [
-              4640,
-              2640
+              4680,
+              3120
             ]
           }
         },
@@ -5534,31 +5537,31 @@
             "pageId": "home",
             "side": "e",
             "x": 440,
-            "y": 1728
+            "y": 1152
           },
           "to": {
             "pageId": "miami-city-ballet",
             "side": "w",
             "anchor": null,
-            "x": 6880,
-            "y": 3194.285714285714
+            "x": 6840,
+            "y": 3360
           },
           "path": {
             "a": [
               440,
-              1728
+              1152
             ],
             "c1": [
               2340,
-              1728
+              1152
             ],
             "c2": [
-              4980,
-              3194.285714285714
+              4940,
+              3360
             ],
             "b": [
-              6880,
-              3194.285714285714
+              6840,
+              3360
             ]
           }
         },
@@ -5577,7 +5580,7 @@
             "side": "w",
             "anchor": null,
             "x": 9120,
-            "y": 2920
+            "y": 2880
           },
           "path": {
             "a": [
@@ -5590,11 +5593,11 @@
             ],
             "c2": [
               7220,
-              2920
+              2880
             ],
             "b": [
               9120,
-              2920
+              2880
             ]
           }
         },
@@ -5605,31 +5608,31 @@
           "from": {
             "pageId": "miami-city-ballet",
             "side": "w",
-            "x": 6880,
-            "y": 4977.142857142857
+            "x": 6840,
+            "y": 5280
           },
           "to": {
             "pageId": "offerings",
             "side": "e",
             "anchor": "explore-a-possibility",
-            "x": -2280,
+            "x": -2320,
             "y": 6283.636363636363
           },
           "path": {
             "a": [
-              6880,
-              4977.142857142857
+              6840,
+              5280
             ],
             "c1": [
-              4980,
-              4977.142857142857
+              4940,
+              5280
             ],
             "c2": [
-              -380,
+              -420,
               6283.636363636363
             ],
             "b": [
-              -2280,
+              -2320,
               6283.636363636363
             ]
           }
@@ -5641,31 +5644,31 @@
           "from": {
             "pageId": "miami-city-ballet",
             "side": "w",
-            "x": 6880,
-            "y": 5868.571428571428
+            "x": 6840,
+            "y": 6240
           },
           "to": {
             "pageId": "offerings",
             "side": "e",
             "anchor": "choose-a-starting-point",
-            "x": -2280,
+            "x": -2320,
             "y": 6501.818181818182
           },
           "path": {
             "a": [
-              6880,
-              5868.571428571428
+              6840,
+              6240
             ],
             "c1": [
-              4980,
-              5868.571428571428
+              4940,
+              6240
             ],
             "c2": [
-              -380,
+              -420,
               6501.818181818182
             ],
             "b": [
-              -2280,
+              -2320,
               6501.818181818182
             ]
           }
@@ -5677,32 +5680,32 @@
           "from": {
             "pageId": "offerings",
             "side": "e",
-            "x": -2280,
-            "y": 2356.3636363636365
+            "x": -2320,
+            "y": 2574.5454545454545
           },
           "to": {
             "pageId": "dataland",
             "side": "w",
             "anchor": null,
-            "x": 4640,
-            "y": -816
+            "x": 4680,
+            "y": -720
           },
           "path": {
             "a": [
-              -2280,
-              2356.3636363636365
+              -2320,
+              2574.5454545454545
             ],
             "c1": [
-              -380,
-              2356.3636363636365
+              -420,
+              2574.5454545454545
             ],
             "c2": [
-              2740,
-              -816
+              2780,
+              -720
             ],
             "b": [
-              4640,
-              -816
+              4680,
+              -720
             ]
           }
         },
@@ -5713,32 +5716,32 @@
           "from": {
             "pageId": "offerings",
             "side": "e",
-            "x": -2280,
+            "x": -2320,
             "y": 3229.090909090909
           },
           "to": {
             "pageId": "miami-city-ballet",
             "side": "w",
             "anchor": null,
-            "x": 6880,
-            "y": 1411.4285714285713
+            "x": 6840,
+            "y": 1440
           },
           "path": {
             "a": [
-              -2280,
+              -2320,
               3229.090909090909
             ],
             "c1": [
-              -380,
+              -420,
               3229.090909090909
             ],
             "c2": [
-              4980,
-              1411.4285714285713
+              4940,
+              1440
             ],
             "b": [
-              6880,
-              1411.4285714285713
+              6840,
+              1440
             ]
           }
         },
@@ -5749,32 +5752,32 @@
           "from": {
             "pageId": "offerings",
             "side": "e",
-            "x": -2280,
-            "y": 2574.5454545454545
+            "x": -2320,
+            "y": 2792.727272727273
           },
           "to": {
             "pageId": "dataland",
             "side": "w",
             "anchor": "build-the-proof",
-            "x": 4640,
-            "y": 48
+            "x": 4680,
+            "y": 240
           },
           "path": {
             "a": [
-              -2280,
-              2574.5454545454545
+              -2320,
+              2792.727272727273
             ],
             "c1": [
-              -380,
-              2574.5454545454545
+              -420,
+              2792.727272727273
             ],
             "c2": [
-              2740,
-              48
+              2780,
+              240
             ],
             "b": [
-              4640,
-              48
+              4680,
+              240
             ]
           }
         },
@@ -5785,32 +5788,32 @@
           "from": {
             "pageId": "offerings",
             "side": "e",
-            "x": -2280,
-            "y": 3010.909090909091
+            "x": -2320,
+            "y": 2356.3636363636365
           },
           "to": {
             "pageId": "write-with-open-access",
             "side": "w",
             "anchor": null,
             "x": 9120,
-            "y": 1000
+            "y": 960
           },
           "path": {
             "a": [
-              -2280,
-              3010.909090909091
+              -2320,
+              2356.3636363636365
             ],
             "c1": [
-              -380,
-              3010.909090909091
+              -420,
+              2356.3636363636365
             ],
             "c2": [
               7220,
-              1000
+              960
             ],
             "b": [
               9120,
-              1000
+              960
             ]
           }
         },
@@ -5821,32 +5824,32 @@
           "from": {
             "pageId": "offerings",
             "side": "e",
-            "x": -2280,
-            "y": 2792.727272727273
+            "x": -2320,
+            "y": 3010.909090909091
           },
           "to": {
             "pageId": "dataland",
             "side": "w",
             "anchor": "emerging-technology-survey",
-            "x": 4640,
-            "y": 912
+            "x": 4680,
+            "y": 1200
           },
           "path": {
             "a": [
-              -2280,
-              2792.727272727273
+              -2320,
+              3010.909090909091
             ],
             "c1": [
-              -380,
-              2792.727272727273
+              -420,
+              3010.909090909091
             ],
             "c2": [
-              2740,
-              912
+              2780,
+              1200
             ],
             "b": [
-              4640,
-              912
+              4680,
+              1200
             ]
           }
         },
@@ -5857,32 +5860,32 @@
           "from": {
             "pageId": "offerings",
             "side": "n",
-            "x": -2610,
+            "x": -2650,
             "y": 1920
           },
           "to": {
             "pageId": "about",
             "side": "s",
             "anchor": "where-do-you-start",
-            "x": -2573.3333333333335,
-            "y": 640
+            "x": -2613.3333333333335,
+            "y": 600
           },
           "path": {
             "a": [
-              -2610,
+              -2650,
               1920
             ],
             "c1": [
-              -2610,
-              1330.9584696776938
+              -2650,
+              1312.5657859122152
             ],
             "c2": [
-              -2573.3333333333335,
-              1229.0415303223062
+              -2613.3333333333335,
+              1207.4342140877848
             ],
             "b": [
-              -2573.3333333333335,
-              640
+              -2613.3333333333335,
+              600
             ]
           }
         },
@@ -5893,32 +5896,32 @@
           "from": {
             "pageId": "offerings",
             "side": "e",
-            "x": -2280,
+            "x": -2320,
             "y": 2138.181818181818
           },
           "to": {
             "pageId": "projects",
             "side": "w",
             "anchor": null,
-            "x": 2560,
-            "y": 1600
+            "x": 2520,
+            "y": 1560
           },
           "path": {
             "a": [
-              -2280,
+              -2320,
               2138.181818181818
             ],
             "c1": [
-              -380,
+              -420,
               2138.181818181818
             ],
             "c2": [
-              660,
-              1600
+              620,
+              1560
             ],
             "b": [
-              2560,
-              1600
+              2520,
+              1560
             ]
           }
         },
@@ -5929,31 +5932,31 @@
           "from": {
             "pageId": "projects",
             "side": "w",
-            "x": 2560,
-            "y": 2080
+            "x": 2520,
+            "y": 2040
           },
           "to": {
             "pageId": "offerings",
             "side": "e",
             "anchor": "build-the-proof",
-            "x": -2280,
+            "x": -2320,
             "y": 3447.272727272727
           },
           "path": {
             "a": [
-              2560,
-              2080
+              2520,
+              2040
             ],
             "c1": [
-              660,
-              2080
+              620,
+              2040
             ],
             "c2": [
-              -380,
+              -420,
               3447.272727272727
             ],
             "b": [
-              -2280,
+              -2320,
               3447.272727272727
             ]
           }
@@ -5965,31 +5968,31 @@
           "from": {
             "pageId": "projects",
             "side": "w",
-            "x": 2560,
-            "y": 2320
+            "x": 2520,
+            "y": 2280
           },
           "to": {
             "pageId": "offerings",
             "side": "e",
             "anchor": "emerging-technology-survey",
-            "x": -2280,
+            "x": -2320,
             "y": 3665.4545454545455
           },
           "path": {
             "a": [
-              2560,
-              2320
+              2520,
+              2280
             ],
             "c1": [
-              660,
-              2320
+              620,
+              2280
             ],
             "c2": [
-              -380,
+              -420,
               3665.4545454545455
             ],
             "b": [
-              -2280,
+              -2320,
               3665.4545454545455
             ]
           }
@@ -6001,32 +6004,32 @@
           "from": {
             "pageId": "projects",
             "side": "e",
-            "x": 3000,
-            "y": 2080
+            "x": 2960,
+            "y": 2760
           },
           "to": {
             "pageId": "dataland",
             "side": "w",
             "anchor": null,
-            "x": 4640,
-            "y": 1776
+            "x": 4680,
+            "y": 2160
           },
           "path": {
             "a": [
-              3000,
-              2080
+              2960,
+              2760
             ],
             "c1": [
-              3767.251318408773,
-              2080
+              3797.9578987037476,
+              2760
             ],
             "c2": [
-              3872.748681591227,
-              1776
+              3842.0421012962524,
+              2160
             ],
             "b": [
-              4640,
-              1776
+              4680,
+              2160
             ]
           }
         },
@@ -6037,31 +6040,31 @@
           "from": {
             "pageId": "projects",
             "side": "w",
-            "x": 2560,
-            "y": 2560
+            "x": 2520,
+            "y": 2520
           },
           "to": {
             "pageId": "offerings",
             "side": "e",
             "anchor": "explore-a-possibility",
-            "x": -2280,
+            "x": -2320,
             "y": 3883.636363636364
           },
           "path": {
             "a": [
-              2560,
-              2560
+              2520,
+              2520
             ],
             "c1": [
-              660,
-              2560
+              620,
+              2520
             ],
             "c2": [
-              -380,
+              -420,
               3883.636363636364
             ],
             "b": [
-              -2280,
+              -2320,
               3883.636363636364
             ]
           }
@@ -6073,32 +6076,32 @@
           "from": {
             "pageId": "projects",
             "side": "e",
-            "x": 3000,
-            "y": 3520
+            "x": 2960,
+            "y": 3480
           },
           "to": {
             "pageId": "miami-city-ballet",
             "side": "w",
             "anchor": null,
-            "x": 6880,
-            "y": 2302.8571428571427
+            "x": 6840,
+            "y": 2400
           },
           "path": {
             "a": [
-              3000,
-              3520
+              2960,
+              3480
             ],
             "c1": [
-              4870.556883139678,
-              3520
+              4812.652498446484,
+              3480
             ],
             "c2": [
-              5009.443116860322,
-              2302.8571428571427
+              4987.347501553516,
+              2400
             ],
             "b": [
-              6880,
-              2302.8571428571427
+              6840,
+              2400
             ]
           }
         },
@@ -6109,31 +6112,31 @@
           "from": {
             "pageId": "projects",
             "side": "w",
-            "x": 2560,
-            "y": 2800
+            "x": 2520,
+            "y": 2760
           },
           "to": {
             "pageId": "offerings",
             "side": "e",
             "anchor": "signature-interaction",
-            "x": -2280,
+            "x": -2320,
             "y": 4101.818181818182
           },
           "path": {
             "a": [
-              2560,
-              2800
+              2520,
+              2760
             ],
             "c1": [
-              660,
-              2800
+              620,
+              2760
             ],
             "c2": [
-              -380,
+              -420,
               4101.818181818182
             ],
             "b": [
-              -2280,
+              -2320,
               4101.818181818182
             ]
           }
@@ -6145,32 +6148,32 @@
           "from": {
             "pageId": "projects",
             "side": "e",
-            "x": 3000,
-            "y": 2800
+            "x": 2960,
+            "y": 2040
           },
           "to": {
             "pageId": "write-with-open-access",
             "side": "w",
             "anchor": null,
             "x": 9120,
-            "y": 1960
+            "y": 1920
           },
           "path": {
             "a": [
-              3000,
-              2800
+              2960,
+              2040
             ],
             "c1": [
-              4900,
-              2800
+              4860,
+              2040
             ],
             "c2": [
               7220,
-              1960
+              1920
             ],
             "b": [
               9120,
-              1960
+              1920
             ]
           }
         },
@@ -6181,31 +6184,31 @@
           "from": {
             "pageId": "projects",
             "side": "w",
-            "x": 2560,
-            "y": 3040
+            "x": 2520,
+            "y": 3000
           },
           "to": {
             "pageId": "offerings",
             "side": "e",
             "anchor": "bring-it-to-life",
-            "x": -2280,
+            "x": -2320,
             "y": 4320
           },
           "path": {
             "a": [
-              2560,
-              3040
+              2520,
+              3000
             ],
             "c1": [
-              660,
-              3040
+              620,
+              3000
             ],
             "c2": [
-              -380,
+              -420,
               4320
             ],
             "b": [
-              -2280,
+              -2320,
               4320
             ]
           }
@@ -6217,31 +6220,31 @@
           "from": {
             "pageId": "projects",
             "side": "w",
-            "x": 2560,
-            "y": 3280
+            "x": 2520,
+            "y": 3240
           },
           "to": {
             "pageId": "offerings",
             "side": "e",
             "anchor": "explore-a-possibility",
-            "x": -2280,
+            "x": -2320,
             "y": 4538.181818181818
           },
           "path": {
             "a": [
-              2560,
-              3280
+              2520,
+              3240
             ],
             "c1": [
-              660,
-              3280
+              620,
+              3240
             ],
             "c2": [
-              -380,
+              -420,
               4538.181818181818
             ],
             "b": [
-              -2280,
+              -2320,
               4538.181818181818
             ]
           }
@@ -6253,31 +6256,31 @@
           "from": {
             "pageId": "projects",
             "side": "w",
-            "x": 2560,
-            "y": 3520
+            "x": 2520,
+            "y": 3480
           },
           "to": {
             "pageId": "offerings",
             "side": "e",
             "anchor": "signature-interaction",
-            "x": -2280,
+            "x": -2320,
             "y": 4756.363636363636
           },
           "path": {
             "a": [
-              2560,
-              3520
+              2520,
+              3480
             ],
             "c1": [
-              660,
-              3520
+              620,
+              3480
             ],
             "c2": [
-              -380,
+              -420,
               4756.363636363636
             ],
             "b": [
-              -2280,
+              -2320,
               4756.363636363636
             ]
           }
@@ -6289,31 +6292,31 @@
           "from": {
             "pageId": "projects",
             "side": "w",
-            "x": 2560,
-            "y": 3760
+            "x": 2520,
+            "y": 3720
           },
           "to": {
             "pageId": "offerings",
             "side": "e",
             "anchor": "emerging-technology-survey",
-            "x": -2280,
+            "x": -2320,
             "y": 4974.545454545454
           },
           "path": {
             "a": [
-              2560,
-              3760
+              2520,
+              3720
             ],
             "c1": [
-              660,
-              3760
+              620,
+              3720
             ],
             "c2": [
-              -380,
+              -420,
               4974.545454545454
             ],
             "b": [
-              -2280,
+              -2320,
               4974.545454545454
             ]
           }
@@ -6325,31 +6328,31 @@
           "from": {
             "pageId": "projects",
             "side": "w",
-            "x": 2560,
-            "y": 4000
+            "x": 2520,
+            "y": 3960
           },
           "to": {
             "pageId": "offerings",
             "side": "e",
             "anchor": null,
-            "x": -2280,
+            "x": -2320,
             "y": 5192.727272727272
           },
           "path": {
             "a": [
-              2560,
-              4000
+              2520,
+              3960
             ],
             "c1": [
-              660,
-              4000
+              620,
+              3960
             ],
             "c2": [
-              -380,
+              -420,
               5192.727272727272
             ],
             "b": [
-              -2280,
+              -2320,
               5192.727272727272
             ]
           }
@@ -6362,31 +6365,31 @@
             "pageId": "write-with-open-access",
             "side": "w",
             "x": 9120,
-            "y": 4840
+            "y": 4800
           },
           "to": {
             "pageId": "offerings",
             "side": "e",
             "anchor": "signature-interaction",
-            "x": -2280,
-            "y": 6065.454545454546
+            "x": -2320,
+            "y": 5410.909090909091
           },
           "path": {
             "a": [
               9120,
-              4840
+              4800
             ],
             "c1": [
               7220,
-              4840
+              4800
             ],
             "c2": [
-              -380,
-              6065.454545454546
+              -420,
+              5410.909090909091
             ],
             "b": [
-              -2280,
-              6065.454545454546
+              -2320,
+              5410.909090909091
             ]
           }
         },
@@ -6398,31 +6401,31 @@
             "pageId": "write-with-open-access",
             "side": "w",
             "x": 9120,
-            "y": 40
+            "y": 0
           },
           "to": {
             "pageId": "about",
             "side": "e",
             "anchor": "where-do-you-start",
-            "x": -2280,
-            "y": -1760
+            "x": -2320,
+            "y": -1800
           },
           "path": {
             "a": [
               9120,
-              40
+              0
             ],
             "c1": [
               7220,
-              40
+              0
             ],
             "c2": [
-              -380,
-              -1760
+              -420,
+              -1800
             ],
             "b": [
-              -2280,
-              -1760
+              -2320,
+              -1800
             ]
           }
         }

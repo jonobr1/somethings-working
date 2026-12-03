@@ -95,7 +95,16 @@ export type Graph = {
   version: 2;
   generatedAt: string;
   source: { kind: 'google-doc'; documentId: string };
-  units: { baseColumn: number; heightBandStep: number };
+  units: {
+    baseColumn: number;
+    /** The leading every line box and margin in the column is a multiple of. */
+    baseline: number;
+    /** Four baselines: the finest cell the world grid draws. */
+    cell: number;
+    heightBandStep: number;
+    /** Between the column and its margin apparatus. */
+    gutterGap: number;
+  };
   camera: { minZoom: number; maxZoom: number; overviewPadding: number };
   pages: Page[];
   layouts: Record<LayoutName, Layout>;

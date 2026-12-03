@@ -2,17 +2,20 @@
   "version": 1,
   "units": {
     "baseColumn": 720,
+    "baseline": 30,
+    "cell": 120,
     "heightBandStep": 480,
-    "comment": "Scene units equal CSS pixels at scale 1. `baseColumn` is the measure the height estimator was tuned at; each entry in `measures` is a real prose measure the site lays out at."
+    "gutterGap": 60,
+    "comment": "Scene units equal CSS pixels at scale 1. `baseline` is the leading every line box and margin in the column is a whole number of (`--line` in app/canvas.css); `cell` is four of those and the finest cell the world grid draws; `heightBandStep` is sixteen, so a frame edge always lands on a ruled line. `baseColumn` is the measure the height estimator was tuned at."
   },
   "measures": {
     "desktop": {
       "column": 720,
-      "gutter": 320
+      "gutter": 360
     },
     "phone": {
       "column": 440,
-      "gutter": 280
+      "gutter": 240
     }
   },
   "camera": {
@@ -22,12 +25,12 @@
   },
   "pages": {
     "about": {
-      "x": -2720,
-      "y": -2240,
+      "x": -2760,
+      "y": -2280,
       "order": 3
     },
     "offerings": {
-      "x": -2720,
+      "x": -2760,
       "y": 1920,
       "order": 1
     },
@@ -37,26 +40,26 @@
       "order": 0
     },
     "projects": {
-      "x": 2560,
-      "y": 1360,
+      "x": 2520,
+      "y": 1320,
       "order": 2
     },
     "dataland": {
-      "x": 4640,
+      "x": 4680,
       "y": -1680,
       "order": 4
     },
     "miami-city-ballet": {
-      "x": 6880,
-      "y": 520,
+      "x": 6840,
+      "y": 480,
       "order": 5
     },
     "write-with-open-access": {
       "x": 9120,
-      "y": -920,
+      "y": -960,
       "order": 6
     }
   },
-  "note": "Authored, not computed. Offerings and About hold the left; the case studies run right from Projects, so each case-study backlink to its offering sweeps the full width of the plane past Home.",
+  "note": "Authored, not computed, then snapped to the 120-unit cell so every frame corner sits on a ruled line. Offerings and About hold the left; the case studies run right from Projects, so each case-study backlink to its offering sweeps the full width of the plane past Home.",
   "measureNote": "Page coordinates are shared by every measure: the plane is permanent and a phone sees the same map, not a different one. Only the column width, and therefore the height, changes. 440 units read at about 15px on a 375px screen, where 720 read at five."
 }

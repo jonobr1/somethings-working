@@ -124,12 +124,13 @@ const smoothstep = (a: number, b: number, t: number) => {
  * Travel along the wire instead of over it.
  *
  * `planFlight` answers "get me there": it zooms out until the journey fits,
- * crosses, and zooms back in. That is the right move from the HUD, where the
- * destination has no spatial relationship to where you are. It is the wrong
- * move from a link, because the link already *is* the relationship — the curve
- * on screen is the thing the click is about, and flying over it discards the
- * one piece of information the graph was drawn to carry. Here the camera holds
- * your zoom and rides the curve, so the wire you clicked is what delivers you.
+ * crosses, and zooms back in. That is the right move from a map label, where
+ * the destination has no spatial relationship to where you are. It is the
+ * wrong move from a link, because the link already *is* the relationship — the
+ * curve on screen is the thing the click is about, and flying over it discards
+ * the one piece of information the graph was drawn to carry. Here the camera
+ * holds your zoom and rides the curve, so the wire you clicked is what
+ * delivers you.
  *
  * Two details carry it. The curve is walked by arc length, not by `t`: a cubic
  * covers ground unevenly where its control points bunch, and a camera that

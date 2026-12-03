@@ -4,7 +4,7 @@
  * the only question a node graph's edges can usefully answer at a glance. So
  * the key is the target page, not the link text: every wire into Offerings is
  * the same colour, on the curve, on both of its ports, on its frame label and
- * on its button in the HUD. Four places, one hash, nothing to keep in step.
+ * behind its pill on the map. Four places, one hash, nothing to keep in step.
  *
  * Hashed rather than assigned, so adding a page never renumbers the others.
  * But a bare `hash % n` collides at about n = 4 for seven keys — and two
