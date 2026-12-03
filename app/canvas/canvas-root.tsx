@@ -1,0 +1,513 @@
+'use client';
+
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from 'react';
+import { Canvas } from 'react-two.js';
+import type { Graph, Layout, LayoutName, Page, Placement } from '@/lib/graph';
+import { splitMarginalia } from '@/lib/graph';
+import { assignColors } from '@/lib/palette';
+import { BlockView, CitationBlock, MarginNote } from './blocks';
+import { Playback } from './playback';
+import { Scene, type SceneBridge } from './scene';
+import { scaleToFit } from '@/lib/camera';
+
+type Focus = { pageId: string; anchor: string | null };
+
+/* Which measure this viewport gets.
+ *
+ * A media query rather than a user-agent string, because the thing that
+ * decides is the viewport and not the device: a desktop window dragged narrow
+ * should get the phone measure, and a user-agent read once at load cannot
+ * know that it happened. The second clause is the navigator half of it —
+ * `pointer: coarse` catches a phone held in landscape, which is 812 wide and
+ * would otherwise be handed a desktop column it has no height for. */
+const PHONE = '(max-width: 760px), (pointer: coarse) and (max-width: 940px)';
+
+function useMeasure(): LayoutName {
+  return useSyncExternalStore(
+    (notify) => {
+      const mq = window.matchMedia(PHONE);
+      mq.addEventListener('change', notify);
+      return () => mq.removeEventListener('change', notify);
+    },
+    () => (window.matchMedia(PHONE).matches ? 'phone' : 'desktop'),
+    // The server has no viewport. It renders the desktop measure and the
+    // client corrects on mount; the prose is identical either way, so this
+    // costs a re-render and nothing a crawler can see.
+    () => 'desktop',
+  );
+}
+
+/** Body text smaller than this is not worth framing the marginalia for. */
+const BODY = 18;
+const LEGIBLE = 11;
+
+/** Blocks beyond the preview arrive in sequence rather than all at once. */
+const STAGGER = 42;
+const STAGGER_MAX = 560;
+/* Measurement waits out that sequence. Both the line boxes and the refined
+ * endpoints come from `getClientRects`, which includes transforms — and a
+ * block part-way through its reveal is still ten pixels low. The first pass
+ * lands early so the wires reach for their headings promptly; the second
+ * corrects both once nothing is moving. The wires ease, so it is invisible. */
+const MEASURE_EARLY = 60;
+const MEASURE_SETTLED = STAGGER_MAX + 640;
+
+export function CanvasRoot({ graph }: { graph: Graph }) {
+  const viewport = useRef<HTMLDivElement | null>(null);
+  const surface = useRef<HTMLDivElement | null>(null);
+  const overlayEl = useRef<HTMLCanvasElement | null>(null);
+  const scaleRef = useRef(1);
+  const tokenRef = useRef(1);
+
+  const measure = useMeasure();
+  const layout: Layout = graph.layouts[measure];
+
+  const bridge = useRef<SceneBridge>({
+    command: null,
+    refinements: new Map(),
+    texture: new Map(),
+    highlight: null,
+    scale: 1,
+  });
+
+  const [ready, setReady] = useState(false);
+  const [open, setOpen] = useState<Set<string>>(new Set());
+  const [pending, setPending] = useState<(Focus & { via: string | null }) | null>(null);
+  const [focus, setFocus] = useState<Focus | null>(null);
+
+  const byId = useMemo(() => new Map(graph.pages.map((p) => [p.id, p])), [graph.pages]);
+  const colors = useMemo(() => assignColors(graph.pages.map((p) => p.id)), [graph.pages]);
+
+  /* Mount the destination before the camera leaves, so nothing is ever seen
+   * appearing. Phase one adds it to `open`; phase two, once React has
+   * committed, starts the flight. */
+  const goTo = useCallback((pageId: string, anchor: string | null, via: string | null = null) => {
+    if (!byId.has(pageId)) return;
+    setOpen((prev) => (prev.has(pageId) ? prev : new Set(prev).add(pageId)));
+    setPending({ pageId, anchor, via });
+  }, [byId]);
+
+  /* Proximity mounting. The scene decides — it is the only thing that knows
+   * the camera every frame — and hands over the whole set each time it grows.
+   * No flight, no focus, no URL: arriving somewhere is not the same as being
+   * sent there. */
+  useEffect(() => {
+    bridge.current.onReveal = (ids: string[]) => {
+      setOpen((prev) => {
+        let next: Set<string> | null = null;
+        for (const id of ids) if (!prev.has(id)) (next ??= new Set(prev)).add(id);
+        return next ?? prev;
+      });
+    };
+    return () => { bridge.current.onReveal = undefined; };
+  }, []);
+
+  /* A layout effect, not a frame callback: the destination is already in the
+   * DOM by the time this runs, so the flight can begin in the same commit with
+   * no frame of latency and nothing a throttled rAF can defer. */
+  useLayoutEffect(() => {
+    if (!pending || !open.has(pending.pageId)) return;
+    const view = viewport.current;
+    const place = layout.pages[pending.pageId];
+    if (!view || !place) return;
+
+    /* Frame the column and its margin apparatus together — the notes are part
+     * of the page, not an afterthought beside it — but only while both fit at
+     * a size anyone would read. When they do not, frame the measure and leave
+     * the notes a pan to the right, which is where marginalia has always
+     * been. On a phone that is the difference between fifteen pixels of body
+     * text and seven.
+     *
+     * Either way the frame gets a little less than the window. A column that
+     * met both edges exactly would put the first glyph of every line on the
+     * bezel and push the in-text marks, which hang to the left of the measure,
+     * off the screen entirely. */
+    const spread = place.width + 56 + layout.gutter;
+    const wide = (view.clientWidth * 0.88 * BODY) / spread >= LEGIBLE;
+    const framed = wide ? spread : place.width;
+    const scale = Math.min(
+      graph.camera.maxZoom,
+      Math.max(0.3, (view.clientWidth * (wide ? 0.88 : 0.92)) / framed),
+    );
+
+    const anchorY = pending.anchor ? place.anchors[pending.anchor]?.y : undefined;
+    const y =
+      anchorY !== undefined
+        ? place.y + anchorY + view.clientHeight / (scale * 3)
+        : place.y + Math.min(place.height, view.clientHeight / scale) / 2;
+
+    tokenRef.current += 1;
+    bridge.current.command = {
+      token: tokenRef.current,
+      target: { x: place.x + framed / 2, y, scale },
+      viaEdge: pending.via,
+    };
+    setFocus({ pageId: pending.pageId, anchor: pending.anchor });
+    setPending(null);
+
+    const url = `/?p=${pending.pageId}${pending.anchor ? `&a=${pending.anchor}` : ''}`;
+    window.history.replaceState(null, '', url);
+  }, [pending, open, layout, graph.camera.maxZoom]);
+
+  const overview = useCallback(() => {
+    const view = viewport.current;
+    if (!view) return;
+    const { minX, minY, maxX, maxY } = layout.bounds;
+    const scale = scaleToFit(
+      { width: maxX - minX, height: maxY - minY },
+      { width: view.clientWidth, height: view.clientHeight },
+      graph.camera.overviewPadding / 4,
+    );
+    tokenRef.current += 1;
+    bridge.current.command = {
+      token: tokenRef.current,
+      target: { x: (minX + maxX) / 2, y: (minY + maxY) / 2, scale },
+    };
+    setFocus(null);
+    window.history.replaceState(null, '', '/');
+  }, [layout, graph.camera.overviewPadding]);
+
+  /* Place the surface at the overview before anything renders. Two.js owns
+   * the transform from its first tick onward, but that tick is a frame away —
+   * and never arrives at all in a backgrounded tab, where rAF is paused.
+   * Without this the pages would paint once at raw scene coordinates. */
+  useLayoutEffect(() => {
+    const view = viewport.current;
+    const dom = surface.current;
+    if (!view || !dom || dom.style.transform) return;
+    const { minX, minY, maxX, maxY } = layout.bounds;
+    const pad = graph.camera.overviewPadding;
+    const scale = Math.min(
+      view.clientWidth / (maxX - minX + pad * 2),
+      view.clientHeight / (maxY - minY + pad * 2),
+    );
+    dom.style.transform =
+      `translate3d(${view.clientWidth / 2 - ((minX + maxX) / 2) * scale}px, ` +
+      `${view.clientHeight / 2 - ((minY + maxY) / 2) * scale}px, 0) scale(${scale})`;
+    bridge.current.scale = scale;
+  }, [layout, graph.camera.overviewPadding]);
+
+  /* Deep link on load: /?p=offerings&a=signature-interaction */
+  useEffect(() => {
+    setReady(true);
+    const params = new URLSearchParams(window.location.search);
+    const p = params.get('p');
+    if (p && byId.has(p)) goTo(p, params.get('a'));
+  }, [byId, goTo]);
+
+  /* Changing measure changes every frame on the plane, so whatever the reader
+   * was looking at has moved out from under them. Re-frame it. Skipped on the
+   * first pass, where the deep link or the overview already owns the camera. */
+  const lastMeasure = useRef(measure);
+  useEffect(() => {
+    if (lastMeasure.current === measure) return;
+    lastMeasure.current = measure;
+    if (focus) setPending({ ...focus, via: null });
+  }, [measure, focus]);
+
+  /* Intercept internal links. They remain real hrefs for crawlers and for
+   * middle-click; on a plain click the camera moves instead — and when the
+   * link has a wire on the plane, it moves *along* it. */
+  const onClick = useCallback(
+    (event: React.MouseEvent<HTMLDivElement>) => {
+      const el = (event.target as HTMLElement).closest<HTMLAnchorElement>('a[data-page]');
+      if (!el) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+      event.preventDefault();
+      goTo(el.dataset.page!, el.dataset.anchor || null, el.dataset.edgeId || null);
+    },
+    [goTo],
+  );
+
+  const onOver = useCallback((event: React.MouseEvent<HTMLDivElement>) => {
+    const el = (event.target as HTMLElement).closest<HTMLAnchorElement>('a[data-edge-id]');
+    bridge.current.highlight = el?.dataset.edgeId ?? null;
+  }, []);
+
+  /* One measurement pass, two consumers.
+   *
+   * Endpoints: a mounted heading's row, handed to the scene so the curve can
+   * ease to it. The boundary socket remains the truth until then.
+   *
+   * Line boxes: a rectangle per line of set type, taken from the browser's own
+   * layout with a Range over each text node, in scene units. This is what the
+   * canvas draws instead of prose once a line is too small to be a line — and
+   * because it *is* the layout rather than a guess at it, it cannot drift from
+   * the text the way a drawn skeleton did. */
+  useEffect(() => {
+    const host = surface.current;
+    if (!host) return;
+
+    const remeasure = () => {
+      const scale = bridge.current.scale || 1;
+      const origin = host.getBoundingClientRect();
+
+      for (const edge of layout.edges) {
+        if (!edge.to.anchor || !open.has(edge.to.pageId)) {
+          bridge.current.refinements.delete(edge.id);
+          continue;
+        }
+        const node = host.querySelector<HTMLElement>(
+          `[data-page-node="${edge.to.pageId}"] [id="${edge.to.anchor}"]`,
+        );
+        const place = layout.pages[edge.to.pageId];
+        if (!node || !place) continue;
+        const rect = node.getBoundingClientRect();
+        const y = (rect.top + rect.height / 2 - origin.top) / scale;
+        // Stay on the node boundary, at the anchor's row. The curve indicates
+        // the heading without crossing the prose.
+        const x =
+          edge.to.side === 'w'
+            ? place.x
+            : edge.to.side === 'e'
+              ? place.x + place.width
+              : rect.left - origin.left < 0
+                ? place.x
+                : place.x + place.width;
+        bridge.current.refinements.set(edge.id, { x, y });
+      }
+
+      const texture = new Map<string, Float32Array>();
+      const range = document.createRange();
+      for (const node of host.querySelectorAll<HTMLElement>('[data-page-node]')) {
+        const id = node.dataset.pageNode;
+        if (!id) continue;
+        const quads: number[] = [];
+        const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+        for (let text = walker.nextNode(); text; text = walker.nextNode()) {
+          if (!text.nodeValue || !text.nodeValue.trim()) continue;
+          range.selectNodeContents(text);
+          // One rect per line fragment, so a paragraph broken around an inline
+          // link gives its real pieces and the last line keeps its real rag.
+          const rects = range.getClientRects();
+          for (let i = 0; i < rects.length; i++) {
+            const r = rects[i];
+            if (r.width < 1 || r.height < 1) continue;
+            quads.push(
+              (r.left - origin.left) / scale,
+              (r.top - origin.top) / scale,
+              r.width / scale,
+              r.height / scale,
+            );
+          }
+        }
+        if (quads.length) texture.set(id, new Float32Array(quads));
+      }
+      bridge.current.texture = texture;
+    };
+
+    const early = window.setTimeout(remeasure, MEASURE_EARLY);
+    const settled = window.setTimeout(remeasure, MEASURE_SETTLED);
+    window.addEventListener('resize', remeasure);
+    return () => {
+      window.clearTimeout(early);
+      window.clearTimeout(settled);
+      window.removeEventListener('resize', remeasure);
+    };
+  }, [open, layout]);
+
+  useEffect(() => {
+    const sync = () => { scaleRef.current = bridge.current.scale; };
+    const id = window.setInterval(sync, 120);
+    return () => window.clearInterval(id);
+  }, []);
+
+  return (
+    <div className="viewport" ref={viewport} onClick={onClick} onMouseOver={onOver}>
+      {/* Embellishments — the world grid, frames, labels, prose texture, link
+        * curves and sockets — behind the prose, drawn in screen space from the
+        * camera the scene below owns. */}
+      <canvas className="overlay-layer" ref={overlayEl} aria-hidden="true" />
+
+      <div className="scene-layer" aria-hidden="true">
+        {ready && (
+          <Canvas type="SVGRenderer" fullscreen autostart>
+            <Scene
+              graph={graph}
+              layout={layout}
+              bridge={bridge}
+              surfaceEl={surface}
+              viewportEl={viewport}
+              overlayEl={overlayEl}
+            />
+          </Canvas>
+        )}
+      </div>
+
+      <div className="surface" ref={surface} data-measure={measure}>
+        {graph.pages.map((page) => (
+          <PageNode
+            key={page.id}
+            page={page}
+            place={layout.pages[page.id]}
+            gutter={layout.gutter}
+            open={open.has(page.id)}
+            focused={focus?.pageId === page.id}
+            color={colors.get(page.id) ?? 'var(--ink)'}
+            scaleRef={scaleRef}
+            onOpen={() => goTo(page.id, null)}
+          />
+        ))}
+      </div>
+
+      <Hud graph={graph} colors={colors} focus={focus} onOverview={overview} onGo={goTo} />
+    </div>
+  );
+}
+
+function PageNode({
+  page,
+  place,
+  gutter,
+  open,
+  focused,
+  color,
+  scaleRef,
+  onOpen,
+}: {
+  page: Page;
+  place: Placement;
+  gutter: number;
+  open: boolean;
+  focused: boolean;
+  color: string;
+  scaleRef: React.MutableRefObject<number>;
+  onOpen: () => void;
+}) {
+  const article = useRef<HTMLElement | null>(null);
+  const { column, notes } = useMemo(() => splitMarginalia(page), [page]);
+  /* The closed state shows a prefix of the column — never a filtered subset.
+   * Same blocks, same order, same container, same type scale as the open
+   * state, so opening a page only ever appends below; nothing already on
+   * screen moves by a pixel. Cut after the lede, or after three blocks. */
+  const preview = useMemo(() => {
+    const lede = column.findIndex((b) => b.type === 'lede');
+    return column.slice(0, lede >= 0 ? lede + 1 : Math.min(3, column.length));
+  }, [column]);
+  const anchorIndex = useMemo(
+    () => new Map(notes.map((n, i) => [n.attach ?? `note-${i}`, i])),
+    [notes],
+  );
+
+  return (
+    <div
+      className={`page-node${focused ? ' is-focused' : ''}${open ? ' is-open' : ''}`}
+      data-page-node={page.id}
+      data-kind={page.kind}
+      style={{
+        left: place.x,
+        top: place.y,
+        width: place.width,
+        minHeight: place.height,
+        ['--page' as string]: color,
+        ['--gutter' as string]: `${gutter}px`,
+      }}
+    >
+      <header className="page-head" data-no-speech>
+        <div className="page-head-row">
+          <span className="page-kind">{page.kind.replace('-', ' ')}</span>
+          <span className="page-tab">{page.tabId}</span>
+        </div>
+        <h2 className="page-name">
+          <a href={`/${page.id}`} data-page={page.id} data-anchor="">
+            {page.title}
+          </a>
+        </h2>
+        <Playback container={article} title={page.title} scaleRef={scaleRef} />
+      </header>
+
+      <aside className="gutter" data-no-speech>
+        <CitationBlock page={page} />
+        {notes.map((note, i) => (
+          <MarginNote key={i} block={note} index={i} />
+        ))}
+      </aside>
+
+      <article
+        className={`prose${open ? '' : ' is-preview'}`}
+        ref={article}
+        onPointerDown={(event) => event.stopPropagation()}
+      >
+        {(open ? column : preview).map((block, i) => {
+          const mark = open && block.anchor ? anchorIndex.get(block.anchor) : undefined;
+          /* Everything the preview already showed is exactly where it was, and
+           * is left alone. Only what the opening actually added arrives, in
+           * reading order, a beat apart. Opacity and transform only — a block
+           * that animated its height would move the blocks below it. */
+          const fresh = open && i >= preview.length;
+          return (
+            <div
+              className={`block${fresh ? ' is-fresh' : ''}`}
+              key={i}
+              data-block={block.type}
+              style={
+                fresh
+                  ? { animationDelay: `${Math.min((i - preview.length) * STAGGER, STAGGER_MAX)}ms` }
+                  : undefined
+              }
+            >
+              {mark !== undefined && (
+                <sup className="in-text-mark" data-no-speech aria-hidden="true">
+                  {mark + 1}
+                </sup>
+              )}
+              <BlockView block={block} />
+            </div>
+          );
+        })}
+        {!open && (
+          <button type="button" className="open-page" onClick={onOpen} data-no-speech>
+            Open page
+          </button>
+        )}
+      </article>
+    </div>
+  );
+}
+
+function Hud({
+  graph,
+  colors,
+  focus,
+  onOverview,
+  onGo,
+}: {
+  graph: Graph;
+  colors: Map<string, string>;
+  focus: Focus | null;
+  onOverview: () => void;
+  onGo: (pageId: string, anchor: string | null) => void;
+}) {
+  return (
+    <div className="hud">
+      <nav className="hud-nav" aria-label="Pages">
+        <button type="button" className="hud-btn" onClick={onOverview}>
+          Overview
+        </button>
+        {graph.pages.map((page) => (
+          <button
+            key={page.id}
+            type="button"
+            className={`hud-btn has-chip${focus?.pageId === page.id ? ' is-on' : ''}`}
+            style={{ ['--page' as string]: colors.get(page.id) }}
+            onClick={() => onGo(page.id, null)}
+          >
+            {page.shortTitle}
+          </button>
+        ))}
+      </nav>
+      <p className="hud-meta">
+        {graph.pages.length} pages · {graph.layouts.desktop.edges.length} links ·{' '}
+        {graph.pages.reduce((n, p) => n + p.citation.words, 0).toLocaleString('en-US')} words
+      </p>
+    </div>
+  );
+}

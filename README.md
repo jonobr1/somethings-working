@@ -1,28 +1,80 @@
-# Something’s Working — webpage mockup
+# Something’s Working — infinite canvas prototype
 
-A single-page Next.js mockup of the Something’s Working design. It pairs an Instrument Serif wordmark with a full-screen, 2D force-directed graph powered by [`@jonobr1/force-directed-graph`](https://github.com/jonobr1/force-directed-graph) and Three.js.
+One continuous 2D plane. Each page of the site copy sits at permanent
+coordinates; internal links are drawn as animated bezier curves between the
+pages they join. Pan and zoom behave like Figma, and a camera flies to a page
+or to an anchor inside one.
 
-## Run locally
+Design record: [`docs/superpowers/specs/2026-12-01-infinite-canvas-design.md`](docs/superpowers/specs/2026-12-01-infinite-canvas-design.md)
 
-Install Node.js and npm, then run:
+## Run
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open the local URL printed by Next.js (usually `http://localhost:3000`). To check and serve a production build:
+To build while the dev server is running, send the build somewhere else —
+they otherwise share `.next/` and the dev server starts returning 500s:
 
-```bash
-npm run build
-npm run start
+```
+NEXT_DIST_DIR=.next-prod npm run build
+NEXT_DIST_DIR=.next-prod npx next start -p 3001
 ```
 
-## How it works
+Worth doing when you are judging motion: React's dev build double-renders
+every component, which costs about 100ms on each navigation. That stall is
+not in the production bundle, so flight smoothness should only ever be
+judged against `next start`.
 
-- `app/page.tsx` renders the corner labels, slogan, and wordmark. The two “o” letters cycle through regular and italic styles once per second.
-- `app/graph-background.tsx` creates a 600-node graph on the client. All nodes participate from the start; the canvas fades in with GSAP after its first simulation tick.
-- The graph keeps `decay` at `1` and switches `damping` directly between `0.7` and `1.005` every second. The values are discrete, with no tween between them.
-- `app/globals.css` controls the page layout and typography. Font files come from the installed Fontsource packages, so they do not rely on a runtime Google Fonts request.
+## Content pipeline
 
-Graph count, camera distance, warmup ticks, force values, and damping are set near the top of `app/graph-background.tsx` or in its setup block. The corner labels are visual placeholders; destinations and additional pages have not been wired up.
+```
+content/pages/*.md  +  content/layout.json
+        │
+        └── scripts/build-graph.mjs ──► content/graph.json
+```
+
+`npm run graph` regenerates it; `prebuild` runs it automatically.
+
+- **`content/pages/*.md`** — the copy. Frontmatter carries the Google Doc tab
+  id and the citation metadata. Headings take `{#anchor}`, and `doc=h.xxxx`
+  records the doc's own heading id. Internal links are `[label](page:slug#anchor)`.
+- **`content/layout.json`** — authored coordinates. Nothing is computed or
+  simulated; a page is where it is put.
+- **`content/graph.json`** — pages, blocks, citations, edges, ports, and a
+  vector text-density texture per page.
+
+`GRAPH_URL` overrides the committed file with a Google Cloud Storage object,
+cached by Next for an hour and tagged `graph` for on-demand revalidation. The
+eventual Doc→JSON importer replaces only the front half of `build-graph.mjs`.
+
+## Architecture
+
+- **`app/canvas/scene.tsx`** — the Two.js SVG scene: edges, ports, node frames,
+  text texture. One `useFrame` loop is the single clock: it advances the camera
+  flight, mirrors the transform onto the DOM layer, and eases edge endpoints.
+- **`app/canvas/canvas-root.tsx`** — mounting, link interception, anchor
+  measurement, history.
+- **`app/canvas/blocks.tsx`** — blocks to semantic HTML. Used by both the canvas
+  and the document routes.
+- **`lib/camera.ts`** — flight planning. Zoom out, travel, zoom back in, as one
+  arc in log-scale space.
+
+Prose is real DOM, not scene text, because `<Canvas>` accepts only react-two.js
+children and `Two.Text` is a single unwrapped string. Two upstream issues would
+let the prose move into the scene graph:
+
+- jonobr1/react-two.js#41 — `<ForeignObject>`, HTML interleaved in the SVG scene
+- jonobr1/two.js#907 — `Two.TextBlock`, wrapped prose with queryable geometry
+
+Until then the DOM layer is a sibling whose transform is written from the same
+camera state in the same frame. The component boundary does not change when
+`<ForeignObject>` lands; step 2 of the frame loop simply disappears.
+
+## SEO
+
+Every page is also a complete server-rendered document at `/[slug]`, built from
+the same blocks by the same components, and listed in `/sitemap.xml`. Internal
+links on the canvas are real `<a href>` that the canvas intercepts on click.
+`/dataland` serves ~1,600 visible words with twelve anchored headings.

@@ -1,0 +1,321 @@
+/* Canvas surface — Figma chrome, Medium measure. */
+
+:root {
+  --ink: #020202;
+  --paper: #f3f3f5;
+  --rule: rgba(2, 2, 2, 0.14);
+  --faint: rgba(2, 2, 2, 0.52);
+  --accent: #0a5cff;
+  --mono: 'DM Mono', ui-monospace, monospace;
+  --sans: 'Instrument Sans', system-ui, sans-serif;
+  --serif: 'Instrument Serif', Georgia, serif;
+}
+
+.viewport {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--paper);
+  touch-action: none;
+  cursor: grab;
+  overscroll-behavior: none;
+}
+.viewport:active { cursor: grabbing; }
+
+/* Two layers over one camera. The canvas carries the embellishments and the
+ * surface carries the prose; the scene layer holds the (now empty) two.js
+ * group that owns the camera both of them read. */
+.overlay-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.scene-layer { position: absolute; inset: 0; pointer-events: none; }
+.scene-layer svg { display: block; }
+
+.surface {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+/* The grid used to live here, as a scaling dot field behind the pages. It
+ * aliased to mush at one end of the zoom range and to a single dot at the
+ * other, because a background-size in scene units is one fixed spacing and
+ * this plane spans six octaves. It is drawn on the canvas now, ruled in world
+ * units but chosen per frame, in `overlay.ts`. */
+
+/* ------------------------------------------------------------- page as node */
+
+.page-node {
+  position: absolute;
+  color: var(--ink);
+  font: 400 18px/1.62 var(--sans);
+  letter-spacing: -0.009em;
+  cursor: default;
+}
+
+.page-head {
+  position: absolute;
+  bottom: calc(100% + 18px);
+  left: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  user-select: none;
+}
+.page-head-row {
+  display: flex;
+  justify-content: space-between;
+  font: 400 12px/1 var(--mono);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.page-name {
+  margin: 0;
+  font: 400 44px/1.02 var(--serif);
+  letter-spacing: -0.03em;
+}
+.page-name a { color: inherit; text-decoration: none; }
+.page-node.is-focused .page-name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+
+.open-page,
+.play,
+.hud-btn {
+  font: 400 12px/1 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 9px 15px;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease;
+}
+.open-page:hover, .play:hover, .hud-btn:hover { background: rgba(2, 2, 2, 0.055); border-color: rgba(2, 2, 2, 0.34); }
+.play { display: inline-flex; align-items: center; gap: 9px; align-self: flex-start; }
+.play:disabled { opacity: 0.4; cursor: not-allowed; }
+.play-glyph { font-size: 9px; line-height: 1; }
+
+/* ------------------------------------------------------------------- column */
+
+.prose {
+  position: relative;
+  border-top: 1px solid var(--rule);
+  padding-top: 26px;
+  user-select: text;
+}
+/* A closed page is the same column, cut short. Every rule above applies
+ * unchanged, so the blocks that survive the cut sit exactly where they will
+ * sit once the rest arrives. */
+.prose.is-preview > .block:last-of-type > .lede { margin-bottom: 0; }
+.prose.is-preview .open-page { margin-top: 24px; }
+.block { position: relative; }
+
+.prose h1 {
+  margin: 56px 0 18px;
+  font: 400 clamp(30px, 3.1vw, 40px)/1.08 var(--serif);
+  letter-spacing: -0.028em;
+}
+.prose h2 { margin: 42px 0 14px; font: 400 27px/1.16 var(--serif); letter-spacing: -0.022em; }
+.prose h3 { margin: 30px 0 10px; font: 400 13px/1.3 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; }
+.prose p { margin: 0 0 18px; }
+.prose .lede { font: 400 21px/1.52 var(--sans); letter-spacing: -0.014em; margin-bottom: 26px; }
+.prose .eyebrow {
+  margin: 0 0 14px;
+  font: 400 12px/1 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.prose .pull {
+  margin: 34px 0;
+  padding-left: 22px;
+  border-left: 2px solid var(--ink);
+  font: 400 italic 26px/1.3 var(--serif);
+  letter-spacing: -0.02em;
+}
+.prose .caption { font-size: 15px; color: var(--faint); line-height: 1.5; }
+.prose .cta { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 24px 0 30px; font: 400 13px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+
+.entry { margin: 30px 0; padding: 22px 0 4px; border-top: 1px solid var(--rule); }
+.entry h3 { margin: 0 0 14px; font: 400 25px/1.14 var(--serif); letter-spacing: -0.02em; text-transform: none; }
+
+.fields { margin: 0; display: grid; gap: 11px; }
+.field { display: grid; grid-template-columns: 112px 1fr; gap: 16px; align-items: baseline; }
+.field dt { font: 400 11px/1.5 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); }
+.field dd { margin: 0; font-size: 16px; line-height: 1.5; }
+
+.sources { margin: 10px 0 0; padding-left: 18px; font-size: 13px; line-height: 1.52; color: var(--faint); }
+.sources li { margin-bottom: 9px; }
+
+.link { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: var(--rule); }
+.link:hover { text-decoration-color: var(--ink); }
+.link-internal { text-decoration-style: solid; }
+.link-external { text-decoration-style: dotted; }
+.link-contact { text-decoration-style: solid; }
+
+.in-text-mark {
+  position: absolute;
+  left: -22px;
+  top: 2px;
+  font: 400 11px/1 var(--mono);
+  color: var(--faint);
+}
+
+/* ----------------------------------------------------------- margin apparatus */
+
+.gutter {
+  position: absolute;
+  top: 0;
+  left: calc(100% + 56px);
+  width: var(--gutter, 320px);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  font: 400 13px/1.5 var(--sans);
+  color: var(--faint);
+  user-select: none;
+}
+
+.citation { margin: 0; display: grid; gap: 5px; padding-bottom: 16px; border-bottom: 1px solid var(--rule); }
+.citation-row { display: grid; grid-template-columns: 76px 1fr; gap: 12px; }
+.citation dt { font: 400 10px/1.6 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; }
+.citation dd { margin: 0; font: 400 12px/1.5 var(--mono); color: var(--ink); }
+
+.note { position: relative; padding-left: 20px; }
+.note p { margin: 0; }
+.note-mark { position: absolute; left: 0; top: 1px; font: 400 11px/1.4 var(--mono); color: var(--ink); }
+.note-label { font: 400 10px/1.6 var(--mono) !important; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 4px !important; }
+.note .link { color: var(--faint); }
+
+/* ---------------------------------------------------------------- karaoke */
+
+.karaoke {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: rgba(255, 206, 0, 0.42);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  border-radius: 2px;
+  transition: transform 90ms linear, width 90ms linear;
+}
+
+/* -------------------------------------------------------------------- hud */
+
+.hud {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  background: linear-gradient(to top, rgba(243, 243, 245, 0.96), rgba(243, 243, 245, 0));
+}
+.hud-nav { display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; min-width: 0; flex: 1 1 auto; padding: 2px; }
+.hud-nav::-webkit-scrollbar { display: none; }
+.hud-btn { white-space: nowrap; background: rgba(243, 243, 245, 0.8); }
+.hud-btn.is-on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.hud-meta { margin: 0; flex: 0 0 auto; font: 400 11px/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); white-space: nowrap; }
+
+@media (max-width: 1180px) {
+  .hud-meta { display: none; }
+}
+
+@media (max-width: 760px) {
+  .hud { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px 12px 14px; }
+  .hud-meta { text-align: center; font-size: 10px; }
+  .hud-nav { padding-bottom: 2px; }
+}
+
+/* ------------------------------------------------------- document fallback */
+
+.document {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 72px 24px 120px;
+  color: var(--ink);
+  font: 400 18px/1.62 var(--sans);
+}
+.document .doc-head { margin-bottom: 36px; }
+.document .doc-title { margin: 0 0 18px; font: 400 clamp(34px, 6vw, 56px)/1.03 var(--serif); letter-spacing: -0.032em; }
+.document .gutter { position: static; width: auto; left: auto; margin: 32px 0 48px; }
+.document .prose { border-top: 1px solid var(--rule); }
+.document .back { font: 400 12px/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; }
+
+/* ------------------------------------------------------ arrival and distance */
+
+/* A page that opens does not blink into existence. The preview blocks were
+ * already on screen and are left untouched — same position, same opacity — and
+ * only what the opening added arrives, in reading order, a beat apart.
+ * Opacity and transform only: a block that animated its height would push the
+ * blocks below it and the page would never settle. */
+@keyframes block-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+.block.is-fresh {
+  animation: block-in 480ms cubic-bezier(0.2, 0.75, 0.2, 1) both;
+}
+
+/* Below five on-screen pixels of body text, the prose hands over to the
+ * canvas, which draws the line boxes that this very text laid out. One
+ * property on seven elements, crossfading against the texture rising
+ * underneath it; the glyphs are not replaced by a stand-in, they are replaced
+ * by a measurement of themselves. */
+.page-node { transition: opacity 220ms linear; }
+.surface.is-distant .page-node {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------- colour chips */
+
+/* The wires are coloured by where they go. This is the key: the same colour
+ * on the button that takes you there. */
+.hud-btn.has-chip::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 8px;
+  border-radius: 999px;
+  background: var(--page, var(--ink));
+  vertical-align: 1px;
+}
+.hud-btn.is-on::before { background: var(--paper); }
+
+@media (prefers-reduced-motion: reduce) {
+  .block.is-fresh { animation-duration: 1ms; animation-delay: 0ms !important; }
+  .page-node { transition: none; }
+}
+
+/* ------------------------------------------------------------- the measure */
+
+/* The phone measure is 440 scene units against the desktop's 720, so the same
+ * prose is a narrower, taller column on the same permanent plane — the map is
+ * not different, the page is. Everything that reads in characters rather than
+ * pixels tightens with it. */
+/* The label goes above its value rather than beside it: at 440 units there is
+ * no room for a 112-unit label column, and "Collaborators" set in mono with a
+ * tenth of an em of tracking is wider than anything narrower would allow. */
+.surface[data-measure='phone'] .field { grid-template-columns: 1fr; gap: 3px; }
+.surface[data-measure='phone'] .fields { gap: 16px; }
+.surface[data-measure='phone'] .page-name { font-size: 38px; }
+.surface[data-measure='phone'] .prose h1 { font-size: 32px; }
+.surface[data-measure='phone'] .prose .pull { font-size: 23px; margin: 28px 0; }
+.surface[data-measure='phone'] .in-text-mark { left: -16px; }

@@ -1,0 +1,6432 @@
+{
+  "version": 2,
+  "generatedAt": "2026-12-03T03:48:55.611Z",
+  "source": {
+    "kind": "google-doc",
+    "documentId": "1uANOTinoeWcaUaQ9Im08fZ5qUlIZumx6-9Y3pZ5k3PI"
+  },
+  "units": {
+    "baseColumn": 720,
+    "heightBandStep": 480
+  },
+  "camera": {
+    "minZoom": 0.02,
+    "maxZoom": 3,
+    "overviewPadding": 900
+  },
+  "pages": [
+    {
+      "id": "home",
+      "tabId": "t.0",
+      "title": "Something's Working",
+      "shortTitle": "Home",
+      "kind": "home",
+      "order": 0,
+      "citation": {
+        "author": "Something's Working",
+        "client": null,
+        "offering": null,
+        "timescale": null,
+        "stage": null,
+        "updated": "2026-11-18",
+        "words": 367,
+        "readingMinutes": 2
+      },
+      "blocks": [
+        {
+          "type": "eyebrow",
+          "attach": null,
+          "runs": [
+            {
+              "text": "Technology innovation studio · Los Angeles"
+            }
+          ]
+        },
+        {
+          "type": "h1",
+          "level": 1,
+          "anchor": "closing-the-gap",
+          "docId": null,
+          "runs": [
+            {
+              "text": "Closing the gap between what's imagined and what's real."
+            }
+          ]
+        },
+        {
+          "type": "lede",
+          "attach": null,
+          "runs": [
+            {
+              "text": "Something's Working is a technology innovation studio rooted in graphic design. We help teams give ambitious ideas form, from early explorations and working prototypes to experiences ready for millions of people to enjoy."
+            }
+          ]
+        },
+        {
+          "type": "cta",
+          "attach": null,
+          "runs": [
+            {
+              "text": "Let's Work Together",
+              "link": {
+                "kind": "contact",
+                "href": "mailto:hello@somethings.work"
+              }
+            },
+            {
+              "text": " · "
+            },
+            {
+              "text": "Our Projects",
+              "link": {
+                "kind": "internal",
+                "id": "home:3:0",
+                "pageId": "projects",
+                "anchor": null
+              }
+            },
+            {
+              "text": " · "
+            },
+            {
+              "text": "Our Offerings",
+              "link": {
+                "kind": "internal",
+                "id": "home:3:1",
+                "pageId": "offerings",
+                "anchor": null
+              }
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "attach": "closing-the-gap",
+          "runs": [
+            {
+              "text": "\"Rooted in graphic design\" is the load-bearing phrase. It distinguishes the studio from an engineering shop that also designs, and it is the claim the three case studies are selected to evidence. See "
+            },
+            {
+              "text": "About",
+              "link": {
+                "kind": "internal",
+                "id": "home:4:0",
+                "pageId": "about",
+                "anchor": "where-do-you-start"
+              }
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "level": 2,
+          "anchor": "trusted-by",
+          "docId": null,
+          "runs": [
+            {
+              "text": "Trusted by"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "Tate Modern · Dataland · Smithsonian · Google · Meta · Stripe · Clockshop · Cooper Hewitt · Sounds Studio · WITHIN"
+            }
+          ]
+        },
+        {
+          "type": "h1",
+          "level": 1,
+          "anchor": "hard-to-categorize",
+          "docId": null,
+          "runs": [
+            {
+              "text": "Designed for work that's hard to categorize."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "We bring visual communication, storytelling, and engineering into one coordinated practice. Working closely with your team, we shape how an idea looks, feels, and works, and carry that spirit through design and development."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "attach": "hard-to-categorize",
+          "runs": [
+            {
+              "text": "Three projects carry this claim: "
+            },
+            {
+              "text": "Dataland",
+              "link": {
+                "kind": "internal",
+                "id": "home:9:0",
+                "pageId": "dataland",
+                "anchor": null
+              }
+            },
+            {
+              "text": ", "
+            },
+            {
+              "text": "Miami City Ballet",
+              "link": {
+                "kind": "internal",
+                "id": "home:9:1",
+                "pageId": "miami-city-ballet",
+                "anchor": null
+              }
+            },
+            {
+              "text": ", and "
+            },
+            {
+              "text": "Write with Open Access",
+              "link": {
+                "kind": "internal",
+                "id": "home:9:2",
+                "pageId": "write-with-open-access",
+                "anchor": null
+              }
+            },
+            {
+              "text": ". Each sits at a different distance from a finished product."
+            }
+          ]
+        },
+        {
+          "type": "h1",
+          "level": 1,
+          "anchor": "tools-worth-building-on",
+          "docId": null,
+          "runs": [
+            {
+              "text": "Tools worth building on"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "Our practice includes making tools available for others to use and develop freely."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "Free and open source software (FOSS) gives people the ability to use, study, modify, and share software, supporting a culture of collaboration and shared learning."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "Two.js, created by founder Jono Brandel, helps designers and developers draw and animate graphics on the web. Its source code, examples, and documentation offer a starting point for others to communicate visual ideas."
+            }
+          ]
+        },
+        {
+          "type": "cta",
+          "attach": null,
+          "runs": [
+            {
+              "text": "Explore Two.js",
+              "link": {
+                "kind": "external",
+                "href": "https://two.js.org/"
+              }
+            },
+            {
+              "text": " · "
+            },
+            {
+              "text": "View the source code",
+              "link": {
+                "kind": "external",
+                "href": "https://github.com/jonobr1/two.js"
+              }
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "attach": "tools-worth-building-on",
+          "runs": [
+            {
+              "text": "This page is drawn with Two.js. The curves between pages, the node ports, and the margin leaders are all scene geometry from the same library the paragraph above describes."
+            }
+          ]
+        },
+        {
+          "type": "h1",
+          "level": 1,
+          "anchor": "how-we-work",
+          "docId": null,
+          "runs": [
+            {
+              "text": "How we work"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "level": 2,
+          "anchor": "define",
+          "docId": null,
+          "runs": [
+            {
+              "text": "Define"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "Get specific about the problem, the constraints, and what success looks like."
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "level": 2,
+          "anchor": "iterate",
+          "docId": null,
+          "runs": [
+            {
+              "text": "Iterate"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "Turn the idea into a form that teaches us something. Keep what holds up. Rework what doesn't. Reveal the most important questions and move the strongest version forward."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "These include: apps, websites, posters, books, presentations, working files, codebases, videos, and 3D models."
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "level": 2,
+          "anchor": "deliver",
+          "docId": null,
+          "runs": [
+            {
+              "text": "Deliver"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "Put the work in your hands."
+            }
+          ]
+        },
+        {
+          "type": "cta",
+          "attach": null,
+          "runs": [
+            {
+              "text": "Let's Talk",
+              "link": {
+                "kind": "contact",
+                "href": "mailto:hello@somethings.work"
+              }
+            },
+            {
+              "text": " · "
+            },
+            {
+              "text": "Follow us on Substack",
+              "link": {
+                "kind": "external",
+                "href": "https://jonofyi.substack.com/"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "offerings",
+      "tabId": "t.ndwaxdifh4jq",
+      "title": "Offerings",
+      "shortTitle": "Offerings",
+      "kind": "offerings",
+      "order": 1,
+      "citation": {
+        "author": "Something's Working",
+        "client": null,
+        "offering": null,
+        "timescale": null,
+        "stage": null,
+        "updated": "2026-11-18",
+        "words": 567,
+        "readingMinutes": 3
+      },
+      "blocks": [
+        {
+          "type": "eyebrow",
+          "attach": null,
+          "runs": [
+            {
+              "text": "Offerings"
+            }
+          ]
+        },
+        {
+          "type": "h1",
+          "level": 1,
+          "anchor": "what-does-your-idea-need-next",
+          "docId": null,
+          "runs": [
+            {
+              "text": "What does your idea need next?"
+            }
+          ]
+        },
+        {
+          "type": "lede",
+          "attach": null,
+          "runs": [
+            {
+              "text": "You might see an opportunity without knowing what it should become. You might have a concept to test, a defined experience to build, or a working product that needs more character. We help you focus the question and give the idea a form you can examine, develop, and put in stakeholders' hands."
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "level": 2,
+          "anchor": "choose-a-starting-point",
+          "docId": null,
+          "runs": [
+            {
+              "text": "Choose a starting point"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "Each offering responds to a different situation. They can stand on their own or be combined around the needs of a project. Together, we'll agree on what the engagement needs to resolve and what you'll have at the end."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "attach": "choose-a-starting-point",
+          "runs": [
+            {
+              "text": "The five offerings are ordered by distance from a finished product, not by price. Two of the three published case studies combine more than one — see "
+            },
+            {
+              "text": "Dataland",
+              "link": {
+                "kind": "internal",
+                "id": "offerings:5:0",
+                "pageId": "dataland",
+                "anchor": null
+              }
+            },
+            {
+              "text": ", which is both Emerging Technology Survey and Build the Proof."
+            }
+          ]
+        },
+        {
+          "type": "offering",
+          "anchor": "explore-a-possibility",
+          "docId": "h.2hnp94gi04wm",
+          "title": "Explore a Possibility",
+          "fields": [
+            {
+              "label": "situation",
+              "runs": [
+                {
+                  "text": "\"We see an opportunity, but don't yet know what the experience should be.\""
+                }
+              ]
+            },
+            {
+              "label": "what",
+              "runs": [
+                {
+                  "text": "Meetings to frame the question, investigate relevant technology, and make a small set of experiential sketches."
+                }
+              ]
+            },
+            {
+              "label": "resolves",
+              "runs": [
+                {
+                  "text": "Between seeing an opportunity and knowing what it could become."
+                }
+              ]
+            },
+            {
+              "label": "receive",
+              "runs": [
+                {
+                  "text": "Digital presentation, usually Google Slides."
+                }
+              ]
+            },
+            {
+              "label": "evidence",
+              "runs": [
+                {
+                  "text": "Miami City Ballet",
+                  "link": {
+                    "kind": "internal",
+                    "id": "offerings:6:0",
+                    "pageId": "miami-city-ballet",
+                    "anchor": null
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "offering",
+          "anchor": "build-the-proof",
+          "docId": "h.3k4d6achfrbt",
+          "title": "Build the Proof",
+          "fields": [
+            {
+              "label": "situation",
+              "runs": [
+                {
+                  "text": "\"We have a promising concept, but there are too many hypotheticals.\""
+                }
+              ]
+            },
+            {
+              "label": "what",
+              "runs": [
+                {
+                  "text": "A working prototype of the defining experience, with appropriate technical investigation, feedback, and a recommendation for what comes next."
+                }
+              ]
+            },
+            {
+              "label": "resolves",
+              "runs": [
+                {
+                  "text": "Between believing in an idea and having something real to evaluate. This process often reveals the real questions core to stakeholders."
+                }
+              ]
+            },
+            {
+              "label": "receive",
+              "runs": [
+                {
+                  "text": "Playable demo — a website, a TestFlight mobile application, and so on."
+                }
+              ]
+            },
+            {
+              "label": "evidence",
+              "runs": [
+                {
+                  "text": "Dataland",
+                  "link": {
+                    "kind": "internal",
+                    "id": "offerings:7:0",
+                    "pageId": "dataland",
+                    "anchor": "build-the-proof"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "offering",
+          "anchor": "bring-it-to-life",
+          "docId": null,
+          "title": "Bring it to Life",
+          "fields": [
+            {
+              "label": "situation",
+              "runs": [
+                {
+                  "text": "\"We believe in the idea. Now we need to deliver it without losing what makes it special.\""
+                }
+              ]
+            },
+            {
+              "label": "what",
+              "runs": [
+                {
+                  "text": "Design and engineering of a defined pilot, launch, or features, including the critical interactions, integrations, and collaboration with the client's team."
+                }
+              ]
+            },
+            {
+              "label": "resolves",
+              "runs": [
+                {
+                  "text": "Between a promising prototype and a production-ready working experience in people's hands."
+                }
+              ]
+            },
+            {
+              "label": "receive",
+              "runs": [
+                {
+                  "text": "Checked-in code and source files — Figma, 3D models, sounds, After Effects projects — for production builds."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "offering",
+          "anchor": "signature-interaction",
+          "docId": "h.3hirjfikwstx",
+          "title": "Signature Interaction",
+          "fields": [
+            {
+              "label": "situation",
+              "runs": [
+                {
+                  "text": "\"We have a working product, but it's missing the spark that our brand aspires to communicate.\""
+                }
+              ]
+            },
+            {
+              "label": "what",
+              "runs": [
+                {
+                  "text": "Design and implement the interactions that give it character: motion, sound, feedback, generative visuals, or an unusual mode of participation."
+                }
+              ]
+            },
+            {
+              "label": "resolves",
+              "runs": [
+                {
+                  "text": "Between a functional experience and one that is uniquely you or your brand."
+                }
+              ]
+            },
+            {
+              "label": "receive",
+              "runs": [
+                {
+                  "text": "A drop-in replacement component for your working project."
+                }
+              ]
+            },
+            {
+              "label": "evidence",
+              "runs": [
+                {
+                  "text": "Write with Open Access",
+                  "link": {
+                    "kind": "internal",
+                    "id": "offerings:9:0",
+                    "pageId": "write-with-open-access",
+                    "anchor": null
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "offering",
+          "anchor": "emerging-technology-survey",
+          "docId": "h.1lr1kdfnk1zt",
+          "title": "Emerging Technology Survey",
+          "fields": [
+            {
+              "label": "situation",
+              "runs": [
+                {
+                  "text": "\"What does this new capability, technology, or dataset mean for our audience, user, or customer?\""
+                }
+              ]
+            },
+            {
+              "label": "what",
+              "runs": [
+                {
+                  "text": "Concrete use cases tailored to your company or brand's already established mission."
+                }
+              ]
+            },
+            {
+              "label": "resolves",
+              "runs": [
+                {
+                  "text": "Between a new technical capability and a meaningful application for your audience."
+                }
+              ]
+            },
+            {
+              "label": "receive",
+              "runs": [
+                {
+                  "text": "Product or feature brainstorms in the form of a digital presentation with clear technical and cultural citations."
+                }
+              ]
+            },
+            {
+              "label": "evidence",
+              "runs": [
+                {
+                  "text": "Dataland",
+                  "link": {
+                    "kind": "internal",
+                    "id": "offerings:10:0",
+                    "pageId": "dataland",
+                    "anchor": "emerging-technology-survey"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "h1",
+          "level": 1,
+          "anchor": "a-shared-way-of-working",
+          "docId": null,
+          "runs": [
+            {
+              "text": "A shared way of working"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "Across these engagements, we define the question, iterate through making, and deliver the agreed work. Our graphic design foundation shapes what an idea communicates and how people encounter it; design and engineering develop together throughout."
+            }
+          ]
+        },
+        {
+          "type": "cta",
+          "attach": null,
+          "runs": [
+            {
+              "text": "About Our Approach",
+              "link": {
+                "kind": "internal",
+                "id": "offerings:13:0",
+                "pageId": "about",
+                "anchor": "where-do-you-start"
+              }
+            }
+          ]
+        },
+        {
+          "type": "h1",
+          "level": 1,
+          "anchor": "lets-find-the-right-starting-point",
+          "docId": null,
+          "runs": [
+            {
+              "text": "Let's find the right starting point"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "Bring us what you're thinking about, what you've already tried, and the questions still open. We'll work with you to identify a useful scope, the right form for the work, and a clear next step."
+            }
+          ]
+        },
+        {
+          "type": "cta",
+          "attach": null,
+          "runs": [
+            {
+              "text": "Let's Work Together",
+              "link": {
+                "kind": "contact",
+                "href": "mailto:hello@somethings.work"
+              }
+            },
+            {
+              "text": " · "
+            },
+            {
+              "text": "See Our Projects",
+              "link": {
+                "kind": "internal",
+                "id": "offerings:16:0",
+                "pageId": "projects",
+                "anchor": null
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "projects",
+      "tabId": "t.1ihxxtvl5cnz",
+      "title": "Projects",
+      "shortTitle": "Projects",
+      "kind": "projects",
+      "order": 2,
+      "citation": {
+        "author": "Something's Working",
+        "client": null,
+        "offering": null,
+        "timescale": null,
+        "stage": null,
+        "updated": "2026-11-18",
+        "words": 174,
+        "readingMinutes": 1
+      },
+      "blocks": [
+        {
+          "type": "eyebrow",
+          "attach": null,
+          "runs": [
+            {
+              "text": "Projects"
+            }
+          ]
+        },
+        {
+          "type": "h1",
+          "level": 1,
+          "anchor": "projects-intro",
+          "docId": null,
+          "runs": [
+            {
+              "text": "Work selected to show the method, not the logo wall."
+            }
+          ]
+        },
+        {
+          "type": "lede",
+          "attach": null,
+          "runs": [
+            {
+              "text": "Three published case studies, each at a different distance from a finished product. Every one of them names what was delivered and what was not."
+            }
+          ]
+        },
+        {
+          "type": "project",
+          "anchor": "dataland",
+          "docId": null,
+          "title": "Dataland",
+          "fields": [
+            {
+              "label": "client",
+              "runs": [
+                {
+                  "text": "Dataland / Refik Anadol Studio"
+                }
+              ]
+            },
+            {
+              "label": "offering",
+              "runs": [
+                {
+                  "text": "Build the Proof",
+                  "link": {
+                    "kind": "internal",
+                    "id": "projects:3:0",
+                    "pageId": "offerings",
+                    "anchor": "build-the-proof"
+                  }
+                },
+                {
+                  "text": " · "
+                },
+                {
+                  "text": "Emerging Technology Survey",
+                  "link": {
+                    "kind": "internal",
+                    "id": "projects:3:1",
+                    "pageId": "offerings",
+                    "anchor": "emerging-technology-survey"
+                  }
+                }
+              ]
+            },
+            {
+              "label": "study",
+              "runs": [
+                {
+                  "text": "Dataland, Beyond the Museum Walls",
+                  "link": {
+                    "kind": "internal",
+                    "id": "projects:3:2",
+                    "pageId": "dataland",
+                    "anchor": null
+                  }
+                }
+              ]
+            },
+            {
+              "label": "sources",
+              "runs": [
+                {
+                  "text": "Project recap",
+                  "link": {
+                    "kind": "external",
+                    "href": "https://jonofyi.substack.com/p/client-project-dataland"
+                  }
+                },
+                {
+                  "text": " · "
+                },
+                {
+                  "text": "Delivered ticketing recommendation",
+                  "link": {
+                    "kind": "external",
+                    "href": "https://docs.google.com/presentation/d/1Rs1sVOFNbxtlPEJkevuDMaBjvaUCQfbX_hkB2oyuLso/edit?slide=id.g1eefa02227c_0_173"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "project",
+          "anchor": "miami-city-ballet",
+          "docId": null,
+          "title": "Miami City Ballet",
+          "fields": [
+            {
+              "label": "client",
+              "runs": [
+                {
+                  "text": "Miami City Ballet"
+                }
+              ]
+            },
+            {
+              "label": "offering",
+              "runs": [
+                {
+                  "text": "Explore a Possibility",
+                  "link": {
+                    "kind": "internal",
+                    "id": "projects:4:0",
+                    "pageId": "offerings",
+                    "anchor": "explore-a-possibility"
+                  }
+                }
+              ]
+            },
+            {
+              "label": "study",
+              "runs": [
+                {
+                  "text": "Art and Technology Wayfinding",
+                  "link": {
+                    "kind": "internal",
+                    "id": "projects:4:1",
+                    "pageId": "miami-city-ballet",
+                    "anchor": null
+                  }
+                }
+              ]
+            },
+            {
+              "label": "sources",
+              "runs": [
+                {
+                  "text": "Art and technology moodboard",
+                  "link": {
+                    "kind": "external",
+                    "href": "https://docs.google.com/presentation/d/1ZcfvzK0kubczYUtBGr9UVO3MLLw9sWIPNJPspOe87nc/"
+                  }
+                },
+                {
+                  "text": " · "
+                },
+                {
+                  "text": "Swan Lake concepts",
+                  "link": {
+                    "kind": "external",
+                    "href": "https://docs.google.com/presentation/d/1MWtrSesVT26oJCQTZW0xNxuvzzEiKFz3FyVhv-C6w-E/"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "project",
+          "anchor": "write-with-open-access",
+          "docId": null,
+          "title": "Cooper Hewitt / The Smithsonian",
+          "fields": [
+            {
+              "label": "client",
+              "runs": [
+                {
+                  "text": "Cooper Hewitt, Smithsonian Design Museum"
+                }
+              ]
+            },
+            {
+              "label": "offering",
+              "runs": [
+                {
+                  "text": "Signature Interaction",
+                  "link": {
+                    "kind": "internal",
+                    "id": "projects:5:0",
+                    "pageId": "offerings",
+                    "anchor": "signature-interaction"
+                  }
+                }
+              ]
+            },
+            {
+              "label": "study",
+              "runs": [
+                {
+                  "text": "Writing with Open Access",
+                  "link": {
+                    "kind": "internal",
+                    "id": "projects:5:1",
+                    "pageId": "write-with-open-access",
+                    "anchor": null
+                  }
+                }
+              ]
+            },
+            {
+              "label": "sources",
+              "runs": [
+                {
+                  "text": "Project presentation",
+                  "link": {
+                    "kind": "external",
+                    "href": "https://docs.google.com/presentation/d/1xUMxc2cnSs8USJwpFZmDxdA_YV64IihTSaG8unCOBVA"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "h1",
+          "level": 1,
+          "anchor": "future-projects",
+          "docId": null,
+          "runs": [
+            {
+              "text": "Future projects to showcase"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "attach": "future-projects",
+          "runs": [
+            {
+              "text": "Listed with their offering and a public reference, pending written case studies."
+            }
+          ]
+        },
+        {
+          "type": "project",
+          "anchor": "clockshop",
+          "docId": null,
+          "title": "Clockshop / Rosten Woo",
+          "fields": [
+            {
+              "label": "offering",
+              "runs": [
+                {
+                  "text": "Bring it to Life",
+                  "link": {
+                    "kind": "internal",
+                    "id": "projects:8:0",
+                    "pageId": "offerings",
+                    "anchor": "bring-it-to-life"
+                  }
+                }
+              ]
+            },
+            {
+              "label": "sources",
+              "runs": [
+                {
+                  "text": "Description",
+                  "link": {
+                    "kind": "external",
+                    "href": "https://docs.google.com/presentation/d/1X1tzWMuiinKg26EUmXUE595a05Nq_ApAAEbyi8Z1YwA/"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "project",
+          "anchor": "github",
+          "docId": null,
+          "title": "GitHub / Secure Open Source Fund",
+          "fields": [
+            {
+              "label": "offering",
+              "runs": [
+                {
+                  "text": "Explore a Possibility",
+                  "link": {
+                    "kind": "internal",
+                    "id": "projects:9:0",
+                    "pageId": "offerings",
+                    "anchor": "explore-a-possibility"
+                  }
+                }
+              ]
+            },
+            {
+              "label": "sources",
+              "runs": [
+                {
+                  "text": "Beefing up Two.js",
+                  "link": {
+                    "kind": "external",
+                    "href": "https://jonofyi.substack.com/p/beefing-up-twojs-thanks-to-session"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "project",
+          "anchor": "tate",
+          "docId": null,
+          "title": "The Tate",
+          "fields": [
+            {
+              "label": "offering",
+              "runs": [
+                {
+                  "text": "Signature Interaction",
+                  "link": {
+                    "kind": "internal",
+                    "id": "projects:10:0",
+                    "pageId": "offerings",
+                    "anchor": "signature-interaction"
+                  }
+                }
+              ]
+            },
+            {
+              "label": "sources",
+              "runs": [
+                {
+                  "text": "Swinging",
+                  "link": {
+                    "kind": "external",
+                    "href": "https://www.jono.fyi/Swinging"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "project",
+          "anchor": "chroma",
+          "docId": null,
+          "title": "Chroma Studios",
+          "fields": [
+            {
+              "label": "offering",
+              "runs": [
+                {
+                  "text": "Emerging Technology Survey",
+                  "link": {
+                    "kind": "internal",
+                    "id": "projects:11:0",
+                    "pageId": "offerings",
+                    "anchor": "emerging-technology-survey"
+                  }
+                }
+              ]
+            },
+            {
+              "label": "sources",
+              "runs": [
+                {
+                  "text": "Description",
+                  "link": {
+                    "kind": "external",
+                    "href": "https://docs.google.com/presentation/d/1R_oSn7x1VZ7Zoclejcx6sZP8C7NoatNxnYD9JiZjDlY"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "cta",
+          "attach": null,
+          "runs": [
+            {
+              "text": "Let's Work Together",
+              "link": {
+                "kind": "contact",
+                "href": "mailto:hello@somethings.work"
+              }
+            },
+            {
+              "text": " · "
+            },
+            {
+              "text": "Explore Our Offerings",
+              "link": {
+                "kind": "internal",
+                "id": "projects:12:0",
+                "pageId": "offerings",
+                "anchor": null
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "about",
+      "tabId": "t.sco2xb3jc9tp",
+      "title": "About",
+      "shortTitle": "About",
+      "kind": "about",
+      "order": 3,
+      "citation": {
+        "author": "Something's Working",
+        "client": null,
+        "offering": null,
+        "timescale": null,
+        "stage": null,
+        "updated": "2026-11-18",
+        "words": 355,
+        "readingMinutes": 2
+      },
+      "blocks": [
+        {
+          "type": "eyebrow",
+          "attach": null,
+          "runs": [
+            {
+              "text": "About"
+            }
+          ]
+        },
+        {
+          "type": "h1",
+          "level": 1,
+          "anchor": "about-the-studio",
+          "docId": null,
+          "runs": [
+            {
+              "text": "A small, independent studio designed for close collaboration, senior attention, and fewer layers between idea and execution."
+            }
+          ]
+        },
+        {
+          "type": "h1",
+          "level": 1,
+          "anchor": "based-in-los-angeles",
+          "docId": null,
+          "runs": [
+            {
+              "text": "Based in Los Angeles"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "Ready for in-person or remote collaborations the world over."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "Based in Silverlake, Los Angeles."
+            }
+          ]
+        },
+        {
+          "type": "cta",
+          "attach": null,
+          "runs": [
+            {
+              "text": "Let's Work Together",
+              "link": {
+                "kind": "contact",
+                "href": "mailto:hello@somethings.work"
+              }
+            }
+          ]
+        },
+        {
+          "type": "h1",
+          "level": 1,
+          "anchor": "where-do-you-start",
+          "docId": null,
+          "runs": [
+            {
+              "text": "Where do you start when the questions feel daunting?"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "We use juxtaposition to generate and develop ideas: bringing distinct images, words, tools, or ways of thinking into a relationship that suggests something new. We frame that relationship as a focused question, then give it form through sketches, compositions, and working prototypes."
+            }
+          ]
+        },
+        {
+          "type": "cta",
+          "attach": null,
+          "runs": [
+            {
+              "text": "Let's Work Together",
+              "link": {
+                "kind": "contact",
+                "href": "mailto:hello@somethings.work"
+              }
+            },
+            {
+              "text": " · "
+            },
+            {
+              "text": "Explore Our Offerings",
+              "link": {
+                "kind": "internal",
+                "id": "about:8:0",
+                "pageId": "offerings",
+                "anchor": null
+              }
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "attach": "where-do-you-start",
+          "runs": [
+            {
+              "text": "Juxtaposition appears as a method in every case study, not as a description applied afterward: a text editor beside a canvas in "
+            },
+            {
+              "text": "Write with Open Access",
+              "link": {
+                "kind": "internal",
+                "id": "about:9:0",
+                "pageId": "write-with-open-access",
+                "anchor": "juxtaposition-as-the-methodology"
+              }
+            },
+            {
+              "text": ", choreography beside a system of lights at "
+            },
+            {
+              "text": "Miami City Ballet",
+              "link": {
+                "kind": "internal",
+                "id": "about:9:1",
+                "pageId": "miami-city-ballet",
+                "anchor": "give-the-possibilities-a-specific-form"
+              }
+            },
+            {
+              "text": ", a tool beside an artwork at "
+            },
+            {
+              "text": "Dataland",
+              "link": {
+                "kind": "internal",
+                "id": "about:9:2",
+                "pageId": "dataland",
+                "anchor": "build-the-proof"
+              }
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "type": "h1",
+          "level": 1,
+          "anchor": "our-founder",
+          "docId": null,
+          "runs": [
+            {
+              "text": "Our founder"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "Jonathan (Jono) Brandel is an award-winning graphic designer and computer programmer. He creates visual and interactive work that gives unfamiliar ideas a form people can explore."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "Jono holds a Bachelor's degree in Design | Media Arts and a minor in Latin from the University of California, Los Angeles, as well as an MFA in New Media from Paris College of Art. His work has been shown internationally at TED, Sundance, Tribeca Film Festival, SIGGRAPH, and the Japan Media Arts Festival."
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "level": 2,
+          "anchor": "trusted-by",
+          "docId": null,
+          "runs": [
+            {
+              "text": "Trusted by"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "Tate Modern · Dataland · Smithsonian · Google Arts & Culture · Meta · Stripe · Clockshop · Miami City Ballet · Cooper Hewitt"
+            }
+          ]
+        },
+        {
+          "type": "h1",
+          "level": 1,
+          "anchor": "making-tools-for-everyone",
+          "docId": null,
+          "runs": [
+            {
+              "text": "Making tools for everyone"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "Custom software is part of how we give ideas form. Open source extends that work to other people: a tool can become material for someone else's experiment, artwork, or application."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "Free and open source software (FOSS) gives people the freedom to use, study, modify, and share software, supporting a culture of collaboration and shared understanding; giving our customers durable techniques and strategies that are verified outside of business hours."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "Something's Working proudly supports its team members participating in FOSS research, development, and maintenance. It gives new opportunities to hone our unique approach and results in authentic work for our clients."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dataland",
+      "tabId": "t.sz8plkifvvq4",
+      "title": "Dataland, Beyond the Museum Walls",
+      "shortTitle": "Dataland",
+      "kind": "case-study",
+      "order": 4,
+      "citation": {
+        "author": "Jono Brandel",
+        "client": "Dataland / Refik Anadol Studio",
+        "offering": "Build the Proof · Emerging Technology Survey",
+        "timescale": "Multiyear · 2022–2026",
+        "stage": "Research and prototypes, followed by continued development through the museum's opening",
+        "updated": "2026-11-18",
+        "words": 1542,
+        "readingMinutes": 7
+      },
+      "blocks": [
+        {
+          "type": "eyebrow",
+          "attach": null,
+          "runs": [
+            {
+              "text": "Case study · Build the Proof + Emerging Technology Survey"
+            }
+          ]
+        },
+        {
+          "type": "h1",
+          "level": 1,
+          "anchor": "dataland-beyond-the-museum-walls",
+          "docId": null,
+          "runs": [
+            {
+              "text": "Dataland, Beyond the Museum Walls"
+            }
+          ]
+        },
+        {
+          "type": "lede",
+          "attach": null,
+          "runs": [
+            {
+              "text": "Designing the digital experience for a new kind of museum."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "Dataland asked a question that reached beyond its building: how could a museum's digital experience evoke the art encountered inside? Beginning in 2022, Jono Brandel joined Refik Anadol Studio and its partners to help give that ambition form. The collaboration connected technology research, interactive prototypes, and sustained design and development across the museum's website, Living Encyclopedia, and in-museum kiosks."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "The approach came from graphic design: organizing information, establishing visual relationships, and giving an idea a form people could understand. That work continued into software, where layout, motion, sound, and interaction could become part of the experience itself."
+            }
+          ]
+        },
+        {
+          "type": "meta",
+          "items": [
+            {
+              "label": "Client",
+              "runs": [
+                {
+                  "text": "Dataland / Refik Anadol Studio"
+                }
+              ]
+            },
+            {
+              "label": "Offerings",
+              "runs": [
+                {
+                  "text": "Emerging Technology Survey",
+                  "link": {
+                    "kind": "internal",
+                    "id": "dataland:5:0",
+                    "pageId": "offerings",
+                    "anchor": "emerging-technology-survey"
+                  }
+                },
+                {
+                  "text": " · "
+                },
+                {
+                  "text": "Build the Proof",
+                  "link": {
+                    "kind": "internal",
+                    "id": "dataland:5:1",
+                    "pageId": "offerings",
+                    "anchor": "build-the-proof"
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Period",
+              "runs": [
+                {
+                  "text": "Multiyear · Research and prototypes, followed by continued development through the museum's opening"
+                }
+              ]
+            },
+            {
+              "label": "Contribution",
+              "runs": [
+                {
+                  "text": "Jono Brandel — technology research, experience and interface design, frontend development, technical coordination, and implementation with the client's team and partners"
+                }
+              ]
+            },
+            {
+              "label": "Selected work",
+              "runs": [
+                {
+                  "text": "Ticket Vendor Analysis; Living Encyclopedia; website and content modules; account and membership experiences; ticketing and merchandise kiosks; print workflows"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "h1",
+          "level": 1,
+          "anchor": "a-website-with-a-larger-role",
+          "docId": null,
+          "runs": [
+            {
+              "text": "A website with a larger role"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "A museum website needs to help people plan a visit, reserve tickets, and understand what is on view. Dataland also wanted it to become a place to encounter its creative work. Refik Anadol Studio's Large Nature Model, developed around nature-related data, offered an opportunity to let people explore some of the systems behind the museum's art."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "This created two intertwined design questions. Which existing services could support a new cultural institution's practical needs? And what should the digital experience feel like when the material itself was unfamiliar? Answering them required both careful comparison and something people could actually try."
+            }
+          ]
+        },
+        {
+          "type": "h1",
+          "level": 1,
+          "anchor": "emerging-technology-survey",
+          "docId": null,
+          "runs": [
+            {
+              "text": "Emerging Technology Survey"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "level": 2,
+          "anchor": "evaluate-through-the-visitor",
+          "docId": null,
+          "runs": [
+            {
+              "text": "Evaluate the technology through the visitor's experience"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "The ticketing investigation began with Dataland's needs, then worked into the capabilities of potential vendors. Jono compared ACME and TixTrack's Ticketure across timed admission, memberships, sales channels, customization, support, and the ways their systems could exchange information with Dataland's website."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "The research combined vendor conversations, feature comparisons, architecture diagrams, and an API survey mapped onto the proposed site. An API is a way for separate systems to exchange information. Mapping those connections onto the visitor journey made a technical comparison concrete: could the service support the accounts, benefits, reservations, and interactions the museum wanted to offer?"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "The delivered Ticket Vendor Analysis recommended ACME. Its cultural-sector features, customization options, and willingness to collaborate made it a fit for the new institution. Dataland adopted the recommendation and currently uses ACME."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "This is how the Emerging Technology Survey offering appears in the project: translate technical capabilities into specific applications for the audience, make the tradeoffs visible, and deliver a recommendation the team can act on. Here, the outcome was a platform choice that became part of the museum's operations."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "attach": "emerging-technology-survey",
+          "runs": [
+            {
+              "text": "This is the clearest evidence for the "
+            },
+            {
+              "text": "Emerging Technology Survey",
+              "link": {
+                "kind": "internal",
+                "id": "dataland:15:0",
+                "pageId": "offerings",
+                "anchor": "emerging-technology-survey"
+              }
+            },
+            {
+              "text": " offering: a recommendation that was delivered, adopted, and is still in use."
+            }
+          ]
+        },
+        {
+          "type": "cta",
+          "attach": null,
+          "runs": [
+            {
+              "text": "View the delivered ticketing recommendation",
+              "link": {
+                "kind": "external",
+                "href": "https://docs.google.com/presentation/d/1Rs1sVOFNbxtlPEJkevuDMaBjvaUCQfbX_hkB2oyuLso/edit?slide=id.g1eefa02227c_0_173"
+              }
+            }
+          ]
+        },
+        {
+          "type": "h1",
+          "level": 1,
+          "anchor": "build-the-proof",
+          "docId": null,
+          "runs": [
+            {
+              "text": "Build the Proof"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "level": 2,
+          "anchor": "before-the-building-opens",
+          "docId": null,
+          "runs": [
+            {
+              "text": "Let people encounter the idea before the building opens"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "While the museum was taking shape, Living Encyclopedia gave the team a way to put its digital ambition in people's hands. Jono helped develop the web experience around Refik Anadol Studio's models and creative direction, moving through visual studies, interactive experiments, a public beta, and subsequent revisions."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "The defining juxtaposition was between a tool and an artwork. A visitor could ask a question or generate an image, but could also step back and drift through a visual and sonic interpretation of the model's latent space — the relationships represented within it. The interface needed to accommodate both deliberate action and a more open, contemplative encounter."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "That premise took form in three modes. Research supported conversation and exploration. Create let people generate imagery. Dream offered a paced journey through the model's visual space with accompanying sound. Each mode proposed a different relationship with the same underlying material."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "The early Research interface used the density of a graphic composition: adjacent panels for conversation, species, imagery, weather, and model visualization. Dream reduced the controls and changed the pace. Juxtaposition became a practical design method, shaping how information, images, and sound sat beside one another and how much attention each asked of the visitor."
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "level": 2,
+          "anchor": "revise-around-what-people-need",
+          "docId": null,
+          "runs": [
+            {
+              "text": "Revise the experience around what people need"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "Living Encyclopedia entered public beta in December 2024. The working experience made it possible to evaluate questions that a presentation alone could not settle: how much information to show, how people moved between modes, and where the interface became difficult to use."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "The next iteration simplified Research into a more familiar chat experience, added history to Create, improved Dream performance, and made creations viewable through public sharing links. The team presented the revised experience at Grand Ave Arts: All Access in October 2025."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "Build the Proof describes this part of the engagement: make the defining experience work, put it in front of people, and use what it reveals to shape the next version. Living Encyclopedia then continued as a developed product within the wider Dataland experience."
+            }
+          ]
+        },
+        {
+          "type": "cta",
+          "attach": null,
+          "runs": [
+            {
+              "text": "Read the public demonstration retrospective",
+              "link": {
+                "kind": "external",
+                "href": "https://jonofyi.substack.com/p/in-review-dataland-at-grand-ave-arts"
+              }
+            }
+          ]
+        },
+        {
+          "type": "h1",
+          "level": 1,
+          "anchor": "carry-the-design-into-everyday-use",
+          "docId": null,
+          "runs": [
+            {
+              "text": "Carry the design into everyday use"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "The partnership extended well beyond the initial survey and prototypes. As the museum moved toward opening, the same attention to the visitor's experience informed the website's content system, membership and account journeys, and interfaces used inside the building."
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "level": 2,
+          "anchor": "a-graphic-system-to-publish-with",
+          "docId": null,
+          "runs": [
+            {
+              "text": "A graphic system that staff could publish with"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "Jono co-created 35 custom website modules with Use All Five. These supported pages for exhibitions, memberships, and other museum content. The system connected expressive media with a consistent editorial structure: grids, typography, and reusable arrangements that staff could assemble into pages."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "This was graphic design carried into a working publishing system. A page's hierarchy had to survive different content and screen sizes. The underlying software had to let the museum keep using that design after the initial page was built."
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "level": 2,
+          "anchor": "connect-the-visit-afterward",
+          "docId": null,
+          "runs": [
+            {
+              "text": "Connect the visit to what happens afterward"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "My.Dataland brought memberships, subscriptions, past visits, access to Living Encyclopedia, and collection-related interactions into an account experience. The account became a place where the relationship with the museum could continue after a visit."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "The website also became a surface for the museum's kiosks. A ticketing kiosk supported reserving and printing admission tickets. At a merchandise kiosk, visitors could scan their Data.Token, an NFC-enabled paper disc, review data from their visit, and use it to create a custom design for a T-shirt."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "That experience needed a corresponding staff workflow. Orders moved into a print queue where staff could see the work and access print-ready imagery. The design therefore reached from an expressive interaction at the kiosk to the practical steps required to produce a physical object."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "This is another juxtaposition made tangible: a museum visit paired with a personal data visualization, and that digital record paired with something a visitor could take home. The value of the connection depended on the full sequence working, including the less visible interfaces used by staff."
+            }
+          ]
+        },
+        {
+          "type": "h1",
+          "level": 1,
+          "anchor": "what-the-collaboration-produced",
+          "docId": null,
+          "runs": [
+            {
+              "text": "What the collaboration produced"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "The work resulted in a delivered technology recommendation adopted by Dataland, a public beta and later iteration of Living Encyclopedia, and contributions to the website and operational experiences documented around the museum's June 2026 opening."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "The two offerings played different roles within that larger partnership. Emerging Technology Survey helped the team choose how existing technology could serve its audience. Build the Proof turned an unfamiliar creative premise into an experience people could use and respond to. Continued design and development carried that work into the museum's day-to-day life."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "The lesson is specific: a cultural institution's digital presence can carry its creative ideas into new forms of participation. At Dataland, that meant designing the relationships between information, art, software, and the people using them."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "attach": "what-the-collaboration-produced",
+          "runs": [
+            {
+              "text": "Outcomes here are stated as recommendations, public releases, and documented working systems. No increase in revenue, attendance, conversion, or retention is attributed to this engagement."
+            }
+          ]
+        },
+        {
+          "type": "cta",
+          "attach": null,
+          "runs": [
+            {
+              "text": "Explore the Dataland project recap",
+              "link": {
+                "kind": "external",
+                "href": "https://jonofyi.substack.com/p/client-project-dataland"
+              }
+            },
+            {
+              "text": " · "
+            },
+            {
+              "text": "Let's Talk",
+              "link": {
+                "kind": "contact",
+                "href": "mailto:hello@somethings.work"
+              }
+            }
+          ]
+        },
+        {
+          "type": "h1",
+          "level": 1,
+          "anchor": "credits",
+          "docId": null,
+          "runs": [
+            {
+              "text": "Credits"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "Dataland and Refik Anadol Studio provided the museum vision, artistic direction, models, and artwork. Jono Brandel contributed research, design, development, and technical coordination through Jono, LLC. Use All Five collaborated on the website's design and development, including the custom content modules. The Living Encyclopedia v2 project brief names Jono Brandel, Lala Alimova, and Yuin Chien as its project team."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "This case describes a collaborative, multiyear engagement. The two offerings identify particular strands of the work; the full relationship also included continued implementation and operational support."
+            }
+          ]
+        },
+        {
+          "type": "sources",
+          "items": [
+            {
+              "runs": [
+                {
+                  "text": "Ticket Vendor Analysis",
+                  "link": {
+                    "kind": "external",
+                    "href": "https://docs.google.com/presentation/d/1Rs1sVOFNbxtlPEJkevuDMaBjvaUCQfbX_hkB2oyuLso/edit?slide=id.g1eefa02227c_0_173"
+                  }
+                },
+                {
+                  "text": " — vendor comparison, feature and architecture assessment, API survey, and ACME recommendation. Updated 5 April 2023."
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "text": "Finding Community in the Business of Things",
+                  "link": {
+                    "kind": "external",
+                    "href": "https://jonofyi.substack.com/p/finding-community-in-the-business"
+                  }
+                },
+                {
+                  "text": " — the early-2023 vendor investigation and subsequent collaboration on the ticketing journey. 23 May 2025."
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "text": "Client Project: Living Encyclopedia",
+                  "link": {
+                    "kind": "external",
+                    "href": "https://jonofyi.substack.com/p/client-project-living-encyclopedia"
+                  }
+                },
+                {
+                  "text": " — public beta access and the experience's relationship to the museum's models. 17 December 2024."
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "text": "Dream Mode",
+                  "link": {
+                    "kind": "external",
+                    "href": "https://jonofyi.substack.com/p/living-encyclopedia-dream-mode"
+                  }
+                },
+                {
+                  "text": " — artistic framing and interaction modes. 22 January 2025."
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "text": "Research Mode",
+                  "link": {
+                    "kind": "external",
+                    "href": "https://jonofyi.substack.com/p/living-encyclopedia-research-mode"
+                  }
+                },
+                {
+                  "text": " — the early Research interface, documented before the later redesign. 25 February 2025."
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "text": "Grand Ave Arts retrospective",
+                  "link": {
+                    "kind": "external",
+                    "href": "https://jonofyi.substack.com/p/in-review-dataland-at-grand-ave-arts"
+                  }
+                },
+                {
+                  "text": " — the October 2025 public presentation and changes to Research, Create, Dream, and sharing. 22 December 2025."
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "text": "Client Project: Dataland",
+                  "link": {
+                    "kind": "external",
+                    "href": "https://jonofyi.substack.com/p/client-project-dataland"
+                  }
+                },
+                {
+                  "text": " — the museum's June 2026 opening, website modules with Use All Five, accounts, collections, kiosks, and staff workflows. 13 August 2026."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "miami-city-ballet",
+      "tabId": "t.51em3x8mq21o",
+      "title": "Art and Technology Wayfinding",
+      "shortTitle": "Miami City Ballet",
+      "kind": "case-study",
+      "order": 5,
+      "citation": {
+        "author": "Jono Brandel",
+        "client": "Miami City Ballet",
+        "offering": "Explore a Possibility",
+        "timescale": "A couple of months · Spring 2021",
+        "stage": "Research, concept development, and pre-production planning",
+        "updated": "2026-11-18",
+        "words": 1012,
+        "readingMinutes": 5
+      },
+      "blocks": [
+        {
+          "type": "eyebrow",
+          "attach": null,
+          "runs": [
+            {
+              "text": "Case study · Explore a Possibility"
+            }
+          ]
+        },
+        {
+          "type": "h1",
+          "level": 1,
+          "anchor": "art-and-technology-wayfinding",
+          "docId": null,
+          "runs": [
+            {
+              "text": "Art and Technology Wayfinding"
+            }
+          ]
+        },
+        {
+          "type": "lede",
+          "attach": null,
+          "runs": [
+            {
+              "text": "Exploring new forms of expression with Miami City Ballet."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "Miami City Ballet wanted to explore what technology could bring to its performances and public encounters. Working with artistic director Lourdes Lopez and her team, Jono Brandel developed a survey of new media art, a shared vocabulary, and a set of possible directions around Swan Lake. The engagement turned a broad field of technologies into concrete creative discussions, supported by reference works, concept studies, potential production partners, and an outline of the milestones a future project would require."
+            }
+          ]
+        },
+        {
+          "type": "meta",
+          "items": [
+            {
+              "label": "Client",
+              "runs": [
+                {
+                  "text": "Miami City Ballet"
+                }
+              ]
+            },
+            {
+              "label": "Offering",
+              "runs": [
+                {
+                  "text": "Explore a Possibility",
+                  "link": {
+                    "kind": "internal",
+                    "id": "miami-city-ballet:4:0",
+                    "pageId": "offerings",
+                    "anchor": "explore-a-possibility"
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Period",
+              "runs": [
+                {
+                  "text": "A couple of months · Research, concept development, and pre-production planning"
+                }
+              ]
+            },
+            {
+              "label": "Contribution",
+              "runs": [
+                {
+                  "text": "Jono Brandel — research, reference curation, visual presentations, concept development, and facilitated discussions"
+                }
+              ]
+            },
+            {
+              "label": "Client collaborators",
+              "runs": [
+                {
+                  "text": "Lourdes Lopez and her team, including Stephanie Zappala"
+                }
+              ]
+            },
+            {
+              "label": "Delivered",
+              "runs": [
+                {
+                  "text": "Three hour-long presentations covering a new media survey, shortlisted directions, production partners, and key planning milestones"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "cta",
+          "attach": null,
+          "runs": [
+            {
+              "text": "View the art and technology moodboard",
+              "link": {
+                "kind": "external",
+                "href": "https://docs.google.com/presentation/d/1ZcfvzK0kubczYUtBGr9UVO3MLLw9sWIPNJPspOe87nc/"
+              }
+            }
+          ]
+        },
+        {
+          "type": "h1",
+          "level": 1,
+          "anchor": "the-question-behind-the-engagement",
+          "docId": null,
+          "runs": [
+            {
+              "text": "The question behind the engagement"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "The collaboration followed Miami City Ballet's outdoor presentation of The Nutcracker in December 2020. Large video screens had accompanied the dancers, opening a conversation about how technology might support future work."
+            }
+          ]
+        },
+        {
+          "type": "pull",
+          "attach": null,
+          "runs": [
+            {
+              "text": "What can be done with art and technology?"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "The question was open, but the organization already had material to work with: performances, an archive of footage, relationships with local communities, and an interest in reaching people through new forms of expression. The task was to connect those assets and ambitions to possibilities the artistic team could discuss."
+            }
+          ]
+        },
+        {
+          "type": "h1",
+          "level": 1,
+          "anchor": "start-with-the-experience",
+          "docId": null,
+          "runs": [
+            {
+              "text": "Start with the experience, then describe the technology"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "The first presentation approached technology through works of art. Jono assembled a survey of installations, performances, and digital experiences, drawing on his own research and contributions from a wider network of artists."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "Each work was described through a simple vocabulary: embodied, public, interactive, digital, and sonic. These terms gave the team ways to discuss what a work did, where it lived, and how someone encountered it. Color-coded labels carried the vocabulary across the visual references, making their relationships easier to compare."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "The approach came from graphic design: select, organize, and place material so a relationship becomes legible. It gave unfamiliar technologies a context in artistic expression and helped focus discussion on the qualities Miami City Ballet wanted to convey."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "attach": "start-with-the-experience",
+          "runs": [
+            {
+              "text": "A vocabulary is a deliverable. The five terms are what let a ballet company and a technologist disagree productively — the same function the five named "
+            },
+            {
+              "text": "offerings",
+              "link": {
+                "kind": "internal",
+                "id": "miami-city-ballet:14:0",
+                "pageId": "offerings",
+                "anchor": "choose-a-starting-point"
+              }
+            },
+            {
+              "text": " perform for a client conversation."
+            }
+          ]
+        },
+        {
+          "type": "h1",
+          "level": 1,
+          "anchor": "give-the-possibilities-a-specific-form",
+          "docId": null,
+          "runs": [
+            {
+              "text": "Give the possibilities a specific form"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "The next presentation brought the discussion closer to Swan Lake. Reference works were placed alongside proposed concepts, linking the language developed in the survey to possible experiences for the ballet."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "Juxtaposition provided a way to generate those directions. Choreography could be paired with a system of lights; ballet positions could be paired with the structure of a written message. Each pairing suggested a new form of expression that the team could examine."
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "level": 2,
+          "anchor": "broadcasting-swan-lake",
+          "docId": null,
+          "runs": [
+            {
+              "text": "Broadcasting Swan Lake to the sky"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "One direction proposed translating dancers' positions into the movement of outdoor spotlights. Each light would represent a dancer onstage in real time. The concept put a familiar performance into relation with a public light installation, asking how choreography might be encountered beyond the theater."
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "level": 2,
+          "anchor": "writing-a-message-through-ballet",
+          "docId": null,
+          "runs": [
+            {
+              "text": "Writing a message through ballet"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "Another direction paired letters with ballet movements, proposing that someone could write a message and share it as a short dance video. The concept sketches placed letters over a reference chart of ballet positions, giving the idea a visible structure."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "These were proposals for discussion. Their role was to make an opportunity specific enough to compare, question, and develop."
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "attach": null,
+          "runs": [
+            {
+              "text": "Proposed direction: a written message could become a short ballet video. "
+            },
+            {
+              "text": "Concept presentation, slide 23",
+              "link": {
+                "kind": "external",
+                "href": "https://docs.google.com/presentation/d/1MWtrSesVT26oJCQTZW0xNxuvzzEiKFz3FyVhv-C6w-E/edit?slide=id.gd356456c58_0_115"
+              }
+            },
+            {
+              "text": ". Reference photograph credited to Miami City Ballet in the deck. This is a concept study, not a record of a produced installation."
+            }
+          ]
+        },
+        {
+          "type": "h1",
+          "level": 1,
+          "anchor": "connect-the-ideas-to-production",
+          "docId": null,
+          "runs": [
+            {
+              "text": "Connect the ideas to production"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "The exploration also considered how the work might be made. The concept presentation distinguished physical elements, such as spotlights, sculpture, and projection mapping, from digital material, including positions, footage, and choreography. These could be combined in different ways depending on the direction."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "Jono introduced potential production partners and outlined key milestones for developing work at this scale. Planning brought the creative concepts into relation with the company's existing assets, partnerships, schedule, and budget. The team could begin discussing both the experience and the conditions needed to realize it."
+            }
+          ]
+        },
+        {
+          "type": "h1",
+          "level": 1,
+          "anchor": "what-the-engagement-delivered",
+          "docId": null,
+          "runs": [
+            {
+              "text": "What the engagement delivered"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "The collaboration produced a framework for exploring technology through artistic intent: a survey to establish the vocabulary, a shortlist of projects and concepts to make the possibilities tangible, and production considerations to frame the next conversation."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "For Something's Working, this illustrates Explore a Possibility. The deliverable was a body of research and concept work that the artistic team could use to discuss a future project. It gave the initial question a set of forms, references, and practical considerations."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "The work shows how design can contribute before a build begins. A clear presentation of possibilities can make the relationship between an organization's existing practice and an unfamiliar medium easier to explore together."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "attach": "what-the-engagement-delivered",
+          "runs": [
+            {
+              "text": "The Swan Lake directions are proposed concepts. The supplied records do not establish that they were built or staged, and this case makes no such claim."
+            }
+          ]
+        },
+        {
+          "type": "cta",
+          "attach": null,
+          "runs": [
+            {
+              "text": "View the Swan Lake concept presentation",
+              "link": {
+                "kind": "external",
+                "href": "https://docs.google.com/presentation/d/1MWtrSesVT26oJCQTZW0xNxuvzzEiKFz3FyVhv-C6w-E/"
+              }
+            },
+            {
+              "text": " · "
+            },
+            {
+              "text": "Let's talk about your project",
+              "link": {
+                "kind": "contact",
+                "href": "mailto:hello@somethings.work"
+              }
+            }
+          ]
+        },
+        {
+          "type": "h1",
+          "level": 1,
+          "anchor": "credits",
+          "docId": null,
+          "runs": [
+            {
+              "text": "Credits"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "Research, concept development, and presentations by Jono Brandel, in collaboration with Lourdes Lopez and the Miami City Ballet team. With thanks to Stephanie Zappala, Stephanie Pereira and Kelsa Trom at NEW INC, the Knight Foundation, and the artists and cultural practitioners whose work and conversations informed the survey."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "Historical work by Jono Brandel through Jono, LLC, presented here through Something's Working's Explore a Possibility offering. Reference artworks and production partners in the presentations retain their original credits."
+            }
+          ]
+        },
+        {
+          "type": "sources",
+          "items": [
+            {
+              "runs": [
+                {
+                  "text": "Art and Technology Moodboard",
+                  "link": {
+                    "kind": "external",
+                    "href": "https://docs.google.com/presentation/d/1ZcfvzK0kubczYUtBGr9UVO3MLLw9sWIPNJPspOe87nc/"
+                  }
+                },
+                {
+                  "text": " — shared vocabulary, annotated reference works, and initial Swan Lake questions. Dated 17 March 2021. Relevant slides 1–4, 17, 28."
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "text": "Swan Lake Concepts",
+                  "link": {
+                    "kind": "external",
+                    "href": "https://docs.google.com/presentation/d/1MWtrSesVT26oJCQTZW0xNxuvzzEiKFz3FyVhv-C6w-E/"
+                  }
+                },
+                {
+                  "text": " — shortlisted references, proposed directions, physical and digital modalities, and potential production partners. Dated 21 April 2021. Relevant slides 7–12, 19–23, 27–32."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "write-with-open-access",
+      "tabId": "t.hliq4bs68c8p",
+      "title": "Write with Open Access",
+      "shortTitle": "Open Access",
+      "kind": "case-study",
+      "order": 6,
+      "citation": {
+        "author": "Jono Brandel, with Sunny Oh and Hiro Yamane",
+        "client": "Cooper Hewitt, Smithsonian Design Museum",
+        "offering": "Signature Interaction",
+        "timescale": "Yearlong program · 2021",
+        "stage": "Prototypes, MVP, film production, public presentations",
+        "updated": "2026-11-18",
+        "words": 959,
+        "readingMinutes": 4
+      },
+      "blocks": [
+        {
+          "type": "eyebrow",
+          "attach": null,
+          "runs": [
+            {
+              "text": "Case study · Signature Interaction"
+            }
+          ]
+        },
+        {
+          "type": "h1",
+          "level": 1,
+          "anchor": "write-with-open-access",
+          "docId": null,
+          "runs": [
+            {
+              "text": "Write with Open Access"
+            }
+          ]
+        },
+        {
+          "type": "lede",
+          "attach": null,
+          "runs": [
+            {
+              "text": "Turning your writing into a way to explore the Smithsonian's collection."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "Write with Open Access pairs a text editor with a visual canvas, connecting someone's words to images of objects in the Smithsonian's collection. Developed through Cooper Hewitt's Activating Smithsonian Open Access program, the project began with a question about exhibition making and became a tool for exploring ideas through writing. Jono Brandel led the project with Sunny Oh and Hiro Yamane, bringing research, visual design, and creative technology together in a working web application."
+            }
+          ]
+        },
+        {
+          "type": "meta",
+          "items": [
+            {
+              "label": "Organization",
+              "runs": [
+                {
+                  "text": "Cooper Hewitt, Smithsonian Design Museum — Activating Smithsonian Open Access commissioned prototype"
+                }
+              ]
+            },
+            {
+              "label": "Offering",
+              "runs": [
+                {
+                  "text": "Signature Interaction",
+                  "link": {
+                    "kind": "internal",
+                    "id": "write-with-open-access:4:0",
+                    "pageId": "offerings",
+                    "anchor": "signature-interaction"
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Period",
+              "runs": [
+                {
+                  "text": "Yearlong program · Prototypes, MVP, film production, public presentations"
+                }
+              ]
+            },
+            {
+              "label": "Contribution",
+              "runs": [
+                {
+                  "text": "Jono Brandel — project initiation, research, team leadership, and technical development in collaboration with the team"
+                }
+              ]
+            },
+            {
+              "label": "Collaborators",
+              "runs": [
+                {
+                  "text": "Sunny Oh — visual design; Hiro Yamane — creative technology and image placement"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "cta",
+          "attach": null,
+          "runs": [
+            {
+              "text": "Explore Write with Open Access",
+              "link": {
+                "kind": "external",
+                "href": "https://writewithopenaccess.org/"
+              }
+            }
+          ]
+        },
+        {
+          "type": "h1",
+          "level": 1,
+          "anchor": "the-question-behind-the-experience",
+          "docId": null,
+          "runs": [
+            {
+              "text": "The question behind the experience"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "The project's research began with the experience of visiting a museum: encountering objects, making connections, and leaving with a different way of seeing. Interviews with museum practitioners brought attention to the relationship between a written exhibition statement and the objects it frames."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "Open Access made collection material available online. The design inquiry was how to give that material a personal point of entry. Rather than begin with an object someone already knew to search for, the project could begin with something they wanted to say."
+            }
+          ]
+        },
+        {
+          "type": "pull",
+          "attach": null,
+          "runs": [
+            {
+              "text": "Can we turn your writing into an intro statement of an exhibition?"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "That question gave the project a premise specific enough to design and build."
+            }
+          ]
+        },
+        {
+          "type": "h1",
+          "level": 1,
+          "anchor": "juxtaposition-as-the-methodology",
+          "docId": null,
+          "runs": [
+            {
+              "text": "Juxtaposition as the methodology"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "The idea came from putting two practices into relation: writing a statement and composing an exhibition. A piece of writing could frame a group of objects; those objects could, in turn, suggest a different reading of the words."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "This is a graphic design question about how text and image create meaning together. It also became an interaction question. The website brought a text editor into the same experience as a Figma style canvas. Writing supplied the material for a visual composition that someone could explore."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "Juxtaposition shaped both the premise and the build. The relationship between words and objects became a relationship between two familiar interface forms."
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "attach": "juxtaposition-as-the-methodology",
+          "runs": [
+            {
+              "text": "The same pairing is the method described on "
+            },
+            {
+              "text": "About",
+              "link": {
+                "kind": "internal",
+                "id": "write-with-open-access:15:0",
+                "pageId": "about",
+                "anchor": "where-do-you-start"
+              }
+            },
+            {
+              "text": ". This site uses it too: a document beside a canvas, where the canvas is made of the document."
+            }
+          ]
+        },
+        {
+          "type": "h1",
+          "level": 1,
+          "anchor": "the-decisions-that-gave-it-character",
+          "docId": null,
+          "runs": [
+            {
+              "text": "The decisions that gave it character"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "level": 2,
+          "anchor": "keep-the-words-connected",
+          "docId": null,
+          "runs": [
+            {
+              "text": "Keep the words and their visual response connected"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "The editor highlights nouns and verbs, giving the writer a visible connection between their language and the collection search. Selecting a highlighted word reveals its matching image; selecting an image opens information about the object. The interface lets someone move between the text, its visual interpretation, and the collection record."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "The application retrieves existing collection images. Its creative work lies in selecting and composing those images in response to the writing. The writer's words remain present alongside the result."
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "level": 2,
+          "anchor": "let-the-canvas-behave",
+          "docId": null,
+          "runs": [
+            {
+              "text": "Let the canvas behave like a collection of objects"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "The images retain a sense of their objects' relative dimensions. A small object stays small beside a larger one, giving scale a role in the composition. The canvas can be explored as a space, extending the exhibition premise into the way the interface is read."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "The system also introduces chance into image selection. Repeated searches need not produce a fixed arrangement. That choice leaves room for discovery within a relationship grounded in the writing."
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "level": 2,
+          "anchor": "build-in-testable-parts",
+          "docId": null,
+          "runs": [
+            {
+              "text": "Build the relationship in testable parts"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "The ten-week program called for a working prototype. The team separated the central behavior into parts: identify keywords, search the collection, and return corresponding images. Testing those parts independently gave the team a way to investigate feasibility before combining them into the interface."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "Mentor feedback helped extend the experience to ten languages and informed screen-reader support. These additions developed the original premise by making room for more ways of writing and encountering the collection."
+            }
+          ]
+        },
+        {
+          "type": "h1",
+          "level": 1,
+          "anchor": "the-resulting-experience",
+          "docId": null,
+          "runs": [
+            {
+              "text": "The resulting experience"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "A session begins with writing. After the application processes the text, a collage of related collection images appears. The writer can follow a highlighted word to an image, inspect an object, and explore the composition. The text stays available as the point of reference."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "The examples in the presentation range from exhibition prose to poetry and fiction. The question that started with an exhibition introduction opened into a broader writing tool: a way to find unexpected associations between a person's ideas and the collection."
+            }
+          ]
+        },
+        {
+          "type": "h1",
+          "level": 1,
+          "anchor": "what-the-project-established",
+          "docId": null,
+          "runs": [
+            {
+              "text": "What the project established"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "The prototype made the proposed relationship tangible. It showed how a museum collection could enter a writing process through an interaction with its own visual character."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "For Something's Working, this project illustrates Signature Interaction: design and technical execution developed around a defining behavior. Its value is visible in the encounter between the writer's words and the objects returned. It offers a specific example of juxtaposition carrying from an artistic premise into a working experience."
+            }
+          ]
+        },
+        {
+          "type": "cta",
+          "attach": null,
+          "runs": [
+            {
+              "text": "Explore the project",
+              "link": {
+                "kind": "external",
+                "href": "https://writewithopenaccess.org/"
+              }
+            },
+            {
+              "text": " · "
+            },
+            {
+              "text": "Let's talk about your project",
+              "link": {
+                "kind": "contact",
+                "href": "mailto:hello@somethings.work"
+              }
+            }
+          ]
+        },
+        {
+          "type": "h1",
+          "level": 1,
+          "anchor": "credits",
+          "docId": null,
+          "runs": [
+            {
+              "text": "Credits"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "A project initiated and led by Jono Brandel, with Sunny Oh and Hiro Yamane. Supported through Cooper Hewitt's Activating Smithsonian Open Access program, made possible by Verizon 5G Labs. Research developed at NEW INC on the Cultural Futures track, with support from the Knight Foundation. Collection material: Smithsonian Open Access."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "Historical work by Jono Brandel and collaborators, presented here through Something's Working's Signature Interaction offering."
+            }
+          ]
+        },
+        {
+          "type": "sources",
+          "items": [
+            {
+              "runs": [
+                {
+                  "text": "Project presentation",
+                  "link": {
+                    "kind": "external",
+                    "href": "https://docs.google.com/presentation/d/1xUMxc2cnSs8USJwpFZmDxdA_YV64IihTSaG8unCOBVA"
+                  }
+                },
+                {
+                  "text": " — research context, exhibition premise, interface examples, and findings. Relevant slides 5–16, 18–29."
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "text": "Cooper Hewitt design retrospective",
+                  "link": {
+                    "kind": "external",
+                    "href": "https://www.cooperhewitt.org/2021/10/19/design-retrospective-writing-with-open-access/"
+                  }
+                },
+                {
+                  "text": " — program context, team roles, prototype development, language support, and inclusive design input. Published 19 October 2021."
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "text": "Project FAQ",
+                  "link": {
+                    "kind": "external",
+                    "href": "https://writewithopenaccess.org/faq"
+                  }
+                },
+                {
+                  "text": " — keyword selection, filtering, chance, relative scale, and image-placement credit."
+                }
+              ]
+            },
+            {
+              "runs": [
+                {
+                  "text": "Cooper Hewitt program page",
+                  "link": {
+                    "kind": "external",
+                    "href": "https://www.cooperhewitt.org/activating-smithsonian-open-access/"
+                  }
+                },
+                {
+                  "text": " — commissioned-project context and public presentation."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layouts": {
+    "desktop": {
+      "measure": 720,
+      "gutter": 320,
+      "bounds": {
+        "minX": -2720,
+        "minY": -2240,
+        "maxX": 10216,
+        "maxY": 5320
+      },
+      "pages": {
+        "about": {
+          "x": -2720,
+          "y": -2240,
+          "width": 720,
+          "height": 2400,
+          "contentHeight": 2132,
+          "anchors": {
+            "about-the-studio": {
+              "y": 44,
+              "docId": null,
+              "title": "A small, independent studio designed for close collaboration, senior attention, and fewer layers between idea and execution."
+            },
+            "based-in-los-angeles": {
+              "y": 312,
+              "docId": null,
+              "title": "Based in Los Angeles"
+            },
+            "where-do-you-start": {
+              "y": 590,
+              "docId": null,
+              "title": "Where do you start when the questions feel daunting?"
+            },
+            "our-founder": {
+              "y": 966,
+              "docId": null,
+              "title": "Our founder"
+            },
+            "trusted-by": {
+              "y": 1340,
+              "docId": null,
+              "title": "Trusted by"
+            },
+            "making-tools-for-everyone": {
+              "y": 1518,
+              "docId": null,
+              "title": "Making tools for everyone"
+            }
+          }
+        },
+        "dataland": {
+          "x": 4640,
+          "y": -1680,
+          "width": 720,
+          "height": 6240,
+          "contentHeight": 6106,
+          "anchors": {
+            "dataland-beyond-the-museum-walls": {
+              "y": 44,
+              "docId": null,
+              "title": "Dataland, Beyond the Museum Walls"
+            },
+            "a-website-with-a-larger-role": {
+              "y": 854,
+              "docId": null,
+              "title": "A website with a larger role"
+            },
+            "emerging-technology-survey": {
+              "y": 1316,
+              "docId": null,
+              "title": "Emerging Technology Survey"
+            },
+            "evaluate-through-the-visitor": {
+              "y": 1410,
+              "docId": null,
+              "title": "Evaluate the technology through the visitor's experience"
+            },
+            "build-the-proof": {
+              "y": 2152,
+              "docId": null,
+              "title": "Build the Proof"
+            },
+            "before-the-building-opens": {
+              "y": 2246,
+              "docId": null,
+              "title": "Let people encounter the idea before the building opens"
+            },
+            "revise-around-what-people-need": {
+              "y": 3034,
+              "docId": null,
+              "title": "Revise the experience around what people need"
+            },
+            "carry-the-design-into-everyday-use": {
+              "y": 3606,
+              "docId": null,
+              "title": "Carry the design into everyday use"
+            },
+            "a-graphic-system-to-publish-with": {
+              "y": 3898,
+              "docId": null,
+              "title": "A graphic system that staff could publish with"
+            },
+            "connect-the-visit-afterward": {
+              "y": 4286,
+              "docId": null,
+              "title": "Connect the visit to what happens afterward"
+            },
+            "what-the-collaboration-produced": {
+              "y": 4914,
+              "docId": null,
+              "title": "What the collaboration produced"
+            },
+            "credits": {
+              "y": 5542,
+              "docId": null,
+              "title": "Credits"
+            }
+          }
+        },
+        "home": {
+          "x": 0,
+          "y": 0,
+          "width": 720,
+          "height": 2400,
+          "contentHeight": 2166,
+          "anchors": {
+            "closing-the-gap": {
+              "y": 44,
+              "docId": null,
+              "title": "Closing the gap between what's imagined and what's real."
+            },
+            "trusted-by": {
+              "y": 416,
+              "docId": null,
+              "title": "Trusted by"
+            },
+            "hard-to-categorize": {
+              "y": 564,
+              "docId": null,
+              "title": "Designed for work that's hard to categorize."
+            },
+            "tools-worth-building-on": {
+              "y": 826,
+              "docId": null,
+              "title": "Tools worth building on"
+            },
+            "how-we-work": {
+              "y": 1304,
+              "docId": null,
+              "title": "How we work"
+            },
+            "define": {
+              "y": 1398,
+              "docId": null,
+              "title": "Define"
+            },
+            "iterate": {
+              "y": 1546,
+              "docId": null,
+              "title": "Iterate"
+            },
+            "deliver": {
+              "y": 1804,
+              "docId": null,
+              "title": "Deliver"
+            }
+          }
+        },
+        "miami-city-ballet": {
+          "x": 6880,
+          "y": 520,
+          "width": 720,
+          "height": 4800,
+          "contentHeight": 4396,
+          "anchors": {
+            "art-and-technology-wayfinding": {
+              "y": 44,
+              "docId": null,
+              "title": "Art and Technology Wayfinding"
+            },
+            "the-question-behind-the-engagement": {
+              "y": 828,
+              "docId": null,
+              "title": "The question behind the engagement"
+            },
+            "start-with-the-experience": {
+              "y": 1330,
+              "docId": null,
+              "title": "Start with the experience, then describe the technology"
+            },
+            "give-the-possibilities-a-specific-form": {
+              "y": 1902,
+              "docId": null,
+              "title": "Give the possibilities a specific form"
+            },
+            "broadcasting-swan-lake": {
+              "y": 2304,
+              "docId": null,
+              "title": "Broadcasting Swan Lake to the sky"
+            },
+            "writing-a-message-through-ballet": {
+              "y": 2512,
+              "docId": null,
+              "title": "Writing a message through ballet"
+            },
+            "connect-the-ideas-to-production": {
+              "y": 2920,
+              "docId": null,
+              "title": "Connect the ideas to production"
+            },
+            "what-the-engagement-delivered": {
+              "y": 3294,
+              "docId": null,
+              "title": "What the engagement delivered"
+            },
+            "credits": {
+              "y": 3862,
+              "docId": null,
+              "title": "Credits"
+            }
+          }
+        },
+        "offerings": {
+          "x": -2720,
+          "y": 1920,
+          "width": 720,
+          "height": 3360,
+          "contentHeight": 3306,
+          "anchors": {
+            "what-does-your-idea-need-next": {
+              "y": 44,
+              "docId": null,
+              "title": "What does your idea need next?"
+            },
+            "choose-a-starting-point": {
+              "y": 404,
+              "docId": null,
+              "title": "Choose a starting point"
+            },
+            "explore-a-possibility": {
+              "y": 612,
+              "docId": "h.2hnp94gi04wm",
+              "title": "Explore a Possibility"
+            },
+            "build-the-proof": {
+              "y": 924,
+              "docId": "h.3k4d6achfrbt",
+              "title": "Build the Proof"
+            },
+            "bring-it-to-life": {
+              "y": 1320,
+              "docId": null,
+              "title": "Bring it to Life"
+            },
+            "signature-interaction": {
+              "y": 1716,
+              "docId": "h.3hirjfikwstx",
+              "title": "Signature Interaction"
+            },
+            "emerging-technology-survey": {
+              "y": 2084,
+              "docId": "h.1lr1kdfnk1zt",
+              "title": "Emerging Technology Survey"
+            },
+            "a-shared-way-of-working": {
+              "y": 2452,
+              "docId": null,
+              "title": "A shared way of working"
+            },
+            "lets-find-the-right-starting-point": {
+              "y": 2770,
+              "docId": null,
+              "title": "Let's find the right starting point"
+            }
+          }
+        },
+        "projects": {
+          "x": 2560,
+          "y": 1360,
+          "width": 720,
+          "height": 1920,
+          "contentHeight": 1874,
+          "anchors": {
+            "projects-intro": {
+              "y": 44,
+              "docId": null,
+              "title": "Work selected to show the method, not the logo wall."
+            },
+            "dataland": {
+              "y": 332,
+              "docId": null,
+              "title": "Dataland"
+            },
+            "miami-city-ballet": {
+              "y": 532,
+              "docId": null,
+              "title": "Miami City Ballet"
+            },
+            "write-with-open-access": {
+              "y": 760,
+              "docId": null,
+              "title": "Cooper Hewitt / The Smithsonian"
+            },
+            "future-projects": {
+              "y": 960,
+              "docId": null,
+              "title": "Future projects to showcase"
+            },
+            "clockshop": {
+              "y": 1054,
+              "docId": null,
+              "title": "Clockshop / Rosten Woo"
+            },
+            "github": {
+              "y": 1198,
+              "docId": null,
+              "title": "GitHub / Secure Open Source Fund"
+            },
+            "tate": {
+              "y": 1342,
+              "docId": null,
+              "title": "The Tate"
+            },
+            "chroma": {
+              "y": 1486,
+              "docId": null,
+              "title": "Chroma Studios"
+            }
+          }
+        },
+        "write-with-open-access": {
+          "x": 9120,
+          "y": -920,
+          "width": 720,
+          "height": 4800,
+          "contentHeight": 4418,
+          "anchors": {
+            "write-with-open-access": {
+              "y": 44,
+              "docId": null,
+              "title": "Write with Open Access"
+            },
+            "the-question-behind-the-experience": {
+              "y": 800,
+              "docId": null,
+              "title": "The question behind the experience"
+            },
+            "juxtaposition-as-the-methodology": {
+              "y": 1382,
+              "docId": null,
+              "title": "Juxtaposition as the methodology"
+            },
+            "the-decisions-that-gave-it-character": {
+              "y": 1866,
+              "docId": null,
+              "title": "The decisions that gave it character"
+            },
+            "keep-the-words-connected": {
+              "y": 2018,
+              "docId": null,
+              "title": "Keep the words and their visual response connected"
+            },
+            "let-the-canvas-behave": {
+              "y": 2406,
+              "docId": null,
+              "title": "Let the canvas behave like a collection of objects"
+            },
+            "build-in-testable-parts": {
+              "y": 2764,
+              "docId": null,
+              "title": "Build the relationship in testable parts"
+            },
+            "the-resulting-experience": {
+              "y": 3082,
+              "docId": null,
+              "title": "The resulting experience"
+            },
+            "what-the-project-established": {
+              "y": 3456,
+              "docId": null,
+              "title": "What the project established"
+            },
+            "credits": {
+              "y": 3914,
+              "docId": null,
+              "title": "Credits"
+            }
+          }
+        }
+      },
+      "edges": [
+        {
+          "id": "about:8:0",
+          "label": "Explore Our Offerings",
+          "kind": "cta",
+          "from": {
+            "pageId": "about",
+            "side": "s",
+            "x": -2240,
+            "y": 160
+          },
+          "to": {
+            "pageId": "offerings",
+            "side": "n",
+            "anchor": null,
+            "x": -2240,
+            "y": 1920
+          },
+          "path": {
+            "a": [
+              -2240,
+              160
+            ],
+            "c1": [
+              -2240,
+              969.6
+            ],
+            "c2": [
+              -2240,
+              1110.4
+            ],
+            "b": [
+              -2240,
+              1920
+            ]
+          }
+        },
+        {
+          "id": "about:9:0",
+          "label": "Write with Open Access",
+          "kind": "note",
+          "from": {
+            "pageId": "about",
+            "side": "e",
+            "x": -2000,
+            "y": -1040
+          },
+          "to": {
+            "pageId": "write-with-open-access",
+            "side": "w",
+            "anchor": "juxtaposition-as-the-methodology",
+            "x": 9120,
+            "y": 2508.5714285714284
+          },
+          "path": {
+            "a": [
+              -2000,
+              -1040
+            ],
+            "c1": [
+              -100,
+              -1040
+            ],
+            "c2": [
+              7220,
+              2508.5714285714284
+            ],
+            "b": [
+              9120,
+              2508.5714285714284
+            ]
+          }
+        },
+        {
+          "id": "about:9:1",
+          "label": "Miami City Ballet",
+          "kind": "note",
+          "from": {
+            "pageId": "about",
+            "side": "e",
+            "x": -2000,
+            "y": -240
+          },
+          "to": {
+            "pageId": "miami-city-ballet",
+            "side": "w",
+            "anchor": "give-the-possibilities-a-specific-form",
+            "x": 6880,
+            "y": 3262.8571428571427
+          },
+          "path": {
+            "a": [
+              -2000,
+              -240
+            ],
+            "c1": [
+              -100,
+              -240
+            ],
+            "c2": [
+              4980,
+              3262.8571428571427
+            ],
+            "b": [
+              6880,
+              3262.8571428571427
+            ]
+          }
+        },
+        {
+          "id": "about:9:2",
+          "label": "Dataland",
+          "kind": "note",
+          "from": {
+            "pageId": "about",
+            "side": "e",
+            "x": -2000,
+            "y": -640
+          },
+          "to": {
+            "pageId": "dataland",
+            "side": "w",
+            "anchor": "build-the-proof",
+            "x": 4640,
+            "y": 2064
+          },
+          "path": {
+            "a": [
+              -2000,
+              -640
+            ],
+            "c1": [
+              -100,
+              -640
+            ],
+            "c2": [
+              2740,
+              2064
+            ],
+            "b": [
+              4640,
+              2064
+            ]
+          }
+        },
+        {
+          "id": "dataland:5:0",
+          "label": "Emerging Technology Survey",
+          "kind": "inline",
+          "from": {
+            "pageId": "dataland",
+            "side": "w",
+            "x": 4640,
+            "y": 2688
+          },
+          "to": {
+            "pageId": "offerings",
+            "side": "e",
+            "anchor": "emerging-technology-survey",
+            "x": -2000,
+            "y": 3088.695652173913
+          },
+          "path": {
+            "a": [
+              4640,
+              2688
+            ],
+            "c1": [
+              2740,
+              2688
+            ],
+            "c2": [
+              -100,
+              3088.695652173913
+            ],
+            "b": [
+              -2000,
+              3088.695652173913
+            ]
+          }
+        },
+        {
+          "id": "dataland:5:1",
+          "label": "Build the Proof",
+          "kind": "inline",
+          "from": {
+            "pageId": "dataland",
+            "side": "w",
+            "x": 4640,
+            "y": 3312
+          },
+          "to": {
+            "pageId": "offerings",
+            "side": "e",
+            "anchor": "build-the-proof",
+            "x": -2000,
+            "y": 3234.782608695652
+          },
+          "path": {
+            "a": [
+              4640,
+              3312
+            ],
+            "c1": [
+              2740,
+              3312
+            ],
+            "c2": [
+              -100,
+              3234.782608695652
+            ],
+            "b": [
+              -2000,
+              3234.782608695652
+            ]
+          }
+        },
+        {
+          "id": "dataland:15:0",
+          "label": "Emerging Technology Survey",
+          "kind": "note",
+          "from": {
+            "pageId": "dataland",
+            "side": "w",
+            "x": 4640,
+            "y": 3936
+          },
+          "to": {
+            "pageId": "offerings",
+            "side": "e",
+            "anchor": "emerging-technology-survey",
+            "x": -2000,
+            "y": 3380.869565217391
+          },
+          "path": {
+            "a": [
+              4640,
+              3936
+            ],
+            "c1": [
+              2740,
+              3936
+            ],
+            "c2": [
+              -100,
+              3380.869565217391
+            ],
+            "b": [
+              -2000,
+              3380.869565217391
+            ]
+          }
+        },
+        {
+          "id": "home:3:0",
+          "label": "Our Projects",
+          "kind": "cta",
+          "from": {
+            "pageId": "home",
+            "side": "e",
+            "x": 720,
+            "y": 1920
+          },
+          "to": {
+            "pageId": "projects",
+            "side": "w",
+            "anchor": null,
+            "x": 2560,
+            "y": 1680
+          },
+          "path": {
+            "a": [
+              720,
+              1920
+            ],
+            "c1": [
+              1573.5696339490996,
+              1920
+            ],
+            "c2": [
+              1706.4303660509004,
+              1680
+            ],
+            "b": [
+              2560,
+              1680
+            ]
+          }
+        },
+        {
+          "id": "home:3:1",
+          "label": "Our Offerings",
+          "kind": "cta",
+          "from": {
+            "pageId": "home",
+            "side": "w",
+            "x": 0,
+            "y": 1600
+          },
+          "to": {
+            "pageId": "offerings",
+            "side": "e",
+            "anchor": null,
+            "x": -2000,
+            "y": 2942.608695652174
+          },
+          "path": {
+            "a": [
+              0,
+              1600
+            ],
+            "c1": [
+              -1108.0747989192787,
+              1600
+            ],
+            "c2": [
+              -891.9252010807213,
+              2942.608695652174
+            ],
+            "b": [
+              -2000,
+              2942.608695652174
+            ]
+          }
+        },
+        {
+          "id": "home:4:0",
+          "label": "About",
+          "kind": "note",
+          "from": {
+            "pageId": "home",
+            "side": "w",
+            "x": 0,
+            "y": 800
+          },
+          "to": {
+            "pageId": "about",
+            "side": "e",
+            "anchor": "where-do-you-start",
+            "x": -2000,
+            "y": -1440
+          },
+          "path": {
+            "a": [
+              0,
+              800
+            ],
+            "c1": [
+              -1381.3486743034866,
+              800
+            ],
+            "c2": [
+              -618.6513256965134,
+              -1440
+            ],
+            "b": [
+              -2000,
+              -1440
+            ]
+          }
+        },
+        {
+          "id": "home:9:0",
+          "label": "Dataland",
+          "kind": "note",
+          "from": {
+            "pageId": "home",
+            "side": "e",
+            "x": 720,
+            "y": 960
+          },
+          "to": {
+            "pageId": "dataland",
+            "side": "w",
+            "anchor": null,
+            "x": 4640,
+            "y": 1440
+          },
+          "path": {
+            "a": [
+              720,
+              960
+            ],
+            "c1": [
+              2536.66807094747,
+              960
+            ],
+            "c2": [
+              2823.33192905253,
+              1440
+            ],
+            "b": [
+              4640,
+              1440
+            ]
+          }
+        },
+        {
+          "id": "home:9:1",
+          "label": "Miami City Ballet",
+          "kind": "note",
+          "from": {
+            "pageId": "home",
+            "side": "e",
+            "x": 720,
+            "y": 1440
+          },
+          "to": {
+            "pageId": "miami-city-ballet",
+            "side": "w",
+            "anchor": null,
+            "x": 6880,
+            "y": 2577.142857142857
+          },
+          "path": {
+            "a": [
+              720,
+              1440
+            ],
+            "c1": [
+              2620,
+              1440
+            ],
+            "c2": [
+              4980,
+              2577.142857142857
+            ],
+            "b": [
+              6880,
+              2577.142857142857
+            ]
+          }
+        },
+        {
+          "id": "home:9:2",
+          "label": "Write with Open Access",
+          "kind": "note",
+          "from": {
+            "pageId": "home",
+            "side": "e",
+            "x": 720,
+            "y": 480
+          },
+          "to": {
+            "pageId": "write-with-open-access",
+            "side": "w",
+            "anchor": null,
+            "x": 9120,
+            "y": 1822.8571428571427
+          },
+          "path": {
+            "a": [
+              720,
+              480
+            ],
+            "c1": [
+              2620,
+              480
+            ],
+            "c2": [
+              7220,
+              1822.8571428571427
+            ],
+            "b": [
+              9120,
+              1822.8571428571427
+            ]
+          }
+        },
+        {
+          "id": "miami-city-ballet:4:0",
+          "label": "Explore a Possibility",
+          "kind": "inline",
+          "from": {
+            "pageId": "miami-city-ballet",
+            "side": "w",
+            "x": 6880,
+            "y": 3948.5714285714284
+          },
+          "to": {
+            "pageId": "offerings",
+            "side": "e",
+            "anchor": "explore-a-possibility",
+            "x": -2000,
+            "y": 4987.826086956522
+          },
+          "path": {
+            "a": [
+              6880,
+              3948.5714285714284
+            ],
+            "c1": [
+              4980,
+              3948.5714285714284
+            ],
+            "c2": [
+              -100,
+              4987.826086956522
+            ],
+            "b": [
+              -2000,
+              4987.826086956522
+            ]
+          }
+        },
+        {
+          "id": "miami-city-ballet:14:0",
+          "label": "offerings",
+          "kind": "note",
+          "from": {
+            "pageId": "miami-city-ballet",
+            "side": "w",
+            "x": 6880,
+            "y": 4634.285714285714
+          },
+          "to": {
+            "pageId": "offerings",
+            "side": "e",
+            "anchor": "choose-a-starting-point",
+            "x": -2000,
+            "y": 5133.913043478261
+          },
+          "path": {
+            "a": [
+              6880,
+              4634.285714285714
+            ],
+            "c1": [
+              4980,
+              4634.285714285714
+            ],
+            "c2": [
+              -100,
+              5133.913043478261
+            ],
+            "b": [
+              -2000,
+              5133.913043478261
+            ]
+          }
+        },
+        {
+          "id": "offerings:5:0",
+          "label": "Dataland",
+          "kind": "note",
+          "from": {
+            "pageId": "offerings",
+            "side": "e",
+            "x": -2000,
+            "y": 2066.086956521739
+          },
+          "to": {
+            "pageId": "dataland",
+            "side": "w",
+            "anchor": null,
+            "x": 4640,
+            "y": -432
+          },
+          "path": {
+            "a": [
+              -2000,
+              2066.086956521739
+            ],
+            "c1": [
+              -100,
+              2066.086956521739
+            ],
+            "c2": [
+              2740,
+              -432
+            ],
+            "b": [
+              4640,
+              -432
+            ]
+          }
+        },
+        {
+          "id": "offerings:6:0",
+          "label": "Miami City Ballet",
+          "kind": "inline",
+          "from": {
+            "pageId": "offerings",
+            "side": "e",
+            "x": -2000,
+            "y": 2796.521739130435
+          },
+          "to": {
+            "pageId": "miami-city-ballet",
+            "side": "w",
+            "anchor": null,
+            "x": 6880,
+            "y": 1205.7142857142858
+          },
+          "path": {
+            "a": [
+              -2000,
+              2796.521739130435
+            ],
+            "c1": [
+              -100,
+              2796.521739130435
+            ],
+            "c2": [
+              4980,
+              1205.7142857142858
+            ],
+            "b": [
+              6880,
+              1205.7142857142858
+            ]
+          }
+        },
+        {
+          "id": "offerings:7:0",
+          "label": "Dataland",
+          "kind": "inline",
+          "from": {
+            "pageId": "offerings",
+            "side": "e",
+            "x": -2000,
+            "y": 2212.173913043478
+          },
+          "to": {
+            "pageId": "dataland",
+            "side": "w",
+            "anchor": "build-the-proof",
+            "x": 4640,
+            "y": 192
+          },
+          "path": {
+            "a": [
+              -2000,
+              2212.173913043478
+            ],
+            "c1": [
+              -100,
+              2212.173913043478
+            ],
+            "c2": [
+              2740,
+              192
+            ],
+            "b": [
+              4640,
+              192
+            ]
+          }
+        },
+        {
+          "id": "offerings:9:0",
+          "label": "Write with Open Access",
+          "kind": "inline",
+          "from": {
+            "pageId": "offerings",
+            "side": "e",
+            "x": -2000,
+            "y": 2650.4347826086955
+          },
+          "to": {
+            "pageId": "write-with-open-access",
+            "side": "w",
+            "anchor": null,
+            "x": 9120,
+            "y": 451.42857142857133
+          },
+          "path": {
+            "a": [
+              -2000,
+              2650.4347826086955
+            ],
+            "c1": [
+              -100,
+              2650.4347826086955
+            ],
+            "c2": [
+              7220,
+              451.42857142857133
+            ],
+            "b": [
+              9120,
+              451.42857142857133
+            ]
+          }
+        },
+        {
+          "id": "offerings:10:0",
+          "label": "Dataland",
+          "kind": "inline",
+          "from": {
+            "pageId": "offerings",
+            "side": "e",
+            "x": -2000,
+            "y": 2358.2608695652175
+          },
+          "to": {
+            "pageId": "dataland",
+            "side": "w",
+            "anchor": "emerging-technology-survey",
+            "x": 4640,
+            "y": 816
+          },
+          "path": {
+            "a": [
+              -2000,
+              2358.2608695652175
+            ],
+            "c1": [
+              -100,
+              2358.2608695652175
+            ],
+            "c2": [
+              2740,
+              816
+            ],
+            "b": [
+              4640,
+              816
+            ]
+          }
+        },
+        {
+          "id": "offerings:13:0",
+          "label": "About Our Approach",
+          "kind": "cta",
+          "from": {
+            "pageId": "offerings",
+            "side": "n",
+            "x": -2480,
+            "y": 1920
+          },
+          "to": {
+            "pageId": "about",
+            "side": "s",
+            "anchor": "where-do-you-start",
+            "x": -2480,
+            "y": 160
+          },
+          "path": {
+            "a": [
+              -2480,
+              1920
+            ],
+            "c1": [
+              -2480,
+              1110.4
+            ],
+            "c2": [
+              -2480,
+              969.6
+            ],
+            "b": [
+              -2480,
+              160
+            ]
+          }
+        },
+        {
+          "id": "offerings:16:0",
+          "label": "See Our Projects",
+          "kind": "cta",
+          "from": {
+            "pageId": "offerings",
+            "side": "e",
+            "x": -2000,
+            "y": 2504.3478260869565
+          },
+          "to": {
+            "pageId": "projects",
+            "side": "w",
+            "anchor": null,
+            "x": 2560,
+            "y": 1520
+          },
+          "path": {
+            "a": [
+              -2000,
+              2504.3478260869565
+            ],
+            "c1": [
+              -100,
+              2504.3478260869565
+            ],
+            "c2": [
+              660,
+              1520
+            ],
+            "b": [
+              2560,
+              1520
+            ]
+          }
+        },
+        {
+          "id": "projects:3:0",
+          "label": "Build the Proof",
+          "kind": "inline",
+          "from": {
+            "pageId": "projects",
+            "side": "w",
+            "x": 2560,
+            "y": 1840
+          },
+          "to": {
+            "pageId": "offerings",
+            "side": "e",
+            "anchor": "build-the-proof",
+            "x": -2000,
+            "y": 3526.9565217391305
+          },
+          "path": {
+            "a": [
+              2560,
+              1840
+            ],
+            "c1": [
+              660,
+              1840
+            ],
+            "c2": [
+              -100,
+              3526.9565217391305
+            ],
+            "b": [
+              -2000,
+              3526.9565217391305
+            ]
+          }
+        },
+        {
+          "id": "projects:3:1",
+          "label": "Emerging Technology Survey",
+          "kind": "inline",
+          "from": {
+            "pageId": "projects",
+            "side": "w",
+            "x": 2560,
+            "y": 2000
+          },
+          "to": {
+            "pageId": "offerings",
+            "side": "e",
+            "anchor": "emerging-technology-survey",
+            "x": -2000,
+            "y": 3673.0434782608695
+          },
+          "path": {
+            "a": [
+              2560,
+              2000
+            ],
+            "c1": [
+              660,
+              2000
+            ],
+            "c2": [
+              -100,
+              3673.0434782608695
+            ],
+            "b": [
+              -2000,
+              3673.0434782608695
+            ]
+          }
+        },
+        {
+          "id": "projects:3:2",
+          "label": "Dataland, Beyond the Museum Walls",
+          "kind": "inline",
+          "from": {
+            "pageId": "projects",
+            "side": "e",
+            "x": 3280,
+            "y": 1840
+          },
+          "to": {
+            "pageId": "dataland",
+            "side": "w",
+            "anchor": null,
+            "x": 4640,
+            "y": -1056
+          },
+          "path": {
+            "a": [
+              3280,
+              1840
+            ],
+            "c1": [
+              4751.742377456055,
+              1840
+            ],
+            "c2": [
+              3168.257622543945,
+              -1056
+            ],
+            "b": [
+              4640,
+              -1056
+            ]
+          }
+        },
+        {
+          "id": "projects:4:0",
+          "label": "Explore a Possibility",
+          "kind": "inline",
+          "from": {
+            "pageId": "projects",
+            "side": "w",
+            "x": 2560,
+            "y": 2160
+          },
+          "to": {
+            "pageId": "offerings",
+            "side": "e",
+            "anchor": "explore-a-possibility",
+            "x": -2000,
+            "y": 3819.1304347826085
+          },
+          "path": {
+            "a": [
+              2560,
+              2160
+            ],
+            "c1": [
+              660,
+              2160
+            ],
+            "c2": [
+              -100,
+              3819.1304347826085
+            ],
+            "b": [
+              -2000,
+              3819.1304347826085
+            ]
+          }
+        },
+        {
+          "id": "projects:4:1",
+          "label": "Art and Technology Wayfinding",
+          "kind": "inline",
+          "from": {
+            "pageId": "projects",
+            "side": "e",
+            "x": 3280,
+            "y": 2800
+          },
+          "to": {
+            "pageId": "miami-city-ballet",
+            "side": "w",
+            "anchor": null,
+            "x": 6880,
+            "y": 1891.4285714285713
+          },
+          "path": {
+            "a": [
+              3280,
+              2800
+            ],
+            "c1": [
+              4987.926295785838,
+              2800
+            ],
+            "c2": [
+              5172.073704214162,
+              1891.4285714285713
+            ],
+            "b": [
+              6880,
+              1891.4285714285713
+            ]
+          }
+        },
+        {
+          "id": "projects:5:0",
+          "label": "Signature Interaction",
+          "kind": "inline",
+          "from": {
+            "pageId": "projects",
+            "side": "w",
+            "x": 2560,
+            "y": 2320
+          },
+          "to": {
+            "pageId": "offerings",
+            "side": "e",
+            "anchor": "signature-interaction",
+            "x": -2000,
+            "y": 3965.217391304348
+          },
+          "path": {
+            "a": [
+              2560,
+              2320
+            ],
+            "c1": [
+              660,
+              2320
+            ],
+            "c2": [
+              -100,
+              3965.217391304348
+            ],
+            "b": [
+              -2000,
+              3965.217391304348
+            ]
+          }
+        },
+        {
+          "id": "projects:5:1",
+          "label": "Writing with Open Access",
+          "kind": "inline",
+          "from": {
+            "pageId": "projects",
+            "side": "e",
+            "x": 3280,
+            "y": 2320
+          },
+          "to": {
+            "pageId": "write-with-open-access",
+            "side": "w",
+            "anchor": null,
+            "x": 9120,
+            "y": 1137.1428571428569
+          },
+          "path": {
+            "a": [
+              3280,
+              2320
+            ],
+            "c1": [
+              5180,
+              2320
+            ],
+            "c2": [
+              7220,
+              1137.1428571428569
+            ],
+            "b": [
+              9120,
+              1137.1428571428569
+            ]
+          }
+        },
+        {
+          "id": "projects:8:0",
+          "label": "Bring it to Life",
+          "kind": "inline",
+          "from": {
+            "pageId": "projects",
+            "side": "w",
+            "x": 2560,
+            "y": 2480
+          },
+          "to": {
+            "pageId": "offerings",
+            "side": "e",
+            "anchor": "bring-it-to-life",
+            "x": -2000,
+            "y": 4111.304347826087
+          },
+          "path": {
+            "a": [
+              2560,
+              2480
+            ],
+            "c1": [
+              660,
+              2480
+            ],
+            "c2": [
+              -100,
+              4111.304347826087
+            ],
+            "b": [
+              -2000,
+              4111.304347826087
+            ]
+          }
+        },
+        {
+          "id": "projects:9:0",
+          "label": "Explore a Possibility",
+          "kind": "inline",
+          "from": {
+            "pageId": "projects",
+            "side": "w",
+            "x": 2560,
+            "y": 2640
+          },
+          "to": {
+            "pageId": "offerings",
+            "side": "e",
+            "anchor": "explore-a-possibility",
+            "x": -2000,
+            "y": 4257.391304347826
+          },
+          "path": {
+            "a": [
+              2560,
+              2640
+            ],
+            "c1": [
+              660,
+              2640
+            ],
+            "c2": [
+              -100,
+              4257.391304347826
+            ],
+            "b": [
+              -2000,
+              4257.391304347826
+            ]
+          }
+        },
+        {
+          "id": "projects:10:0",
+          "label": "Signature Interaction",
+          "kind": "inline",
+          "from": {
+            "pageId": "projects",
+            "side": "w",
+            "x": 2560,
+            "y": 2800
+          },
+          "to": {
+            "pageId": "offerings",
+            "side": "e",
+            "anchor": "signature-interaction",
+            "x": -2000,
+            "y": 4403.478260869565
+          },
+          "path": {
+            "a": [
+              2560,
+              2800
+            ],
+            "c1": [
+              660,
+              2800
+            ],
+            "c2": [
+              -100,
+              4403.478260869565
+            ],
+            "b": [
+              -2000,
+              4403.478260869565
+            ]
+          }
+        },
+        {
+          "id": "projects:11:0",
+          "label": "Emerging Technology Survey",
+          "kind": "inline",
+          "from": {
+            "pageId": "projects",
+            "side": "w",
+            "x": 2560,
+            "y": 2960
+          },
+          "to": {
+            "pageId": "offerings",
+            "side": "e",
+            "anchor": "emerging-technology-survey",
+            "x": -2000,
+            "y": 4549.565217391304
+          },
+          "path": {
+            "a": [
+              2560,
+              2960
+            ],
+            "c1": [
+              660,
+              2960
+            ],
+            "c2": [
+              -100,
+              4549.565217391304
+            ],
+            "b": [
+              -2000,
+              4549.565217391304
+            ]
+          }
+        },
+        {
+          "id": "projects:12:0",
+          "label": "Explore Our Offerings",
+          "kind": "cta",
+          "from": {
+            "pageId": "projects",
+            "side": "w",
+            "x": 2560,
+            "y": 3120
+          },
+          "to": {
+            "pageId": "offerings",
+            "side": "e",
+            "anchor": null,
+            "x": -2000,
+            "y": 4695.652173913044
+          },
+          "path": {
+            "a": [
+              2560,
+              3120
+            ],
+            "c1": [
+              660,
+              3120
+            ],
+            "c2": [
+              -100,
+              4695.652173913044
+            ],
+            "b": [
+              -2000,
+              4695.652173913044
+            ]
+          }
+        },
+        {
+          "id": "write-with-open-access:4:0",
+          "label": "Signature Interaction",
+          "kind": "inline",
+          "from": {
+            "pageId": "write-with-open-access",
+            "side": "w",
+            "x": 9120,
+            "y": 3194.2857142857138
+          },
+          "to": {
+            "pageId": "offerings",
+            "side": "e",
+            "anchor": "signature-interaction",
+            "x": -2000,
+            "y": 4841.739130434782
+          },
+          "path": {
+            "a": [
+              9120,
+              3194.2857142857138
+            ],
+            "c1": [
+              7220,
+              3194.2857142857138
+            ],
+            "c2": [
+              -100,
+              4841.739130434782
+            ],
+            "b": [
+              -2000,
+              4841.739130434782
+            ]
+          }
+        },
+        {
+          "id": "write-with-open-access:15:0",
+          "label": "About",
+          "kind": "note",
+          "from": {
+            "pageId": "write-with-open-access",
+            "side": "w",
+            "x": 9120,
+            "y": -234.28571428571433
+          },
+          "to": {
+            "pageId": "about",
+            "side": "e",
+            "anchor": "where-do-you-start",
+            "x": -2000,
+            "y": -1840
+          },
+          "path": {
+            "a": [
+              9120,
+              -234.28571428571433
+            ],
+            "c1": [
+              7220,
+              -234.28571428571433
+            ],
+            "c2": [
+              -100,
+              -1840
+            ],
+            "b": [
+              -2000,
+              -1840
+            ]
+          }
+        }
+      ]
+    },
+    "phone": {
+      "measure": 440,
+      "gutter": 280,
+      "bounds": {
+        "minX": -2720,
+        "minY": -2240,
+        "maxX": 9896,
+        "maxY": 6960
+      },
+      "pages": {
+        "about": {
+          "x": -2720,
+          "y": -2240,
+          "width": 440,
+          "height": 2880,
+          "contentHeight": 2842,
+          "anchors": {
+            "about-the-studio": {
+              "y": 44,
+              "docId": null,
+              "title": "A small, independent studio designed for close collaboration, senior attention, and fewer layers between idea and execution."
+            },
+            "based-in-los-angeles": {
+              "y": 428,
+              "docId": null,
+              "title": "Based in Los Angeles"
+            },
+            "where-do-you-start": {
+              "y": 794,
+              "docId": null,
+              "title": "Where do you start when the questions feel daunting?"
+            },
+            "our-founder": {
+              "y": 1288,
+              "docId": null,
+              "title": "Our founder"
+            },
+            "trusted-by": {
+              "y": 1782,
+              "docId": null,
+              "title": "Trusted by"
+            },
+            "making-tools-for-everyone": {
+              "y": 1990,
+              "docId": null,
+              "title": "Making tools for everyone"
+            }
+          }
+        },
+        "dataland": {
+          "x": 4640,
+          "y": -1680,
+          "width": 440,
+          "height": 8640,
+          "contentHeight": 8500,
+          "anchors": {
+            "dataland-beyond-the-museum-walls": {
+              "y": 44,
+              "docId": null,
+              "title": "Dataland, Beyond the Museum Walls"
+            },
+            "a-website-with-a-larger-role": {
+              "y": 1320,
+              "docId": null,
+              "title": "A website with a larger role"
+            },
+            "emerging-technology-survey": {
+              "y": 1962,
+              "docId": null,
+              "title": "Emerging Technology Survey"
+            },
+            "evaluate-through-the-visitor": {
+              "y": 2056,
+              "docId": null,
+              "title": "Evaluate the technology through the visitor's experience"
+            },
+            "build-the-proof": {
+              "y": 3108,
+              "docId": null,
+              "title": "Build the Proof"
+            },
+            "before-the-building-opens": {
+              "y": 3202,
+              "docId": null,
+              "title": "Let people encounter the idea before the building opens"
+            },
+            "revise-around-what-people-need": {
+              "y": 4330,
+              "docId": null,
+              "title": "Revise the experience around what people need"
+            },
+            "carry-the-design-into-everyday-use": {
+              "y": 5152,
+              "docId": null,
+              "title": "Carry the design into everyday use"
+            },
+            "a-graphic-system-to-publish-with": {
+              "y": 5504,
+              "docId": null,
+              "title": "A graphic system that staff could publish with"
+            },
+            "connect-the-visit-afterward": {
+              "y": 6012,
+              "docId": null,
+              "title": "Connect the visit to what happens afterward"
+            },
+            "what-the-collaboration-produced": {
+              "y": 6980,
+              "docId": null,
+              "title": "What the collaboration produced"
+            },
+            "credits": {
+              "y": 7816,
+              "docId": null,
+              "title": "Credits"
+            }
+          }
+        },
+        "home": {
+          "x": 0,
+          "y": 0,
+          "width": 440,
+          "height": 2880,
+          "contentHeight": 2652,
+          "anchors": {
+            "closing-the-gap": {
+              "y": 44,
+              "docId": null,
+              "title": "Closing the gap between what's imagined and what's real."
+            },
+            "trusted-by": {
+              "y": 546,
+              "docId": null,
+              "title": "Trusted by"
+            },
+            "hard-to-categorize": {
+              "y": 754,
+              "docId": null,
+              "title": "Designed for work that's hard to categorize."
+            },
+            "tools-worth-building-on": {
+              "y": 1134,
+              "docId": null,
+              "title": "Tools worth building on"
+            },
+            "how-we-work": {
+              "y": 1760,
+              "docId": null,
+              "title": "How we work"
+            },
+            "define": {
+              "y": 1854,
+              "docId": null,
+              "title": "Define"
+            },
+            "iterate": {
+              "y": 2002,
+              "docId": null,
+              "title": "Iterate"
+            },
+            "deliver": {
+              "y": 2290,
+              "docId": null,
+              "title": "Deliver"
+            }
+          }
+        },
+        "miami-city-ballet": {
+          "x": 6880,
+          "y": 520,
+          "width": 440,
+          "height": 6240,
+          "contentHeight": 6238,
+          "anchors": {
+            "art-and-technology-wayfinding": {
+              "y": 44,
+              "docId": null,
+              "title": "Art and Technology Wayfinding"
+            },
+            "the-question-behind-the-engagement": {
+              "y": 1260,
+              "docId": null,
+              "title": "The question behind the engagement"
+            },
+            "start-with-the-experience": {
+              "y": 1940,
+              "docId": null,
+              "title": "Start with the experience, then describe the technology"
+            },
+            "give-the-possibilities-a-specific-form": {
+              "y": 2750,
+              "docId": null,
+              "title": "Give the possibilities a specific form"
+            },
+            "broadcasting-swan-lake": {
+              "y": 3272,
+              "docId": null,
+              "title": "Broadcasting Swan Lake to the sky"
+            },
+            "writing-a-message-through-ballet": {
+              "y": 3610,
+              "docId": null,
+              "title": "Writing a message through ballet"
+            },
+            "connect-the-ideas-to-production": {
+              "y": 4196,
+              "docId": null,
+              "title": "Connect the ideas to production"
+            },
+            "what-the-engagement-delivered": {
+              "y": 4778,
+              "docId": null,
+              "title": "What the engagement delivered"
+            },
+            "credits": {
+              "y": 5584,
+              "docId": null,
+              "title": "Credits"
+            }
+          }
+        },
+        "offerings": {
+          "x": -2720,
+          "y": 1920,
+          "width": 440,
+          "height": 4800,
+          "contentHeight": 4484,
+          "anchors": {
+            "what-does-your-idea-need-next": {
+              "y": 44,
+              "docId": null,
+              "title": "What does your idea need next?"
+            },
+            "choose-a-starting-point": {
+              "y": 512,
+              "docId": null,
+              "title": "Choose a starting point"
+            },
+            "explore-a-possibility": {
+              "y": 780,
+              "docId": "h.2hnp94gi04wm",
+              "title": "Explore a Possibility"
+            },
+            "build-the-proof": {
+              "y": 1258,
+              "docId": "h.3k4d6achfrbt",
+              "title": "Build the Proof"
+            },
+            "bring-it-to-life": {
+              "y": 1848,
+              "docId": null,
+              "title": "Bring it to Life"
+            },
+            "signature-interaction": {
+              "y": 2388,
+              "docId": "h.3hirjfikwstx",
+              "title": "Signature Interaction"
+            },
+            "emerging-technology-survey": {
+              "y": 2950,
+              "docId": "h.1lr1kdfnk1zt",
+              "title": "Emerging Technology Survey"
+            },
+            "a-shared-way-of-working": {
+              "y": 3512,
+              "docId": null,
+              "title": "A shared way of working"
+            },
+            "lets-find-the-right-starting-point": {
+              "y": 3918,
+              "docId": null,
+              "title": "Let's find the right starting point"
+            }
+          }
+        },
+        "projects": {
+          "x": 2560,
+          "y": 1360,
+          "width": 440,
+          "height": 2880,
+          "contentHeight": 2522,
+          "anchors": {
+            "projects-intro": {
+              "y": 44,
+              "docId": null,
+              "title": "Work selected to show the method, not the logo wall."
+            },
+            "dataland": {
+              "y": 426,
+              "docId": null,
+              "title": "Dataland"
+            },
+            "miami-city-ballet": {
+              "y": 770,
+              "docId": null,
+              "title": "Miami City Ballet"
+            },
+            "write-with-open-access": {
+              "y": 1086,
+              "docId": null,
+              "title": "Cooper Hewitt / The Smithsonian"
+            },
+            "future-projects": {
+              "y": 1374,
+              "docId": null,
+              "title": "Future projects to showcase"
+            },
+            "clockshop": {
+              "y": 1526,
+              "docId": null,
+              "title": "Clockshop / Rosten Woo"
+            },
+            "github": {
+              "y": 1714,
+              "docId": null,
+              "title": "GitHub / Secure Open Source Fund"
+            },
+            "tate": {
+              "y": 1902,
+              "docId": null,
+              "title": "The Tate"
+            },
+            "chroma": {
+              "y": 2090,
+              "docId": null,
+              "title": "Chroma Studios"
+            }
+          }
+        },
+        "write-with-open-access": {
+          "x": 9120,
+          "y": -920,
+          "width": 440,
+          "height": 6720,
+          "contentHeight": 6264,
+          "anchors": {
+            "write-with-open-access": {
+              "y": 44,
+              "docId": null,
+              "title": "Write with Open Access"
+            },
+            "the-question-behind-the-experience": {
+              "y": 1208,
+              "docId": null,
+              "title": "The question behind the experience"
+            },
+            "juxtaposition-as-the-methodology": {
+              "y": 2042,
+              "docId": null,
+              "title": "Juxtaposition as the methodology"
+            },
+            "the-decisions-that-gave-it-character": {
+              "y": 2764,
+              "docId": null,
+              "title": "The decisions that gave it character"
+            },
+            "keep-the-words-connected": {
+              "y": 2916,
+              "docId": null,
+              "title": "Keep the words and their visual response connected"
+            },
+            "let-the-canvas-behave": {
+              "y": 3454,
+              "docId": null,
+              "title": "Let the canvas behave like a collection of objects"
+            },
+            "build-in-testable-parts": {
+              "y": 4002,
+              "docId": null,
+              "title": "Build the relationship in testable parts"
+            },
+            "the-resulting-experience": {
+              "y": 4510,
+              "docId": null,
+              "title": "The resulting experience"
+            },
+            "what-the-project-established": {
+              "y": 5034,
+              "docId": null,
+              "title": "What the project established"
+            },
+            "credits": {
+              "y": 5640,
+              "docId": null,
+              "title": "Credits"
+            }
+          }
+        }
+      },
+      "edges": [
+        {
+          "id": "about:8:0",
+          "label": "Explore Our Offerings",
+          "kind": "cta",
+          "from": {
+            "pageId": "about",
+            "side": "s",
+            "x": -2426.6666666666665,
+            "y": 640
+          },
+          "to": {
+            "pageId": "offerings",
+            "side": "n",
+            "anchor": null,
+            "x": -2500,
+            "y": 1920
+          },
+          "path": {
+            "a": [
+              -2426.6666666666665,
+              640
+            ],
+            "c1": [
+              -2426.6666666666665,
+              1229.765527797088
+            ],
+            "c2": [
+              -2500,
+              1330.234472202912
+            ],
+            "b": [
+              -2500,
+              1920
+            ]
+          }
+        },
+        {
+          "id": "about:9:0",
+          "label": "Write with Open Access",
+          "kind": "note",
+          "from": {
+            "pageId": "about",
+            "side": "e",
+            "x": -2280,
+            "y": -800
+          },
+          "to": {
+            "pageId": "write-with-open-access",
+            "side": "w",
+            "anchor": "juxtaposition-as-the-methodology",
+            "x": 9120,
+            "y": 3880
+          },
+          "path": {
+            "a": [
+              -2280,
+              -800
+            ],
+            "c1": [
+              -380,
+              -800
+            ],
+            "c2": [
+              7220,
+              3880
+            ],
+            "b": [
+              9120,
+              3880
+            ]
+          }
+        },
+        {
+          "id": "about:9:1",
+          "label": "Miami City Ballet",
+          "kind": "note",
+          "from": {
+            "pageId": "about",
+            "side": "e",
+            "x": -2280,
+            "y": -320
+          },
+          "to": {
+            "pageId": "miami-city-ballet",
+            "side": "w",
+            "anchor": "give-the-possibilities-a-specific-form",
+            "x": 6880,
+            "y": 4085.7142857142853
+          },
+          "path": {
+            "a": [
+              -2280,
+              -320
+            ],
+            "c1": [
+              -380,
+              -320
+            ],
+            "c2": [
+              4980,
+              4085.7142857142853
+            ],
+            "b": [
+              6880,
+              4085.7142857142853
+            ]
+          }
+        },
+        {
+          "id": "about:9:2",
+          "label": "Dataland",
+          "kind": "note",
+          "from": {
+            "pageId": "about",
+            "side": "e",
+            "x": -2280,
+            "y": 160
+          },
+          "to": {
+            "pageId": "dataland",
+            "side": "w",
+            "anchor": "build-the-proof",
+            "x": 4640,
+            "y": 3504
+          },
+          "path": {
+            "a": [
+              -2280,
+              160
+            ],
+            "c1": [
+              -380,
+              160
+            ],
+            "c2": [
+              2740,
+              3504
+            ],
+            "b": [
+              4640,
+              3504
+            ]
+          }
+        },
+        {
+          "id": "dataland:5:0",
+          "label": "Emerging Technology Survey",
+          "kind": "inline",
+          "from": {
+            "pageId": "dataland",
+            "side": "w",
+            "x": 4640,
+            "y": 4368
+          },
+          "to": {
+            "pageId": "offerings",
+            "side": "e",
+            "anchor": "emerging-technology-survey",
+            "x": -2280,
+            "y": 5410.909090909091
+          },
+          "path": {
+            "a": [
+              4640,
+              4368
+            ],
+            "c1": [
+              2740,
+              4368
+            ],
+            "c2": [
+              -380,
+              5410.909090909091
+            ],
+            "b": [
+              -2280,
+              5410.909090909091
+            ]
+          }
+        },
+        {
+          "id": "dataland:5:1",
+          "label": "Build the Proof",
+          "kind": "inline",
+          "from": {
+            "pageId": "dataland",
+            "side": "w",
+            "x": 4640,
+            "y": 5232
+          },
+          "to": {
+            "pageId": "offerings",
+            "side": "e",
+            "anchor": "build-the-proof",
+            "x": -2280,
+            "y": 5629.090909090909
+          },
+          "path": {
+            "a": [
+              4640,
+              5232
+            ],
+            "c1": [
+              2740,
+              5232
+            ],
+            "c2": [
+              -380,
+              5629.090909090909
+            ],
+            "b": [
+              -2280,
+              5629.090909090909
+            ]
+          }
+        },
+        {
+          "id": "dataland:15:0",
+          "label": "Emerging Technology Survey",
+          "kind": "note",
+          "from": {
+            "pageId": "dataland",
+            "side": "w",
+            "x": 4640,
+            "y": 6096
+          },
+          "to": {
+            "pageId": "offerings",
+            "side": "e",
+            "anchor": "emerging-technology-survey",
+            "x": -2280,
+            "y": 5847.272727272728
+          },
+          "path": {
+            "a": [
+              4640,
+              6096
+            ],
+            "c1": [
+              2740,
+              6096
+            ],
+            "c2": [
+              -380,
+              5847.272727272728
+            ],
+            "b": [
+              -2280,
+              5847.272727272728
+            ]
+          }
+        },
+        {
+          "id": "home:3:0",
+          "label": "Our Projects",
+          "kind": "cta",
+          "from": {
+            "pageId": "home",
+            "side": "e",
+            "x": 440,
+            "y": 2304
+          },
+          "to": {
+            "pageId": "projects",
+            "side": "w",
+            "anchor": null,
+            "x": 2560,
+            "y": 1840
+          },
+          "path": {
+            "a": [
+              440,
+              2304
+            ],
+            "c1": [
+              1438.2843650984423,
+              2304
+            ],
+            "c2": [
+              1561.7156349015577,
+              1840
+            ],
+            "b": [
+              2560,
+              1840
+            ]
+          }
+        },
+        {
+          "id": "home:3:1",
+          "label": "Our Offerings",
+          "kind": "cta",
+          "from": {
+            "pageId": "home",
+            "side": "s",
+            "x": 220,
+            "y": 2880
+          },
+          "to": {
+            "pageId": "offerings",
+            "side": "n",
+            "anchor": null,
+            "x": -2390,
+            "y": 1920
+          },
+          "path": {
+            "a": [
+              220,
+              2880
+            ],
+            "c1": [
+              220,
+              4159.238414057364
+            ],
+            "c2": [
+              -2390,
+              640.761585942636
+            ],
+            "b": [
+              -2390,
+              1920
+            ]
+          }
+        },
+        {
+          "id": "home:4:0",
+          "label": "About",
+          "kind": "note",
+          "from": {
+            "pageId": "home",
+            "side": "w",
+            "x": 0,
+            "y": 1440
+          },
+          "to": {
+            "pageId": "about",
+            "side": "e",
+            "anchor": "where-do-you-start",
+            "x": -2280,
+            "y": -1280
+          },
+          "path": {
+            "a": [
+              0,
+              1440
+            ],
+            "c1": [
+              -1632.630662458598,
+              1440
+            ],
+            "c2": [
+              -647.369337541402,
+              -1280
+            ],
+            "b": [
+              -2280,
+              -1280
+            ]
+          }
+        },
+        {
+          "id": "home:9:0",
+          "label": "Dataland",
+          "kind": "note",
+          "from": {
+            "pageId": "home",
+            "side": "e",
+            "x": 440,
+            "y": 1152
+          },
+          "to": {
+            "pageId": "dataland",
+            "side": "w",
+            "anchor": null,
+            "x": 4640,
+            "y": 2640
+          },
+          "path": {
+            "a": [
+              440,
+              1152
+            ],
+            "c1": [
+              2340,
+              1152
+            ],
+            "c2": [
+              2740,
+              2640
+            ],
+            "b": [
+              4640,
+              2640
+            ]
+          }
+        },
+        {
+          "id": "home:9:1",
+          "label": "Miami City Ballet",
+          "kind": "note",
+          "from": {
+            "pageId": "home",
+            "side": "e",
+            "x": 440,
+            "y": 1728
+          },
+          "to": {
+            "pageId": "miami-city-ballet",
+            "side": "w",
+            "anchor": null,
+            "x": 6880,
+            "y": 3194.285714285714
+          },
+          "path": {
+            "a": [
+              440,
+              1728
+            ],
+            "c1": [
+              2340,
+              1728
+            ],
+            "c2": [
+              4980,
+              3194.285714285714
+            ],
+            "b": [
+              6880,
+              3194.285714285714
+            ]
+          }
+        },
+        {
+          "id": "home:9:2",
+          "label": "Write with Open Access",
+          "kind": "note",
+          "from": {
+            "pageId": "home",
+            "side": "e",
+            "x": 440,
+            "y": 576
+          },
+          "to": {
+            "pageId": "write-with-open-access",
+            "side": "w",
+            "anchor": null,
+            "x": 9120,
+            "y": 2920
+          },
+          "path": {
+            "a": [
+              440,
+              576
+            ],
+            "c1": [
+              2340,
+              576
+            ],
+            "c2": [
+              7220,
+              2920
+            ],
+            "b": [
+              9120,
+              2920
+            ]
+          }
+        },
+        {
+          "id": "miami-city-ballet:4:0",
+          "label": "Explore a Possibility",
+          "kind": "inline",
+          "from": {
+            "pageId": "miami-city-ballet",
+            "side": "w",
+            "x": 6880,
+            "y": 4977.142857142857
+          },
+          "to": {
+            "pageId": "offerings",
+            "side": "e",
+            "anchor": "explore-a-possibility",
+            "x": -2280,
+            "y": 6283.636363636363
+          },
+          "path": {
+            "a": [
+              6880,
+              4977.142857142857
+            ],
+            "c1": [
+              4980,
+              4977.142857142857
+            ],
+            "c2": [
+              -380,
+              6283.636363636363
+            ],
+            "b": [
+              -2280,
+              6283.636363636363
+            ]
+          }
+        },
+        {
+          "id": "miami-city-ballet:14:0",
+          "label": "offerings",
+          "kind": "note",
+          "from": {
+            "pageId": "miami-city-ballet",
+            "side": "w",
+            "x": 6880,
+            "y": 5868.571428571428
+          },
+          "to": {
+            "pageId": "offerings",
+            "side": "e",
+            "anchor": "choose-a-starting-point",
+            "x": -2280,
+            "y": 6501.818181818182
+          },
+          "path": {
+            "a": [
+              6880,
+              5868.571428571428
+            ],
+            "c1": [
+              4980,
+              5868.571428571428
+            ],
+            "c2": [
+              -380,
+              6501.818181818182
+            ],
+            "b": [
+              -2280,
+              6501.818181818182
+            ]
+          }
+        },
+        {
+          "id": "offerings:5:0",
+          "label": "Dataland",
+          "kind": "note",
+          "from": {
+            "pageId": "offerings",
+            "side": "e",
+            "x": -2280,
+            "y": 2356.3636363636365
+          },
+          "to": {
+            "pageId": "dataland",
+            "side": "w",
+            "anchor": null,
+            "x": 4640,
+            "y": -816
+          },
+          "path": {
+            "a": [
+              -2280,
+              2356.3636363636365
+            ],
+            "c1": [
+              -380,
+              2356.3636363636365
+            ],
+            "c2": [
+              2740,
+              -816
+            ],
+            "b": [
+              4640,
+              -816
+            ]
+          }
+        },
+        {
+          "id": "offerings:6:0",
+          "label": "Miami City Ballet",
+          "kind": "inline",
+          "from": {
+            "pageId": "offerings",
+            "side": "e",
+            "x": -2280,
+            "y": 3229.090909090909
+          },
+          "to": {
+            "pageId": "miami-city-ballet",
+            "side": "w",
+            "anchor": null,
+            "x": 6880,
+            "y": 1411.4285714285713
+          },
+          "path": {
+            "a": [
+              -2280,
+              3229.090909090909
+            ],
+            "c1": [
+              -380,
+              3229.090909090909
+            ],
+            "c2": [
+              4980,
+              1411.4285714285713
+            ],
+            "b": [
+              6880,
+              1411.4285714285713
+            ]
+          }
+        },
+        {
+          "id": "offerings:7:0",
+          "label": "Dataland",
+          "kind": "inline",
+          "from": {
+            "pageId": "offerings",
+            "side": "e",
+            "x": -2280,
+            "y": 2574.5454545454545
+          },
+          "to": {
+            "pageId": "dataland",
+            "side": "w",
+            "anchor": "build-the-proof",
+            "x": 4640,
+            "y": 48
+          },
+          "path": {
+            "a": [
+              -2280,
+              2574.5454545454545
+            ],
+            "c1": [
+              -380,
+              2574.5454545454545
+            ],
+            "c2": [
+              2740,
+              48
+            ],
+            "b": [
+              4640,
+              48
+            ]
+          }
+        },
+        {
+          "id": "offerings:9:0",
+          "label": "Write with Open Access",
+          "kind": "inline",
+          "from": {
+            "pageId": "offerings",
+            "side": "e",
+            "x": -2280,
+            "y": 3010.909090909091
+          },
+          "to": {
+            "pageId": "write-with-open-access",
+            "side": "w",
+            "anchor": null,
+            "x": 9120,
+            "y": 1000
+          },
+          "path": {
+            "a": [
+              -2280,
+              3010.909090909091
+            ],
+            "c1": [
+              -380,
+              3010.909090909091
+            ],
+            "c2": [
+              7220,
+              1000
+            ],
+            "b": [
+              9120,
+              1000
+            ]
+          }
+        },
+        {
+          "id": "offerings:10:0",
+          "label": "Dataland",
+          "kind": "inline",
+          "from": {
+            "pageId": "offerings",
+            "side": "e",
+            "x": -2280,
+            "y": 2792.727272727273
+          },
+          "to": {
+            "pageId": "dataland",
+            "side": "w",
+            "anchor": "emerging-technology-survey",
+            "x": 4640,
+            "y": 912
+          },
+          "path": {
+            "a": [
+              -2280,
+              2792.727272727273
+            ],
+            "c1": [
+              -380,
+              2792.727272727273
+            ],
+            "c2": [
+              2740,
+              912
+            ],
+            "b": [
+              4640,
+              912
+            ]
+          }
+        },
+        {
+          "id": "offerings:13:0",
+          "label": "About Our Approach",
+          "kind": "cta",
+          "from": {
+            "pageId": "offerings",
+            "side": "n",
+            "x": -2610,
+            "y": 1920
+          },
+          "to": {
+            "pageId": "about",
+            "side": "s",
+            "anchor": "where-do-you-start",
+            "x": -2573.3333333333335,
+            "y": 640
+          },
+          "path": {
+            "a": [
+              -2610,
+              1920
+            ],
+            "c1": [
+              -2610,
+              1330.9584696776938
+            ],
+            "c2": [
+              -2573.3333333333335,
+              1229.0415303223062
+            ],
+            "b": [
+              -2573.3333333333335,
+              640
+            ]
+          }
+        },
+        {
+          "id": "offerings:16:0",
+          "label": "See Our Projects",
+          "kind": "cta",
+          "from": {
+            "pageId": "offerings",
+            "side": "e",
+            "x": -2280,
+            "y": 2138.181818181818
+          },
+          "to": {
+            "pageId": "projects",
+            "side": "w",
+            "anchor": null,
+            "x": 2560,
+            "y": 1600
+          },
+          "path": {
+            "a": [
+              -2280,
+              2138.181818181818
+            ],
+            "c1": [
+              -380,
+              2138.181818181818
+            ],
+            "c2": [
+              660,
+              1600
+            ],
+            "b": [
+              2560,
+              1600
+            ]
+          }
+        },
+        {
+          "id": "projects:3:0",
+          "label": "Build the Proof",
+          "kind": "inline",
+          "from": {
+            "pageId": "projects",
+            "side": "w",
+            "x": 2560,
+            "y": 2080
+          },
+          "to": {
+            "pageId": "offerings",
+            "side": "e",
+            "anchor": "build-the-proof",
+            "x": -2280,
+            "y": 3447.272727272727
+          },
+          "path": {
+            "a": [
+              2560,
+              2080
+            ],
+            "c1": [
+              660,
+              2080
+            ],
+            "c2": [
+              -380,
+              3447.272727272727
+            ],
+            "b": [
+              -2280,
+              3447.272727272727
+            ]
+          }
+        },
+        {
+          "id": "projects:3:1",
+          "label": "Emerging Technology Survey",
+          "kind": "inline",
+          "from": {
+            "pageId": "projects",
+            "side": "w",
+            "x": 2560,
+            "y": 2320
+          },
+          "to": {
+            "pageId": "offerings",
+            "side": "e",
+            "anchor": "emerging-technology-survey",
+            "x": -2280,
+            "y": 3665.4545454545455
+          },
+          "path": {
+            "a": [
+              2560,
+              2320
+            ],
+            "c1": [
+              660,
+              2320
+            ],
+            "c2": [
+              -380,
+              3665.4545454545455
+            ],
+            "b": [
+              -2280,
+              3665.4545454545455
+            ]
+          }
+        },
+        {
+          "id": "projects:3:2",
+          "label": "Dataland, Beyond the Museum Walls",
+          "kind": "inline",
+          "from": {
+            "pageId": "projects",
+            "side": "e",
+            "x": 3000,
+            "y": 2080
+          },
+          "to": {
+            "pageId": "dataland",
+            "side": "w",
+            "anchor": null,
+            "x": 4640,
+            "y": 1776
+          },
+          "path": {
+            "a": [
+              3000,
+              2080
+            ],
+            "c1": [
+              3767.251318408773,
+              2080
+            ],
+            "c2": [
+              3872.748681591227,
+              1776
+            ],
+            "b": [
+              4640,
+              1776
+            ]
+          }
+        },
+        {
+          "id": "projects:4:0",
+          "label": "Explore a Possibility",
+          "kind": "inline",
+          "from": {
+            "pageId": "projects",
+            "side": "w",
+            "x": 2560,
+            "y": 2560
+          },
+          "to": {
+            "pageId": "offerings",
+            "side": "e",
+            "anchor": "explore-a-possibility",
+            "x": -2280,
+            "y": 3883.636363636364
+          },
+          "path": {
+            "a": [
+              2560,
+              2560
+            ],
+            "c1": [
+              660,
+              2560
+            ],
+            "c2": [
+              -380,
+              3883.636363636364
+            ],
+            "b": [
+              -2280,
+              3883.636363636364
+            ]
+          }
+        },
+        {
+          "id": "projects:4:1",
+          "label": "Art and Technology Wayfinding",
+          "kind": "inline",
+          "from": {
+            "pageId": "projects",
+            "side": "e",
+            "x": 3000,
+            "y": 3520
+          },
+          "to": {
+            "pageId": "miami-city-ballet",
+            "side": "w",
+            "anchor": null,
+            "x": 6880,
+            "y": 2302.8571428571427
+          },
+          "path": {
+            "a": [
+              3000,
+              3520
+            ],
+            "c1": [
+              4870.556883139678,
+              3520
+            ],
+            "c2": [
+              5009.443116860322,
+              2302.8571428571427
+            ],
+            "b": [
+              6880,
+              2302.8571428571427
+            ]
+          }
+        },
+        {
+          "id": "projects:5:0",
+          "label": "Signature Interaction",
+          "kind": "inline",
+          "from": {
+            "pageId": "projects",
+            "side": "w",
+            "x": 2560,
+            "y": 2800
+          },
+          "to": {
+            "pageId": "offerings",
+            "side": "e",
+            "anchor": "signature-interaction",
+            "x": -2280,
+            "y": 4101.818181818182
+          },
+          "path": {
+            "a": [
+              2560,
+              2800
+            ],
+            "c1": [
+              660,
+              2800
+            ],
+            "c2": [
+              -380,
+              4101.818181818182
+            ],
+            "b": [
+              -2280,
+              4101.818181818182
+            ]
+          }
+        },
+        {
+          "id": "projects:5:1",
+          "label": "Writing with Open Access",
+          "kind": "inline",
+          "from": {
+            "pageId": "projects",
+            "side": "e",
+            "x": 3000,
+            "y": 2800
+          },
+          "to": {
+            "pageId": "write-with-open-access",
+            "side": "w",
+            "anchor": null,
+            "x": 9120,
+            "y": 1960
+          },
+          "path": {
+            "a": [
+              3000,
+              2800
+            ],
+            "c1": [
+              4900,
+              2800
+            ],
+            "c2": [
+              7220,
+              1960
+            ],
+            "b": [
+              9120,
+              1960
+            ]
+          }
+        },
+        {
+          "id": "projects:8:0",
+          "label": "Bring it to Life",
+          "kind": "inline",
+          "from": {
+            "pageId": "projects",
+            "side": "w",
+            "x": 2560,
+            "y": 3040
+          },
+          "to": {
+            "pageId": "offerings",
+            "side": "e",
+            "anchor": "bring-it-to-life",
+            "x": -2280,
+            "y": 4320
+          },
+          "path": {
+            "a": [
+              2560,
+              3040
+            ],
+            "c1": [
+              660,
+              3040
+            ],
+            "c2": [
+              -380,
+              4320
+            ],
+            "b": [
+              -2280,
+              4320
+            ]
+          }
+        },
+        {
+          "id": "projects:9:0",
+          "label": "Explore a Possibility",
+          "kind": "inline",
+          "from": {
+            "pageId": "projects",
+            "side": "w",
+            "x": 2560,
+            "y": 3280
+          },
+          "to": {
+            "pageId": "offerings",
+            "side": "e",
+            "anchor": "explore-a-possibility",
+            "x": -2280,
+            "y": 4538.181818181818
+          },
+          "path": {
+            "a": [
+              2560,
+              3280
+            ],
+            "c1": [
+              660,
+              3280
+            ],
+            "c2": [
+              -380,
+              4538.181818181818
+            ],
+            "b": [
+              -2280,
+              4538.181818181818
+            ]
+          }
+        },
+        {
+          "id": "projects:10:0",
+          "label": "Signature Interaction",
+          "kind": "inline",
+          "from": {
+            "pageId": "projects",
+            "side": "w",
+            "x": 2560,
+            "y": 3520
+          },
+          "to": {
+            "pageId": "offerings",
+            "side": "e",
+            "anchor": "signature-interaction",
+            "x": -2280,
+            "y": 4756.363636363636
+          },
+          "path": {
+            "a": [
+              2560,
+              3520
+            ],
+            "c1": [
+              660,
+              3520
+            ],
+            "c2": [
+              -380,
+              4756.363636363636
+            ],
+            "b": [
+              -2280,
+              4756.363636363636
+            ]
+          }
+        },
+        {
+          "id": "projects:11:0",
+          "label": "Emerging Technology Survey",
+          "kind": "inline",
+          "from": {
+            "pageId": "projects",
+            "side": "w",
+            "x": 2560,
+            "y": 3760
+          },
+          "to": {
+            "pageId": "offerings",
+            "side": "e",
+            "anchor": "emerging-technology-survey",
+            "x": -2280,
+            "y": 4974.545454545454
+          },
+          "path": {
+            "a": [
+              2560,
+              3760
+            ],
+            "c1": [
+              660,
+              3760
+            ],
+            "c2": [
+              -380,
+              4974.545454545454
+            ],
+            "b": [
+              -2280,
+              4974.545454545454
+            ]
+          }
+        },
+        {
+          "id": "projects:12:0",
+          "label": "Explore Our Offerings",
+          "kind": "cta",
+          "from": {
+            "pageId": "projects",
+            "side": "w",
+            "x": 2560,
+            "y": 4000
+          },
+          "to": {
+            "pageId": "offerings",
+            "side": "e",
+            "anchor": null,
+            "x": -2280,
+            "y": 5192.727272727272
+          },
+          "path": {
+            "a": [
+              2560,
+              4000
+            ],
+            "c1": [
+              660,
+              4000
+            ],
+            "c2": [
+              -380,
+              5192.727272727272
+            ],
+            "b": [
+              -2280,
+              5192.727272727272
+            ]
+          }
+        },
+        {
+          "id": "write-with-open-access:4:0",
+          "label": "Signature Interaction",
+          "kind": "inline",
+          "from": {
+            "pageId": "write-with-open-access",
+            "side": "w",
+            "x": 9120,
+            "y": 4840
+          },
+          "to": {
+            "pageId": "offerings",
+            "side": "e",
+            "anchor": "signature-interaction",
+            "x": -2280,
+            "y": 6065.454545454546
+          },
+          "path": {
+            "a": [
+              9120,
+              4840
+            ],
+            "c1": [
+              7220,
+              4840
+            ],
+            "c2": [
+              -380,
+              6065.454545454546
+            ],
+            "b": [
+              -2280,
+              6065.454545454546
+            ]
+          }
+        },
+        {
+          "id": "write-with-open-access:15:0",
+          "label": "About",
+          "kind": "note",
+          "from": {
+            "pageId": "write-with-open-access",
+            "side": "w",
+            "x": 9120,
+            "y": 40
+          },
+          "to": {
+            "pageId": "about",
+            "side": "e",
+            "anchor": "where-do-you-start",
+            "x": -2280,
+            "y": -1760
+          },
+          "path": {
+            "a": [
+              9120,
+              40
+            ],
+            "c1": [
+              7220,
+              40
+            ],
+            "c2": [
+              -380,
+              -1760
+            ],
+            "b": [
+              -2280,
+              -1760
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

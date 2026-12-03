@@ -6,3 +6,9 @@ node_modules
 
 #Ignore vscode AI rules
 .github/instructions/codacy.instructions.md
+
+# generated from content/pages by scripts/build-graph.mjs
+# (committed intentionally — see README; remove this note if you move to GCS only)
+
+# verification build, kept out of the dev server's .next
+.next-prod/

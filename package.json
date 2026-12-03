@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "graph": "node scripts/build-graph.mjs",
+    "prebuild": "node scripts/build-graph.mjs"
   },
   "dependencies": {
     "@fontsource/dm-mono": "^5.2.8",
@@ -17,7 +19,9 @@
     "next": "^15.5.3",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
-    "three": "^0.180.0"
+    "react-two.js": "^0.8.24",
+    "three": "^0.180.0",
+    "two.js": "^0.8.24"
   },
   "devDependencies": {
     "@types/node": "^22.18.6",

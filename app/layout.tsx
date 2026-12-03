@@ -4,6 +4,7 @@ import "@fontsource/instrument-serif/400-italic.css";
 import "@fontsource/instrument-sans/400.css";
 import "@fontsource/dm-mono/400.css";
 import "./globals.css";
+import "./canvas.css";
 
 export const metadata: Metadata = {
   title: "Something’s Working",

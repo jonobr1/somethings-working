@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "units": {
+    "baseColumn": 720,
+    "heightBandStep": 480,
+    "comment": "Scene units equal CSS pixels at scale 1. `baseColumn` is the measure the height estimator was tuned at; each entry in `measures` is a real prose measure the site lays out at."
+  },
+  "measures": {
+    "desktop": {
+      "column": 720,
+      "gutter": 320
+    },
+    "phone": {
+      "column": 440,
+      "gutter": 280
+    }
+  },
+  "camera": {
+    "minZoom": 0.02,
+    "maxZoom": 3,
+    "overviewPadding": 900
+  },
+  "pages": {
+    "about": {
+      "x": -2720,
+      "y": -2240,
+      "order": 3
+    },
+    "offerings": {
+      "x": -2720,
+      "y": 1920,
+      "order": 1
+    },
+    "home": {
+      "x": 0,
+      "y": 0,
+      "order": 0
+    },
+    "projects": {
+      "x": 2560,
+      "y": 1360,
+      "order": 2
+    },
+    "dataland": {
+      "x": 4640,
+      "y": -1680,
+      "order": 4
+    },
+    "miami-city-ballet": {
+      "x": 6880,
+      "y": 520,
+      "order": 5
+    },
+    "write-with-open-access": {
+      "x": 9120,
+      "y": -920,
+      "order": 6
+    }
+  },
+  "note": "Authored, not computed. Offerings and About hold the left; the case studies run right from Projects, so each case-study backlink to its offering sweeps the full width of the plane past Home.",
+  "measureNote": "Page coordinates are shared by every measure: the plane is permanent and a phone sees the same map, not a different one. Only the column width, and therefore the height, changes. 440 units read at about 15px on a 375px screen, where 720 read at five."
+}
