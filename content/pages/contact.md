@@ -17,7 +17,7 @@ Contact · Silverlake, Los Angeles
 A couple of sentences is enough to begin. What you're making, who it's for, and what still feels unresolved about it gives us something to answer.
 
 ::cta
-[hello@somethings.work](mailto:hello@somethings.work)
+[hello@somethingsworking.com](mailto:hello@somethingsworking.com)
 
 ::note attach=tell-us
 Every "Let's work together" on this canvas ends here, which is why the wires converge on this page from every direction. The ones leaving it go to [Offerings](page:offerings) and [Projects](page:projects), because the two questions a first message raises are what kind of engagement this is and whether we have done anything like it.
@@ -38,7 +38,7 @@ If you already know roughly what you need, the [offerings](page:offerings#choose
 # Where to find us {#where-to-find-us}
 
 ::meta
-Email: [hello@somethings.work](mailto:hello@somethings.work)
+Email: [hello@somethingsworking.com](mailto:hello@somethingsworking.com)
 Studio: Silverlake, Los Angeles
 Collaboration: In person or remote, the world over
 Writing: [Substack](https://jonofyi.substack.com/)

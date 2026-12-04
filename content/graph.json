@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-04T00:13:49.903Z",
+  "generatedAt": "2026-12-04T07:24:09.454Z",
   "source": {
     "kind": "google-doc",
     "documentId": "1uANOTinoeWcaUaQ9Im08fZ5qUlIZumx6-9Y3pZ5k3PI"
@@ -1541,10 +1541,10 @@
           "attach": null,
           "runs": [
             {
-              "text": "hello@somethings.work",
+              "text": "hello@somethingsworking.com",
               "link": {
                 "kind": "contact",
-                "href": "mailto:hello@somethings.work"
+                "href": "mailto:hello@somethingsworking.com"
               }
             }
           ]
@@ -1697,10 +1697,10 @@
               "label": "Email",
               "runs": [
                 {
-                  "text": "hello@somethings.work",
+                  "text": "hello@somethingsworking.com",
                   "link": {
                     "kind": "contact",
-                    "href": "mailto:hello@somethings.work"
+                    "href": "mailto:hello@somethingsworking.com"
                   }
                 }
               ]

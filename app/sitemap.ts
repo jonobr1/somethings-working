@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { loadGraph } from '@/lib/graph.server';
 
-const BASE = process.env.SITE_URL ?? 'https://somethings.work';
+const BASE = process.env.SITE_URL ?? 'https://somethingsworking.com';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const graph = await loadGraph();
