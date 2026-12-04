@@ -1,0 +1,118 @@
+.page {
+  position: relative;
+  min-height: 100svh;
+  background: #fff8ef;
+  color: #020202;
+  overflow: hidden;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+}
+
+.compare {
+  position: absolute;
+  inset: 0;
+  background: #fa7e1c;
+  opacity: 0.6;
+  mask: url('/brand/logomark.svg') center / contain no-repeat;
+  pointer-events: none;
+}
+
+.header {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  right: 24px;
+  pointer-events: none;
+}
+
+.header h1 {
+  margin: 0;
+  font: 400 clamp(40px, 5vw, 72px) / 1 'Instrument Serif', Georgia, serif;
+  letter-spacing: -0.03em;
+}
+
+.header p {
+  margin: 8px 0 0;
+  max-width: 32ch;
+  font: 400 15px / 1.4 'Instrument Sans', sans-serif;
+  color: #4a4a40;
+}
+
+.controls {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.controls button {
+  appearance: none;
+  border: 1px solid #02020222;
+  background: #fff8efcc;
+  backdrop-filter: blur(6px);
+  color: #020202;
+  font: 400 14px / 1 'Instrument Sans', sans-serif;
+  padding: 10px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.controls button:hover {
+  border-color: #020202;
+}
+
+.controls button:focus-visible {
+  outline: 2px solid #020202;
+  outline-offset: 2px;
+}
+
+.controls button[aria-pressed='true'] {
+  background: #020202;
+  color: #fff8ef;
+}
+
+.controls .swatch {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.controls .swatch[aria-checked='true'] {
+  outline: 2px solid #020202;
+  outline-offset: 2px;
+}
+
+.controls .export {
+  background: #020202;
+  color: #fff8ef;
+}
+
+.controls .export:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.controls button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.controls button:disabled:hover {
+  border-color: #02020222;
+}
