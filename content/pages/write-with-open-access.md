@@ -87,7 +87,7 @@ The prototype made the proposed relationship tangible. It showed how a museum co
 For Something's Working, this project illustrates Signature Interaction: design and technical execution developed around a defining behavior. Its value is visible in the encounter between the writer's words and the objects returned. It offers a specific example of juxtaposition carrying from an artistic premise into a working experience.
 
 ::cta
-[Explore the project](https://writewithopenaccess.org/) · [Let's talk about your project](mailto:hello@somethings.work)
+[Explore the project](https://writewithopenaccess.org/) · [Let's talk about your project](page:contact)
 
 # Credits {#credits}
 

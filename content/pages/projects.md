@@ -62,4 +62,4 @@ offering: [Emerging Technology Survey](page:offerings#emerging-technology-survey
 sources: [Description](https://docs.google.com/presentation/d/1R_oSn7x1VZ7Zoclejcx6sZP8C7NoatNxnYD9JiZjDlY)
 
 ::cta
-[Let's Work Together](mailto:hello@somethings.work) · [Explore Our Offerings](page:offerings)
+[Let's Work Together](page:contact) · [Explore Our Offerings](page:offerings)

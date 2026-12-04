@@ -19,14 +19,14 @@ Ready for in-person or remote collaborations the world over.
 Based in Silverlake, Los Angeles.
 
 ::cta
-[Let's Work Together](mailto:hello@somethings.work)
+[Let's Work Together](page:contact)
 
 # Where do you start when the questions feel daunting? {#where-do-you-start}
 
 We use juxtaposition to generate and develop ideas: bringing distinct images, words, tools, or ways of thinking into a relationship that suggests something new. We frame that relationship as a focused question, then give it form through sketches, compositions, and working prototypes.
 
 ::cta
-[Let's Work Together](mailto:hello@somethings.work) · [Explore Our Offerings](page:offerings)
+[Let's Work Together](page:contact) · [Explore Our Offerings](page:offerings)
 
 ::note attach=where-do-you-start
 Juxtaposition appears as a method in every case study, not as a description applied afterward: a text editor beside a canvas in [Write with Open Access](page:write-with-open-access#juxtaposition-as-the-methodology), choreography beside a system of lights at [Miami City Ballet](page:miami-city-ballet#give-the-possibilities-a-specific-form), a tool beside an artwork at [Dataland](page:dataland#build-the-proof).

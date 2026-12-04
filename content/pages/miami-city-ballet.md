@@ -90,7 +90,7 @@ The work shows how design can contribute before a build begins. A clear presenta
 The Swan Lake directions are proposed concepts. The supplied records do not establish that they were built or staged, and this case makes no such claim.
 
 ::cta
-[View the Swan Lake concept presentation](https://docs.google.com/presentation/d/1MWtrSesVT26oJCQTZW0xNxuvzzEiKFz3FyVhv-C6w-E/) · [Let's talk about your project](mailto:hello@somethings.work)
+[View the Swan Lake concept presentation](https://docs.google.com/presentation/d/1MWtrSesVT26oJCQTZW0xNxuvzzEiKFz3FyVhv-C6w-E/) · [Let's talk about your project](page:contact)
 
 # Credits {#credits}
 

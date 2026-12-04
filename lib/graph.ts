@@ -40,10 +40,13 @@ export type Citation = {
 /** A page is what it says. Where it sits is a property of a layout. */
 export type Page = {
   id: string;
-  tabId: string;
+  /** The identifying tab in the source document, and null for a page written
+   *  in this repository rather than imported — which is what the header and
+   *  the citation leave blank rather than invent. */
+  tabId: string | null;
   title: string;
   shortTitle: string;
-  kind: 'home' | 'about' | 'offerings' | 'projects' | 'case-study';
+  kind: 'home' | 'about' | 'offerings' | 'projects' | 'contact' | 'case-study';
   order: number;
   citation: Citation;
   blocks: Block[];

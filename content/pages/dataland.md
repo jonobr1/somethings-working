@@ -110,7 +110,7 @@ The lesson is specific: a cultural institution's digital presence can carry its 
 Outcomes here are stated as recommendations, public releases, and documented working systems. No increase in revenue, attendance, conversion, or retention is attributed to this engagement.
 
 ::cta
-[Explore the Dataland project recap](https://jonofyi.substack.com/p/client-project-dataland) · [Let's Talk](mailto:hello@somethings.work)
+[Explore the Dataland project recap](https://jonofyi.substack.com/p/client-project-dataland) · [Let's Talk](page:contact)
 
 # Credits {#credits}
 

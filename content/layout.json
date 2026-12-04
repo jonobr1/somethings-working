@@ -6,7 +6,7 @@
     "cell": 120,
     "heightBandStep": 480,
     "gutterGap": 60,
-    "comment": "Scene units equal CSS pixels at scale 1. `baseline` is the leading every line box and margin in the column is a whole number of (`--line` in app/canvas.css); `cell` is four of those and the finest cell the world grid draws; `heightBandStep` is sixteen, so a frame edge always lands on a ruled line. `baseColumn` is the measure the height estimator was tuned at."
+    "comment": "Scene units equal CSS pixels at scale 1. `baseline` is the leading every line box and margin in the column is a whole number of (`--line` in app/canvas.css); `cell` is four of those and the finest cell the world grid draws; `heightBandStep` is sixteen, so a frame edge always lands on a ruled line. `baseColumn` is the base measure, the one the type sizes in scripts/build-graph.mjs are given at."
   },
   "measures": {
     "desktop": {
@@ -29,6 +29,11 @@
       "y": -2280,
       "order": 3
     },
+    "contact": {
+      "x": 0,
+      "y": 3840,
+      "order": 4
+    },
     "offerings": {
       "x": -2760,
       "y": 1920,
@@ -47,17 +52,17 @@
     "dataland": {
       "x": 4680,
       "y": -1680,
-      "order": 4
+      "order": 5
     },
     "miami-city-ballet": {
       "x": 6840,
       "y": 480,
-      "order": 5
+      "order": 6
     },
     "write-with-open-access": {
       "x": 9120,
       "y": -960,
-      "order": 6
+      "order": 7
     }
   },
   "note": "Authored, not computed, then snapped to the 120-unit cell so every frame corner sits on a ruled line. Offerings and About hold the left; the case studies run right from Projects, so each case-study backlink to its offering sweeps the full width of the plane past Home.",

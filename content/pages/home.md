@@ -17,7 +17,7 @@ Technology innovation studio · Los Angeles
 Something's Working is a technology innovation studio rooted in graphic design. We help teams give ambitious ideas form, from early explorations and working prototypes to experiences ready for millions of people to enjoy.
 
 ::cta
-[Let's Work Together](mailto:hello@somethings.work) · [Our Projects](page:projects) · [Our Offerings](page:offerings)
+[Let's Work Together](page:contact) · [Our Projects](page:projects) · [Our Offerings](page:offerings)
 
 ::note attach=closing-the-gap
 "Rooted in graphic design" is the load-bearing phrase. It distinguishes the studio from an engineering shop that also designs, and it is the claim the three case studies are selected to evidence. See [About](page:about#where-do-you-start).
@@ -64,4 +64,4 @@ These include: apps, websites, posters, books, presentations, working files, cod
 Put the work in your hands.
 
 ::cta
-[Let's Talk](mailto:hello@somethings.work) · [Follow us on Substack](https://jonofyi.substack.com/)
+[Let's Talk](page:contact) · [Follow us on Substack](https://jonofyi.substack.com/)

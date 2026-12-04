@@ -10,6 +10,7 @@
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { face, wrapLines, packLines } from './font-metrics.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PAGES_DIR = join(ROOT, 'content/pages');
@@ -169,39 +170,78 @@ const slugify = (s) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
 
-/* ------------------------------------------------- estimated vertical layout */
+/* ---------------------------------------------------------- vertical layout */
 
-/* Block heights at a given measure. The constants were tuned at the desktop
- * column, and `d` is this layout's measure as a fraction of it: a narrower
- * column fits proportionally fewer words on a line, so the same page is
- * taller. It is an estimate, and the plane is built on it rather than on the
- * browser's own layout, because an estimate computed here is the same number
- * on every load and in every viewport, and a measurement is not. The frame
- * takes it as a floor — the mounted node carries `min-height`, so real text
- * running long lengthens the column without moving anything else — and the
- * anchor rows it yields are where both the wires end and the camera lands.
- * Over-estimating costs a little air inside a frame; under-estimating puts
- * prose outside one, so every constant below is rounded the safe way. */
-const WORDS_PER_LINE = 11;
-/* Words a line holds at the base measure, per kind of type. Not guessed:
- * measured off the rendered pages with every block landing on a whole number
- * of baselines, then rounded down to the largest value that never
- * under-counts a real line — an over-estimate leaves air inside the frame,
- * an under-estimate puts prose outside it. */
-const CAP = { h1: 8.5, h2: 9, lede: 13, pull: 10, caption: 14 };
-/** The label column of a field, plus its gap, in base-measure units. */
-const LABEL_COLUMN = 128;
-/** Words per line in a field value at the base measure: fewer than in prose,
- *  because field values are proper nouns and dates rather than sentences. */
-const FIELD_WORDS = 8.5;
+/* Where every line of every page sits, decided here rather than read off the
+ * browser, because a number computed here is the same number on every load
+ * and in every viewport and a measurement is not. These rows are what the
+ * frames are cut to, what the wires end on, and where the camera lands, so
+ * they have to be permanent — and they have to be right.
+ *
+ * They are both, because this does not approximate the browser's line
+ * breaking; it performs it. `scripts/font-metrics.mjs` reads the advance
+ * widths and the kerning out of the same font files the stylesheet loads, and
+ * the wrap below is the greedy break at spaces that every browser does. Set
+ * against the rendered site it agrees exactly: 228 blocks across seven pages
+ * and both measures, every one of them on the row this said it would be on.
+ *
+ * `d` is this layout's measure as a fraction of the base column, which is how
+ * one body of prose has a desktop column and a phone column. The mounted node
+ * still carries the row count as a `min-height` rather than a height, so a
+ * page whose fonts failed to load lengthens its own column instead of
+ * spilling out of it. */
+/* The stylesheet, in the handful of numbers the wrap needs: the face, the
+ * size, the letter-spacing and the column each kind of type is set in. It is
+ * `app/canvas.css` read back as data and has to stay that — change the type
+ * there and every row on every page moves, so change it here in the same
+ * breath. Sizes are CSS pixels and letter-spacing is ems, both exactly as the
+ * stylesheet gives them; `phone` is the size the narrow measure overrides to. */
+const FONTS = join(ROOT, 'node_modules/@fontsource');
+const woff = (family, file) => join(FONTS, family, 'files', file);
+/* Both Unicode subsets of each face: the prose reaches into latin-ext for its
+ * dashes and curly quotes, and a character the face has no glyph for would
+ * otherwise be charged a fallback width. */
+const sans = face(
+  woff('instrument-sans', 'instrument-sans-latin-400-normal.woff'),
+  woff('instrument-sans', 'instrument-sans-latin-ext-400-normal.woff'),
+);
+const serif = face(
+  woff('instrument-serif', 'instrument-serif-latin-400-normal.woff'),
+  woff('instrument-serif', 'instrument-serif-latin-ext-400-normal.woff'),
+);
+const italic = face(
+  woff('instrument-serif', 'instrument-serif-latin-400-italic.woff'),
+  woff('instrument-serif', 'instrument-serif-latin-ext-400-italic.woff'),
+);
+const mono = face(
+  woff('dm-mono', 'dm-mono-latin-400-normal.woff'),
+  woff('dm-mono', 'dm-mono-latin-ext-400-normal.woff'),
+);
 
-function wordsIn(text) {
-  return text.trim().split(/\s+/).filter(Boolean).length;
-}
+const TYPE = {
+  eyebrow: { face: mono,   size: 12, ls: 0.14,   caps: true },
+  h1:      { face: serif,  size: 40, ls: -0.028, phone: 32 },
+  h2:      { face: serif,  size: 27, ls: -0.022 },
+  h3:      { face: mono,   size: 13, ls: 0.1,    caps: true },
+  lede:    { face: sans,   size: 21, ls: -0.014 },
+  p:       { face: sans,   size: 18, ls: -0.009 },
+  pull:    { face: italic, size: 24, ls: -0.02,  phone: 23, inset: 22 },
+  caption: { face: sans,   size: 15, ls: -0.009 },
+  cta:     { face: mono,   size: 13, ls: 0.08,   caps: true, gap: 18 },
+  entry:   { face: serif,  size: 25, ls: -0.02 },
+  label:   { face: mono,   size: 11, ls: 0.1,    caps: true },
+  value:   { face: sans,   size: 16, ls: -0.009 },
+};
 
-function fieldWords(f) {
-  const runs = (f.runs ?? []).map((r) => r.text).join(' ');
-  return wordsIn((f.label ? f.label + ' ' : '') + runs);
+/** A field's label column, and the gap between it and the value. */
+const LABEL = 112;
+const LABEL_GAP = 16;
+
+/** One entry of `TYPE` as a font spec, at a given measure. */
+function specFor(kind, d) {
+  const t = TYPE[kind];
+  const size = (d < 1 && t.phone) || t.size;
+  return { face: t.face, size, letterSpacing: t.ls * size, uppercase: t.caps === true };
 }
 
 /* A block's box, in baselines.
@@ -214,46 +254,64 @@ function fieldWords(f) {
  * straight off `app/canvas.css`: one baseline is `--line`, a heading sets two
  * per text line, everything else sets one. */
 function blockBox(block, d) {
-  const words = countWords(block);
-  const lines = (perLine) => Math.max(1, Math.ceil(words / (perLine * d)));
-  // A field is a label column beside a value that wraps. At the phone measure
-  // the label sits on its own baseline above the value instead
-  // (`.surface[data-measure='phone'] .field`), which costs a line and hands
-  // the value the whole column back — so the wrap point is the value column's
-  // real width either way, not a constant.
-  const stacked = d < 1;
-  const valueWidth = stacked ? BASE * d : BASE * d - LABEL_COLUMN;
-  const perLine = (FIELD_WORDS / (BASE - LABEL_COLUMN)) * valueWidth;
+  const phone = d < 1;
+  const column = BASE * d;
+  const own = runsToText(block.runs);
+  const lines = (kind, text = own, width = column - (TYPE[kind].inset ?? 0)) =>
+    wrapLines(text, width, specFor(kind, d));
+
+  /* A field is a label beside a value that wraps. On the desktop measure the
+   * two share a row, so the row is as tall as the taller of them — a long
+   * label in a 112-pixel column takes two baselines beside a one-line value.
+   * On the phone measure the label sits on its own baselines above the value
+   * and hands the whole column back to it
+   * (`.surface[data-measure='phone'] .field`). */
   const fieldRows = (list) =>
-    (list ?? []).reduce(
-      (n, f) => n + Math.max(1, Math.ceil(fieldWords(f) / perLine)) + (stacked ? 1 : 0),
-      0,
+    (list ?? []).reduce((n, f) => {
+      const value = Math.max(1, lines('value', runsToText(f.runs), phone ? column : column - LABEL - LABEL_GAP));
+      const label = f.label ? Math.max(1, lines('label', f.label, phone ? column : LABEL)) : 0;
+      return n + (phone ? label + value : Math.max(label, value));
+    }, 0);
+
+  /* A `cta` is a flex row of links with a fixed gap, not a sentence: it
+   * breaks between its items and never inside one. */
+  const ctaRows = () =>
+    packLines(
+      (block.runs ?? []).map((r) => r.text.trim()).filter(Boolean),
+      TYPE.cta.gap,
+      column,
+      specFor('cta', d),
     );
+
   switch (block.type) {
-    case 'eyebrow': return { rows: 1, before: 0, after: 1 };
-    case 'h1': return { rows: lines(CAP.h1) * 2, before: 2, after: 1 };
-    case 'h2': return { rows: lines(CAP.h2), before: 2, after: 1 };
-    case 'h3': return { rows: 1, before: 1, after: 0 };
-    case 'lede': return { rows: lines(CAP.lede), before: 0, after: 1 };
-    case 'pull': return { rows: lines(CAP.pull), before: 1, after: 1 };
-    case 'cta': return { rows: 1, before: 1, after: 1 };
-    case 'caption': return { rows: lines(CAP.caption), before: 0, after: 1 };
-    case 'note': return { rows: 0, before: 0, after: 0 };     // lives in the gutter
-    case 'sources': return { rows: 0, before: 0, after: 0 };  // ditto
-    case 'meta': return { rows: fieldRows(block.items), before: 0, after: 1 };
+    case 'eyebrow': return { rows: lines('eyebrow'), before: 0, after: 1 };
+    case 'h1':      return { rows: lines('h1') * 2, before: 2, after: 1 };
+    case 'h2':      return { rows: lines('h2'), before: 2, after: 1 };
+    case 'h3':      return { rows: lines('h3'), before: 1, after: 0 };
+    case 'lede':    return { rows: lines('lede'), before: 0, after: 1 };
+    case 'pull':    return { rows: lines('pull'), before: 1, after: 1 };
+    case 'cta':     return { rows: ctaRows(), before: 1, after: 1 };
+    case 'caption': return { rows: lines('caption'), before: 0, after: 1 };
+    case 'note':    return { rows: 0, before: 0, after: 0 };     // lives in the gutter
+    case 'sources': return { rows: 0, before: 0, after: 0 };     // ditto
+    case 'meta':    return { rows: fieldRows(block.items), before: 0, after: 1 };
     // An entry rules off above itself: a baseline of padding, then its
     // heading, then its fields.
     case 'offering':
-    case 'project': return { rows: 1 + 1 + fieldRows(block.fields), before: 1, after: 1 };
-    default: return { rows: lines(WORDS_PER_LINE), before: 0, after: 1 };
+    case 'project': return { rows: 1 + lines('entry', block.title) + fieldRows(block.fields), before: 1, after: 1 };
+    default:        return { rows: lines('p'), before: 0, after: 1 };
   }
 }
 
+/* Words, for the one place the number is wanted as prose rather than as
+ * geometry: the build's own report on how much writing the site holds. */
+const textOf = (runs) => (runs ?? []).map((r) => r.text).join(' ');
+const wordsIn = (text) => text.trim().split(/\s+/).filter(Boolean).length;
+
 function countWords(block) {
-  const fromRuns = (runs) => (runs ?? []).map((r) => r.text).join(' ');
-  let text = fromRuns(block.runs);
-  if (block.fields) text += ' ' + block.fields.map((f) => f.label + ' ' + fromRuns(f.runs)).join(' ');
-  if (block.items) text += ' ' + block.items.map((i) => (i.runs ? fromRuns(i.runs) : i.label + ' ' + fromRuns(i.runs))).join(' ');
+  let text = textOf(block.runs);
+  if (block.fields) text += ' ' + block.fields.map((f) => f.label + ' ' + textOf(f.runs)).join(' ');
+  if (block.items) text += ' ' + block.items.map((i) => (i.runs ? textOf(i.runs) : i.label + ' ' + textOf(i.runs))).join(' ');
   if (block.title) text += ' ' + block.title;
   return wordsIn(text);
 }

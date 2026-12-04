@@ -73,4 +73,4 @@ Across these engagements, we define the question, iterate through making, and de
 Bring us what you're thinking about, what you've already tried, and the questions still open. We'll work with you to identify a useful scope, the right form for the work, and a clear next step.
 
 ::cta
-[Let's Work Together](mailto:hello@somethings.work) · [See Our Projects](page:projects)
+[Let's Work Together](page:contact) · [See Our Projects](page:projects)
