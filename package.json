@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint .",
     "graph": "node scripts/build-graph.mjs",
-    "prebuild": "node scripts/build-graph.mjs"
+    "prebuild": "node scripts/build-graph.mjs",
+    "icons": "node scripts/build-icons.mjs"
   },
   "dependencies": {
     "@fontsource/dm-mono": "^5.2.8",
@@ -28,6 +29,7 @@
     "@types/react": "^19.1.13",
     "@types/react-dom": "^19.1.9",
     "@types/three": "^0.180.0",
+    "sharp": "^0.35.4",
     "typescript": "^5.9.2"
   }
 }
