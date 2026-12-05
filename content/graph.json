@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-04T07:24:09.454Z",
+  "generatedAt": "2026-12-05T05:55:34.904Z",
   "source": {
     "kind": "google-doc",
     "documentId": "1uANOTinoeWcaUaQ9Im08fZ5qUlIZumx6-9Y3pZ5k3PI"
@@ -21,12 +21,12 @@
     {
       "id": "home",
       "tabId": "t.0",
-      "title": "Something's Working",
+      "title": "Something’s Working",
       "shortTitle": "Home",
       "kind": "home",
       "order": 0,
       "citation": {
-        "author": "Something's Working",
+        "author": "Something’s Working",
         "client": null,
         "offering": null,
         "timescale": null,
@@ -52,7 +52,7 @@
           "docId": null,
           "runs": [
             {
-              "text": "Closing the gap between what's imagined and what's real."
+              "text": "Closing the gap between what’s imagined and what’s real."
             }
           ]
         },
@@ -61,7 +61,7 @@
           "attach": null,
           "runs": [
             {
-              "text": "Something's Working is a technology innovation studio rooted in graphic design. We help teams give ambitious ideas form, from early explorations and working prototypes to experiences ready for millions of people to enjoy."
+              "text": "Something’s Working is a technology innovation studio rooted in graphic design. We help teams give ambitious ideas form, from early explorations and working prototypes to experiences ready for millions of people to enjoy."
             }
           ]
         },
@@ -70,7 +70,7 @@
           "attach": null,
           "runs": [
             {
-              "text": "Let's Work Together",
+              "text": "Let’s Work Together",
               "link": {
                 "kind": "internal",
                 "id": "home:3:0",
@@ -109,7 +109,7 @@
           "attach": "closing-the-gap",
           "runs": [
             {
-              "text": "\"Rooted in graphic design\" is the load-bearing phrase. It distinguishes the studio from an engineering shop that also designs, and it is the claim the three case studies are selected to evidence. See "
+              "text": "“Rooted in graphic design” is the load-bearing phrase. It distinguishes the studio from an engineering shop that also designs, and it is the claim the three case studies are selected to evidence. See "
             },
             {
               "text": "About",
@@ -151,7 +151,7 @@
           "docId": null,
           "runs": [
             {
-              "text": "Designed for work that's hard to categorize."
+              "text": "Designed for work that’s hard to categorize."
             }
           ]
         },
@@ -320,7 +320,7 @@
           "type": "p",
           "runs": [
             {
-              "text": "Turn the idea into a form that teaches us something. Keep what holds up. Rework what doesn't. Reveal the most important questions and move the strongest version forward."
+              "text": "Turn the idea into a form that teaches us something. Keep what holds up. Rework what doesn’t. Reveal the most important questions and move the strongest version forward."
             }
           ]
         },
@@ -356,7 +356,7 @@
           "attach": null,
           "runs": [
             {
-              "text": "Let's Talk",
+              "text": "Let’s Talk",
               "link": {
                 "kind": "internal",
                 "id": "home:24:0",
@@ -386,7 +386,7 @@
       "kind": "offerings",
       "order": 1,
       "citation": {
-        "author": "Something's Working",
+        "author": "Something’s Working",
         "client": null,
         "offering": null,
         "timescale": null,
@@ -421,7 +421,7 @@
           "attach": null,
           "runs": [
             {
-              "text": "You might see an opportunity without knowing what it should become. You might have a concept to test, a defined experience to build, or a working product that needs more character. We help you focus the question and give the idea a form you can examine, develop, and put in stakeholders' hands."
+              "text": "You might see an opportunity without knowing what it should become. You might have a concept to test, a defined experience to build, or a working product that needs more character. We help you focus the question and give the idea a form you can examine, develop, and put in stakeholders’ hands."
             }
           ]
         },
@@ -440,7 +440,7 @@
           "type": "p",
           "runs": [
             {
-              "text": "Each offering responds to a different situation. They can stand on their own or be combined around the needs of a project. Together, we'll agree on what the engagement needs to resolve and what you'll have at the end."
+              "text": "Each offering responds to a different situation. They can stand on their own or be combined around the needs of a project. Together, we’ll agree on what the engagement needs to resolve and what you’ll have at the end."
             }
           ]
         },
@@ -475,7 +475,7 @@
               "label": "situation",
               "runs": [
                 {
-                  "text": "\"We see an opportunity, but don't yet know what the experience should be.\""
+                  "text": "“We see an opportunity, but don’t yet know what the experience should be.”"
                 }
               ]
             },
@@ -529,7 +529,7 @@
               "label": "situation",
               "runs": [
                 {
-                  "text": "\"We have a promising concept, but there are too many hypotheticals.\""
+                  "text": "“We have a promising concept, but there are too many hypotheticals.”"
                 }
               ]
             },
@@ -583,7 +583,7 @@
               "label": "situation",
               "runs": [
                 {
-                  "text": "\"We believe in the idea. Now we need to deliver it without losing what makes it special.\""
+                  "text": "“We believe in the idea. Now we need to deliver it without losing what makes it special.”"
                 }
               ]
             },
@@ -591,7 +591,7 @@
               "label": "what",
               "runs": [
                 {
-                  "text": "Design and engineering of a defined pilot, launch, or features, including the critical interactions, integrations, and collaboration with the client's team."
+                  "text": "Design and engineering of a defined pilot, launch, or features, including the critical interactions, integrations, and collaboration with the client’s team."
                 }
               ]
             },
@@ -599,7 +599,7 @@
               "label": "resolves",
               "runs": [
                 {
-                  "text": "Between a promising prototype and a production-ready working experience in people's hands."
+                  "text": "Between a promising prototype and a production-ready working experience in people’s hands."
                 }
               ]
             },
@@ -623,7 +623,7 @@
               "label": "situation",
               "runs": [
                 {
-                  "text": "\"We have a working product, but it's missing the spark that our brand aspires to communicate.\""
+                  "text": "“We have a working product, but it’s missing the spark that our brand aspires to communicate.”"
                 }
               ]
             },
@@ -677,7 +677,7 @@
               "label": "situation",
               "runs": [
                 {
-                  "text": "\"What does this new capability, technology, or dataset mean for our audience, user, or customer?\""
+                  "text": "“What does this new capability, technology, or dataset mean for our audience, user, or customer?”"
                 }
               ]
             },
@@ -685,7 +685,7 @@
               "label": "what",
               "runs": [
                 {
-                  "text": "Concrete use cases tailored to your company or brand's already established mission."
+                  "text": "Concrete use cases tailored to your company or brand’s already established mission."
                 }
               ]
             },
@@ -762,7 +762,7 @@
           "docId": null,
           "runs": [
             {
-              "text": "Let's find the right starting point"
+              "text": "Let’s find the right starting point"
             }
           ]
         },
@@ -770,7 +770,7 @@
           "type": "p",
           "runs": [
             {
-              "text": "Bring us what you're thinking about, what you've already tried, and the questions still open. We'll work with you to identify a useful scope, the right form for the work, and a clear next step."
+              "text": "Bring us what you’re thinking about, what you’ve already tried, and the questions still open. We’ll work with you to identify a useful scope, the right form for the work, and a clear next step."
             }
           ]
         },
@@ -779,7 +779,7 @@
           "attach": null,
           "runs": [
             {
-              "text": "Let's Work Together",
+              "text": "Let’s Work Together",
               "link": {
                 "kind": "internal",
                 "id": "offerings:16:0",
@@ -811,7 +811,7 @@
       "kind": "projects",
       "order": 2,
       "citation": {
-        "author": "Something's Working",
+        "author": "Something’s Working",
         "client": null,
         "offering": null,
         "timescale": null,
@@ -1211,7 +1211,7 @@
           "attach": null,
           "runs": [
             {
-              "text": "Let's Work Together",
+              "text": "Let’s Work Together",
               "link": {
                 "kind": "internal",
                 "id": "projects:12:0",
@@ -1243,7 +1243,7 @@
       "kind": "about",
       "order": 3,
       "citation": {
-        "author": "Something's Working",
+        "author": "Something’s Working",
         "client": null,
         "offering": null,
         "timescale": null,
@@ -1305,7 +1305,7 @@
           "attach": null,
           "runs": [
             {
-              "text": "Let's Work Together",
+              "text": "Let’s Work Together",
               "link": {
                 "kind": "internal",
                 "id": "about:5:0",
@@ -1339,7 +1339,7 @@
           "attach": null,
           "runs": [
             {
-              "text": "Let's Work Together",
+              "text": "Let’s Work Together",
               "link": {
                 "kind": "internal",
                 "id": "about:8:0",
@@ -1429,7 +1429,7 @@
           "type": "p",
           "runs": [
             {
-              "text": "Jono holds a Bachelor's degree in Design | Media Arts and a minor in Latin from the University of California, Los Angeles, as well as an MFA in New Media from Paris College of Art. His work has been shown internationally at TED, Sundance, Tribeca Film Festival, SIGGRAPH, and the Japan Media Arts Festival."
+              "text": "Jono holds a Bachelor’s degree in Design | Media Arts and a minor in Latin from the University of California, Los Angeles, as well as an MFA in New Media from Paris College of Art. His work has been shown internationally at TED, Sundance, Tribeca Film Festival, SIGGRAPH, and the Japan Media Arts Festival."
             }
           ]
         },
@@ -1467,7 +1467,7 @@
           "type": "p",
           "runs": [
             {
-              "text": "Custom software is part of how we give ideas form. Open source extends that work to other people: a tool can become material for someone else's experiment, artwork, or application."
+              "text": "Custom software is part of how we give ideas form. Open source extends that work to other people: a tool can become material for someone else’s experiment, artwork, or application."
             }
           ]
         },
@@ -1483,7 +1483,7 @@
           "type": "p",
           "runs": [
             {
-              "text": "Something's Working proudly supports its team members participating in FOSS research, development, and maintenance. It gives new opportunities to hone our unique approach and results in authentic work for our clients."
+              "text": "Something’s Working proudly supports its team members participating in FOSS research, development, and maintenance. It gives new opportunities to hone our unique approach and results in authentic work for our clients."
             }
           ]
         }
@@ -1497,7 +1497,7 @@
       "kind": "contact",
       "order": 4,
       "citation": {
-        "author": "Something's Working",
+        "author": "Something’s Working",
         "client": null,
         "offering": null,
         "timescale": null,
@@ -1523,7 +1523,7 @@
           "docId": null,
           "runs": [
             {
-              "text": "Tell us what you're working on."
+              "text": "Tell us what you’re working on."
             }
           ]
         },
@@ -1532,7 +1532,7 @@
           "attach": null,
           "runs": [
             {
-              "text": "A couple of sentences is enough to begin. What you're making, who it's for, and what still feels unresolved about it gives us something to answer."
+              "text": "A couple of sentences is enough to begin. What you’re making, who it’s for, and what still feels unresolved about it gives us something to answer."
             }
           ]
         },
@@ -1554,7 +1554,7 @@
           "attach": "tell-us",
           "runs": [
             {
-              "text": "Every \"Let's work together\" on this canvas ends here, which is why the wires converge on this page from every direction. The ones leaving it go to "
+              "text": "Every “Let’s work together” on this canvas ends here, which is why the wires converge on this page from every direction. The ones leaving it go to "
             },
             {
               "text": "Offerings",
@@ -1636,7 +1636,7 @@
               }
             },
             {
-              "text": " are ordered by distance from a finished product, and naming one is a fast way to set the scope of a first call. If you don't, that is the more common case, and the first conversation is about finding the question underneath the request."
+              "text": " are ordered by distance from a finished product, and naming one is a fast way to set the scope of a first call. If you don’t, that is the more common case, and the first conversation is about finding the question underneath the request."
             }
           ]
         },
@@ -1761,7 +1761,7 @@
         "client": "Dataland / Refik Anadol Studio",
         "offering": "Build the Proof · Emerging Technology Survey",
         "timescale": "Multiyear · 2022–2026",
-        "stage": "Research and prototypes, followed by continued development through the museum's opening",
+        "stage": "Research and prototypes, followed by continued development through the museum’s opening",
         "updated": "2026-11-18",
         "words": 1542,
         "readingMinutes": 7
@@ -1800,7 +1800,7 @@
           "type": "p",
           "runs": [
             {
-              "text": "Dataland asked a question that reached beyond its building: how could a museum's digital experience evoke the art encountered inside? Beginning in 2022, Jono Brandel joined Refik Anadol Studio and its partners to help give that ambition form. The collaboration connected technology research, interactive prototypes, and sustained design and development across the museum's website, Living Encyclopedia, and in-museum kiosks."
+              "text": "Dataland asked a question that reached beyond its building: how could a museum’s digital experience evoke the art encountered inside? Beginning in 2022, Jono Brandel joined Refik Anadol Studio and its partners to help give that ambition form. The collaboration connected technology research, interactive prototypes, and sustained design and development across the museum’s website, Living Encyclopedia, and in-museum kiosks."
             }
           ]
         },
@@ -1853,7 +1853,7 @@
               "label": "Period",
               "runs": [
                 {
-                  "text": "Multiyear · Research and prototypes, followed by continued development through the museum's opening"
+                  "text": "Multiyear · Research and prototypes, followed by continued development through the museum’s opening"
                 }
               ]
             },
@@ -1861,7 +1861,7 @@
               "label": "Contribution",
               "runs": [
                 {
-                  "text": "Jono Brandel — technology research, experience and interface design, frontend development, technical coordination, and implementation with the client's team and partners"
+                  "text": "Jono Brandel — technology research, experience and interface design, frontend development, technical coordination, and implementation with the client’s team and partners"
                 }
               ]
             },
@@ -1890,7 +1890,7 @@
           "type": "p",
           "runs": [
             {
-              "text": "A museum website needs to help people plan a visit, reserve tickets, and understand what is on view. Dataland also wanted it to become a place to encounter its creative work. Refik Anadol Studio's Large Nature Model, developed around nature-related data, offered an opportunity to let people explore some of the systems behind the museum's art."
+              "text": "A museum website needs to help people plan a visit, reserve tickets, and understand what is on view. Dataland also wanted it to become a place to encounter its creative work. Refik Anadol Studio’s Large Nature Model, developed around nature-related data, offered an opportunity to let people explore some of the systems behind the museum’s art."
             }
           ]
         },
@@ -1898,7 +1898,7 @@
           "type": "p",
           "runs": [
             {
-              "text": "This created two intertwined design questions. Which existing services could support a new cultural institution's practical needs? And what should the digital experience feel like when the material itself was unfamiliar? Answering them required both careful comparison and something people could actually try."
+              "text": "This created two intertwined design questions. Which existing services could support a new cultural institution’s practical needs? And what should the digital experience feel like when the material itself was unfamiliar? Answering them required both careful comparison and something people could actually try."
             }
           ]
         },
@@ -1920,7 +1920,7 @@
           "docId": null,
           "runs": [
             {
-              "text": "Evaluate the technology through the visitor's experience"
+              "text": "Evaluate the technology through the visitor’s experience"
             }
           ]
         },
@@ -1928,7 +1928,7 @@
           "type": "p",
           "runs": [
             {
-              "text": "The ticketing investigation began with Dataland's needs, then worked into the capabilities of potential vendors. Jono compared ACME and TixTrack's Ticketure across timed admission, memberships, sales channels, customization, support, and the ways their systems could exchange information with Dataland's website."
+              "text": "The ticketing investigation began with Dataland’s needs, then worked into the capabilities of potential vendors. Jono compared ACME and TixTrack’s Ticketure across timed admission, memberships, sales channels, customization, support, and the ways their systems could exchange information with Dataland’s website."
             }
           ]
         },
@@ -1952,7 +1952,7 @@
           "type": "p",
           "runs": [
             {
-              "text": "This is how the Emerging Technology Survey offering appears in the project: translate technical capabilities into specific applications for the audience, make the tradeoffs visible, and deliver a recommendation the team can act on. Here, the outcome was a platform choice that became part of the museum's operations."
+              "text": "This is how the Emerging Technology Survey offering appears in the project: translate technical capabilities into specific applications for the audience, make the tradeoffs visible, and deliver a recommendation the team can act on. Here, the outcome was a platform choice that became part of the museum’s operations."
             }
           ]
         },
@@ -2016,7 +2016,7 @@
           "type": "p",
           "runs": [
             {
-              "text": "While the museum was taking shape, Living Encyclopedia gave the team a way to put its digital ambition in people's hands. Jono helped develop the web experience around Refik Anadol Studio's models and creative direction, moving through visual studies, interactive experiments, a public beta, and subsequent revisions."
+              "text": "While the museum was taking shape, Living Encyclopedia gave the team a way to put its digital ambition in people’s hands. Jono helped develop the web experience around Refik Anadol Studio’s models and creative direction, moving through visual studies, interactive experiments, a public beta, and subsequent revisions."
             }
           ]
         },
@@ -2024,7 +2024,7 @@
           "type": "p",
           "runs": [
             {
-              "text": "The defining juxtaposition was between a tool and an artwork. A visitor could ask a question or generate an image, but could also step back and drift through a visual and sonic interpretation of the model's latent space — the relationships represented within it. The interface needed to accommodate both deliberate action and a more open, contemplative encounter."
+              "text": "The defining juxtaposition was between a tool and an artwork. A visitor could ask a question or generate an image, but could also step back and drift through a visual and sonic interpretation of the model’s latent space — the relationships represented within it. The interface needed to accommodate both deliberate action and a more open, contemplative encounter."
             }
           ]
         },
@@ -2032,7 +2032,7 @@
           "type": "p",
           "runs": [
             {
-              "text": "That premise took form in three modes. Research supported conversation and exploration. Create let people generate imagery. Dream offered a paced journey through the model's visual space with accompanying sound. Each mode proposed a different relationship with the same underlying material."
+              "text": "That premise took form in three modes. Research supported conversation and exploration. Create let people generate imagery. Dream offered a paced journey through the model’s visual space with accompanying sound. Each mode proposed a different relationship with the same underlying material."
             }
           ]
         },
@@ -2107,7 +2107,7 @@
           "type": "p",
           "runs": [
             {
-              "text": "The partnership extended well beyond the initial survey and prototypes. As the museum moved toward opening, the same attention to the visitor's experience informed the website's content system, membership and account journeys, and interfaces used inside the building."
+              "text": "The partnership extended well beyond the initial survey and prototypes. As the museum moved toward opening, the same attention to the visitor’s experience informed the website’s content system, membership and account journeys, and interfaces used inside the building."
             }
           ]
         },
@@ -2134,7 +2134,7 @@
           "type": "p",
           "runs": [
             {
-              "text": "This was graphic design carried into a working publishing system. A page's hierarchy had to survive different content and screen sizes. The underlying software had to let the museum keep using that design after the initial page was built."
+              "text": "This was graphic design carried into a working publishing system. A page’s hierarchy had to survive different content and screen sizes. The underlying software had to let the museum keep using that design after the initial page was built."
             }
           ]
         },
@@ -2161,7 +2161,7 @@
           "type": "p",
           "runs": [
             {
-              "text": "The website also became a surface for the museum's kiosks. A ticketing kiosk supported reserving and printing admission tickets. At a merchandise kiosk, visitors could scan their Data.Token, an NFC-enabled paper disc, review data from their visit, and use it to create a custom design for a T-shirt."
+              "text": "The website also became a surface for the museum’s kiosks. A ticketing kiosk supported reserving and printing admission tickets. At a merchandise kiosk, visitors could scan their Data.Token, an NFC-enabled paper disc, review data from their visit, and use it to create a custom design for a T-shirt."
             }
           ]
         },
@@ -2196,7 +2196,7 @@
           "type": "p",
           "runs": [
             {
-              "text": "The work resulted in a delivered technology recommendation adopted by Dataland, a public beta and later iteration of Living Encyclopedia, and contributions to the website and operational experiences documented around the museum's June 2026 opening."
+              "text": "The work resulted in a delivered technology recommendation adopted by Dataland, a public beta and later iteration of Living Encyclopedia, and contributions to the website and operational experiences documented around the museum’s June 2026 opening."
             }
           ]
         },
@@ -2204,7 +2204,7 @@
           "type": "p",
           "runs": [
             {
-              "text": "The two offerings played different roles within that larger partnership. Emerging Technology Survey helped the team choose how existing technology could serve its audience. Build the Proof turned an unfamiliar creative premise into an experience people could use and respond to. Continued design and development carried that work into the museum's day-to-day life."
+              "text": "The two offerings played different roles within that larger partnership. Emerging Technology Survey helped the team choose how existing technology could serve its audience. Build the Proof turned an unfamiliar creative premise into an experience people could use and respond to. Continued design and development carried that work into the museum’s day-to-day life."
             }
           ]
         },
@@ -2212,7 +2212,7 @@
           "type": "p",
           "runs": [
             {
-              "text": "The lesson is specific: a cultural institution's digital presence can carry its creative ideas into new forms of participation. At Dataland, that meant designing the relationships between information, art, software, and the people using them."
+              "text": "The lesson is specific: a cultural institution’s digital presence can carry its creative ideas into new forms of participation. At Dataland, that meant designing the relationships between information, art, software, and the people using them."
             }
           ]
         },
@@ -2240,7 +2240,7 @@
               "text": " · "
             },
             {
-              "text": "Let's Talk",
+              "text": "Let’s Talk",
               "link": {
                 "kind": "internal",
                 "id": "dataland:43:0",
@@ -2265,7 +2265,7 @@
           "type": "p",
           "runs": [
             {
-              "text": "Dataland and Refik Anadol Studio provided the museum vision, artistic direction, models, and artwork. Jono Brandel contributed research, design, development, and technical coordination through Jono, LLC. Use All Five collaborated on the website's design and development, including the custom content modules. The Living Encyclopedia v2 project brief names Jono Brandel, Lala Alimova, and Yuin Chien as its project team."
+              "text": "Dataland and Refik Anadol Studio provided the museum vision, artistic direction, models, and artwork. Jono Brandel contributed research, design, development, and technical coordination through Jono, LLC. Use All Five collaborated on the website’s design and development, including the custom content modules. The Living Encyclopedia v2 project brief names Jono Brandel, Lala Alimova, and Yuin Chien as its project team."
             }
           ]
         },
@@ -2318,7 +2318,7 @@
                   }
                 },
                 {
-                  "text": " — public beta access and the experience's relationship to the museum's models. 17 December 2024."
+                  "text": " — public beta access and the experience’s relationship to the museum’s models. 17 December 2024."
                 }
               ]
             },
@@ -2374,7 +2374,7 @@
                   }
                 },
                 {
-                  "text": " — the museum's June 2026 opening, website modules with Use All Five, accounts, collections, kiosks, and staff workflows. 13 August 2026."
+                  "text": " — the museum’s June 2026 opening, website modules with Use All Five, accounts, collections, kiosks, and staff workflows. 13 August 2026."
                 }
               ]
             }
@@ -2524,7 +2524,7 @@
           "type": "p",
           "runs": [
             {
-              "text": "The collaboration followed Miami City Ballet's outdoor presentation of The Nutcracker in December 2020. Large video screens had accompanied the dancers, opening a conversation about how technology might support future work."
+              "text": "The collaboration followed Miami City Ballet’s outdoor presentation of The Nutcracker in December 2020. Large video screens had accompanied the dancers, opening a conversation about how technology might support future work."
             }
           ]
         },
@@ -2643,7 +2643,7 @@
           "type": "p",
           "runs": [
             {
-              "text": "One direction proposed translating dancers' positions into the movement of outdoor spotlights. Each light would represent a dancer onstage in real time. The concept put a familiar performance into relation with a public light installation, asking how choreography might be encountered beyond the theater."
+              "text": "One direction proposed translating dancers’ positions into the movement of outdoor spotlights. Each light would represent a dancer onstage in real time. The concept put a familiar performance into relation with a public light installation, asking how choreography might be encountered beyond the theater."
             }
           ]
         },
@@ -2716,7 +2716,7 @@
           "type": "p",
           "runs": [
             {
-              "text": "Jono introduced potential production partners and outlined key milestones for developing work at this scale. Planning brought the creative concepts into relation with the company's existing assets, partnerships, schedule, and budget. The team could begin discussing both the experience and the conditions needed to realize it."
+              "text": "Jono introduced potential production partners and outlined key milestones for developing work at this scale. Planning brought the creative concepts into relation with the company’s existing assets, partnerships, schedule, and budget. The team could begin discussing both the experience and the conditions needed to realize it."
             }
           ]
         },
@@ -2743,7 +2743,7 @@
           "type": "p",
           "runs": [
             {
-              "text": "For Something's Working, this illustrates Explore a Possibility. The deliverable was a body of research and concept work that the artistic team could use to discuss a future project. It gave the initial question a set of forms, references, and practical considerations."
+              "text": "For Something’s Working, this illustrates Explore a Possibility. The deliverable was a body of research and concept work that the artistic team could use to discuss a future project. It gave the initial question a set of forms, references, and practical considerations."
             }
           ]
         },
@@ -2751,7 +2751,7 @@
           "type": "p",
           "runs": [
             {
-              "text": "The work shows how design can contribute before a build begins. A clear presentation of possibilities can make the relationship between an organization's existing practice and an unfamiliar medium easier to explore together."
+              "text": "The work shows how design can contribute before a build begins. A clear presentation of possibilities can make the relationship between an organization’s existing practice and an unfamiliar medium easier to explore together."
             }
           ]
         },
@@ -2779,7 +2779,7 @@
               "text": " · "
             },
             {
-              "text": "Let's talk about your project",
+              "text": "Let’s talk about your project",
               "link": {
                 "kind": "internal",
                 "id": "miami-city-ballet:32:0",
@@ -2812,7 +2812,7 @@
           "type": "p",
           "runs": [
             {
-              "text": "Historical work by Jono Brandel through Jono, LLC, presented here through Something's Working's Explore a Possibility offering. Reference artworks and production partners in the presentations retain their original credits."
+              "text": "Historical work by Jono Brandel through Jono, LLC, presented here through Something’s Working’s Explore a Possibility offering. Reference artworks and production partners in the presentations retain their original credits."
             }
           ]
         },
@@ -2894,7 +2894,7 @@
           "attach": null,
           "runs": [
             {
-              "text": "Turning your writing into a way to explore the Smithsonian's collection."
+              "text": "Turning your writing into a way to explore the Smithsonian’s collection."
             }
           ]
         },
@@ -2902,7 +2902,7 @@
           "type": "p",
           "runs": [
             {
-              "text": "Write with Open Access pairs a text editor with a visual canvas, connecting someone's words to images of objects in the Smithsonian's collection. Developed through Cooper Hewitt's Activating Smithsonian Open Access program, the project began with a question about exhibition making and became a tool for exploring ideas through writing. Jono Brandel led the project with Sunny Oh and Hiro Yamane, bringing research, visual design, and creative technology together in a working web application."
+              "text": "Write with Open Access pairs a text editor with a visual canvas, connecting someone’s words to images of objects in the Smithsonian’s collection. Developed through Cooper Hewitt’s Activating Smithsonian Open Access program, the project began with a question about exhibition making and became a tool for exploring ideas through writing. Jono Brandel led the project with Sunny Oh and Hiro Yamane, bringing research, visual design, and creative technology together in a working web application."
             }
           ]
         },
@@ -2985,7 +2985,7 @@
           "type": "p",
           "runs": [
             {
-              "text": "The project's research began with the experience of visiting a museum: encountering objects, making connections, and leaving with a different way of seeing. Interviews with museum practitioners brought attention to the relationship between a written exhibition statement and the objects it frames."
+              "text": "The project’s research began with the experience of visiting a museum: encountering objects, making connections, and leaving with a different way of seeing. Interviews with museum practitioners brought attention to the relationship between a written exhibition statement and the objects it frames."
             }
           ]
         },
@@ -3104,7 +3104,7 @@
           "type": "p",
           "runs": [
             {
-              "text": "The application retrieves existing collection images. Its creative work lies in selecting and composing those images in response to the writing. The writer's words remain present alongside the result."
+              "text": "The application retrieves existing collection images. Its creative work lies in selecting and composing those images in response to the writing. The writer’s words remain present alongside the result."
             }
           ]
         },
@@ -3123,7 +3123,7 @@
           "type": "p",
           "runs": [
             {
-              "text": "The images retain a sense of their objects' relative dimensions. A small object stays small beside a larger one, giving scale a role in the composition. The canvas can be explored as a space, extending the exhibition premise into the way the interface is read."
+              "text": "The images retain a sense of their objects’ relative dimensions. A small object stays small beside a larger one, giving scale a role in the composition. The canvas can be explored as a space, extending the exhibition premise into the way the interface is read."
             }
           ]
         },
@@ -3185,7 +3185,7 @@
           "type": "p",
           "runs": [
             {
-              "text": "The examples in the presentation range from exhibition prose to poetry and fiction. The question that started with an exhibition introduction opened into a broader writing tool: a way to find unexpected associations between a person's ideas and the collection."
+              "text": "The examples in the presentation range from exhibition prose to poetry and fiction. The question that started with an exhibition introduction opened into a broader writing tool: a way to find unexpected associations between a person’s ideas and the collection."
             }
           ]
         },
@@ -3212,7 +3212,7 @@
           "type": "p",
           "runs": [
             {
-              "text": "For Something's Working, this project illustrates Signature Interaction: design and technical execution developed around a defining behavior. Its value is visible in the encounter between the writer's words and the objects returned. It offers a specific example of juxtaposition carrying from an artistic premise into a working experience."
+              "text": "For Something’s Working, this project illustrates Signature Interaction: design and technical execution developed around a defining behavior. Its value is visible in the encounter between the writer’s words and the objects returned. It offers a specific example of juxtaposition carrying from an artistic premise into a working experience."
             }
           ]
         },
@@ -3231,7 +3231,7 @@
               "text": " · "
             },
             {
-              "text": "Let's talk about your project",
+              "text": "Let’s talk about your project",
               "link": {
                 "kind": "internal",
                 "id": "write-with-open-access:32:0",
@@ -3256,7 +3256,7 @@
           "type": "p",
           "runs": [
             {
-              "text": "A project initiated and led by Jono Brandel, with Sunny Oh and Hiro Yamane. Supported through Cooper Hewitt's Activating Smithsonian Open Access program, made possible by Verizon 5G Labs. Research developed at NEW INC on the Cultural Futures track, with support from the Knight Foundation. Collection material: Smithsonian Open Access."
+              "text": "A project initiated and led by Jono Brandel, with Sunny Oh and Hiro Yamane. Supported through Cooper Hewitt’s Activating Smithsonian Open Access program, made possible by Verizon 5G Labs. Research developed at NEW INC on the Cultural Futures track, with support from the Knight Foundation. Collection material: Smithsonian Open Access."
             }
           ]
         },
@@ -3264,7 +3264,7 @@
           "type": "p",
           "runs": [
             {
-              "text": "Historical work by Jono Brandel and collaborators, presented here through Something's Working's Signature Interaction offering."
+              "text": "Historical work by Jono Brandel and collaborators, presented here through Something’s Working’s Signature Interaction offering."
             }
           ]
         },
@@ -3392,7 +3392,7 @@
             "tell-us": {
               "y": 120,
               "docId": null,
-              "title": "Tell us what you're working on."
+              "title": "Tell us what you’re working on."
             },
             "what-helps": {
               "y": 390,
@@ -3436,7 +3436,7 @@
             "evaluate-through-the-visitor": {
               "y": 1500,
               "docId": null,
-              "title": "Evaluate the technology through the visitor's experience"
+              "title": "Evaluate the technology through the visitor’s experience"
             },
             "build-the-proof": {
               "y": 2250,
@@ -3490,7 +3490,7 @@
             "closing-the-gap": {
               "y": 120,
               "docId": null,
-              "title": "Closing the gap between what's imagined and what's real."
+              "title": "Closing the gap between what’s imagined and what’s real."
             },
             "trusted-by": {
               "y": 420,
@@ -3500,7 +3500,7 @@
             "hard-to-categorize": {
               "y": 600,
               "docId": null,
-              "title": "Designed for work that's hard to categorize."
+              "title": "Designed for work that’s hard to categorize."
             },
             "tools-worth-building-on": {
               "y": 840,
@@ -3633,7 +3633,7 @@
             "lets-find-the-right-starting-point": {
               "y": 2400,
               "docId": null,
-              "title": "Let's find the right starting point"
+              "title": "Let’s find the right starting point"
             }
           }
         },
@@ -3754,7 +3754,7 @@
       "edges": [
         {
           "id": "about:5:0",
-          "label": "Let's Work Together",
+          "label": "Let’s Work Together",
           "kind": "cta",
           "from": {
             "pageId": "about",
@@ -3790,7 +3790,7 @@
         },
         {
           "id": "about:8:0",
-          "label": "Let's Work Together",
+          "label": "Let’s Work Together",
           "kind": "cta",
           "from": {
             "pageId": "about",
@@ -4294,7 +4294,7 @@
         },
         {
           "id": "dataland:43:0",
-          "label": "Let's Talk",
+          "label": "Let’s Talk",
           "kind": "cta",
           "from": {
             "pageId": "dataland",
@@ -4330,7 +4330,7 @@
         },
         {
           "id": "home:3:0",
-          "label": "Let's Work Together",
+          "label": "Let’s Work Together",
           "kind": "cta",
           "from": {
             "pageId": "home",
@@ -4582,7 +4582,7 @@
         },
         {
           "id": "home:24:0",
-          "label": "Let's Talk",
+          "label": "Let’s Talk",
           "kind": "cta",
           "from": {
             "pageId": "home",
@@ -4690,7 +4690,7 @@
         },
         {
           "id": "miami-city-ballet:32:0",
-          "label": "Let's talk about your project",
+          "label": "Let’s talk about your project",
           "kind": "cta",
           "from": {
             "pageId": "miami-city-ballet",
@@ -4942,7 +4942,7 @@
         },
         {
           "id": "offerings:16:0",
-          "label": "Let's Work Together",
+          "label": "Let’s Work Together",
           "kind": "cta",
           "from": {
             "pageId": "offerings",
@@ -5410,7 +5410,7 @@
         },
         {
           "id": "projects:12:0",
-          "label": "Let's Work Together",
+          "label": "Let’s Work Together",
           "kind": "cta",
           "from": {
             "pageId": "projects",
@@ -5554,7 +5554,7 @@
         },
         {
           "id": "write-with-open-access:32:0",
-          "label": "Let's talk about your project",
+          "label": "Let’s talk about your project",
           "kind": "cta",
           "from": {
             "pageId": "write-with-open-access",
@@ -5649,7 +5649,7 @@
             "tell-us": {
               "y": 120,
               "docId": null,
-              "title": "Tell us what you're working on."
+              "title": "Tell us what you’re working on."
             },
             "what-helps": {
               "y": 450,
@@ -5693,7 +5693,7 @@
             "evaluate-through-the-visitor": {
               "y": 2070,
               "docId": null,
-              "title": "Evaluate the technology through the visitor's experience"
+              "title": "Evaluate the technology through the visitor’s experience"
             },
             "build-the-proof": {
               "y": 3150,
@@ -5747,7 +5747,7 @@
             "closing-the-gap": {
               "y": 120,
               "docId": null,
-              "title": "Closing the gap between what's imagined and what's real."
+              "title": "Closing the gap between what’s imagined and what’s real."
             },
             "trusted-by": {
               "y": 600,
@@ -5757,7 +5757,7 @@
             "hard-to-categorize": {
               "y": 810,
               "docId": null,
-              "title": "Designed for work that's hard to categorize."
+              "title": "Designed for work that’s hard to categorize."
             },
             "tools-worth-building-on": {
               "y": 1110,
@@ -5890,7 +5890,7 @@
             "lets-find-the-right-starting-point": {
               "y": 3630,
               "docId": null,
-              "title": "Let's find the right starting point"
+              "title": "Let’s find the right starting point"
             }
           }
         },
@@ -6011,7 +6011,7 @@
       "edges": [
         {
           "id": "about:5:0",
-          "label": "Let's Work Together",
+          "label": "Let’s Work Together",
           "kind": "cta",
           "from": {
             "pageId": "about",
@@ -6047,7 +6047,7 @@
         },
         {
           "id": "about:8:0",
-          "label": "Let's Work Together",
+          "label": "Let’s Work Together",
           "kind": "cta",
           "from": {
             "pageId": "about",
@@ -6551,7 +6551,7 @@
         },
         {
           "id": "dataland:43:0",
-          "label": "Let's Talk",
+          "label": "Let’s Talk",
           "kind": "cta",
           "from": {
             "pageId": "dataland",
@@ -6587,7 +6587,7 @@
         },
         {
           "id": "home:3:0",
-          "label": "Let's Work Together",
+          "label": "Let’s Work Together",
           "kind": "cta",
           "from": {
             "pageId": "home",
@@ -6839,7 +6839,7 @@
         },
         {
           "id": "home:24:0",
-          "label": "Let's Talk",
+          "label": "Let’s Talk",
           "kind": "cta",
           "from": {
             "pageId": "home",
@@ -6947,7 +6947,7 @@
         },
         {
           "id": "miami-city-ballet:32:0",
-          "label": "Let's talk about your project",
+          "label": "Let’s talk about your project",
           "kind": "cta",
           "from": {
             "pageId": "miami-city-ballet",
@@ -7199,7 +7199,7 @@
         },
         {
           "id": "offerings:16:0",
-          "label": "Let's Work Together",
+          "label": "Let’s Work Together",
           "kind": "cta",
           "from": {
             "pageId": "offerings",
@@ -7667,7 +7667,7 @@
         },
         {
           "id": "projects:12:0",
-          "label": "Let's Work Together",
+          "label": "Let’s Work Together",
           "kind": "cta",
           "from": {
             "pageId": "projects",
@@ -7811,7 +7811,7 @@
         },
         {
           "id": "write-with-open-access:32:0",
-          "label": "Let's talk about your project",
+          "label": "Let’s talk about your project",
           "kind": "cta",
           "from": {
             "pageId": "write-with-open-access",

@@ -9,6 +9,8 @@
   --mono: 'DM Mono', ui-monospace, monospace;
   --sans: 'Instrument Sans', system-ui, sans-serif;
   --serif: 'Instrument Serif', Georgia, serif;
+  --single-quote: 0.255em;
+  --double-quote: 0.409em;
 
   /* The baseline. Every line box and every vertical margin in the column is a
    * whole number of these, so the world grid — ruled at the same interval in
@@ -236,6 +238,26 @@
 .link-internal { text-decoration-style: solid; }
 .link-external { text-decoration-style: dotted; }
 .link-contact { text-decoration-style: solid; }
+
+/* Use each face's quote advance so the letters align with the column while
+ * the marks stay selectable. */
+:is(.page-name, .doc-title, .prose h1, .prose h2, .prose .pull, .entry h3) {
+  --single-quote: 0.166em;
+  --double-quote: 0.316em;
+}
+
+:is(.prose .eyebrow, .prose h3:not(.entry h3), .field dt, .citation dd) {
+  --single-quote: 0.6em;
+  --double-quote: 0.6em;
+}
+
+[data-hang-start='single'] { margin-inline-start: calc(-1 * var(--single-quote)); }
+[data-hang-start='double'] { margin-inline-start: calc(-1 * var(--double-quote)); }
+/* Keep the final word with its quote and include the negative margin when
+ * the browser decides whether that word fits on the line. */
+[data-hang-end] { display: inline-block; white-space: nowrap; text-decoration: inherit; }
+[data-hang-end='single'] { margin-inline-end: calc(-1 * var(--single-quote)); }
+[data-hang-end='double'] { margin-inline-end: calc(-1 * var(--double-quote)); }
 
 .in-text-mark {
   position: absolute;

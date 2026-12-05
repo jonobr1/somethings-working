@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { loadGraph } from '@/lib/graph.server';
 import { pageById, runsToText, splitMarginalia } from '@/lib/graph';
 import { documentTitle } from '@/lib/site';
-import { BlockView, CitationBlock, MarginNote } from '../canvas/blocks';
+import { BlockView, CitationBlock, Copy, MarginNote } from '../canvas/blocks';
 
 export const revalidate = 3600;
 
@@ -62,7 +62,7 @@ export default async function DocumentPage({
     <main className="document">
       <header className="doc-head">
         <p className="eyebrow">{page.kind.replace('-', ' ')}</p>
-        <h1 className="doc-title">{page.title}</h1>
+        <h1 className="doc-title"><Copy text={page.title} /></h1>
         <Link className="back" href={`/?p=${page.id}`}>
           Open on the canvas →
         </Link>

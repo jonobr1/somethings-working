@@ -13,7 +13,7 @@ import { Canvas } from 'react-two.js';
 import type { Graph, Layout, LayoutName, Page, Placement } from '@/lib/graph';
 import { runsToText, splitMarginalia } from '@/lib/graph';
 import { assignColors } from '@/lib/palette';
-import { BlockView, CitationBlock, MarginNote } from './blocks';
+import { BlockView, CitationBlock, Copy, MarginNote } from './blocks';
 import { Playback } from './playback';
 import { Scene, type Place, type SceneBridge } from './scene';
 
@@ -474,7 +474,7 @@ function PageNode({
         </div>
         <h2 className="page-name">
           <a href={`/${page.id}`} data-page={page.id} data-anchor="">
-            {page.title}
+            <Copy text={page.title} />
           </a>
         </h2>
         <Playback container={article} title={page.title} scaleRef={scaleRef} />

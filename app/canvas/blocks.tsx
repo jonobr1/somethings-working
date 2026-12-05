@@ -1,4 +1,6 @@
 import type { Block, Field, Page, Run } from '@/lib/graph';
+import { runsToText } from '@/lib/graph';
+import { quoteEdges } from '@/lib/typography.mjs';
 
 /**
  * One renderer for both surfaces: the canvas mounts these inside the
@@ -7,12 +9,36 @@ import type { Block, Field, Page, Run } from '@/lib/graph';
  * canvas intercepts them by their data attributes and flies instead.
  */
 
-function Runs({ runs }: { runs: Run[] | undefined }) {
+function textWithClosingQuote(text: string, end: ReturnType<typeof quoteEdges>['end']) {
+  if (!end) return text;
+  const lastWord = text.match(/\S+(?=\s*$)/u);
+  if (lastWord?.index === undefined) return text;
   return (
     <>
-      {(runs ?? []).map((run, i) => {
+      {text.slice(0, lastWord.index)}
+      <span data-hang-end={end}>{lastWord[0]}</span>
+      {text.slice(lastWord.index + lastWord[0].length)}
+    </>
+  );
+}
+
+export function Copy({ text }: { text: string }) {
+  const { start, end } = quoteEdges(text);
+  return <span data-hang-start={start}>{textWithClosingQuote(text, end)}</span>;
+}
+
+function Runs({ runs = [], hang = true }: { runs?: Run[]; hang?: boolean }) {
+  const { start, end } = hang ? quoteEdges(runsToText(runs)) : {};
+  const first = start ? runs.findIndex((run) => run.text.trim()) : -1;
+  const last = end ? runs.findLastIndex((run) => run.text.trim()) : -1;
+
+  return (
+    <>
+      {runs.map((run, i) => {
+        const hangingStart = i === first ? start : undefined;
+        const content = textWithClosingQuote(run.text, i === last ? end : undefined);
         const link = run.link;
-        if (!link) return <span key={i}>{run.text}</span>;
+        if (!link) return <span key={i} data-hang-start={hangingStart}>{content}</span>;
 
         if (link.kind === 'internal') {
           const href = `/${link.pageId}${link.anchor ? `#${link.anchor}` : ''}`;
@@ -24,15 +50,16 @@ function Runs({ runs }: { runs: Run[] | undefined }) {
               data-edge-id={link.id}
               data-page={link.pageId}
               data-anchor={link.anchor ?? ''}
+              data-hang-start={hangingStart}
             >
-              {run.text}
+              {content}
             </a>
           );
         }
         if (link.kind === 'glossary') {
           return (
-            <a key={i} className="link link-glossary" href={`#glossary-${link.term}`}>
-              {run.text}
+            <a key={i} className="link link-glossary" href={`#glossary-${link.term}`} data-hang-start={hangingStart}>
+              {content}
             </a>
           );
         }
@@ -41,11 +68,12 @@ function Runs({ runs }: { runs: Run[] | undefined }) {
             key={i}
             className={`link link-${link.kind}`}
             href={link.href}
+            data-hang-start={hangingStart}
             {...(link.kind === 'external'
               ? { target: '_blank', rel: 'noreferrer noopener' }
               : {})}
           >
-            {run.text}
+            {content}
           </a>
         );
       })}
@@ -58,7 +86,7 @@ function Fields({ fields }: { fields: Field[] }) {
     <dl className="fields">
       {fields.map((field, i) => (
         <div className="field" key={i}>
-          <dt>{field.label}</dt>
+          <dt><Copy text={field.label} /></dt>
           <dd>
             <Runs runs={field.runs} />
           </dd>
@@ -115,7 +143,7 @@ export function BlockView({ block }: { block: Block }) {
     case 'cta':
       return (
         <nav className="cta" aria-label="Related">
-          <Runs runs={block.runs} />
+          <Runs runs={block.runs} hang={false} />
         </nav>
       );
     case 'meta':
@@ -138,7 +166,7 @@ export function BlockView({ block }: { block: Block }) {
           id={block.anchor ?? undefined}
           data-doc-id={block.docId ?? undefined}
         >
-          <h3>{block.title}</h3>
+          <h3><Copy text={block.title ?? ''} /></h3>
           <Fields fields={block.fields ?? []} />
         </section>
       );
@@ -171,7 +199,7 @@ export function CitationBlock({ page }: { page: Page }) {
         .map(([k, v]) => (
           <div className="citation-row" key={k}>
             <dt>{k}</dt>
-            <dd>{v}</dd>
+            <dd><Copy text={v ?? ''} /></dd>
           </div>
         ))}
     </dl>

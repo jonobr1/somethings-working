@@ -21,6 +21,7 @@
 
 import { readFileSync } from 'node:fs';
 import { inflateSync } from 'node:zlib';
+import { quoteEdges } from '../lib/typography.mjs';
 
 /** The tables of a WOFF file, decompressed, by four-character tag. */
 function woffTables(path) {
@@ -318,14 +319,21 @@ export function widthOf(text, spec) {
  * and the space is a glyph that kerns like any other.
  */
 export function wrapLines(text, width, spec) {
-  const words = text.trim().split(/\s+/).filter(Boolean);
+  const copy = text.trim();
+  const words = copy.split(/\s+/).filter(Boolean);
   if (!words.length) return 0;
+  const { start, end } = quoteEdges(copy);
+  // Match the inline margins in canvas.css: hang just the glyph advance.
+  const tracking = spec.letterSpacing ?? 0;
+  const startOverhang = start ? widthOf(copy[0], spec) - tracking : 0;
+  const endOverhang = end ? widthOf(copy.at(-1), spec) - tracking : 0;
   let lines = 1;
   let line = '';
-  for (const word of words) {
+  for (const [index, word] of words.entries()) {
     if (!line) { line = word; continue; }
     const next = line + ' ' + word;
-    if (widthOf(next, spec) <= width) line = next;
+    const overhang = (lines === 1 ? startOverhang : 0) + (index === words.length - 1 ? endOverhang : 0);
+    if (widthOf(next, spec) - overhang <= width) line = next;
     else { lines++; line = word; }
   }
   return lines;

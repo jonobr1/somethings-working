@@ -10,6 +10,7 @@
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { smartQuotes, typesetPageCopy } from '../lib/typography.mjs';
 import { face, wrapLines, packLines } from './font-metrics.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -367,6 +368,8 @@ const pages = parsed
   })
   .sort((a, b) => a.order - b.order);
 
+pages.forEach(typesetPageCopy);
+
 const known = new Set(pages.map((p) => p.id));
 const rawLinks = parsed.flatMap((p) => p.links).filter((l) => known.has(l.to));
 
@@ -431,7 +434,7 @@ function edgesFor(placed) {
     const reach = Math.min(1900, push > 0 ? span / push : Infinity, Math.max(240, span * 0.46));
     return {
       id: link.id,
-      label: link.label,
+      label: smartQuotes(link.label),
       kind: link.kind,
       from: { pageId: link.from, side: m.fromSide, x: from.x, y: from.y },
       to: { pageId: link.to, side: m.toSide, anchor: link.anchor, x: to.x, y: to.y },
