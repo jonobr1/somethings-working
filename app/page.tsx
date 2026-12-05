@@ -8,6 +8,8 @@ export const metadata: Metadata = {
   title: 'Something’s Working — an infinite canvas',
   description:
     'Closing the gap between what’s imagined and what’s real. A technology innovation studio rooted in graphic design, presented as one continuous plane.',
+  /* Said out loud, because `/home` points here: this is the original. */
+  alternates: { canonical: '/' },
 };
 
 export default async function Home() {

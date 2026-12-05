@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { loadGraph } from '@/lib/graph.server';
 import { pageById, runsToText, splitMarginalia } from '@/lib/graph';
+import { documentTitle } from '@/lib/site';
 import { BlockView, CitationBlock, MarginNote } from '../canvas/blocks';
 
 export const revalidate = 3600;
@@ -32,11 +33,16 @@ export async function generateMetadata({
   const lede = page.blocks.find((b) => b.type === 'lede');
   const description = runsToText(lede?.runs).slice(0, 180);
 
+  /* The home page is the canvas at `/`; this is the same writing served as a
+   * document, so it points there rather than competing with it. Every other
+   * page is its own canonical. */
+  const canonical = page.kind === 'home' ? '/' : `/${page.id}`;
+
   return {
-    title: `${page.title} — Something’s Working`,
+    title: documentTitle(page.title),
     description,
-    alternates: { canonical: `/${page.id}` },
-    openGraph: { title: page.title, description, type: 'article' },
+    alternates: { canonical },
+    openGraph: { title: page.title, description, type: 'article', url: canonical },
   };
 }
 
