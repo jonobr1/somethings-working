@@ -53,6 +53,12 @@
   width: 0;
   height: 0;
   transform-origin: 0 0;
+  /* Mobile Safari can enlarge text in wide columns before the camera scales
+   * them. Keep the canvas type at its authored size so it shares the grid.
+   * Safari needs the prefixed declaration even in the production stylesheet. */
+  /* autoprefixer: ignore next */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   /* `will-change: transform` only while the camera is actually moving. It
    * promotes the prose to its own composited layer, which is what makes a
    * pan cheap — but the layer keeps the raster it was given, so at 3x the
