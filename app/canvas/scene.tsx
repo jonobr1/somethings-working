@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useMemo, useRef } from 'react';
-import { Group, useFrame, useZUI, type RefGroup } from 'react-two.js';
+import { memo, useEffect, useMemo, useRef } from 'react';
+import { Group, useFrame, useTwo, useZUI, type RefGroup } from 'react-two.js';
 import type { Graph, Layout } from '@/lib/graph';
 import { centreOn, planFlight, planFollow, type Flight, type Target } from '@/lib/camera';
 import {
@@ -32,7 +32,6 @@ export type SceneBridge = {
   scale: number;
   /** Pages the camera has come close enough to that they should mount. */
   onReveal?: (ids: string[]) => void;
-  onSettle?: () => void;
   /** Where the camera came to rest, once it has. Drives the address bar. */
   onPlace?: (at: Place) => void;
 };
@@ -107,7 +106,7 @@ const REVEAL = {
   share: 0.05,
 };
 
-export function Scene({
+export const Scene = memo(function Scene({
   graph,
   layout,
   bridge,
@@ -133,6 +132,7 @@ export function Scene({
    *
    * Everything that used to hang off this group — page frames, link curves,
    * ports — now draws in `overlay.ts`, for the reason stated at its top. */
+  const { two } = useTwo();
   const surface = useRef<RefGroup | null>(null);
   const zui = useZUI(surface, {
     minZoom: graph.camera.minZoom,
@@ -170,20 +170,12 @@ export function Scene({
     prose: -1,
     distant: null as boolean | null,
     moving: false,
-    labels: -1,
   });
-
-  /* ZUI owns the drag itself; these listeners only decide when a release
-   * should become momentum. They never preventDefault or stop propagation, so
-   * nothing downstream behaves differently. `zui` is read through a ref: the
-   * hook returns a fresh object every render and the listeners must not be
-   * torn down and rebuilt each time. */
-  const zuiRef = useRef(zui);
-  zuiRef.current = zui;
 
   useEffect(() => {
     const view = viewportEl.current;
-    if (!view) return;
+    // Register after ZUI's listeners for the mounted renderer.
+    if (!two || !view) return;
 
     /* The release velocity of whichever gesture just ended. A wheel moves the
      * camera's translation too — an anchored zoom slides the plane under the
@@ -249,7 +241,7 @@ export function Scene({
       const n = touches.current.size || 1;
       centre.current = { x: cx / n, y: cy / n };
 
-      const cam = zuiRef.current.state.current;
+      const cam = zui.state.current;
       const arr = trail.current;
       arr.push({ t: performance.now(), x: cam.x, y: cam.y, z: Math.log(cam.scale) });
       while (arr.length > 2 && arr[arr.length - 1].t - arr[0].t > GLIDE.window * 2) arr.shift();
@@ -275,7 +267,7 @@ export function Scene({
       glide.current.vx = 0;
       glide.current.vy = 0;
       glide.current.vz = 0;
-      const cam = zuiRef.current.state.current;
+      const cam = zui.state.current;
       const arr = trail.current;
       const now = performance.now();
       if (!wheel.current.live) arr.length = 0;
@@ -304,7 +296,7 @@ export function Scene({
       window.removeEventListener('pointercancel', up);
       view.removeEventListener('wheel', spin);
     };
-  }, [viewportEl]);
+  }, [two, viewportEl, zui]);
 
   useFrame((_elapsed, delta) => {
     const view = viewportEl.current;
@@ -350,7 +342,6 @@ export function Scene({
       if (t >= 1) {
         flight.current = null;
         bridge.current.command = null;
-        bridge.current.onSettle?.();
       }
     } else if (!drag.current && (glide.current.vx !== 0 || glide.current.vy !== 0 || glide.current.vz !== 0)) {
       const g = glide.current;
@@ -481,7 +472,6 @@ export function Scene({
         el.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y) - 30}px, 0)`;
         el.style.opacity = labelAlpha.toFixed(3);
       }
-      wrote.current.labels = labelAlpha;
     }
 
     /* 3c — and the address bar, once the camera has come to rest. Google
@@ -544,9 +534,7 @@ export function Scene({
     );
   });
 
-  // Open at the overview, framed on the whole plane. Once, and only once:
-  // `useZUI` returns a fresh object each render, so without the guard every
-  // re-render would re-issue this command and stamp on a flight in progress.
+  // Frame the overview once. Layout changes are handled by CanvasRoot.
   useEffect(() => {
     const view = viewportEl.current;
     if (!view || opened.current) return;
@@ -580,4 +568,4 @@ export function Scene({
   }, [graph, layout, viewportEl, zui, bridge]);
 
   return <Group ref={surface} />;
-}
+});

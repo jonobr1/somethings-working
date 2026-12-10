@@ -14,6 +14,7 @@ import type { Graph, Layout, LayoutName, Page, Placement } from '@/lib/graph';
 import { runsToText, splitMarginalia } from '@/lib/graph';
 import { assignColors } from '@/lib/palette';
 import { BlockView, CitationBlock, Copy, MarginNote } from './blocks';
+import { BODY } from './overlay';
 import { Playback } from './playback';
 import { Scene, type Place, type SceneBridge } from './scene';
 
@@ -45,7 +46,6 @@ function useMeasure(): LayoutName {
 }
 
 /** Body text smaller than this is not worth framing the marginalia for. */
-const BODY = 18;
 const LEGIBLE = 11;
 
 /** Blocks beyond the preview arrive in sequence rather than all at once. */
@@ -65,7 +65,6 @@ export function CanvasRoot({ graph }: { graph: Graph }) {
   const surface = useRef<HTMLDivElement | null>(null);
   const overlayEl = useRef<HTMLCanvasElement | null>(null);
   const labels = useRef<HTMLDivElement | null>(null);
-  const scaleRef = useRef(1);
   const tokenRef = useRef(1);
 
   const measure = useMeasure();
@@ -77,6 +76,7 @@ export function CanvasRoot({ graph }: { graph: Graph }) {
     highlight: null,
     scale: 1,
   });
+  const getScale = useCallback(() => bridge.current.scale, []);
 
   const [ready, setReady] = useState(false);
   const [open, setOpen] = useState<Set<string>>(new Set());
@@ -337,12 +337,6 @@ export function CanvasRoot({ graph }: { graph: Graph }) {
     };
   }, [open, layout]);
 
-  useEffect(() => {
-    const sync = () => { scaleRef.current = bridge.current.scale; };
-    const id = window.setInterval(sync, 120);
-    return () => window.clearInterval(id);
-  }, []);
-
   return (
     <div className="viewport" ref={viewport} onClick={onClick} onMouseOver={onOver}>
       {/* Embellishments — the world grid, frames, labels, prose texture, link
@@ -376,7 +370,7 @@ export function CanvasRoot({ graph }: { graph: Graph }) {
             open={open.has(page.id)}
             focused={focus?.pageId === page.id}
             color={colors.get(page.id) ?? 'var(--ink)'}
-            scaleRef={scaleRef}
+            getScale={getScale}
             onOpen={() => goTo(page.id, null)}
           />
         ))}
@@ -410,7 +404,7 @@ function PageNode({
   open,
   focused,
   color,
-  scaleRef,
+  getScale,
   onOpen,
 }: {
   page: Page;
@@ -419,7 +413,7 @@ function PageNode({
   open: boolean;
   focused: boolean;
   color: string;
-  scaleRef: React.MutableRefObject<number>;
+  getScale: () => number;
   onOpen: () => void;
 }) {
   const article = useRef<HTMLElement | null>(null);
@@ -477,7 +471,7 @@ function PageNode({
             <Copy text={page.title} />
           </a>
         </h2>
-        <Playback container={article} title={page.title} scaleRef={scaleRef} />
+        <Playback container={article} title={page.title} getScale={getScale} />
       </header>
 
       <aside className="gutter" data-no-speech>

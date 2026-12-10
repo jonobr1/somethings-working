@@ -33,11 +33,11 @@ function collectTextNodes(root: HTMLElement): Text[] {
 export function Playback({
   container,
   title,
-  scaleRef,
+  getScale,
 }: {
   container: React.RefObject<HTMLElement | null>;
   title: string;
-  scaleRef: React.MutableRefObject<number>;
+  getScale: () => number;
 }) {
   const [state, setState] = useState<'idle' | 'speaking'>('idle');
   const [box, setBox] = useState<WordBox | null>(null);
@@ -82,7 +82,7 @@ export function Playback({
       range.setEnd(node, Math.min((node.nodeValue?.length ?? 0), local + Math.max(1, length)));
       const rect = range.getBoundingClientRect();
       const host = root.getBoundingClientRect();
-      const scale = scaleRef.current || 1;
+      const scale = getScale() || 1;
       range.detach?.();
       if (!rect.width) return;
 
@@ -93,7 +93,7 @@ export function Playback({
         height: rect.height / scale,
       });
     },
-    [container, scaleRef],
+    [container, getScale],
   );
 
   const stop = useCallback(() => {
