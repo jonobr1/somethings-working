@@ -18,5 +18,9 @@ export const metadata: Metadata = {
 
 export default async function Home() {
   const graph = await loadGraph();
-  return <CanvasRoot graph={graph} />;
+  return (
+    <div className="canvas-page">
+      <CanvasRoot graph={graph} />
+    </div>
+  );
 }

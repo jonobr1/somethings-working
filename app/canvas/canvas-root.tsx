@@ -220,7 +220,15 @@ export function CanvasRoot({ graph }: { graph: Graph }) {
     const view = viewport.current;
     if (!view) return;
 
+    // The Safari document has room for the drawing behind the browser bars.
+    // Keep its scroll position at the start of the interactive viewport.
+    const pinViewport = () => {
+      const top = view.offsetTop;
+      if (top > 0 && window.scrollY !== top) window.scrollTo(0, top);
+    };
+
     const resize = () => {
+      pinViewport();
       const { clientWidth: width, clientHeight: height } = view;
       setSize((prev) => prev?.width === width && prev.height === height ? prev : { width, height });
     };
@@ -228,7 +236,11 @@ export function CanvasRoot({ graph }: { graph: Graph }) {
     resize();
     const observer = new ResizeObserver(resize);
     observer.observe(view);
-    return () => observer.disconnect();
+    if (view.offsetTop > 0) window.addEventListener('scroll', pinViewport, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', pinViewport);
+    };
   }, []);
 
   /* Deep link on load. Either a page — /?p=offerings&a=explore-a-possibility —

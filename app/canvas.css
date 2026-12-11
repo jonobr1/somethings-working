@@ -48,6 +48,33 @@
 .scene-layer { position: absolute; inset: 0; pointer-events: none; }
 .scene-layer svg { display: block; }
 
+@supports (-webkit-touch-callout: none) {
+  @media (display-mode: browser) {
+    /* Mobile Safari composites document content behind its bars when the page
+     * is scrolled. Leave room for the drawing on both sides of that position. */
+    .canvas-page {
+      --canvas-bleed: 160px;
+      position: relative;
+      height: calc(100dvh + 2 * var(--canvas-bleed));
+      overflow: clip;
+      touch-action: none;
+    }
+
+    .canvas-page .viewport {
+      position: absolute;
+      top: var(--canvas-bleed);
+      bottom: auto;
+      overflow: visible;
+    }
+
+    .canvas-page .overlay-layer {
+      top: calc(-1 * var(--canvas-bleed));
+      bottom: auto;
+      height: calc(100% + 2 * var(--canvas-bleed));
+    }
+  }
+}
+
 .surface {
   position: absolute;
   top: 0;

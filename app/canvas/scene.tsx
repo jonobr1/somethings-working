@@ -514,7 +514,9 @@ export const Scene = memo(function Scene({
 
     // A third device pixel per axis doubles the fill for strokes a pixel wide.
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    resizeOverlay(canvas, viewport.width, viewport.height, dpr);
+    const overlayHeight = canvas.clientHeight;
+    const overlayTop = canvas.offsetTop;
+    resizeOverlay(canvas, viewport.width, overlayHeight, dpr);
 
     stepOverlay(overlay, delta, bridge.current.highlight);
     /* This redraws every frame now, where before a parked camera over a
@@ -527,8 +529,8 @@ export const Scene = memo(function Scene({
     drawOverlay(
       c2d,
       overlay,
-      after,
-      { width: viewport.width, height: viewport.height, dpr },
+      { ...after, y: after.y - overlayTop },
+      { width: viewport.width, height: overlayHeight, dpr },
       clock.current,
       bridge.current.texture,
     );
