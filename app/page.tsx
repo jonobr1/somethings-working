@@ -1,8 +1,12 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { loadGraph } from '@/lib/graph.server';
 import { CanvasRoot } from './canvas/canvas-root';
 
 export const revalidate = 3600;
+
+export const viewport: Viewport = {
+  viewportFit: 'cover',
+};
 
 export const metadata: Metadata = {
   title: 'Something’s Working — closing the gap between what’s imagined and what’s real',

@@ -78,7 +78,7 @@ export function CanvasRoot({ graph }: { graph: Graph }) {
   });
   const getScale = useCallback(() => bridge.current.scale, []);
 
-  const [ready, setReady] = useState(false);
+  const [size, setSize] = useState<{ width: number; height: number } | null>(null);
   const [open, setOpen] = useState<Set<string>>(new Set());
   const [pending, setPending] = useState<(Focus & { via: string | null }) | null>(null);
   const [focus, setFocus] = useState<Focus | null>(null);
@@ -216,6 +216,21 @@ export function CanvasRoot({ graph }: { graph: Graph }) {
     bridge.current.scale = scale;
   }, [layout, fitAll]);
 
+  useLayoutEffect(() => {
+    const view = viewport.current;
+    if (!view) return;
+
+    const resize = () => {
+      const { clientWidth: width, clientHeight: height } = view;
+      setSize((prev) => prev?.width === width && prev.height === height ? prev : { width, height });
+    };
+
+    resize();
+    const observer = new ResizeObserver(resize);
+    observer.observe(view);
+    return () => observer.disconnect();
+  }, []);
+
   /* Deep link on load. Either a page — /?p=offerings&a=explore-a-possibility —
    * or, when the camera came to rest somewhere that is not a page, the camera
    * itself: /?c=x,y,scale. Both are what the address bar was last left at, so
@@ -226,7 +241,6 @@ export function CanvasRoot({ graph }: { graph: Graph }) {
    * because the opening flight departs from the overview; it just no longer
    * stops there, which left the front door on a map with no way in. */
   useEffect(() => {
-    setReady(true);
     const params = new URLSearchParams(window.location.search);
     const p = params.get('p');
     if (p && byId.has(p)) { goTo(p, params.get('a')); return; }
@@ -345,8 +359,8 @@ export function CanvasRoot({ graph }: { graph: Graph }) {
       <canvas className="overlay-layer" ref={overlayEl} aria-hidden="true" />
 
       <div className="scene-layer" aria-hidden="true">
-        {ready && (
-          <Canvas type="SVGRenderer" fullscreen autostart>
+        {size && (
+          <Canvas type="SVGRenderer" width={size.width} height={size.height} autostart>
             <Scene
               graph={graph}
               layout={layout}

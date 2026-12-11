@@ -24,6 +24,8 @@
 .viewport {
   position: fixed;
   inset: 0;
+  width: 100dvw;
+  height: 100dvh;
   overflow: hidden;
   background: var(--paper);
   touch-action: none;
