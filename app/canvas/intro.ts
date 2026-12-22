@@ -53,13 +53,34 @@ export function introCamera(
 export function playIntro(view: HTMLElement, target: Target) {
   let timeline: Timeline | undefined;
   let disposed = false;
+  let elapsed = 0;
+  let previous: number | undefined;
+  const resetClock = () => { previous = undefined; };
+  const profile = !editing && new URLSearchParams(location.search).get('profileIntro') === '1'
+    ? profileIntro() : null;
   const shot = { pan: 0, reveal: 0, home: 0 };
   view.setAttribute('data-intro', '');
   const run = {
     shot, target, ready: false,
     get done() { return !timeline || (!editing && timeline.completed); },
+    advance() {
+      if (!timeline || editing || document.hidden) return;
+      // Sample the timeline in the same display frame that draws the camera.
+      // With two independent rAF loops the camera read the previous frame's
+      // pan, so a late frame was followed by a second, outsize step.
+      const now = Number(document.timeline.currentTime ?? performance.now());
+      const dt = now - (previous ?? now);
+      elapsed += dt;
+      previous = now;
+      timeline.seek(elapsed);
+      if (dt > 0) profile?.frame(elapsed, dt, shot);
+    },
     dispose() {
       disposed = true;
+      document.removeEventListener('visibilitychange', resetClock);
+      if (profile && timeline?.completed && previous !== undefined) {
+        profile.finish(previous, elapsed);
+      }
       timeline?.revert();
       view.removeAttribute('data-intro');
     },
@@ -73,10 +94,12 @@ export function playIntro(view: HTMLElement, target: Target) {
     if (disposed) return;
     timeline = createIntro(view, shot);
     run.ready = true;
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) timeline.play();
+    // Ignore time spent in a background tab. The editor owns its own clock.
+    if (!editing) document.addEventListener('visibilitychange', resetClock);
     // Keep the development guard at the import site so webpack never
     // emits the editor, even as an unused async chunk, in a release.
     if (process.env.NODE_ENV === 'development' && editing) {
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) timeline.play();
       const { editor } = await import('@animatorkit/editor');
       editor.select('Studio intro');
     }
@@ -88,4 +111,43 @@ export function playIntro(view: HTMLElement, target: Target) {
     run.ready = true;
   });
   return run;
+}
+
+/** Opt in with ?profileIntro=1. Group by track progress so the report
+ * follows timing edits. Include the return to the interactive canvas. */
+function profileIntro() {
+  const samples: { phase: string; at: number; ms: number }[] = [];
+
+  function report() {
+    const sorted = samples.map(f => f.ms).sort((a, b) => a - b);
+    const median = sorted[Math.floor(sorted.length / 2)];
+    const threshold = 1.5 * median;
+    const phases = new Set(samples.map(f => f.phase));
+    console.info(`Studio intro · median frame ${median.toFixed(1)} ms · gaps over ${threshold.toFixed(1)} ms`);
+    console.table([...phases].map(phase => {
+      const frames = samples.filter(f => f.phase === phase).sort((a, b) => a.ms - b.ms);
+      const worst = frames[frames.length - 1];
+      return {
+        phase, frames: frames.length, gaps: frames.filter(f => f.ms > threshold).length,
+        'p95 ms': +frames[Math.ceil(frames.length * 0.95) - 1].ms.toFixed(1),
+        'worst ms': +worst.ms.toFixed(1), 'at ms': Math.round(worst.at),
+      };
+    }));
+  }
+
+  return {
+    frame(at: number, ms: number, { pan, reveal, home }: Shot) {
+      const phase = pan === 0 ? 'Start' : pan < 1 ? 'Pan right'
+        : reveal < 1 ? 'Full name' : home === 0 ? 'Hold' : 'Frame Home';
+      samples.push({ phase, at, ms });
+    },
+    finish(last: number, elapsed: number) {
+      const now = Number(document.timeline.currentTime ?? performance.now());
+      samples.push({ phase: 'Handoff', at: elapsed + now - last, ms: now - last });
+      requestAnimationFrame(next => {
+        samples.push({ phase: 'Handoff', at: elapsed + next - last, ms: next - now });
+        report();
+      });
+    },
+  };
 }

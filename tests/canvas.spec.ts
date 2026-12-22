@@ -990,19 +990,21 @@ test('skipping and returning to Home never replay the opening', async ({ page, i
   await expect(page).toHaveURL('/');
 });
 
-test('the reveal eases out and the zoom into Home keeps one fixed origin', async ({ page }) => {
+test('the pan keeps pace with the display, the reveal eases out and Home has one zoom origin', async ({ page }) => {
   await open(page, '/');
   const frames = await page.locator('.wordmark-frame').evaluate(async el => {
     const samples = [];
     const surface = el.closest('.surface')!;
     const home = surface.querySelector('[data-page-node="home"]')!;
+    const track = home.querySelector('.client-track')!;
     const start = performance.now();
     do {
       const rect = el.getBoundingClientRect();
       const page = home.getBoundingClientRect();
       samples.push({
-        time: performance.now() - start, left: rect.left, right: rect.right, height: rect.height,
+        time: Number(document.timeline.currentTime), left: rect.left, right: rect.right, height: rect.height,
         homeLeft: page.left, homeTop: page.top,
+        clientAnimations: track.getAnimations().length,
         letters: [...el.querySelectorAll('.wordmark span')].map(o => getComputedStyle(o).fontStyle).join(' '),
       });
       if (Math.abs(page.top) < 0.05 && !surface.classList.contains('is-moving')) break;
@@ -1015,6 +1017,17 @@ test('the reveal eases out and the zoom into Home keeps one fixed origin', async
   expect(pan[0].height).toBeCloseTo(height, 0);
   expect([...new Set(pan.map(f => f.letters))]).toEqual(['normal normal', 'italic normal', 'italic italic']);
   expect(pan.at(-1)!.left).toBeLessThan(-width);
+  expect(pan.every(f => !f.clientAnimations)).toBe(true);
+  expect(frames.at(-1)!.clientAnimations).toBe(1);
+
+  // Score position against the display timestamp, independent of how many
+  // frames this machine actually delivers. Exclude the two resting edges.
+  const moving = pan.filter(f => f.left < -1 && f.right > width + 1);
+  expect(moving.length).toBeGreaterThan(4);
+  const speed = (pan[0].right - pan[0].left - width) / 2200;
+  const first = moving[0];
+  const drift = moving.map(f => Math.abs(f.left - first.left + speed * (f.time - first.time)));
+  expect(Math.max(...drift)).toBeLessThan(0.1);
 
   // The right edge used to stick to the viewport until the last few frames.
   const min = Math.min(...frames.map(f => f.height));

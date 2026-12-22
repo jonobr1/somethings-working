@@ -136,7 +136,7 @@ export const Scene = memo(function Scene({
   /* The two.js scene graph is deliberately empty. react-two.js is here for the
    * camera — ZUI's input model and the frame clock — and the group it drives is
    * the one authority both layers read, in the same frame, from the same three
-   * numbers: the HTML pages take a `translate3d`, the embellishment canvas
+   * numbers: the HTML pages take a CSS transform, the embellishment canvas
    * folds them into its own point transform. Two renderers, one camera, with
    * no state to keep in step.
    *
@@ -431,6 +431,11 @@ export const Scene = memo(function Scene({
 
     const state = zui.state.current;
     const viewport = { width: view.clientWidth, height: view.clientHeight };
+    // Read the Safari bleed before changing the surface or map labels.
+    // Reading it after those writes forces layout in the middle of the frame.
+    const canvas = overlayEl.current;
+    const overlayHeight = canvas?.clientHeight ?? 0;
+    const overlayTop = canvas?.offsetTop ?? 0;
 
     /* 1 — advance any flight. One authority for the camera. */
     const cmd = bridge.current.command;
@@ -479,10 +484,13 @@ export const Scene = memo(function Scene({
 
     if (intro.current) {
       const run = intro.current;
+      // Paint the landing before enabling Home's animations on the next frame.
+      const landed = run.done;
+      if (!landed) run.advance();
       const at = introCamera(run.shot, logo, run.target, viewport);
       zui.zoomTo(at.scale, viewport.width / 2, viewport.height / 2);
       zui.panTo(at.x, at.y);
-      if (run.done) {
+      if (landed) {
         run.dispose();
         intro.current = null;
       }
@@ -527,7 +535,12 @@ export const Scene = memo(function Scene({
      *     inherits the group matrix and this step disappears. */
     const dom = surfaceEl.current;
     if (dom) {
-      const tf = `translate3d(${after.x}px, ${after.y}px, 0) scale(${s})`;
+      // The intro zooms across the entire plane. Forcing a composited
+      // layer here makes WebKit allocate large tiles during both zooms.
+      const position = intro.current
+        ? `translate(${after.x}px, ${after.y}px)`
+        : `translate3d(${after.x}px, ${after.y}px, 0)`;
+      const tf = `${position} scale(${s})`;
       if (tf !== wrote.current.transform) {
         wrote.current.transform = tf;
         dom.style.transform = tf;
@@ -668,7 +681,6 @@ export const Scene = memo(function Scene({
     }
 
     /* 4 — and onto the canvas layer, from the same three numbers. */
-    const canvas = overlayEl.current;
     if (!canvas) return;
     if (ctx.current?.canvas !== canvas) ctx.current = canvas.getContext('2d');
     const c2d = ctx.current;
@@ -676,8 +688,6 @@ export const Scene = memo(function Scene({
 
     // A third device pixel per axis doubles the fill for strokes a pixel wide.
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const overlayHeight = canvas.clientHeight;
-    const overlayTop = canvas.offsetTop;
     resizeOverlay(canvas, viewport.width, overlayHeight, dpr);
 
     stepOverlay(overlay, delta, bridge.current.highlight);

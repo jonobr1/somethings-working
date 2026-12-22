@@ -47,7 +47,7 @@ stops both. Use `BROWSER=none npm run editor` to open the URL yourself.
 
 **Pan right** moves across the viewport-high HTML wordmark in five 440 ms
 beats. Each “o” has its own italic cue. **Full name** uses Sine Out
-(`outSine`) for a 350 ms pullback. After a 410 ms hold, **Frame Home** uses
+(`outSine`) for a 350 ms pullback. After a 930 ms hold, **Frame Home** uses
 Sine In Out (`inOutSine`) for 350 ms. Its single `home` value drives both
 position and scale, so adjusting the track keeps the zoom origin fixed.
 
@@ -55,6 +55,24 @@ On the public site, a click, a wheel gesture, Escape, Space or Tab skips the
 intro. Direct links and in-app navigation skip it automatically. Outside the
 intro, the two “o”s alternate between upright and italic, one change per
 second while either is in view. Reduced motion disables both animations.
+
+### Check intro smoothness
+
+Open the browser console and load [/?profileIntro=1](http://localhost:3001/?profileIntro=1)
+on the production preview above. Keep the tab in front and let the intro
+finish. The console prints one table for the run. Normal visits and the
+timeline editor skip the profiler.
+
+- **gaps** counts frame intervals longer than 1.5 times the median interval
+  for this run. At 60 Hz that usually means over 25 ms.
+- **p95 ms** is the interval that 95% of samples in that phase meet or beat.
+  **worst ms** shows the longest interval, and **at ms** gives its end time
+  from the start of playback. **Handoff** covers the two frames after landing.
+
+These measure camera updates. For a visible hitch with steady update times,
+record a reload in the browser's Performance panel and inspect the frames
+and painting around that point. Compare several runs on the same device
+and viewport, including a fresh load.
 
 ## Browser checks
 

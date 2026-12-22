@@ -108,7 +108,7 @@
    * the text at the scale you are actually reading it at. */
   will-change: auto;
 }
-.surface.is-moving { will-change: transform; }
+.viewport:not([data-intro]) .surface.is-moving { will-change: transform; }
 
 /* The grid used to live here, as a scaling dot field behind the pages. It
  * aliased to mush at one end of the zoom range and to a single dot at the
@@ -644,6 +644,12 @@
     animation: clients-left 36s linear -21s infinite;
     animation-play-state: var(--client-motion, paused);
   }
+  /* Even a paused animation can promote the whole moving canvas in WebKit.
+     Hold the exact frame at the negative delay until the camera lands. */
+  .viewport[data-intro] .client-track {
+    animation: none;
+    transform: translateX(calc(-50% * 21 / 36));
+  }
   .trusted-by:where(:not(:has(a:focus-visible))) .client-track ul {
     display: flex;
     flex-wrap: nowrap;
@@ -731,7 +737,7 @@
   to { opacity: 1; transform: translateY(0); }
 }
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  .work-ring[data-visible] + ol li:has(:checked) .work-copy span {
+  .viewport:not([data-intro]) .work-ring[data-visible] + ol li:has(:checked) .work-copy span {
     animation-name: work-word-in;
     animation-timing-function: ease-out;
     animation-fill-mode: backwards;

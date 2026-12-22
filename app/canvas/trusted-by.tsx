@@ -28,7 +28,7 @@ function Marks({ clients, copy = false }: { clients: string[]; copy?: boolean })
           <li key={name}>
             {logo ? (
               <a href={logo[2]} target="_blank" rel="noopener noreferrer" tabIndex={copy ? -1 : undefined}>
-                <img src={'/clients/' + logo[0]} width={logo[1]} alt={copy ? '' : name} draggable={false} />
+                <img src={'/clients/' + logo[0]} width={logo[1]} alt={copy ? '' : name} decoding="async" draggable={false} />
                 <ExternalIcon />
               </a>
             ) : name}
