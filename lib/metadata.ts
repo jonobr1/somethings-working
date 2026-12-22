@@ -11,8 +11,8 @@ const image = {
 // Use the page title unless it needs more context outside the canvas.
 const previews: Record<string, { title?: string; description: string }> = {
   home: {
-    title: `${SITE_NAME} — Technology Innovation Studio`,
-    description: 'Closing the gap between what’s imagined and what’s real. Our Los Angeles studio draws on graphic design to build prototypes and interactive experiences.',
+    title: `${SITE_NAME} — Design Innovation Studio`,
+    description: 'A Los Angeles design innovation studio rooted in graphic design and creative technology. We turn early ideas into prototypes and interactive experiences.',
   },
   about: {
     description: 'Meet founder Jono Brandel and see how our independent Los Angeles studio uses sketches, software, and prototypes to explore ideas with clients.',

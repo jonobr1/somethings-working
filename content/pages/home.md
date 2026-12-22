@@ -5,22 +5,22 @@ title: Home
 shortTitle: Home
 kind: home
 author: Something's Working
-updated: 2026-11-18
+updated: 2026-12-22
 ---
 
 ::eyebrow
-Technology innovation studio · Los Angeles
+Design innovation studio · Los Angeles
 
 # Closing the gap between what's imagined and what's real. {#closing-the-gap}
 
 ::lede
-Something's Working is a technology innovation studio rooted in graphic design. We help teams give ambitious ideas form, from early explorations and working prototypes to experiences ready for millions of people to enjoy.
+Something's Working is a design innovation studio rooted in graphic design and creative technology. We help teams give ambitious ideas form, from early explorations and working prototypes to experiences ready for millions of people to enjoy.
 
 ::cta
 [Let's Work Together](page:contact) · [Our Projects](page:projects) · [Our Offerings](page:offerings)
 
 ::note attach=closing-the-gap
-"Rooted in graphic design" is the load-bearing phrase. It distinguishes the studio from an engineering shop that also designs, and it is the claim the three case studies are selected to evidence. See [About](page:about#where-do-you-start).
+A sketch lets a team see an idea. A working prototype lets them try it. Moving between the two is how we bring graphic design and creative technology together. See [About](page:about#where-do-you-start).
 
 ## Trusted by {#trusted-by}
 

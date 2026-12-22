@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-22T18:16:17.035Z",
+  "generatedAt": "2026-12-22T19:00:17.104Z",
   "source": {
     "kind": "google-doc",
     "documentId": "1uANOTinoeWcaUaQ9Im08fZ5qUlIZumx6-9Y3pZ5k3PI"
@@ -31,7 +31,7 @@
         "offering": null,
         "timescale": null,
         "stage": null,
-        "updated": "2026-11-18",
+        "updated": "2026-12-22",
         "words": 371,
         "readingMinutes": 2
       },
@@ -41,7 +41,7 @@
           "attach": null,
           "runs": [
             {
-              "text": "Technology innovation studio · Los Angeles"
+              "text": "Design innovation studio · Los Angeles"
             }
           ]
         },
@@ -61,7 +61,7 @@
           "attach": null,
           "runs": [
             {
-              "text": "Something’s Working is a technology innovation studio rooted in graphic design. We help teams give ambitious ideas form, from early explorations and working prototypes to experiences ready for millions of people to enjoy."
+              "text": "Something’s Working is a design innovation studio rooted in graphic design and creative technology. We help teams give ambitious ideas form, from early explorations and working prototypes to experiences ready for millions of people to enjoy."
             }
           ]
         },
@@ -102,7 +102,7 @@
           "attach": "closing-the-gap",
           "runs": [
             {
-              "text": "“Rooted in graphic design” is the load-bearing phrase. It distinguishes the studio from an engineering shop that also designs, and it is the claim the three case studies are selected to evidence. See "
+              "text": "A sketch lets a team see an idea. A working prototype lets them try it. Moving between the two is how we bring graphic design and creative technology together. See "
             },
             {
               "text": "About",
@@ -3399,7 +3399,7 @@
           "y": 0,
           "width": 720,
           "height": 2880,
-          "contentHeight": 2700,
+          "contentHeight": 2730,
           "anchors": {
             "closing-the-gap": {
               "y": 120,
@@ -3407,22 +3407,22 @@
               "title": "Closing the gap between what’s imagined and what’s real."
             },
             "trusted-by": {
-              "y": 570,
+              "y": 600,
               "docId": null,
               "title": "Trusted by"
             },
             "hard-to-categorize": {
-              "y": 810,
+              "y": 840,
               "docId": null,
               "title": "Designed for work that’s hard to categorize."
             },
             "tools-worth-building-on": {
-              "y": 1050,
+              "y": 1080,
               "docId": null,
               "title": "Tools worth building on"
             },
             "how-we-work": {
-              "y": 1590,
+              "y": 1620,
               "docId": null,
               "title": "How we work"
             }
