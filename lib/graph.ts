@@ -9,6 +9,17 @@ export type LinkTarget =
 
 export type Run = { text: string; link?: LinkTarget };
 export type Field = { label: string; runs: Run[] };
+export type Media = {
+  src: string;
+  poster?: string;
+  preview?: string;
+  embed?: { provider: 'youtube' | 'instagram'; id: string };
+  width: number;
+  height: number;
+  alt: string;
+  label?: string;
+  caption: Run[];
+};
 export type WorkStep = { title: string; caption: string; paragraphs: string[] };
 export type Source = {
   href: string;
@@ -18,7 +29,7 @@ export type Source = {
 
 export type BlockType =
   | 'eyebrow' | 'h1' | 'h2' | 'h3' | 'p' | 'lede' | 'cta' | 'link-cards' | 'project-cta' | 'pull'
-  | 'caption' | 'note' | 'sources' | 'meta' | 'offering' | 'project' | 'clients' | 'cycle';
+  | 'caption' | 'note' | 'sources' | 'meta' | 'offering' | 'project' | 'clients' | 'cycle' | 'media';
 
 export type Block = {
   type: BlockType;
@@ -29,6 +40,7 @@ export type Block = {
   title?: string;
   runs?: Run[];
   fields?: Field[];
+  media?: Media[];
   steps?: WorkStep[];
   items?: (Field | Source)[];
 };

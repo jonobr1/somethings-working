@@ -22,6 +22,9 @@ Could you watch [Swan Lake](https://www.miamicityballet.org/discover/ballet-repe
 
 In one concept we developed with [Miami City Ballet](https://www.miamicityballet.org/), each dancer in [Swan Lake](https://www.miamicityballet.org/discover/ballet-repertory/swanlake/) would steer a beam of light over the city. Another would let you send a friend a short dance film by typing a message.
 
+::cover
+letter-study.webp | Red letters A through D mark four different ballet turns on a diagram from The Last Dancer. | The first four letters of our Swan Lake alphabet. Chart by [The Last Dancer](https://thelastdancer.com/). · 2021
+
 Working through both ideas gave artistic director [Lourdes Lopez](https://www.lourdeslopezarts.com/biography) and her team the confidence to pursue a different direction. We introduced them to other artists as they prepared a grant application. The [Knight Foundation](https://knightfoundation.org/) funded the company's new programming.
 
 ::meta
@@ -48,35 +51,41 @@ The question was open, but the organization already had material to work with: p
 
 We gathered installations, performances, and digital experiences from our research and recommendations from other artists. The first presentation gave the team a shared set of examples to discuss.
 
-Each work was described through a simple vocabulary: embodied, public, interactive, digital, and sonic. These terms gave the team ways to discuss what a work did, where it lived, and how someone encountered it. Color-coded labels carried the vocabulary across the visual references, making their relationships easier to compare.
+We tagged each work with the same five terms. Was it embodied, public, interactive, digital or sonic? A work could be all five.
 
-The approach came from graphic design: select, organize, and place material so a relationship becomes legible. It gave unfamiliar technologies a context in artistic expression and helped focus discussion on the qualities [Miami City Ballet](https://www.miamicityballet.org/) wanted to convey.
+::media
+matrix.webp | A dot chart compares eleven works. Two have dots in all five rows. | Of the seven works we marked “public,” four let the audience participate. · 2021
 
 ::note attach=start-with-the-experience
-A vocabulary is a deliverable. The five terms are what let a ballet company and a technologist disagree productively — the same function the five named [offerings](page:offerings#choose-a-starting-point) perform for a client conversation.
+For [Explore a Possibility](page:offerings#explore-a-possibility), we often start with work by other artists. It’s easier to say what you’d try or rule out when you can point to an example.
 
 # Give the possibilities a specific form {#give-the-possibilities-a-specific-form}
 
-The next presentation brought the discussion closer to [Swan Lake](https://www.miamicityballet.org/discover/ballet-repertory/swanlake/). Reference works were placed alongside proposed concepts, linking the language developed in the survey to possible experiences for the ballet.
-
-Juxtaposition provided a way to generate those directions. Choreography could be paired with a system of lights; ballet positions could be paired with the structure of a written message. Each pairing suggested a new form of expression that the team could examine.
+We brought two ideas for [Swan Lake](https://www.miamicityballet.org/discover/ballet-repertory/swanlake/) to the next meeting. One gave people a new place to watch the ballet. The other let them put together a dance of their own.
 
 ## Broadcasting Swan Lake to the sky {#broadcasting-swan-lake}
 
-One direction proposed translating dancers' positions into the movement of outdoor spotlights. Each light would represent a dancer onstage in real time. The concept put a familiar performance into relation with a public light installation, asking how choreography might be encountered beyond the theater.
+We proposed tracking each dancer's position onstage and using it to steer a spotlight in real time. Someone outside the theater could follow the choreography by looking up.
+
+::media
+spotlights.webp | A black-and-white photomontage shows dancers onstage beneath crossing beams of light. | Swan Lake concept study, April 2021. One beam of light per dancer.
 
 ## Writing a message through ballet {#writing-a-message-through-ballet}
 
-Another direction paired letters with ballet movements, proposing that someone could write a message and share it as a short dance video. The concept sketches placed letters over a reference chart of ballet positions, giving the idea a visible structure.
+In the second proposal, you’d type a message and each letter would add a step to the dance. Your friend would get a short film of the whole sequence.
 
-These were proposals for discussion. Their role was to make an opportunity specific enough to compare, question, and develop.
-
-::caption
-Proposed direction: a written message could become a short ballet video. [Concept presentation, slide 23](https://docs.google.com/presentation/d/1MWtrSesVT26oJCQTZW0xNxuvzzEiKFz3FyVhv-C6w-E/edit?slide=id.gd356456c58_0_115). Reference photograph credited to [Miami City Ballet](https://www.miamicityballet.org/) in the deck.
+::media
+positions.webp | Four diagrams break down ballet turns into a series of poses. | We started with four turns from [The Last Dancer](https://thelastdancer.com/)’s chart of ballet positions. · 2021 | Positions
+letter-study.webp | A marks a soutenu turn and B a piqué soutenu. C and D mark the turns below. | Type A for a turn in place, B for a traveling turn. Chart by [The Last Dancer](https://thelastdancer.com/). · 2021 | A–D
+alphabet.webp | The same four diagrams repeat under a grid of red letters from A to P. | We repeated [The Last Dancer](https://thelastdancer.com/)’s chart to sketch the alphabet through P. · 2021 | A–P
+message.webp | A dancer balances in a sunlit studio behind the words “Write Your Message.” | “Write Your Message,” [slide 23 of the proposal](https://docs.google.com/presentation/d/1MWtrSesVT26oJCQTZW0xNxuvzzEiKFz3FyVhv-C6w-E/edit?slide=id.gd356456c58_0_115). Photo credited to [Miami City Ballet](https://www.miamicityballet.org/). · 2021 | Message
 
 # Connect the ideas to production {#connect-the-ideas-to-production}
 
-The exploration also considered how the work might be made. The concept presentation distinguished physical elements, such as spotlights, sculpture, and projection mapping, from digital material, including positions, footage, and choreography. These could be combined in different ways depending on the direction.
+We started with what [Miami City Ballet](https://www.miamicityballet.org/) already had. The company’s choreography could tell us where to aim the lights. Its archive of performances could supply the clips for the alphabet.
+
+::media
+production.webp | Two columns list spotlights, sculpture and projection mapping alongside stage positions, footage and choreography. | A page from our [production discussion](https://docs.google.com/presentation/d/1MWtrSesVT26oJCQTZW0xNxuvzzEiKFz3FyVhv-C6w-E/), April 2021.
 
 We introduced potential production partners, including [Red Paper Heart](https://redpaperheart.com/), and outlined the milestones a production would require. The team could weigh each idea against the company's available footage, equipment, partnerships, schedule, and budget.
 

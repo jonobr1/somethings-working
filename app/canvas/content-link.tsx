@@ -46,11 +46,12 @@ function CardText({ children }: { children: ReactNode }) {
   );
 }
 
-export function ContentLink({ link, cardColors, hangStart, marquee, children }: {
+export function ContentLink({ link, cardColors, hangStart, marquee, coverLabel, children }: {
   link: Exclude<LinkTarget, { kind: 'glossary' }>;
   cardColors?: ReadonlyMap<string, string>;
   hangStart?: string;
   marquee?: boolean;
+  coverLabel?: string;
   children: ReactNode;
 }) {
   const id = useId();
@@ -65,6 +66,9 @@ export function ContentLink({ link, cardColors, hangStart, marquee, children }: 
   const card = cardColors && (link.kind === 'internal'
     ? destinations[`${link.pageId}#${link.anchor}`] ?? destinations[link.pageId]
     : destinations[link.href]);
+  if (coverLabel) {
+    return <a {...target} className="project-cover" data-media-link aria-label={coverLabel} draggable={false}>{children}</a>;
+  }
   if (!card) {
     return <a {...target} className={`link link-${link.kind}`} data-hang-start={hangStart}>{children}</a>;
   }

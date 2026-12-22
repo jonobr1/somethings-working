@@ -20,16 +20,29 @@ function distance(point: Point, event: PointerEvent) {
 /** Recognize touch zoom alongside ZUI's ordinary one-finger pan and pinch. */
 export class TouchZoom {
   private gesture: Gesture | null = null;
+  private pendingLink?: number;
 
   reset() {
+    window.clearTimeout(this.pendingLink);
+    this.pendingLink = undefined;
     this.gesture = null;
+  }
+
+  // Only a completed first tap can open media. The next contact cancels
+  // it on pointerdown, even if the second finger stays down to zoom.
+  followTap(link: HTMLAnchorElement) {
+    if (this.gesture?.kind !== 'waiting' || this.pendingLink !== undefined) return;
+    this.pendingLink = window.setTimeout(() => {
+      this.reset();
+      if (link.isConnected) link.click();
+    }, INTERVAL);
   }
 
   down(event: PointerEvent, held: number, depth: number) {
     const previous = this.gesture;
     this.reset();
     if (event.pointerType !== 'touch' ||
-        (event.target instanceof Element && event.target.closest('a, button, input, label, select, textarea'))) return;
+        (event.target instanceof Element && event.target.closest('a:not([data-media-link]), button, input, label, select, textarea'))) return;
 
     const start = { x: event.clientX, y: event.clientY, time: event.timeStamp, id: event.pointerId };
     if (held === 0 && event.isPrimary) {

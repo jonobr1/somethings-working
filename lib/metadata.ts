@@ -27,7 +27,7 @@ const previews: Record<string, { title?: string; description: string }> = {
     description: 'Who are you trying to reach? What would you like them to be able to do? Tell us where you’re stuck, even if you’re still figuring out what to make.',
   },
   dataland: {
-    description: 'More than 2,000 people tried Living Encyclopedia at one pop-up before Dataland opened. See how the website and ticketing decisions still shape a visit.',
+    description: 'More than 4,000 people tried Living Encyclopedia at two Grand Ave Arts events. All 70,000+ Dataland visitors have used it to explore the museum’s art.',
   },
   'miami-city-ballet': {
     description: 'Two Swan Lake concepts helped Miami City Ballet choose a different direction. The company went on to secure Knight Foundation funding for new programming.',

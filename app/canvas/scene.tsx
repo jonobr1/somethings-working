@@ -162,7 +162,7 @@ export const Scene = memo(function Scene({
   const ctx = useRef<CanvasRenderingContext2D | null>(null);
 
   const drag = useRef(false);
-  const press = useRef({ x: 0, y: 0, dragged: false });
+  const press = useRef({ x: 0, y: 0, dragged: false, touch: false });
   const trail = useRef<{ t: number; x: number; y: number; z: number }[]>([]);
   const glide = useRef({ vx: 0, vy: 0, vz: 0, ax: 0, ay: 0 });
   /** Live pointers, so a pinch is only released when the last finger lifts. */
@@ -264,9 +264,17 @@ export const Scene = memo(function Scene({
       if (Math.hypot(event.clientX - start.x, event.clientY - start.y) > CLICK_SLOP) start.dragged = true;
     };
     const guardClick = (event: MouseEvent) => {
-      if (!press.current.dragged || event.detail === 0) return;
+      if (event.detail === 0) return;
       // Firefox can report detail 1 for Enter, with no pointing device.
       if (event instanceof PointerEvent && event.pointerId === -1) return;
+      if (!press.current.dragged) {
+        // WebKit can deliver a mouse click for a touch. Use the original
+        // pointer type so mouse and keyboard links still open immediately.
+        if (!press.current.touch || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>('a[data-media-link]');
+        if (!link) return;
+        touchZoom.followTap(link);
+      }
       event.preventDefault();
       event.stopPropagation();
     };
@@ -275,7 +283,9 @@ export const Scene = memo(function Scene({
       if (event.target instanceof Element && event.target.closest('a, img')) event.preventDefault();
     };
     const down = (event: PointerEvent) => {
-      press.current = { x: event.clientX, y: event.clientY, dragged: touches.current.size > 0 };
+      press.current = {
+        x: event.clientX, y: event.clientY, dragged: touches.current.size > 0, touch: event.pointerType === 'touch',
+      };
       // Stop the animation immediately. A quick repeat should reverse the
       // intended step even when the camera has barely started moving.
       const depth = flight.current?.kind === 'tap' ? flight.current.end : zui.state.current.scale;
@@ -338,7 +348,12 @@ export const Scene = memo(function Scene({
         return;
       }
       drag.current = false;
-      if (!step) return;
+      if (!step) {
+        // Click slop is tighter than the zoom recognizer's tap tolerance.
+        // A short pan must not turn the next deliberate tap into a zoom.
+        if (press.current.dragged) touchZoom.reset();
+        return;
+      }
       if (step === 'pan') return launch(true);
       const { x, y } = step;
       const start = zui.state.current.scale;
@@ -353,6 +368,7 @@ export const Scene = memo(function Scene({
      * sample is of the camera and not of the deltas — which means trackpad,
      * mouse wheel and pinch all measure the same quantity in the same units. */
     const spin = (event: WheelEvent) => {
+      if (touches.current.size) press.current.dragged = true;
       touchZoom.reset();
       if (flight.current?.kind === 'tap') flight.current = null;
       skip();
@@ -390,6 +406,7 @@ export const Scene = memo(function Scene({
     window.addEventListener('lostpointercapture', up, { passive: true });
     view.addEventListener('wheel', spin, { passive: true });
     return () => {
+      touchZoom.reset();
       motion.removeEventListener('change', skip);
       window.removeEventListener('keydown', onKey);
       view.removeEventListener('focusin', onFocus);
@@ -531,6 +548,15 @@ export const Scene = memo(function Scene({
         if (still.current >= SETTLE) {
           wrote.current.moving = false;
           dom.classList.remove('is-moving');
+          // CSS transforms don't contribute to responsive image selection.
+          // Let the browser upgrade covers once the camera rests, retaining
+          // the larger source on the way back out.
+          if (s > 1) {
+            const width = Math.ceil(layout.measure * s);
+            for (const image of dom.querySelectorAll<HTMLImageElement>('.media-art[sizes]')) {
+              if (width > parseInt(image.sizes, 10)) image.sizes = `${width}px`;
+            }
+          }
         }
       }
       /* Hand the prose over to the canvas as a line stops being a line —

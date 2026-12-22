@@ -127,7 +127,7 @@ export function labelOpacity(bodyPx: number) {
 }
 
 export type Camera = { x: number; y: number; scale: number };
-/** Measured line boxes, per page, flattened as x, y, w, h in scene units. */
+/** Text bands and media boxes, per page, flattened as x, y, w, h in scene units. */
 export type Texture = Map<string, Float32Array>;
 
 type LiveEdge = {
@@ -331,12 +331,9 @@ export function drawOverlay(
       const lines = texture.get(f.id);
       if (!lines) continue;
       for (let i = 0; i < lines.length; i += 4) {
-        const h = lines[i + 3] * s;
-        // The band is the x-height of the line, not the line box: full-height
-        // bars read as a filled block rather than as set type.
-        const bh = Math.max(0.55, h * 0.5);
+        const bh = Math.max(0.55, lines[i + 3] * s);
         const x = lines[i] * s + tx;
-        const y = lines[i + 1] * s + ty + h * 0.24;
+        const y = lines[i + 1] * s + ty;
         const w = lines[i + 2] * s;
         if (x > width || y > height || x + w < 0 || y + bh < 0) continue;
         ctx.rect(x, y, w, bh);

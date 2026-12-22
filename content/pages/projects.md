@@ -26,6 +26,7 @@ question: Could you watch [Swan Lake](https://www.miamicityballet.org/discover/b
 client: [Miami City Ballet](https://www.miamicityballet.org/)
 offering: [Explore a Possibility](page:offerings#explore-a-possibility)
 study: [Imagining Swan Lake Beyond the Stage](page:miami-city-ballet)
+chart: [The Last Dancer](https://thelastdancer.com/)
 sources: [Art and technology moodboard](https://docs.google.com/presentation/d/1ZcfvzK0kubczYUtBGr9UVO3MLLw9sWIPNJPspOe87nc/) · [Swan Lake concepts](https://docs.google.com/presentation/d/1MWtrSesVT26oJCQTZW0xNxuvzzEiKFz3FyVhv-C6w-E/)
 
 ::project #write-with-open-access

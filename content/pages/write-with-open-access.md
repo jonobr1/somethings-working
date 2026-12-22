@@ -22,6 +22,9 @@ What if you could curate a [Smithsonian](https://www.si.edu/) exhibition by writ
 
 In one demonstration, the balcony scene from Romeo and Juliet became a gallery of portraits and prints. Together with [Sunny Oh](https://sunnyoh.co/) and [Hiro Yamane](https://mnmly.com/), we built a tool that lets writers explore the [Smithsonian's collection](https://www.si.edu/openaccess) in ten languages, starting with their own words.
 
+::cover
+gallery.webp | Words from the balcony scene are highlighted in green and blue beside a gallery of portraits and prints. | “It is the east, and Juliet is the sun.” [Romeo and Juliet, Act 2, Scene 2](https://www.folger.edu/explore/shakespeares-works/romeo-and-juliet/read/2/2/) as depicted by Write with Open Access · 2021
+
 [Cooper Hewitt](https://www.cooperhewitt.org/) commissioned seven prototypes, including ours, to show what others could build with the collection. We've since seen dozens of projects and platforms draw inspiration from those seven experiments.
 
 ::meta
@@ -49,6 +52,9 @@ That question gave the project a premise specific enough to design and build.
 
 Write a sentence and the editor highlights nouns and verbs. Select a word and you can see the object it found. Select the image and you can read about the object. Each discovery gives you something new to write about.
 
+::media youtube=lkbrWTHyr3I
+curaturae.webp | The name Curaturae appears among paintings and prints from the Smithsonian. | We called the project Curaturae when we made this short film in 2021. | Introducing Curaturae
+
 This is a graphic design question about how text and image create meaning together. It also became an interaction question. The website brought a text editor into the same experience as a canvas like the one in [Figma](https://www.figma.com/). Writing supplied the material for a visual composition that someone could explore.
 
 Juxtaposition shaped both the premise and the build. The relationship between words and objects became a relationship between two familiar interface forms.
@@ -62,25 +68,31 @@ The same pairing is the method described on [About](page:about#where-do-you-star
 
 The writing stays beside the gallery as you move from one object to the next. That makes it easy to return to the passage, change a word, and see how the collection responds.
 
-The application retrieves existing collection images. Its creative work lies in selecting and composing those images in response to the writing. The writer's words remain present alongside the result.
+::media
+word-match.mp4 | As the cursor moves between highlighted words, a blue frame singles out a portrait, a winter scene and a playing card. | We clicked “transform” and got the nine of hearts. · 2021 | Word matching
+
+The images come from [Smithsonian Open Access](https://www.si.edu/openaccess). When a word matches several objects, the editor picks one at random. The next time you try the same sentence, you might get a different gallery.
 
 ## Let the canvas behave like a collection of objects {#let-the-canvas-behave}
 
-The images retain a sense of their objects' relative dimensions. A small object stays small beside a larger one, giving scale a role in the composition. The canvas can be explored as a space, extending the exhibition premise into the way the interface is read.
+We used the dimensions in the museum's records to size the images. A playing card can fill your screen when you select it. Zoom out and you see how small it is next to a painting.
 
-The system also introduces chance into image selection. Repeated searches need not produce a fixed arrangement. That choice leaves room for discovery within a relationship grounded in the writing.
+::media
+to-scale.mp4 | The gallery zooms out. The playing card shrinks to a sliver beside a painting, and the ruler below changes scale. | Can you still spot the nine of hearts? · 2021 | Exploring scale
 
-## Build the relationship in testable parts {#build-in-testable-parts}
+## Write in more than one language {#build-in-testable-parts}
 
-The team had ten weeks to build a working prototype. They tested how the editor identified keywords, searched the collection, and returned images before combining those steps in the interface.
+During the ten-week build, our mentors helped us expand the prototype to ten languages and improve support for screen readers. The editor reads one paragraph at a time, so you can switch languages halfway through a piece.
 
-Mentor feedback helped extend the experience to ten languages and informed screen-reader support. These additions developed the original premise by making room for more ways of writing and encountering the collection.
+::media
+languages.mp4 | A writer adds “Par exemple, ça marche aussi en français.” More objects appear alongside the English and French paragraphs. | To switch from English to French, press Return and start typing. · 2021 | Writing in two languages
 
-# The resulting experience {#the-resulting-experience}
+# Rereading an exhibition text {#the-resulting-experience}
 
-A session begins with writing. After the application processes the text, a collage of related collection images appears. The writer can follow a highlighted word to an image, inspect an object, and explore the composition. The text stays available as the point of reference.
+Paste in an exhibition text you’ve read before and look for an image you wouldn’t have put on the wall. Reread the passage alongside the museum’s description of the object. See whose words suggest the connection.
 
-The examples in the presentation range from exhibition prose to poetry and fiction. The question that started with an exhibition introduction opened into a broader writing tool: a way to find unexpected associations between a person's ideas and the collection.
+::media
+exhibition.webp | The editor highlights words in a story set in 2077. A photograph of a trumpet player appears above a political cartoon. | Why did a passage about a flooded Manhattan bring up a photograph of a trumpet player? · 2021
 
 # What the project established {#what-the-project-established}
 

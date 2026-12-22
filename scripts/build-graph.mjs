@@ -7,9 +7,11 @@
  * citations) keeps working. Page identity is the doc tab id; anchor identity is
  * the doc heading id, so the link graph survives the swap.
  */
-import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import { accessSync, readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import sharp from 'sharp';
+import { mediaSize } from '../lib/media.mjs';
 import { smartQuotes, typesetPageCopy } from '../lib/typography.mjs';
 import { face, wrapLines, packLines, widthOf } from './font-metrics.mjs';
 
@@ -122,7 +124,30 @@ function parseAttrs(rest) {
   return attrs;
 }
 
-function parsePage(file) {
+// A video takes its dimensions from its matching poster. Missing files
+// should fail the build rather than leave a hole in the reading column.
+async function parseMedia(line, ctx, cover, sequence, attrs) {
+  const [file, alt, text, label] = line.split('|').map(s => s.trim());
+  const video = file.endsWith('.mp4');
+  const embed = attrs.youtube ? { provider: 'youtube', id: attrs.youtube }
+    : attrs.instagram ? { provider: 'instagram', id: attrs.instagram } : undefined;
+  if (embed && (cover || video || sequence || !label || (attrs.youtube && attrs.instagram) ||
+      !/^[\w-]{11}$/.test(embed.id))) throw new Error('Invalid hosted media: ' + line);
+  if (!/^[a-z0-9-]+\.(webp|mp4)$/.test(file) || !alt || !text ||
+      ((sequence || video) && !label) || (video && (sequence || cover))) {
+    throw new Error('Invalid project media: ' + line);
+  }
+  const src = `/media/${ctx.slug}/${file}`;
+  const poster = video ? src.replace('.mp4', '-poster.webp') : undefined;
+  const preview = cover ? src.replace('.webp', '-960.webp') : undefined;
+  if (video) accessSync(join(ROOT, 'public', src));
+  if (preview) accessSync(join(ROOT, 'public', preview));
+  const caption = parseInline(text, ctx);
+  const { width, height } = await sharp(join(ROOT, 'public', poster ?? src)).metadata();
+  return { src, poster, preview, embed, width, height, alt: smartQuotes(alt), label, caption };
+}
+
+async function parsePage(file) {
   const src = readFileSync(join(PAGES_DIR, file), 'utf8');
   const [fm, body] = parseFrontmatter(src);
   const ctx = { slug: fm.slug, links: [], blockIndex: 0, runSeq: 0, kind: 'inline' };
@@ -149,6 +174,11 @@ function parsePage(file) {
           title: h ? h[2].replace(/\*\*/g, '') : '',
           fields: parseFields(inner.slice(h ? 1 : 0), ctx),
         });
+      } else if (type === 'media' || type === 'cover') {
+        const cover = type === 'cover';
+        if (!inner.length || (cover && inner.length !== 1)) throw new Error('Invalid media block in ' + file);
+        const media = await Promise.all(inner.map(line => parseMedia(line, ctx, cover, inner.length > 1, attrs)));
+        blocks.push({ type: 'media', media });
       } else if (type === 'meta') {
         blocks.push({ type, items: parseFields(inner, ctx) });
       } else if (type === 'sources') {
@@ -268,7 +298,7 @@ const TYPE = {
   lede:    { face: sans,   size: 21, ls: -0.014 },
   p:       { face: sans,   size: 18, ls: -0.009 },
   pull:    { face: italic, size: 24, ls: -0.02,  phone: 23, inset: 24 },
-  caption: { face: sans,   size: 15, ls: -0.009 },
+  caption: { face: sans,   size: 13, ls: -0.009, phone: 14 },
   cta:     { face: mono,   size: 13, ls: 0.08,   caps: true, gap: 18 },
   entry:   { face: serif,  size: 25, ls: -0.02 },
   label:   { face: mono,   size: 11, ls: 0.1,    caps: true },
@@ -320,7 +350,9 @@ function sourceRows(source, d) {
  * per text line, everything else sets one. */
 function blockBox(block, d) {
   const phone = d < 1;
-  const column = BASE * d;
+  // A fractional scale can turn 440 into 440.00000000000006, pushing a
+  // picture that fits exactly on the grid onto one extra baseline.
+  const column = Math.round(BASE * d);
   const own = runsToText(block.runs);
   const lines = (kind, text = own, width = column - (TYPE[kind].inset ?? 0)) =>
     wrapLines(text, width, specFor(kind, d));
@@ -373,6 +405,14 @@ function blockBox(block, d) {
       return { rows: (phone ? 12 : 16) + copy + 2, before: 0, after: 1 };
     }
     case 'caption': return { rows: lines('caption'), before: 0, after: 1 };
+    case 'media': {
+      const first = block.media[0];
+      const { width, rows } = mediaSize(first, column);
+      // The stacked slides share a frame and reserve their longest caption.
+      const caption = Math.max(...block.media.map(m => lines('caption', runsToText(m.caption), width)));
+      const controls = first.poster || first.embed || block.media.length > 1 ? 2 : 0;
+      return { rows: rows + caption + controls, before: 1, after: 1 };
+    }
     case 'note':    return { rows: 0, before: 0, after: 0 };     // lives in the gutter
     case 'sources': return {
       rows: 2 + block.items.reduce((sum, source) => sum + sourceRows(source, d), 0),
@@ -384,7 +424,10 @@ function blockBox(block, d) {
     // The anchor for each offering is its position when selected. All
     // preceding rows are then closed, each three baselines tall.
     case 'offering': return { rows: 3, before: 0, after: 0 };
-    case 'project': return { rows: 1 + lines('entry', block.title) + fieldRows(block.fields), before: 1, after: 1 };
+    case 'project': {
+      const cover = block.media ? 1 + mediaSize(block.media[0], column).rows : 0;
+      return { rows: 1 + lines('entry', block.title) + cover + fieldRows(block.fields), before: 1, after: 1 };
+    }
     default:        return { rows: lines('p'), before: 0, after: 1 };
   }
 }
@@ -400,6 +443,7 @@ function countWords(block) {
   if (block.steps) text += ' ' + block.steps.map(s => [s.title, s.caption, ...s.paragraphs].join(' ')).join(' ');
   if (block.items) text += ' ' + block.items.map(i => runsToText(i.runs) + ' ' + (i.note ?? '')).join(' ');
   if (block.title) text += ' ' + block.title;
+  if (block.type === 'media') text += ' ' + block.media.map(m => textOf(m.caption)).join(' ');
   return wordsIn(text);
 }
 
@@ -422,7 +466,15 @@ function portPoint(rect, side, t) {
 /* ------------------------------------------------------------------ content */
 
 const files = readdirSync(PAGES_DIR).filter((f) => f.endsWith('.md'));
-const parsed = files.map(parsePage);
+const parsed = await Promise.all(files.map(parsePage));
+
+// Projects uses each study's opening image and its existing link on the map.
+for (const { blocks } of parsed) {
+  for (const entry of blocks.filter(b => b.type === 'project')) {
+    const study = parsed.find(p => p.fm.slug === entry.anchor);
+    entry.media = study?.blocks.find(b => b.media?.[0].preview)?.media;
+  }
+}
 
 /* A page is what it says; where it sits is a property of a layout, not of the
  * page. Splitting them is what lets one body of prose have a desktop measure

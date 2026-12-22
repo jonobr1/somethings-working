@@ -18,6 +18,7 @@ import { BlockView, CitationBlock, Copy, MarginNote, Offering } from './blocks';
 import { BODY, LEGIBLE } from './overlay';
 import { Wordmark, wordmarkBox } from './wordmark';
 import { Scene, type FlightCommand, type Place, type SceneBridge } from './scene';
+import { ActivePlayer, type Player } from './use-media-visibility';
 
 type Destination = Place & Pick<FlightCommand, 'viaEdge' | 'mode'>;
 
@@ -79,6 +80,7 @@ function CanvasWorld({ graph, routeId }: { graph: Graph; routeId: string }) {
   const surface = useRef<HTMLDivElement | null>(null);
   const overlayEl = useRef<HTMLCanvasElement | null>(null);
   const labels = useRef<HTMLDivElement | null>(null);
+  const activePlayer = useRef<Player | null>(null);
 
   const measure = useMeasure();
   const layout: Layout = graph.layouts[measure];
@@ -191,8 +193,26 @@ function CanvasWorld({ graph, routeId }: { graph: Graph; routeId: string }) {
       ? place.y + anchorY + size.height / (readingScale * 3)
       : place.y + Math.min(place.height, size.height / readingScale) / 2;
 
+    let target = { x: place.x + framed / 2, y, scale: readingScale };
+    // Rotating a phone during playback should frame the movie and timeline.
+    // The heading can be several screens away from the playing figure.
+    const clip = activePlayer.current?.element;
+    if (destination.mode === 'resize' && clip) {
+      const column = clip.closest('.is-focused')?.getBoundingClientRect();
+      const controls = clip.closest('figure')?.querySelector('.media-controls')?.getBoundingClientRect();
+      if (column && controls) {
+        const top = clip.getBoundingClientRect().top;
+        const scale = column.width / place.width;
+        target = {
+          x: place.x + place.width / 2,
+          y: place.y + ((top + controls.bottom) / 2 - column.top) / scale,
+          scale: Math.min(readingScale, size.height * 0.96 * scale / (controls.bottom - top)),
+        };
+      }
+    }
+
     bridge.current.command = {
-      target: { x: place.x + framed / 2, y, scale: readingScale },
+      target,
       mode: destination.mode,
       viaEdge: pending?.viaEdge,
     };
@@ -333,18 +353,21 @@ function CanvasWorld({ graph, routeId }: { graph: Graph; routeId: string }) {
         const id = node.dataset.pageNode;
         if (!id) continue;
         const quads: number[] = [];
-        const record = (r: DOMRect) => {
+        const record = (r: DOMRect, picture = false) => {
           if (r.width < 1 || r.height < 1) return;
+          // Text resolves to its x-height on the map. Pictures keep their
+          // whole footprint, including when the player is paused.
           quads.push(
             (r.left - origin.left) / scale,
-            (r.top - origin.top) / scale,
+            (r.top - origin.top + (picture ? 0 : r.height * 0.24)) / scale,
             r.width / scale,
-            r.height / scale,
+            (picture ? r.height : r.height * 0.5) / scale,
           );
         };
         const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
         for (let text = walker.nextNode(); text; text = walker.nextNode()) {
           if (!text.nodeValue || !text.nodeValue.trim()) continue;
+          if (text.parentElement?.closest('.media-sequence figure:not(:first-of-type), .media-controls')) continue;
           if (text.parentElement?.closest('.offering[data-expanded="false"] .offering-detail, .work-cycle li:not(:has(:checked)) .work-copy, .button-hover, .card-hover, .card-slot[inert], .marquee-repeat, .client-track')) continue;
           // A moving title leaves one stationary line inside its card on the map.
           const marquee = text.parentElement?.closest('.marquee[data-overflow]');
@@ -357,8 +380,10 @@ function CanvasWorld({ graph, routeId }: { graph: Graph; routeId: string }) {
           // link gives its real pieces and the last line keeps its real rag.
           for (const r of range.getClientRects()) record(r);
         }
-        // Keep the same row of marks when the canvas takes over from the DOM.
         for (const mark of node.querySelectorAll('.client-skeleton span')) record(mark.getBoundingClientRect());
+        for (const art of node.querySelectorAll('.media-art')) {
+          if (!art.closest('figure:not(:first-of-type)')) record(art.getBoundingClientRect(), true);
+        }
         if (quads.length) texture.set(id, new Float32Array(quads));
       }
       bridge.current.texture = texture;
@@ -375,7 +400,12 @@ function CanvasWorld({ graph, routeId }: { graph: Graph; routeId: string }) {
   }, [open, layout, offering]);
 
   return (
-    <div className="viewport" ref={viewport} onClick={onClick} onMouseOver={onOver}>
+    <div
+      className="viewport"
+      ref={viewport}
+      onClick={onClick}
+      onMouseOver={onOver}
+    >
       {/* Embellishments — the world grid, frames, labels, prose texture, link
         * curves and sockets — behind the prose, drawn in screen space from the
         * camera the scene below owns. */}
@@ -400,21 +430,23 @@ function CanvasWorld({ graph, routeId }: { graph: Graph; routeId: string }) {
 
       <div className="surface" ref={surface} data-measure={measure}>
         <Wordmark box={wordmarkBox(layout, graph.units.cell)} />
-        <div className="pages">
-          {graph.pages.map((page) => (
-            <PageNode
-              key={page.id}
-              page={page}
-              place={layout.pages[page.id]}
-              gutter={layout.gutter}
-              open={open.has(page.id)}
-              focused={focus?.pageId === page.id}
-              colors={colors}
-              offering={offering}
-              onSelectOffering={selectOffering}
-            />
-          ))}
-        </div>
+        <ActivePlayer.Provider value={activePlayer}>
+          <div className="pages">
+            {graph.pages.map((page) => (
+              <PageNode
+                key={page.id}
+                page={page}
+                place={layout.pages[page.id]}
+                gutter={layout.gutter}
+                open={open.has(page.id)}
+                focused={focus?.pageId === page.id}
+                colors={colors}
+                offering={offering}
+                onSelectOffering={selectOffering}
+              />
+            ))}
+          </div>
+        </ActivePlayer.Provider>
       </div>
 
       {/* The map's own labels, placed every frame by the scene. Anchors, so

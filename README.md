@@ -91,6 +91,55 @@ cached by Next for an hour and tagged `graph` for on-demand revalidation.
 When using this override, update the remote graph after changing the layout
 so shared links land at the new heading positions.
 
+## Project media
+
+Each case study has a `::cover` near the top. On Projects, the image,
+title and arrow all follow the matching study link. A single tap on a cover
+waits for the double-tap interval to pass. A second touch, drag, pinch or
+wheel zoom cancels navigation. Mouse clicks and keyboard activation are
+immediate. The browser can request a higher-resolution cover when zoomed in.
+
+Keep the files in `public/media/<case-study-slug>/`. Each media line in
+the Markdown gives the filename, an accessible description and a caption.
+Include the year the image or film was made in each caption. If the
+sentence already gives the date, there's no need to repeat it at the end.
+Clips, hosted posts and sequence steps also need a short control label.
+
+```md
+::cover
+research-beta.webp | A plant photograph beside a violet point cloud. | Living Encyclopedia in public beta, December 2024.
+
+::media
+calendar.webp | Available dates outlined in white. | The ticket calendar on our 2025 working staging site.
+
+::media
+dream.mp4 | A plant forms from a field of points and dissolves. | Nine second timelapse of Dream Mode. · 2025 | Dream Mode
+
+::media youtube=lkbrWTHyr3I
+curaturae.webp | Curaturae appears among paintings and prints. | An early film about the writing tool. · 2021 | Introducing Curaturae
+
+::media instagram=Deu1OrFEtMc
+kiosk.webp | Three maps of the galleries. | Visitors can wear their routes home. · 2026 | DATA.SHIRT
+```
+
+- Include a 960-pixel-wide `-960.webp` variant beside each full-size cover.
+- For a silent inline MP4, include a matching `-poster.webp` at the video's
+  dimensions. The poster holds the space until Play. The crossed-out
+  speaker indicates that the clip has no audio track. Only the timeline
+  captures a drag. Leaving the clip, switching pages or hiding the tab
+  pauses playback. Without scripts the browser supplies the controls.
+- Hosted films and posts use one local WebP as their poster. Only a tap
+  or click loads the provider. YouTube plays in the column unless the
+  player would be too large for the viewport. An enlarged film or the
+  Instagram carousel opens in a fitted dialog. Close returns control to
+  the canvas. Posters link directly to the provider without JavaScript.
+- Group several WebP lines of the same aspect ratio under one `::media`
+  to create a manual sequence. Use the labels or arrow keys to advance.
+  The tallest caption sets the space for the whole sequence.
+
+Run `npm run graph` after editing a figure. The build reads the images
+and posters to reserve whole baselines at both column widths.
+
 ## Routes and rendering
 
 The Next.js App Router serves each page at its own path, including

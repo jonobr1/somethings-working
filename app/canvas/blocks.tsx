@@ -1,11 +1,16 @@
-import type { Block, Field, Page, Run, Source } from '@/lib/graph';
+import { Fragment, useId } from 'react';
+import { ArrowRightIcon } from '@phosphor-icons/react/dist/ssr/ArrowRight';
+import type { Block, Field, Media, Page, Run, Source } from '@/lib/graph';
 import { runsToText } from '@/lib/graph';
+import { mediaSize } from '@/lib/media.mjs';
 import { quoteEdges } from '@/lib/typography.mjs';
 import { TrustedBy } from './trusted-by';
 import { WorkCycle } from './work-cycle';
 import { InteractiveHoverButton } from './interactive-hover-button';
 import { cardColor, ContentLink } from './content-link';
 import { CardCarousel } from './card-carousel';
+import { Clip } from './clip';
+import { HostedMedia } from './hosted-media';
 
 /**
  * The server and the interactive canvas render the same blocks. Real links
@@ -83,6 +88,62 @@ function Fields({ fields }: { fields: Field[] }) {
         </div>
       ))}
     </dl>
+  );
+}
+
+function Picture({ frame, width, sequence }: { frame: Media; width: number; sequence?: boolean }) {
+  return (
+    <img
+      className="media-art"
+      src={frame.preview ?? frame.src}
+      srcSet={frame.preview ? `${frame.preview} 960w, ${frame.src} ${frame.width}w` : undefined}
+      sizes={frame.preview ? `${width}px` : undefined}
+      width={frame.width}
+      height={frame.height}
+      alt={frame.alt}
+      loading="lazy"
+      decoding={sequence ? 'sync' : 'async'}
+      draggable={false}
+    />
+  );
+}
+
+function Figure({ frames, width, focused }: { frames: Media[]; width: number; focused: boolean }) {
+  const group = useId();
+  const size = mediaSize(frames[0], width);
+  const sequence = frames.length > 1;
+  return (
+    <div
+      className={sequence ? 'media-sequence' : 'media-single'}
+      style={{
+        maxWidth: size.width,
+        ['--media-rows' as string]: size.rows,
+        gridTemplateColumns: sequence ? `repeat(${frames.length}, minmax(0, 1fr))` : undefined,
+      }}
+      role={sequence ? 'group' : undefined}
+      aria-label={sequence ? 'Image sequence' : undefined}
+    >
+      {frames.map((frame, index) => (
+        <Fragment key={frame.src}>
+          {sequence && (
+            <label style={{ gridColumn: index + 1 }}>
+              <input type="radio" name={group} defaultChecked={!index} aria-describedby={`${group}-${index}`} />
+              {frame.label}
+            </label>
+          )}
+          <figure>
+            {frame.embed ? (
+              <HostedMedia embed={frame.embed} label={frame.label!} focused={focused}>
+                <Picture frame={frame} width={size.width} />
+              </HostedMedia>
+            ) : frame.poster ? <Clip frame={frame} focused={focused} /> : (
+              <div className="media-plate"><Picture frame={frame} width={size.width} sequence={sequence} /></div>
+            )}
+            <figcaption id={`${group}-${index}`}><Runs runs={frame.caption} /></figcaption>
+          </figure>
+        </Fragment>
+      ))}
+    </div>
   );
 }
 
@@ -209,6 +270,8 @@ export function BlockView({ block, focused, width, colors }: {
           <Runs runs={block.runs} />
         </p>
       );
+    case 'media':
+      return <Figure frames={block.media!} width={width} focused={focused} />;
     case 'clients':
       return <TrustedBy names={runsToText(block.runs)} focused={focused} />;
     case 'cycle':
@@ -257,17 +320,32 @@ export function BlockView({ block, focused, width, colors }: {
           ))}
         </ol>
       );
-    case 'project':
+    case 'project': {
+      const cover = block.media?.[0];
+      const study = block.fields?.find(field => field.label === 'study')?.runs[0];
+      const link = study?.link?.kind === 'internal' ? study.link : null;
+      const title = <Copy text={block.title ?? ''} />;
+      const picture = cover && <Picture frame={cover} width={width} />;
       return (
         <section
           className={`entry entry-${block.type}`}
           id={id}
           data-doc-id={block.docId ?? undefined}
         >
-          <h3><Copy text={block.title ?? ''} /></h3>
+          <h3>
+            {cover && link ? (
+              <ContentLink link={link}>{title}<ArrowRightIcon size={22} aria-hidden="true" /></ContentLink>
+            ) : title}
+          </h3>
+          {cover && (
+            <div className="media-plate" style={{ ['--media-rows' as string]: mediaSize(cover, width).rows }}>
+              {link ? <ContentLink link={link} coverLabel={study?.text}>{picture}</ContentLink> : picture}
+            </div>
+          )}
           <Fields fields={block.fields ?? []} />
         </section>
       );
+    }
     default:
       return (
         <p>

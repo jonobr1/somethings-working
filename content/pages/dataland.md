@@ -20,9 +20,12 @@ Case study · Build the Proof + Emerging Technology Survey
 ::lede
 How could every encounter with [Dataland](https://www.dataland.art/) feel like a visit, even before the museum opened?
 
-More than 2,000 people tried [Living Encyclopedia](https://lnm.dataland.art/) at a Los Angeles pop-up while [Dataland](https://www.dataland.art/) was under construction. The team still uses it outside the museum to explain [Refik Anadol Studio](https://refikanadolstudio.com/)'s [Large Nature Model](https://www.dataland.art/about/living-encyclopedia).
+More than 4,000 people tried [Living Encyclopedia](https://lnm.dataland.art/) across two editions of [Grand Ave Arts: All Access](https://dataland.art/gaaaa) in Los Angeles. Every visitor to [Dataland](https://www.dataland.art/) — more than 70,000 people so far — has used it to explore the [Large Nature Model](https://www.dataland.art/about/living-encyclopedia) behind the museum’s art. Visitors can keep exploring from home.
 
-We worked with the studio and its partners on [Living Encyclopedia](https://lnm.dataland.art/) and [Dataland](https://www.dataland.art/)'s website. The museum adopted our ticketing recommendation. Those choices still shape how Dataland handles memberships and admission. Visitors use one QR code to enter and collect a biosensor. They can turn their route through the galleries into a T-shirt design.
+::cover
+research-beta.webp | A chat about crown vetch sits beside a map of the model with turkey berry selected. | In the December 2024 beta, picking a plant in [Research Mode](https://jonofyi.substack.com/p/living-encyclopedia-research-mode) started a chat and generated an image.
+
+We worked with [Refik Anadol Studio](https://refikanadolstudio.com/) and its partners on [Living Encyclopedia](https://lnm.dataland.art/) and [Dataland](https://www.dataland.art/)'s website. The museum adopted our ticketing recommendation. Those choices still shape how Dataland handles memberships and admission. Visitors use one QR code to enter and collect a biosensor. They can turn their route through the galleries into a T-shirt design.
 
 The approach came from graphic design: organizing information, establishing visual relationships, and giving an idea a form people could understand. That work continued into software, where layout, motion, sound, and interaction could become part of the experience itself.
 
@@ -45,14 +48,15 @@ This created two intertwined design questions. Which existing services could sup
 
 Could a member sign in, find a time to visit, and reserve a ticket at the member price? We compared two ticketing platforms by tracing what each would let visitors do. [Dataland](https://www.dataland.art/) chose the one we recommended, [ACME](https://www.acmeticketing.com/).
 
+::media
+calendar.webp | The May 2025 calendar has buttons for Today, Tomorrow and Next Available. | Our 2025 working staging site let you skip straight to the next available date.
+
 We compared [ACME](https://www.acmeticketing.com/) and [TixTrack](https://www.tixtrack.com/)'s [Ticketure](https://ticketure.com/) across timed admission, memberships, sales channels, customization, and support. We spoke with both vendors and mapped how their software could exchange information with [Dataland](https://www.dataland.art/)'s website.
 
 [ACME](https://www.acmeticketing.com/) supported the membership benefits and timed reservations [Dataland](https://www.dataland.art/) wanted to offer. The team could customize the experience and work directly with the vendor.
 
-This is how the Emerging Technology Survey offering appears in the project: translate technical capabilities into specific applications for the audience, make the tradeoffs visible, and deliver a recommendation the team can act on. Here, the outcome was a platform choice that became part of the museum's operations.
-
 ::note attach=emerging-technology-survey
-This is the clearest evidence for the [Emerging Technology Survey](page:offerings#emerging-technology-survey) offering: a recommendation that was delivered, adopted, and is still in use.
+One test for our [Emerging Technology Survey](page:offerings#emerging-technology-survey) was whether a member could book a visit at a discount. Today, members can sign in and choose “Reserve member tickets” from their profile.
 
 ::cta
 [View the delivered ticketing recommendation](https://docs.google.com/presentation/d/1Rs1sVOFNbxtlPEJkevuDMaBjvaUCQfbX_hkB2oyuLso/edit?slide=id.g1eefa02227c_0_173)
@@ -61,21 +65,26 @@ This is the clearest evidence for the [Emerging Technology Survey](page:offering
 
 ## Let people encounter the idea before the building opens {#before-the-building-opens}
 
-While the museum was taking shape, [Living Encyclopedia](https://lnm.dataland.art/) gave the team a way to put its digital ambition in people's hands. We helped develop the web experience around [Refik Anadol Studio](https://refikanadolstudio.com/)'s models and creative direction, moving through visual studies, interactive experiments, a public beta, and subsequent revisions.
+While the museum was under construction, we worked with [Refik Anadol Studio](https://refikanadolstudio.com/) on [Living Encyclopedia](https://lnm.dataland.art/) so people could explore the model behind the museum’s art in a web browser.
 
-The defining juxtaposition was between a tool and an artwork. A visitor could ask a question or generate an image, but could also step back and drift through a visual and sonic interpretation of the model's latent space — the relationships represented within it. The interface needed to accommodate both deliberate action and a more open, contemplative encounter.
+::media youtube=hYeGPGChV9g
+living-encyclopedia.webp | A star map of violet and blue points fills the Living Encyclopedia interface. | Dataland’s 2025 launch film introduces Research Mode, Create Mode and Dream Mode. | Public Launch: The Living Encyclopedia
 
-That premise took form in three modes. Research supported conversation and exploration. Create let people generate imagery. Dream offered a paced journey through the model's visual space with accompanying sound. Each mode proposed a different relationship with the same underlying material.
+In Research Mode, you could ask about a species. In Create Mode, you could make an image. What if you just wanted to look around?
 
-The early Research interface used the density of a graphic composition: adjacent panels for conversation, species, imagery, weather, and model visualization. Dream reduced the controls and changed the pace. Juxtaposition became a practical design method, shaping how information, images, and sound sat beside one another and how much attention each asked of the visitor.
+For Dream Mode, we took away the chat and gave the map of the model the whole screen. You could steer through it yourself or sit back and listen to the soundtrack as the view drifted from one species to the next.
+
+::media
+dream.mp4 | The view zooms in on a point labeled “Island Alumroot.” A flowering plant fills the screen, then dissolves into dots. | From a single point to island alumroot. Nine second timelapse of [Dream Mode](https://jonofyi.substack.com/p/living-encyclopedia-dream-mode). · 2025 | Dream Mode
 
 ## Revise the experience around what people need {#revise-around-what-people-need}
 
-[Living Encyclopedia](https://lnm.dataland.art/) entered public beta in December 2024. The working experience made it possible to evaluate questions that a presentation alone could not settle: how much information to show, how people moved between modes, and where the interface became difficult to use.
+[Living Encyclopedia](https://lnm.dataland.art/) opened to the public in December 2024. The beta let us see how people moved between modes and where they got stuck.
 
-The next iteration simplified Research into a more familiar chat experience, added history to Create, improved Dream performance, and made creations viewable through public sharing links. The team presented the revised experience at [Grand Ave Arts: All Access](https://dataland.art/gaaaa) in October 2025.
+We simplified the chat in Research Mode and made Dream Mode run more smoothly. In Create Mode, people could now find images they’d made earlier and send a friend a link. We brought that version to [Grand Ave Arts: All Access](https://dataland.art/gaaaa) in October 2025.
 
-Build the Proof describes this part of the engagement: make the defining experience work, put it in front of people, and use what it reveals to shape the next version. [Living Encyclopedia](https://lnm.dataland.art/) then continued as a developed product within the wider [Dataland](https://www.dataland.art/) experience.
+::media
+grand-ave.webp | Two projections light up an empty room beyond a wall marked “Dataland Prelude.” | Setting up the pop-up at The Grand in Los Angeles, October 24, 2025.
 
 ::cta
 [Read the public demonstration retrospective](https://jonofyi.substack.com/p/in-review-dataland-at-grand-ave-arts)
@@ -84,21 +93,26 @@ Build the Proof describes this part of the engagement: make the defining experie
 
 As opening day approached, the team turned to the people who would run the museum. What would it take to publish an exhibition, check in a member, or print a visitor's design on demand?
 
+::media youtube=fEGci2v27mo
+living-museum.webp | A cutaway view of Dataland shows colorful installations inside the galleries. | Dataland’s 2026 teaser takes you inside the galleries before opening day. | Dataland — A Living Museum
+
 ## A graphic system that staff could publish with {#a-graphic-system-to-publish-with}
 
 The museum's publishing system gives staff a set of grids, type styles, and ways to combine images and text. Staff can reuse these arrangements across exhibition and membership pages.
 
-This was graphic design carried into a working publishing system. A page's hierarchy had to survive different content and screen sizes. The underlying software had to let the museum keep using that design after the initial page was built.
+::media
+website.webp | The title and subtitle sit side by side over the rainforest artwork on desktop and stack on a phone. | Dataland staff publish [Machine Dreams: Rainforest](https://www.dataland.art/exhibitions/machine-dreams-rainforest) once and can preview it in multiple layouts. · 2026
 
 ## Connect the visit to what happens afterward {#connect-the-visit-afterward}
 
-[My.Dataland](https://www.dataland.art/) brought memberships, subscriptions, past visits, access to [Living Encyclopedia](https://lnm.dataland.art/), and collection-related interactions into an account experience. The account became a place where the relationship with the museum could continue after a visit.
+Visitors can reserve and print tickets at a kiosk. On the way out, they get a Data.Token, a paper disc with an NFC chip. Scanning it at the merchandise kiosk brings up a map of their visit.
 
-Inside the museum, a ticketing kiosk lets visitors reserve and print admission tickets. A separate merchandise kiosk reads their Data.Token, a paper disc with an NFC chip.
+Visitors can use their route to design a T-shirt right at the kiosk. When they place the order, the kiosk sends a print-ready file to the staff.
 
-At the merchandise kiosk, visitors scan a paper disc to see their route through the galleries. They can turn that route into a T-shirt design and send it straight to the print queue, where staff can find the order and print the shirt on site.
+::media instagram=Deu1OrFEtMc
+kiosk.webp | Three kiosk screens show different routes through the same galleries, each drawn over a floor plan. | Long after you leave Dataland, you can retrace your path through the galleries on [a T-shirt you designed](https://jonofyi.substack.com/p/client-project-dataland). · 2026 | DATA.SHIRT
 
-For the visitor, the design is a record of a particular trip through the museum. For the person printing the shirt, it's an order with a print-ready file.
+Back home, visitors can revisit their trip in [My.Dataland](https://www.dataland.art/) and open [Living Encyclopedia](https://lnm.dataland.art/) to explore the species behind the art they saw. They can also manage memberships and subscriptions, and collectors can explore interactive versions of artworks they own.
 
 # What the collaboration produced {#what-the-collaboration-produced}
 
