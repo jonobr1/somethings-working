@@ -58,6 +58,11 @@ export function TrustedBy({ names, focused }: { names: string; focused: boolean 
         />
       )}
       <div className="client-row">
+        <div className="client-skeleton" aria-hidden="true">
+          {clients.slice(0, 5).map(name => (
+            <span key={name} style={{ flexGrow: logos[name]?.[1] ?? 90 }} />
+          ))}
+        </div>
         <div className="client-track">
           <Marks clients={clients} />
           {focused && <Marks clients={clients} copy />}

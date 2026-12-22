@@ -18,9 +18,6 @@ Ready for in-person or remote collaborations the world over.
 
 Based in Silverlake, Los Angeles.
 
-::cta
-[Let's Work Together](page:contact)
-
 # Where do you start when the questions feel daunting? {#where-do-you-start}
 
 We use juxtaposition to generate and develop ideas: bringing distinct images, words, tools, or ways of thinking into a relationship that suggests something new. We frame that relationship as a focused question, then give it form through sketches, compositions, and working prototypes.

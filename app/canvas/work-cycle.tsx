@@ -1,12 +1,33 @@
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { Fragment, useEffect, useId, useMemo, useRef, useState } from 'react';
 import Two from 'two.js';
 import type { WorkStep } from '@/lib/graph';
 import { assignColors } from '@/lib/palette';
 
 const HOLD_MS = 850;
 const DRAW_MS = 650;
+const WORD_MS = 250;
 // Separate from the map colors, with at least 7:1 contrast on the paper.
 const STEP_COLORS = ['#a4003b', '#0042c2', '#005c3c'];
+
+function StepCopy({ paragraphs }: Pick<WorkStep, 'paragraphs'>) {
+  const lines = paragraphs.map(text => text.split(/\s+/));
+  // Finish the last word before the next arrow starts, even for two paragraphs.
+  const count = lines.reduce((n, words) => n + words.length, 0);
+  const stagger = Math.min(40, (HOLD_MS - WORD_MS) / Math.max(1, count - 1));
+  let index = 0;
+  return lines.map((words, i) => (
+    <p key={i}>
+      {words.map((word, j) => (
+        <Fragment key={j}>
+          {j > 0 && ' '}
+          <span style={{ animationDelay: `${Math.round(index++ * stagger)}ms`, animationDuration: `${WORD_MS}ms` }}>
+            {word}
+          </span>
+        </Fragment>
+      ))}
+    </p>
+  ));
+}
 
 // Figma exports each curved stroke followed by its own arrowhead. Keep
 // their original offset and turn the head with the tangent at the cut.
@@ -89,6 +110,7 @@ export function WorkCycle({ phone, steps }: { phone: boolean; steps: WorkStep[] 
       for (const entry of entries) {
         if (visible === entry.isIntersecting) continue;
         visible = entry.isIntersecting;
+        host.toggleAttribute('data-visible', visible);
         if (!visible) manual = false;
         sync();
       }
@@ -110,6 +132,7 @@ export function WorkCycle({ phone, steps }: { phone: boolean; steps: WorkStep[] 
     return () => {
       disposed = true;
       takeOver.current = null;
+      host.removeAttribute('data-visible');
       window.clearTimeout(hold);
       cancelAnimationFrame(frame);
       observer.disconnect();
@@ -123,7 +146,7 @@ export function WorkCycle({ phone, steps }: { phone: boolean; steps: WorkStep[] 
       <div className="work-ring" ref={stage} aria-hidden="true" />
       <ol role="list" aria-label="How we work" onFocus={() => takeOver.current?.()}>
         {steps.map(({ title, caption, paragraphs }, i) => (
-          <li key={title} style={{ color: colors.get(title) }}>
+          <li key={title} style={{ ['--step' as string]: colors.get(title) }}>
             <label>
               <input
                 type="radio"
@@ -137,7 +160,7 @@ export function WorkCycle({ phone, steps }: { phone: boolean; steps: WorkStep[] 
               <small>{caption}</small>
             </label>
             <div className="work-copy" id={`${groupId}-${i}`}>
-              {paragraphs.map((text, j) => <p key={j}>{text}</p>)}
+              <StepCopy paragraphs={paragraphs} />
             </div>
           </li>
         ))}

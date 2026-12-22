@@ -15,7 +15,7 @@ import type { Graph, Layout, LayoutName, Page, Placement } from '@/lib/graph';
 import { pageById, pageHref, runsToText, splitMarginalia } from '@/lib/graph';
 import { assignColors } from '@/lib/palette';
 import { BlockView, CitationBlock, Copy, MarginNote, Offering } from './blocks';
-import { BODY } from './overlay';
+import { BODY, LEGIBLE } from './overlay';
 import { Wordmark, wordmarkBox } from './wordmark';
 import { Scene, type FlightCommand, type Place, type SceneBridge } from './scene';
 
@@ -45,9 +45,6 @@ function useMeasure(): LayoutName {
     () => 'desktop',
   );
 }
-
-/** Body text smaller than this is not worth framing the marginalia for. */
-const LEGIBLE = 11;
 
 /** Blocks beyond the preview arrive in sequence rather than all at once. */
 const STAGGER = 42;
@@ -346,25 +343,26 @@ function CanvasWorld({ graph, routeId }: { graph: Graph; routeId: string }) {
         const id = node.dataset.pageNode;
         if (!id) continue;
         const quads: number[] = [];
+        const record = (r: DOMRect) => {
+          if (r.width < 1 || r.height < 1) return;
+          quads.push(
+            (r.left - origin.left) / scale,
+            (r.top - origin.top) / scale,
+            r.width / scale,
+            r.height / scale,
+          );
+        };
         const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
         for (let text = walker.nextNode(); text; text = walker.nextNode()) {
           if (!text.nodeValue || !text.nodeValue.trim()) continue;
-          if (text.parentElement?.closest('.offering[data-expanded="false"] .offering-detail, .work-cycle li:not(:has(:checked)) .work-copy')) continue;
+          if (text.parentElement?.closest('.offering[data-expanded="false"] .offering-detail, .work-cycle li:not(:has(:checked)) .work-copy, .button-hover, .client-track')) continue;
           range.selectNodeContents(text);
           // One rect per line fragment, so a paragraph broken around an inline
           // link gives its real pieces and the last line keeps its real rag.
-          const rects = range.getClientRects();
-          for (let i = 0; i < rects.length; i++) {
-            const r = rects[i];
-            if (r.width < 1 || r.height < 1) continue;
-            quads.push(
-              (r.left - origin.left) / scale,
-              (r.top - origin.top) / scale,
-              r.width / scale,
-              r.height / scale,
-            );
-          }
+          for (const r of range.getClientRects()) record(r);
         }
+        // Keep the same row of marks when the canvas takes over from the DOM.
+        for (const mark of node.querySelectorAll('.client-skeleton span')) record(mark.getBoundingClientRect());
         if (quads.length) texture.set(id, new Float32Array(quads));
       }
       bridge.current.texture = texture;
@@ -414,7 +412,7 @@ function CanvasWorld({ graph, routeId }: { graph: Graph; routeId: string }) {
               gutter={layout.gutter}
               open={open.has(page.id)}
               focused={focus?.pageId === page.id}
-              color={colors.get(page.id) ?? 'var(--ink)'}
+              colors={colors}
               offering={offering}
               onSelectOffering={selectOffering}
               onOpen={() => goTo(page.id, null)}
@@ -450,7 +448,7 @@ function PageNode({
   gutter,
   open,
   focused,
-  color,
+  colors,
   onOpen,
   offering,
   onSelectOffering,
@@ -460,7 +458,7 @@ function PageNode({
   gutter: number;
   open: boolean;
   focused: boolean;
-  color: string;
+  colors: ReadonlyMap<string, string>;
   onOpen: () => void;
   offering: string;
   onSelectOffering: (anchor: string) => void;
@@ -504,7 +502,7 @@ function PageNode({
         top: place.y,
         width: place.width,
         minHeight: place.height,
-        ['--page' as string]: color,
+        ['--page' as string]: colors.get(page.id) ?? 'var(--ink)',
         ['--gutter' as string]: `${gutter}px`,
       }}
     >
@@ -554,12 +552,13 @@ function PageNode({
               {block.type === 'offering' ? (
                 <Offering
                   block={block}
+                  colors={colors}
                   index={i - firstOffering}
                   expanded={block.anchor === offering}
                   focused={focused}
                   onSelect={onSelectOffering}
                 />
-              ) : <BlockView block={block} focused={focused} width={place.width} />}
+              ) : <BlockView block={block} focused={focused} width={place.width} colors={colors} />}
             </div>
           );
         })}

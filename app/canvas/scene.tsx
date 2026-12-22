@@ -8,6 +8,7 @@ import { editing, introCamera, playIntro } from './intro';
 import { wordmarkBox } from './wordmark';
 import {
   BODY,
+  LEGIBLE,
   buildOverlay,
   labelOpacity,
   drawOverlay,
@@ -436,6 +437,7 @@ export const Scene = memo(function Scene({
       if (tf !== wrote.current.transform) {
         wrote.current.transform = tf;
         dom.style.transform = tf;
+        dom.classList.toggle('is-zoomed-out', bodyPx < LEGIBLE);
         still.current = 0;
         /* Promote the prose to its own layer for the duration of the move.
          * While it is promoted the browser reuses one raster, which is what

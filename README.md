@@ -103,10 +103,25 @@ disabled the same HTML reads as a document.
 - [`blocks.tsx`](app/canvas/blocks.tsx) renders the prose and the five
   offering buttons. Exactly one panel is open. The body has equal side
   margins matching the title’s indent. Each closed heading takes three
-  baselines, and the shared detail area reserves ten desktop or fifteen
+  baselines, and the shared detail area reserves eleven desktop or sixteen
   phone baselines so the next section stays in place. Use the
   arrow keys, Home or End to move between headings and Enter or Space
   to open one.
+
+## Link cards
+
+On studio pages, a `::cta` block with an internal link creates a centered
+card. Separate links with `·` or `•` to create a row. Cards stack on phones.
+Home pairs a contact card with an external Substack card. Each offering
+with a published case study uses a compact card for its evidence link.
+Case study buttons, email links and external-only rows keep their own styles.
+
+[ContentLink](app/canvas/content-link.tsx) pairs each destination with a
+filled Phosphor icon and a short description. A section can have its own
+description, as in the two Dataland links. The link text comes from Markdown.
+Internal cards use the page label color. For an external card, add its URL
+and color to the destination list. Hover and keyboard focus sweep that color
+across the text once. Reduced motion applies it immediately.
 
 ## Trusted by
 
@@ -116,8 +131,10 @@ artwork to [public/clients](public/clients) and set its display width in
 [trusted-by.tsx](app/canvas/trusted-by.tsx).
 
 One row moves left while the page is in focus and the strip is in view.
-A button beside the heading pauses the marquee. Reduced
-motion, inactive pages and the no-script layout use one wrapped list.
+A button beside the heading pauses the marquee. Inactive and zoomed-out
+pages show a single row of gray blocks, also used in the canvas map.
+Reduced motion and the no-script layout show all the logos in a static list
+at reading size.
 
 The [Figma logo sheet](https://www.figma.com/design/nVVAvp1FVC7w1Ul7UOM6Zn/?node-id=41-1514)
 supplies the marks, including the Google wordmark for Google Arts & Culture,
@@ -134,16 +151,23 @@ SVGs in `public/`. Each ring contains three pairs of paths, with the stroke
 first and the arrowhead second. [WorkCycle](app/canvas/work-cycle.tsx) advances
 [Two.Path.ending](https://two.js.org/docs/path/#ending) and turns each arrowhead
 along the curve. Each time the ring enters the viewport, it runs once from
-Define through Iterate and Deliver and back to Define. The description below
-follows the arrows. Selecting a step by click, tap or keyboard keeps its
-description in place until the ring leaves the viewport. Reduced motion shows
-the completed ring immediately. The steps also work without JavaScript.
+Define through Iterate and Deliver and back to Define. The panel below matches
+the active step's color and reveals its description word by word. Selecting
+a step by click, tap or keyboard keeps its description in place until the ring
+leaves the viewport. Reduced motion shows the completed ring and full text
+immediately. The steps also work without JavaScript.
 
 In [Home](content/pages/home.md), put one step per line under `::cycle` in
 the order of the arrows. Separate the title, caption and each paragraph
 with `|`. The longest description determines the height of the shared area.
 
-## Project credits
+## Project links and credits
+
+On case studies, put the primary external link in a `::cta` block. It renders
+as a large [Interactive Hover Button](app/canvas/interactive-hover-button.tsx)
+adapted from [Magic UI](https://magicui.design/docs/components/interactive-hover-button)
+under the [MIT license](docs/licenses/magic-ui.md). An optional internal link
+after `·` appears below the button. Inline links and sources keep their usual styles.
 
 Each `::sources` block renders a numbered bibliography in the main column.
 Use one reference per line. Separate fields with a vertical bar and leave

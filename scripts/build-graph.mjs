@@ -153,6 +153,20 @@ function parsePage(file) {
         blocks.push({ type, items: parseFields(inner, ctx) });
       } else if (type === 'sources') {
         blocks.push({ type, items: inner.map(parseSource) });
+      } else if (type === 'cta') {
+        const runs = parseInline(inner.join(' '), ctx);
+        const separator = run => !run.link && /^[·•]$/.test(run.text.trim());
+        // A page CTA can stand alone or share a row with an external link.
+        // Case studies keep their project buttons and secondary links.
+        const cards = fm.kind !== 'case-study' && runs.length % 2 === 1 &&
+          runs.some(run => run.link?.kind === 'internal') &&
+          runs.every((run, i) => i % 2 ? separator(run) :
+            run.link?.kind === 'internal' || run.link?.kind === 'external');
+        if (cards || fm.kind === 'case-study') {
+          blocks.push({ type: cards ? 'link-cards' : 'project-cta', runs: runs.filter(run => !separator(run)) });
+        } else {
+          blocks.push({ type, attach: attrs.attach ?? null, runs });
+        }
       } else if (type === 'cycle') {
         const steps = inner.map(line => {
           const [title, caption, ...paragraphs] = line.split('|').map(s => smartQuotes(s.trim()));
@@ -246,8 +260,6 @@ const mono = face(
   woff('dm-mono', 'dm-mono-latin-ext-400-normal.woff'),
 );
 
-// Pull quotes and work descriptions share a 2px rule and 22px of padding.
-const QUOTE_INSET = 2 + 22;
 const TYPE = {
   eyebrow: { face: mono,   size: 12, ls: 0.14,   caps: true },
   h1:      { face: serif,  size: 40, ls: -0.028, phone: 32 },
@@ -255,7 +267,7 @@ const TYPE = {
   h3:      { face: mono,   size: 13, ls: 0.1,    caps: true },
   lede:    { face: sans,   size: 21, ls: -0.014 },
   p:       { face: sans,   size: 18, ls: -0.009 },
-  pull:    { face: italic, size: 24, ls: -0.02,  phone: 23, inset: QUOTE_INSET },
+  pull:    { face: italic, size: 24, ls: -0.02,  phone: 23, inset: 24 },
   caption: { face: sans,   size: 15, ls: -0.009 },
   cta:     { face: mono,   size: 13, ls: 0.08,   caps: true, gap: 18 },
   entry:   { face: serif,  size: 25, ls: -0.02 },
@@ -344,12 +356,20 @@ function blockBox(block, d) {
     case 'lede':    return { rows: lines('lede'), before: 0, after: 1 };
     case 'pull':    return { rows: lines('pull'), before: 1, after: 1 };
     case 'cta':     return { rows: ctaRows(), before: 1, after: 1 };
+    case 'link-cards': return {
+      rows: phone ? 3 * block.runs.length : 6 * Math.ceil(block.runs.length / 3),
+      before: 1, after: 1,
+    };
+    case 'project-cta': return {
+      rows: block.runs.reduce((sum, run) => sum + (run.link?.kind === 'external' ? 2 : 1), block.runs.length - 1),
+      before: 1, after: 1,
+    };
     case 'clients': return { rows: 4, before: 0, after: 1 };
     case 'cycle': {
-      // The three descriptions share a grid cell below the ring.
+      // One shared panel with a baseline of padding on every side.
       const copy = Math.max(...block.steps.map(({ paragraphs }) =>
-        paragraphs.reduce((sum, text) => sum + lines('p', text, column - QUOTE_INSET), paragraphs.length - 1)));
-      return { rows: (phone ? 12 : 16) + copy, before: 0, after: 1 };
+        paragraphs.reduce((sum, text) => sum + lines('p', text, column - 2 * LINE), paragraphs.length - 1)));
+      return { rows: (phone ? 12 : 16) + copy + 2, before: 0, after: 1 };
     }
     case 'caption': return { rows: lines('caption'), before: 0, after: 1 };
     case 'note':    return { rows: 0, before: 0, after: 0 };     // lives in the gutter
@@ -551,7 +571,7 @@ function geometryFor(measure, gutter) {
       const top = rows * LINE;
       rows += box.rows;
       // Exactly one panel is open in every variant of the accordion.
-      if (b === lastOffering) rows += d < 1 ? 15 : 10;
+      if (b === lastOffering) rows += d < 1 ? 16 : 11;
       prevAfter = box.after;
       if (b.anchor) {
         anchors[b.anchor] = { y: top, docId: b.docId ?? null, title: b.title || runsToText(b.runs) };

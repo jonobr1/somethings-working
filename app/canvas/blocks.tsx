@@ -1,8 +1,10 @@
 import type { Block, Field, Page, Run, Source } from '@/lib/graph';
-import { pageHref, runsToText } from '@/lib/graph';
+import { runsToText } from '@/lib/graph';
 import { quoteEdges } from '@/lib/typography.mjs';
 import { TrustedBy } from './trusted-by';
 import { WorkCycle } from './work-cycle';
+import { InteractiveHoverButton } from './interactive-hover-button';
+import { ContentLink } from './content-link';
 
 /**
  * The server and the interactive canvas render the same blocks. Real links
@@ -27,7 +29,14 @@ export function Copy({ text }: { text: string }) {
   return <span data-hang-start={start}>{textWithClosingQuote(text, end)}</span>;
 }
 
-function Runs({ runs = [], hang = true }: { runs?: Run[]; hang?: boolean }) {
+type PageColors = ReadonlyMap<string, string>;
+
+function Runs({ runs = [], hang = true, buttons = false, cardColors }: {
+  runs?: Run[];
+  hang?: boolean;
+  buttons?: boolean;
+  cardColors?: PageColors;
+}) {
   const { start, end } = hang ? quoteEdges(runsToText(runs)) : {};
   const first = start ? runs.findIndex((run) => run.text.trim()) : -1;
   const last = end ? runs.findLastIndex((run) => run.text.trim()) : -1;
@@ -39,23 +48,10 @@ function Runs({ runs = [], hang = true }: { runs?: Run[]; hang?: boolean }) {
         const content = textWithClosingQuote(run.text, i === last ? end : undefined);
         const link = run.link;
         if (!link) return <span key={i} data-hang-start={hangingStart}>{content}</span>;
-
-        if (link.kind === 'internal') {
-          const href = pageHref(link.pageId, link.anchor);
-          return (
-            <a
-              key={i}
-              className="link link-internal"
-              href={href}
-              data-edge-id={link.id}
-              data-page={link.pageId}
-              data-anchor={link.anchor ?? ''}
-              data-hang-start={hangingStart}
-            >
-              {content}
-            </a>
-          );
+        if (buttons && link.kind === 'external') {
+          return <InteractiveHoverButton key={i} href={link.href}>{run.text}</InteractiveHoverButton>;
         }
+
         if (link.kind === 'glossary') {
           return (
             <a key={i} className="link link-glossary" href={`#glossary-${link.term}`} data-hang-start={hangingStart}>
@@ -64,17 +60,9 @@ function Runs({ runs = [], hang = true }: { runs?: Run[]; hang?: boolean }) {
           );
         }
         return (
-          <a
-            key={i}
-            className={`link link-${link.kind}`}
-            href={link.href}
-            data-hang-start={hangingStart}
-            {...(link.kind === 'external'
-              ? { target: '_blank', rel: 'noreferrer noopener' }
-              : {})}
-          >
+          <ContentLink key={i} link={link} cardColors={cardColors} hangStart={hangingStart}>
             {content}
-          </a>
+          </ContentLink>
         );
       })}
     </>
@@ -114,9 +102,10 @@ function moveBetweenOfferings(event: React.KeyboardEvent<HTMLButtonElement>) {
 }
 
 export function Offering({
-  block, index, expanded, focused, onSelect,
+  block, index, expanded, focused, onSelect, colors,
 }: {
   block: Block;
+  colors: PageColors;
   index: number;
   expanded: boolean;
   focused: boolean;
@@ -159,14 +148,19 @@ export function Offering({
       >
         <Fields fields={fields} hang={false} />
         <div className="offering-case">
-          {evidence ? <Runs runs={evidence.runs} /> : 'No published case study yet'}
+          {evidence ? <Runs runs={evidence.runs} cardColors={colors} /> : 'No published case study yet'}
         </div>
       </div>
     </section>
   );
 }
 
-export function BlockView({ block, focused, width }: { block: Block; focused: boolean; width: number }) {
+export function BlockView({ block, focused, width, colors }: {
+  block: Block;
+  focused: boolean;
+  width: number;
+  colors: PageColors;
+}) {
   // A heading name can occur on several pages (e.g. Build the Proof).
   // Only the current route owns the document fragment.
   const id = focused ? block.anchor ?? undefined : undefined;
@@ -217,10 +211,17 @@ export function BlockView({ block, focused, width }: { block: Block; focused: bo
       return <TrustedBy names={runsToText(block.runs)} focused={focused} />;
     case 'cycle':
       return <WorkCycle phone={width < 720} steps={block.steps!} />;
+    case 'link-cards':
+      return (
+        <nav className="cta link-cards" aria-label="Related">
+          <Runs runs={block.runs} hang={false} cardColors={colors} />
+        </nav>
+      );
+    case 'project-cta':
     case 'cta':
       return (
         <nav className="cta" aria-label="Related">
-          <Runs runs={block.runs} hang={false} />
+          <Runs runs={block.runs} hang={false} buttons={block.type === 'project-cta'} />
         </nav>
       );
     case 'meta':

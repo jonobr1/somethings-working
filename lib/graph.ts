@@ -17,7 +17,7 @@ export type Source = {
 };
 
 export type BlockType =
-  | 'eyebrow' | 'h1' | 'h2' | 'h3' | 'p' | 'lede' | 'cta' | 'pull'
+  | 'eyebrow' | 'h1' | 'h2' | 'h3' | 'p' | 'lede' | 'cta' | 'link-cards' | 'project-cta' | 'pull'
   | 'caption' | 'note' | 'sources' | 'meta' | 'offering' | 'project' | 'clients' | 'cycle';
 
 export type Block = {

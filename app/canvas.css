@@ -222,6 +222,8 @@
 .block[data-block='clients'],
 .block[data-block='offering'],
 .block[data-block='project'],
+.block[data-block='link-cards'],
+.block[data-block='project-cta'],
 .block[data-block='meta'],
 .block[data-block='note'],
 .block[data-block='sources'] { --drop: 0px; }
@@ -250,17 +252,151 @@
   text-transform: uppercase;
   color: var(--faint);
 }
-.prose .pull, .work-copy {
-  padding-left: 22px;
-  border-left: 2px solid currentColor;
-}
 .prose .pull {
   margin: var(--line) 0;
+  padding-left: 22px;
+  border-left: 2px solid currentColor;
   font: 400 italic 24px/var(--line) var(--serif);
   letter-spacing: -0.02em;
 }
 .prose .caption { font-size: 15px; color: var(--faint); line-height: var(--line); }
 .prose .cta { display: flex; flex-wrap: wrap; gap: 0 18px; margin: var(--line) 0; font: 400 13px/var(--line) var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* Group the destinations in the center of the column. Inside each card,
+ * the icon, title and sentence share a left edge. */
+.cta.link-cards { justify-content: center; column-gap: 13.5px; container-type: inline-size; }
+.link-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 14px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 15px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 14.25px/19px var(--sans);
+  letter-spacing: -0.018em;
+  text-decoration: none;
+  text-transform: none;
+}
+/* Each card with its margins occupies six baselines in the graph. */
+.link-cards .link-card {
+  flex: 0 0 171px;
+  min-height: calc(5.25 * var(--line));
+  margin-block: calc(0.375 * var(--line));
+}
+.card-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34.5px;
+  height: 34.5px;
+  background: var(--paper);
+  color: var(--destination);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+}
+.card-copy { display: block; min-width: 0; }
+.card-title, .card-description { display: block; }
+.card-description {
+  --rest: var(--soft);
+  margin-top: 6px;
+  color: var(--rest);
+  font-size: 12.5px;
+  line-height: 17px;
+  letter-spacing: -0.009em;
+  text-wrap: balance;
+}
+.link-card:focus-visible { outline: 2px solid var(--destination); outline-offset: 3px; }
+.link-card:is(:hover, :focus-visible) :is(.card-title, .card-description) { color: var(--destination); }
+
+/* Sweep one glint across the letters, leaving the destination color behind.
+ * The plain foreground handles reduced motion, forced colors and print. */
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @supports (background-clip: text) {
+    .link-card:is(:hover, :focus-visible) :is(.card-title, .card-description) {
+      background-image: linear-gradient(105deg, var(--destination) 34%,
+        color-mix(in srgb, var(--destination), white 40%) 46%, var(--rest, var(--ink)) 56%);
+      background-size: 340% 100%;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: card-shimmer 720ms ease-in-out backwards;
+    }
+  }
+}
+@keyframes card-shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+/* At the phone measure the horizontal cards each take three baselines. */
+@container (width < 720px) {
+  .link-cards .link-card {
+    flex-basis: max(75%, min(330px, 100%));
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    min-height: calc(3 * var(--line) - 9px);
+    margin-block: 4.5px;
+    padding: 8px 13px;
+    border-radius: 12px;
+    font-size: 16px;
+    line-height: 20px;
+  }
+  .link-cards .card-description { margin-top: 3px; font-size: 14px; line-height: 18px; }
+}
+
+[data-block='project-cta'] .cta { flex-direction: column; align-items: center; gap: var(--line); }
+.interactive-hover-button {
+  --inset: 30px;
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  align-items: center;
+  max-width: 100%;
+  min-height: calc(2 * var(--line));
+  padding: 8px var(--inset);
+  border: 1px solid #000;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #000;
+  color: var(--paper);
+  font: 400 20px/24px var(--sans);
+  letter-spacing: -0.009em;
+  text-align: center;
+  text-wrap: balance;
+  text-transform: none;
+  text-decoration: none;
+}
+.surface[data-measure='phone'] .interactive-hover-button { --inset: 20px; font-size: 17px; }
+.interactive-hover-button::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--inset) + 7px);
+  top: calc(50% - 4px);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.button-label, .button-hover {
+  position: relative;
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.button-label { padding-left: 16px; }
+.button-hover { color: #000; opacity: 0; transform: translateX(48px); }
+.button-hover svg { flex: none; }
+.interactive-hover-button:focus-visible { outline: 2px solid #000; outline-offset: 4px; }
+.interactive-hover-button:is(:hover, :focus-visible)::before { transform: scale(180); }
+.interactive-hover-button:is(:hover, :focus-visible) .button-label { opacity: 0; transform: translateX(48px); }
+.interactive-hover-button:is(:hover, :focus-visible) .button-hover { opacity: 1; transform: translateX(0); }
+@media (prefers-reduced-motion: no-preference) {
+  .interactive-hover-button::before, .button-label, .button-hover {
+    transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1), opacity 300ms ease;
+  }
+}
 
 /* One row between two bands of whitespace, four baselines on the map. */
 .trusted-by { position: relative; margin-bottom: var(--line); }
@@ -299,7 +435,26 @@
 .client-track img[src$='.png'] { mix-blend-mode: darken; }
 .trusted-by button, .client-track ul[aria-hidden] { display: none; }
 
+/* The canvas can measure the row even while the live marquee covers it. */
+.client-skeleton {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--line);
+  padding-inline: var(--line);
+  pointer-events: none;
+}
+.client-skeleton span { height: var(--line); background: rgba(2, 2, 2, 0.25); }
+.surface[data-measure='phone'] .client-skeleton span:nth-child(n+4) { display: none; }
+.surface:not(.is-zoomed-out) .is-focused .client-skeleton { visibility: hidden; }
+@media (scripting: enabled) {
+  .page-node:not(.is-focused) .client-track,
+  .surface.is-zoomed-out .client-track,
+  .surface.is-zoomed-out .trusted-by button { display: none; }
+}
 @media (scripting: none) {
+  .client-skeleton { display: none; }
   .client-row { height: auto; padding-block: var(--line); }
   .client-track li { width: 120px; }
 }
@@ -369,9 +524,10 @@
 .work-ring:empty { background: center no-repeat url('/how-we-work.svg'); }
 .work-ring svg { display: block; }
 .work-cycle ol { display: grid; margin: 0; padding: 0; list-style: none; }
-.work-cycle li { grid-area: 1 / 1; }
+.work-cycle li { display: grid; grid-area: 1 / 1; }
 .work-cycle label {
   position: absolute;
+  color: var(--step);
   left: 50%;
   top: calc(var(--ring-height) / 2 - var(--radius));
   transform: translate(-50%, -50%);
@@ -391,7 +547,7 @@
   opacity: 0;
   cursor: pointer;
 }
-.work-cycle span {
+.work-cycle label span {
   text-decoration: underline 1px var(--rule);
   text-underline-offset: 4px;
 }
@@ -409,12 +565,29 @@
 /* All three descriptions size the same cell, so selecting a different
  * step never moves the links below it. Native selection works without JS. */
 .work-copy {
-  position: relative;
-  top: 8.5px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--line);
+  background: var(--step);
+  color: #fff;
+  text-align: center;
   text-wrap: balance;
 }
 .work-copy p:last-child { margin-bottom: 0; }
+.work-copy span { display: inline-block; }
 .work-cycle li:not(:has(:checked)) .work-copy { visibility: hidden; }
+@keyframes work-word-in {
+  from { opacity: 0; transform: translateY(0.28em); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .work-ring[data-visible] + ol li:has(:checked) .work-copy span {
+    animation-name: work-word-in;
+    animation-timing-function: ease-out;
+    animation-fill-mode: backwards;
+  }
+}
 .surface[data-measure='phone'] .work-cycle {
   --radius: 120px;
   --side: 103.5px;
@@ -460,7 +633,7 @@
  * The matching offsets are baked in scripts/build-graph.mjs. */
 .offering {
   --indent: min(60px, 10%);
-  --detail: calc(10 * var(--line));
+  --detail: calc(11 * var(--line));
   --header: calc(3 * var(--line));
   height: var(--header);
   overflow: clip;
@@ -471,7 +644,7 @@
 }
 .surface[data-measure='phone'] .offering {
   --indent: 40px;
-  --detail: calc(15 * var(--line));
+  --detail: calc(16 * var(--line));
 }
 .block[data-block='offering']:not(:has(+ [data-block='offering'])) .offering {
   box-shadow: inset 0 1px var(--rule), inset 0 -1px var(--rule);
@@ -518,15 +691,32 @@
 }
 .offering[data-expanded='false'] .offering-detail { visibility: hidden; opacity: 0; pointer-events: none; }
 .offering .field :is(dt, dd) { top: 0; color: inherit; }
-.offering-case {
+.offering-case:not(:has(a)) {
   height: var(--line);
   font: 400 12px/1 var(--mono);
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
-.offering-case .link { text-decoration: none; }
-.offering-case .link::after { content: '  →'; white-space: pre; }
-.offering-case .link:hover { text-decoration: underline; }
+.offering-case .link-card {
+  width: 75%;
+  margin-inline: auto;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px;
+  min-height: 54px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 18px;
+}
+.offering-case .card-icon { width: 32px; height: 32px; }
+.offering-case .card-description { margin-top: 2px; line-height: 16px; }
+.surface[data-measure='phone'] .offering-case .link-card {
+  min-height: 69px;
+  padding: 6px 10px;
+  font-size: 15px;
+}
+.surface[data-measure='phone'] .offering-case .card-description { font-size: 13.5px; line-height: 17px; }
 
 .sources {
   margin: 0;
@@ -719,5 +909,6 @@
   .offering button { text-wrap: wrap; cursor: auto; }
   .field { grid-template-columns: 1fr; }
   .offering-case { height: auto; margin-top: var(--line); }
+  .offering-case .link-card { width: min(450px, 100%); }
   .block.is-fresh { animation: none; }
 }
