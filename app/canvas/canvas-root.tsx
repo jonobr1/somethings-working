@@ -9,7 +9,7 @@ import {
   useState,
   useSyncExternalStore,
 } from 'react';
-import { usePathname, useRouter } from 'next/navigation';
+import { useRouter, useSelectedLayoutSegment } from 'next/navigation';
 import { Canvas } from 'react-two.js';
 import type { Graph, Layout, LayoutName, Page, Placement } from '@/lib/graph';
 import { pageById, pageHref, runsToText, splitMarginalia } from '@/lib/graph';
@@ -59,10 +59,12 @@ const MEASURE_EARLY = 60;
 const MEASURE_SETTLED = STAGGER_MAX + 640;
 
 export function CanvasRoot({ graph }: { graph: Graph }) {
-  const pathname = usePathname();
-  const page = pathname === '/'
+  // Vercel can render / with the internal pathname /index. The matched
+  // route still has no child segment, on both the server and the client.
+  const slug = useSelectedLayoutSegment();
+  const page = slug === null
     ? graph.pages.find((p) => p.kind === 'home')
-    : pageById(graph, pathname.slice(1));
+    : pageById(graph, slug);
   if (!page) return null; // Leave unknown paths to Next's not-found page.
   return (
     <main className="canvas-page">

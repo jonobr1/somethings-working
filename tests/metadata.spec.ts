@@ -19,6 +19,8 @@ test('every route serves its link preview in the HTML head', async ({ page, requ
   for (const { id, kind } of [{ id: '', kind: 'home' }, ...pages]) {
     await test.step('/' + id, async () => {
       expect((await page.goto('/' + id))?.status()).toBe(200);
+      await expect(page.locator('main .is-focused.is-open')).toHaveAttribute('data-page-node', id || 'home');
+      await expect(page.locator('main .is-focused .prose h1').first()).toBeVisible();
       const canonical = new URL(kind === 'home' ? '/' : '/' + id, SITE_URL).href;
       const href = await head.locator('link[rel=canonical]').getAttribute('href');
       expect(new URL(href!).href).toBe(canonical);
