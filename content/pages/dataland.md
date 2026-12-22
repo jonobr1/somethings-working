@@ -79,10 +79,10 @@ dream.mp4 | The view zooms in on a point labeled “Island Alumroot.” A flower
 
 [Living Encyclopedia](https://lnm.dataland.art/) opened to the public in December 2024. The beta let us see how people moved between modes and where they got stuck.
 
-We simplified the chat in Research Mode and made Dream Mode run more smoothly. In Create Mode, people could now find images they’d made earlier and send a friend a link. We brought that version to Los Angeles for a public demonstration in October 2025.
+We simplified the chat in Research Mode and made Dream Mode run more smoothly. In Create Mode, people could now find images they’d made earlier and send a friend a link. We brought that version to {{Los Angeles}} for a public demonstration in October 2025.
 
 ::media
-grand-ave.webp | Two projections light up an empty room beyond a wall marked “Dataland Prelude.” | Setting up the pop-up at The Grand in Los Angeles, October 24, 2025.
+grand-ave.webp | Two projections light up an empty room beyond a wall marked “Dataland Prelude.” | Setting up the pop-up at The Grand in {{Los Angeles}}, October 24, 2025.
 
 More than 4,000 people tried [Living Encyclopedia](https://lnm.dataland.art/) across two editions of [Grand Ave Arts: All Access](https://dataland.art/gaaaa). Since opening day, every visitor to [Dataland](https://www.dataland.art/) — more than 70,000 people so far — has used it to explore the [Large Nature Model](https://www.dataland.art/about/living-encyclopedia) behind the museum’s art. Visitors can keep exploring from home.
 

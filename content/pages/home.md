@@ -9,7 +9,7 @@ updated: 2026-12-22
 ---
 
 ::eyebrow
-Design innovation studio · Los Angeles
+Design innovation studio · {{Los Angeles}}
 
 # Closing the gap between what's imagined and what's real. {#closing-the-gap}
 

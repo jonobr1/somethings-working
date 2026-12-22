@@ -10,11 +10,11 @@ updated: 2026-12-22
 ::eyebrow
 About
 
-# A small, independent design studio in Los Angeles. You work directly with the people who design and build your project. {#about-the-studio}
+# A small, independent design studio in {{Los Angeles}}. You work directly with the people who design and build your project. {#about-the-studio}
 
 # Where we work {#based-in-los-angeles}
 
-We work with teams around the world, in person in Los Angeles or remotely.
+We work with teams around the world, in person in {{Los Angeles}} or remotely.
 
 # Where do you start when the questions feel daunting? {#where-do-you-start}
 
@@ -28,7 +28,7 @@ See how we paired a text editor with a canvas in [Write with Open Access](page:w
 
 # Our founder {#our-founder}
 
-[Jonathan (Jono) Brandel](https://www.jono.fyi/) is an award-winning graphic designer and computer programmer. He creates visual and interactive work that gives unfamiliar ideas a form people can explore.
+[{{Jonathan (Jono) Brandel}}](https://www.jono.fyi/) is an award-winning graphic designer and computer programmer. He creates visual and interactive work that gives unfamiliar ideas a form people can explore.
 
 Jono earned a bachelor's degree in Design | Media Arts with a minor in Latin at [UCLA](https://www.ucla.edu/) and an MFA in New Media at [Paris College of Art](https://www.paris.edu/). His work has appeared at [TED](https://www.ted.com/), [Sundance](https://festival.sundance.org/), [Tribeca Film Festival](https://tribecafilm.com/festival), [SIGGRAPH](https://www.siggraph.org/siggraph-events/conferences/), and the [Japan Media Arts Festival](https://www.bunka.go.jp/j-mediaarts-festival/en/index-2.html).
 

@@ -328,11 +328,13 @@ export function widthOf(text, spec) {
  * and the space is a glyph that kerns like any other.
  */
 export function wrapLines(text, width, spec) {
-  const copy = text.trim().replace(/\s+/g, ' ');
+  const copy = text.trim().replace(/[ \t\r\n]+/g, ' ');
   if (!copy) return 0;
   // Keep the leading space with the next word. A break inside a hyphenated
   // compound doesn't introduce one when both parts fit on the same line.
-  const words = copy.split(/(?<=\S)(?= )|(?<=-)(?=\S)/);
+  // Restore ordinary glyph widths after finding breaks outside NoWrap runs.
+  const words = copy.split(/(?<=\S)(?= )|(?<=-)(?=\S)/)
+    .map(word => word.replaceAll('\u00a0', ' ').replaceAll('\u2011', '-'));
   const { start, end } = quoteEdges(copy);
   // Match the inline margins in canvas.css: hang just the glyph advance.
   const tracking = spec.letterSpacing ?? 0;

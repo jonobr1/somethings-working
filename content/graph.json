@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-22T21:19:37.580Z",
+  "generatedAt": "2026-12-22T22:39:44.757Z",
   "source": {
     "kind": "google-doc",
     "documentId": "1uANOTinoeWcaUaQ9Im08fZ5qUlIZumx6-9Y3pZ5k3PI"
@@ -41,7 +41,11 @@
           "attach": null,
           "runs": [
             {
-              "text": "Design innovation studio · Los Angeles"
+              "text": "Design innovation studio · "
+            },
+            {
+              "text": "Los Angeles",
+              "noWrap": true
             }
           ]
         },
@@ -1231,7 +1235,14 @@
           "docId": null,
           "runs": [
             {
-              "text": "A small, independent design studio in Los Angeles. You work directly with the people who design and build your project."
+              "text": "A small, independent design studio in "
+            },
+            {
+              "text": "Los Angeles",
+              "noWrap": true
+            },
+            {
+              "text": ". You work directly with the people who design and build your project."
             }
           ]
         },
@@ -1250,7 +1261,14 @@
           "type": "p",
           "runs": [
             {
-              "text": "We work with teams around the world, in person in Los Angeles or remotely."
+              "text": "We work with teams around the world, in person in "
+            },
+            {
+              "text": "Los Angeles",
+              "noWrap": true
+            },
+            {
+              "text": " or remotely."
             }
           ]
         },
@@ -1357,6 +1375,7 @@
           "runs": [
             {
               "text": "Jonathan (Jono) Brandel",
+              "noWrap": true,
               "link": {
                 "kind": "external",
                 "href": "https://www.jono.fyi/"
@@ -1614,7 +1633,11 @@
           "attach": null,
           "runs": [
             {
-              "text": "Contact · Silverlake, Los Angeles"
+              "text": "Contact · Silverlake, "
+            },
+            {
+              "text": "Los Angeles",
+              "noWrap": true
             }
           ]
         },
@@ -1804,7 +1827,11 @@
               "label": "Studio",
               "runs": [
                 {
-                  "text": "Silverlake, Los Angeles"
+                  "text": "Silverlake, "
+                },
+                {
+                  "text": "Los Angeles",
+                  "noWrap": true
                 }
               ]
             },
@@ -2472,7 +2499,14 @@
           "type": "p",
           "runs": [
             {
-              "text": "We simplified the chat in Research Mode and made Dream Mode run more smoothly. In Create Mode, people could now find images they’d made earlier and send a friend a link. We brought that version to Los Angeles for a public demonstration in October 2025."
+              "text": "We simplified the chat in Research Mode and made Dream Mode run more smoothly. In Create Mode, people could now find images they’d made earlier and send a friend a link. We brought that version to "
+            },
+            {
+              "text": "Los Angeles",
+              "noWrap": true
+            },
+            {
+              "text": " for a public demonstration in October 2025."
             }
           ]
         },
@@ -2486,7 +2520,14 @@
               "alt": "Two projections light up an empty room beyond a wall marked “Dataland Prelude.”",
               "caption": [
                 {
-                  "text": "Setting up the pop-up at The Grand in Los Angeles, October 24, 2025."
+                  "text": "Setting up the pop-up at The Grand in "
+                },
+                {
+                  "text": "Los Angeles",
+                  "noWrap": true
+                },
+                {
+                  "text": ", October 24, 2025."
                 }
               ]
             }
@@ -7048,7 +7089,7 @@
           "y": -1680,
           "width": 440,
           "height": 12000,
-          "contentHeight": 11640,
+          "contentHeight": 11670,
           "anchors": {
             "dataland-beyond-the-museum-walls": {
               "y": 150,
@@ -7086,27 +7127,27 @@
               "title": "Revise the experience around what people need"
             },
             "carry-the-design-into-everyday-use": {
-              "y": 6330,
+              "y": 6360,
               "docId": null,
               "title": "Carry the design into everyday use"
             },
             "a-graphic-system-to-publish-with": {
-              "y": 7020,
+              "y": 7050,
               "docId": null,
               "title": "A graphic system that staff could publish with"
             },
             "connect-the-visit-afterward": {
-              "y": 7590,
+              "y": 7620,
               "docId": null,
               "title": "Connect the visit to what happens afterward"
             },
             "what-the-collaboration-produced": {
-              "y": 8610,
+              "y": 8640,
               "docId": null,
               "title": "What the collaboration produced"
             },
             "credits": {
-              "y": 9630,
+              "y": 9660,
               "docId": null,
               "title": "Credits"
             }

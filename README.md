@@ -95,6 +95,10 @@ content/pages/*.md  +  content/layout.json
 
 `npm run graph` regenerates the graph, and `prebuild` runs it automatically.
 
+To keep a short name on one line, write `{{Los Angeles}}` in the Markdown
+or `[{{Jono Brandel}}](https://www.jono.fyi/)` for a linked name. In JSX,
+use `<NoWrap>Los Angeles</NoWrap>` from [no-wrap.tsx](app/canvas/no-wrap.tsx).
+
 - **`content/pages/*.md`** — the copy. Frontmatter carries the Google Doc tab
   id and the citation metadata. Headings take `{#anchor}`, and `doc=h.xxxx`
   records the doc's own heading id. Internal links are `[label](page:slug#anchor)`.

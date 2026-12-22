@@ -44,12 +44,15 @@ function runsToText(runs) {
 }
 
 function measuredText(runs) {
-  return (runs ?? []).map(r => r.text + (r.link?.kind === 'external' ? EXTERNAL_ICON : '')).join('');
+  return (runs ?? []).map(r => {
+    const text = r.noWrap ? r.text.replaceAll(' ', '\u00a0').replaceAll('-', '\u2011') : r.text;
+    return text + (r.link?.kind === 'external' ? EXTERNAL_ICON : '');
+  }).join('');
 }
 
-const INLINE = /\[([^\]]+)\]\(([^)]+)\)/g;
+const INLINE = /\[([^\]]+)\]\(([^)]+)\)|\{\{[^{}]+\}\}/g;
 
-/** Split a string into runs; link runs carry a resolved target. */
+/** Double braces keep a phrase or a whole link label on one line. */
 function parseInline(text, ctx) {
   const runs = [];
   let last = 0;
@@ -57,8 +60,13 @@ function parseInline(text, ctx) {
   INLINE.lastIndex = 0;
   while ((m = INLINE.exec(text))) {
     if (m.index > last) runs.push({ text: text.slice(last, m.index) });
-    const [, label, raw] = m;
-    runs.push({ text: label, link: resolveTarget(raw, label, ctx) });
+    const [, value = m[0], raw] = m;
+    const noWrap = value.startsWith('{{') && value.endsWith('}}');
+    const label = noWrap ? value.slice(2, -2) : value;
+    const run = { text: label };
+    if (noWrap) run.noWrap = true;
+    if (raw) run.link = resolveTarget(raw, label, ctx);
+    runs.push(run);
     last = m.index + m[0].length;
   }
   if (last < text.length) runs.push({ text: text.slice(last) });
@@ -440,7 +448,8 @@ function blockBox(block, d) {
 
 /* Words, for the one place the number is wanted as prose rather than as
  * geometry: the build's own report on how much writing the site holds. */
-const textOf = (runs) => (runs ?? []).map((r) => r.text).join(' ');
+// Keep link labels separate, but don't count punctuation after a NoWrap as a word.
+const textOf = (runs) => (runs ?? []).map(r => r.link ? ` ${r.text} ` : r.text).join('');
 const wordsIn = (text) => text.trim().split(/\s+/).filter(Boolean).length;
 
 function countWords(block) {

@@ -12,6 +12,7 @@ import { cardColor, ContentLink } from './content-link';
 import { CardCarousel } from './card-carousel';
 import { Clip } from './clip';
 import { HostedMedia } from './hosted-media';
+import { NoWrap } from './no-wrap';
 
 /**
  * The server and the interactive canvas render the same blocks. Real links
@@ -53,7 +54,8 @@ function Runs({ runs = [], hang = true, primaryButton = false, cardColors, marqu
     <>
       {runs.map((run, i) => {
         const hangingStart = i === first ? start : undefined;
-        const content = textWithClosingQuote(run.text, i === last ? end : undefined);
+        const text = textWithClosingQuote(run.text, i === last ? end : undefined);
+        const content = run.noWrap ? <NoWrap>{text}</NoWrap> : text;
         const link = run.link;
         if (!link) return <span key={i} data-hang-start={hangingStart}>{content}</span>;
         if (primaryButton && i === 0 && link.kind === 'external') {

@@ -30,6 +30,24 @@ test('each direct route frames its full page on the same map', async ({ page }) 
   await expect(page.locator('.viewport')).toHaveCount(0);
 });
 
+test('About keeps names together while the surrounding copy wraps', async ({ page }) => {
+  await open(page, '/about');
+  await page.evaluate(() => document.fonts.ready);
+  const body = page.locator('.is-focused .prose');
+  const cities = body.locator('h1 .no-wrap, p .no-wrap').filter({ hasText: 'Los Angeles' });
+  await expect(cities).toHaveText(['Los Angeles', 'Los Angeles']);
+  for (const name of await cities.all()) {
+    expect(await name.evaluate(el => el.getClientRects().length)).toBe(1);
+    expect(await name.evaluate(el => {
+      const block = el.closest('h1, p')!;
+      return block.scrollWidth <= block.clientWidth;
+    })).toBe(true);
+  }
+  const founder = body.getByRole('link', { name: 'Jonathan (Jono) Brandel' });
+  await expect(founder.locator('.no-wrap')).toHaveText('Jonathan (Jono) Brandel');
+  await expect(founder).toHaveAttribute('href', 'https://www.jono.fyi/');
+});
+
 test('only outbound links carry a single external page icon', async ({ page }) => {
   for (const { id } of pages) {
     await open(page, '/' + id);

@@ -7,7 +7,7 @@ export type LinkTarget =
   | { kind: 'contact'; href: string }
   | { kind: 'glossary'; term: string };
 
-export type Run = { text: string; link?: LinkTarget };
+export type Run = { text: string; link?: LinkTarget; noWrap?: boolean };
 export type Field = { label: string; runs: Run[] };
 export type Media = {
   src: string;

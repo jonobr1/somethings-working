@@ -9,7 +9,7 @@ updated: 2026-12-22
 ---
 
 ::eyebrow
-Contact · Silverlake, Los Angeles
+Contact · Silverlake, {{Los Angeles}}
 
 # Tell us what you're working on. {#tell-us}
 
@@ -39,7 +39,7 @@ If one of our [offerings](page:offerings#choose-a-starting-point) sounds close, 
 
 ::meta
 Email: [hello@somethingsworking.com](mailto:hello@somethingsworking.com)
-Studio: Silverlake, Los Angeles
+Studio: Silverlake, {{Los Angeles}}
 Collaboration: In person or remote, the world over
 Writing: [Substack](https://jonofyi.substack.com/)
 Source: [Two.js on GitHub](https://github.com/jonobr1/two.js)
