@@ -4,6 +4,7 @@
   --ink: #020202;
   --paper: #f3f3f5;
   --rule: rgba(2, 2, 2, 0.14);
+  --soft: rgba(2, 2, 2, 0.62);
   --faint: rgba(2, 2, 2, 0.52);
   --accent: #0a5cff;
   --mono: 'DM Mono', ui-monospace, monospace;
@@ -26,13 +27,23 @@
   inset: 0;
   width: 100dvw;
   height: 100dvh;
-  overflow: hidden;
+  /* A fragment or focused control must never scroll this element behind
+   * the camera. All movement is applied to the surface. */
+  overflow: clip;
   background: var(--paper);
   touch-action: none;
   cursor: grab;
   overscroll-behavior: none;
 }
 .viewport:active { cursor: grabbing; }
+@media (scripting: enabled) {
+  .viewport:not([data-ready]) { visibility: hidden; }
+  .viewport {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .viewport :is(a, img) { -webkit-user-drag: none; }
+}
 
 /* Two layers over one camera. The canvas carries the embellishments and the
  * surface carries the prose; the scene layer holds the (now empty) two.js
@@ -140,8 +151,7 @@
 .page-name a { color: inherit; text-decoration: none; }
 .page-node.is-focused .page-name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
 
-.open-page,
-.play {
+.open-page {
   font: 400 12px/1 var(--mono);
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -153,10 +163,7 @@
   cursor: pointer;
   transition: background 140ms ease, border-color 140ms ease;
 }
-.open-page:hover, .play:hover { background: rgba(2, 2, 2, 0.055); border-color: rgba(2, 2, 2, 0.34); }
-.play { display: inline-flex; align-items: center; gap: 9px; align-self: flex-start; }
-.play:disabled { opacity: 0.4; cursor: not-allowed; }
-.play-glyph { font-size: 9px; line-height: 1; }
+.open-page:hover { background: rgba(2, 2, 2, 0.055); border-color: rgba(2, 2, 2, 0.34); }
 
 /* ------------------------------------------------------------------- column */
 
@@ -164,7 +171,6 @@
   position: relative;
   border-top: 1px solid var(--rule);
   padding-top: calc(var(--line) - 1px);
-  user-select: text;
 }
 /* A closed page is the same column, cut short. Every rule above applies
  * unchanged, so the blocks that survive the cut sit exactly where they will
@@ -212,6 +218,8 @@
 /* Ruled containers and gutter material: dropped from the inside, or not at
  * all. The gutter is set two-thirds of a baseline and is off the grid on
  * purpose, the way marginalia has always been. */
+.block[data-block='cycle'],
+.block[data-block='clients'],
 .block[data-block='offering'],
 .block[data-block='project'],
 .block[data-block='meta'],
@@ -242,15 +250,197 @@
   text-transform: uppercase;
   color: var(--faint);
 }
+.prose .pull, .work-copy {
+  padding-left: 22px;
+  border-left: 2px solid currentColor;
+}
 .prose .pull {
   margin: var(--line) 0;
-  padding-left: 22px;
-  border-left: 2px solid var(--ink);
   font: 400 italic 24px/var(--line) var(--serif);
   letter-spacing: -0.02em;
 }
 .prose .caption { font-size: 15px; color: var(--faint); line-height: var(--line); }
 .prose .cta { display: flex; flex-wrap: wrap; gap: 0 18px; margin: var(--line) 0; font: 400 13px/var(--line) var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* One row between two bands of whitespace, four baselines on the map. */
+.trusted-by { position: relative; margin-bottom: var(--line); }
+.client-row {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: calc(4 * var(--line));
+  overflow: clip;
+  background: var(--paper);
+  box-shadow: inset 0 1px var(--rule), inset 0 -1px var(--rule);
+}
+.client-track ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.client-track li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20%;
+  height: 50px;
+  background: var(--paper);
+}
+:where(.surface[data-measure='phone']) .client-track li { width: 33.333%; height: 36px; }
+/* A tenth mark needs a fourth slot in the first row of the still layout. */
+:where(.surface[data-measure='phone']) .client-track :where(ul:has(> :nth-child(10))) li:where(:nth-child(-n+4)) {
+  width: 25%;
+}
+.client-track img { display: block; max-width: 82%; max-height: 76%; object-fit: contain; }
+/* Let the page paper show through the light matte on the two PNGs. */
+.client-track img[src$='.png'] { mix-blend-mode: darken; }
+.trusted-by button, .client-track ul[aria-hidden] { display: none; }
+
+@media (scripting: none) {
+  .client-row { height: auto; padding-block: var(--line); }
+  .client-track li { width: 120px; }
+}
+
+@keyframes clients-left { to { transform: translateX(-50%); } }
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .viewport:not([data-intro]) .surface:not(.is-distant) .trusted-by[data-visible]:not([data-paused]) {
+    --client-motion: running;
+  }
+  .is-focused .client-track {
+    display: flex;
+    width: max-content;
+    animation: clients-left 36s linear -21s infinite;
+    animation-play-state: var(--client-motion, paused);
+  }
+  .is-focused .client-track ul {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 48px;
+    padding-right: 48px;
+  }
+  .is-focused .client-track li { width: auto; height: calc(2 * var(--line)); }
+  .is-focused .client-track img { max-width: none; max-height: none; }
+  .trusted-by button {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    right: 0;
+    top: calc(-2 * var(--line));
+    width: 44px;
+    height: 44px;
+    background: none;
+    border: none;
+    color: var(--soft);
+    cursor: pointer;
+  }
+  .trusted-by button:hover, .trusted-by button:focus-visible { color: var(--ink); }
+  .trusted-by button::before {
+    content: '';
+    width: 4px;
+    height: 14px;
+    border-inline: 3px solid;
+  }
+  .trusted-by[data-paused] button::before {
+    width: 0;
+    height: 0;
+    border: solid transparent;
+    border-width: 8px 0 8px 12px;
+    border-left-color: currentColor;
+  }
+}
+
+/* How we work. The SVG is also the still view before Two.js loads. */
+.work-cycle {
+  --radius: 150px;
+  --side: 129.5px;
+  --ring-height: calc(16 * var(--line));
+  position: relative;
+  padding-top: var(--ring-height);
+  margin-bottom: var(--line);
+}
+.work-ring { position: absolute; inset: 0 0 auto; height: var(--ring-height); pointer-events: none; }
+/* At map scale the page is a texture. Let the observer see the ring leave
+ * even when the zoom keeps its center inside the viewport. */
+.surface.is-distant .work-ring { display: none; }
+.work-ring:empty { background: center no-repeat url('/how-we-work.svg'); }
+.work-ring svg { display: block; }
+.work-cycle ol { display: grid; margin: 0; padding: 0; list-style: none; }
+.work-cycle li { grid-area: 1 / 1; }
+.work-cycle label {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--ring-height) / 2 - var(--radius));
+  transform: translate(-50%, -50%);
+  text-align: center;
+  font: 400 25px/var(--line) var(--serif);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.work-cycle li + li label { top: calc((var(--ring-height) + var(--radius)) / 2); left: calc(50% + var(--side)); }
+.work-cycle li:last-child label { left: calc(50% - var(--side)); }
+.work-cycle input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.work-cycle span {
+  text-decoration: underline 1px var(--rule);
+  text-underline-offset: 4px;
+}
+.work-cycle label:hover span { text-decoration-color: currentColor; }
+.work-cycle input:not(:checked) + span { color: var(--ink); }
+.work-cycle input:not(:checked) ~ small { color: var(--soft); }
+.work-cycle input:checked + span { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+.work-cycle label:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
+.work-cycle small {
+  display: block;
+  font: 400 11px/var(--line) var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+/* All three descriptions size the same cell, so selecting a different
+ * step never moves the links below it. Native selection works without JS. */
+.work-copy {
+  position: relative;
+  top: 8.5px;
+  text-wrap: balance;
+}
+.work-copy p:last-child { margin-bottom: 0; }
+.work-cycle li:not(:has(:checked)) .work-copy { visibility: hidden; }
+.surface[data-measure='phone'] .work-cycle {
+  --radius: 120px;
+  --side: 103.5px;
+  --ring-height: calc(12 * var(--line));
+}
+/* Keep the first caption clear of the return arrow on the smaller ring. */
+.surface[data-measure='phone'] .work-cycle li:first-child label { margin-top: 6px; }
+.surface[data-measure='phone'] .work-ring:empty { background-image: url('/how-we-work-phone.svg'); }
+
+/* Without the canvas camera the browser lays out the page at its actual
+ * width. Scale the phone composition inside the document's 24px margins. */
+@media (scripting: none) and (max-width: 480px) {
+  .work-cycle {
+    --diagram: calc(100vw - 48px);
+    --radius: calc(var(--diagram) * 120 / 440);
+    --side: calc(var(--diagram) * 103.5 / 440);
+    --ring-height: calc(var(--diagram) * 360 / 440);
+  }
+  .work-ring:empty {
+    background-image: url('/how-we-work-phone.svg');
+    background-size: contain;
+  }
+  .work-cycle label { font-size: 21px; line-height: 23px; }
+  .work-cycle li:first-child label { margin-top: 6px; }
+  .work-cycle small { font-size: 9px; line-height: 23px; }
+}
 
 .entry { margin: var(--line) 0 0; padding: calc(var(--line) - 1px) 0 0; border-top: 1px solid var(--rule); }
 .entry h3 { margin: 0; font: 400 25px/var(--line) var(--serif); letter-spacing: -0.02em; text-transform: none; }
@@ -265,8 +455,105 @@
 .field dt { font: 400 11px/var(--line) var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); }
 .field dd { margin: 0; font-size: 16px; line-height: var(--line); }
 
-.sources { margin: 0; padding-left: 18px; font-size: 13px; line-height: calc(var(--line) * 2 / 3); color: var(--faint); }
-.sources li { margin-bottom: 9px; }
+/* One row owns the detail space. Both height transitions have the same
+ * curve, keeping the next section still as the space moves between rows.
+ * The matching offsets are baked in scripts/build-graph.mjs. */
+.offering {
+  --indent: min(60px, 10%);
+  --detail: calc(10 * var(--line));
+  --header: calc(3 * var(--line));
+  height: var(--header);
+  overflow: clip;
+  background: var(--paper);
+  color: var(--soft);
+  box-shadow: inset 0 1px var(--rule);
+  transition: height 300ms ease-out;
+}
+.surface[data-measure='phone'] .offering {
+  --indent: 40px;
+  --detail: calc(15 * var(--line));
+}
+.block[data-block='offering']:not(:has(+ [data-block='offering'])) .offering {
+  box-shadow: inset 0 1px var(--rule), inset 0 -1px var(--rule);
+}
+.offering[data-expanded='true'] { height: calc(var(--header) + var(--detail)); }
+/* A bookmarked offering should already be open on the first frame. */
+.viewport:not([data-ready]) :is(.offering, .offering button, .offering-detail) { transition: none; }
+.prose .offering h3 {
+  margin: 0;
+  font: 400 40px/calc(2 * var(--line)) var(--serif);
+  letter-spacing: -0.028em;
+  text-transform: none;
+}
+.surface[data-measure='phone'] .offering h3 { font-size: 32px; }
+.offering button {
+  display: flex;
+  align-items: baseline;
+  width: 100%;
+  padding: calc(var(--line) / 2) 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: color 300ms ease-out;
+}
+.offering button[aria-expanded='true'] { color: var(--ink); cursor: default; }
+.offering button:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+.offering-number {
+  flex: 0 0 var(--indent);
+  font: 400 11px/var(--line) var(--mono);
+  letter-spacing: 0.1em;
+  color: var(--soft);
+}
+.offering-detail {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: var(--detail);
+  padding: calc(var(--line) / 2) var(--indent);
+  transition: opacity 300ms ease-out, visibility 300ms;
+}
+.offering[data-expanded='false'] .offering-detail { visibility: hidden; opacity: 0; pointer-events: none; }
+.offering .field :is(dt, dd) { top: 0; color: inherit; }
+.offering-case {
+  height: var(--line);
+  font: 400 12px/1 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.offering-case .link { text-decoration: none; }
+.offering-case .link::after { content: '  →'; white-space: pre; }
+.offering-case .link:hover { text-decoration: underline; }
+
+.sources {
+  margin: 0;
+  padding: var(--line) 0;
+  background: var(--paper);
+  color: var(--soft);
+  list-style: none;
+  font: 400 16px/var(--line) var(--sans);
+}
+.sources li {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  border-top: 1px solid var(--rule);
+  padding: calc(var(--line) / 2 - 1px) 0 calc(var(--line) / 2);
+}
+.sources li > span { font: 400 11px/var(--line) var(--mono); letter-spacing: 0; }
+.sources a { color: inherit; text-decoration: none; overflow-wrap: anywhere; }
+.source-title { color: var(--ink); }
+.sources a:hover .source-title, .sources a:focus-visible .source-title {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* Let the surrounding sans line set the baseline even when italic and
+ * mono runs have different ascents. */
+.sources cite { font: italic 400 17px/1 var(--serif); }
+.source-detail { font: 400 12px/1 var(--mono); letter-spacing: 0; }
+.sources p { margin: 0; font-size: 13px; }
 
 .link { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: var(--rule); }
 .link:hover { text-decoration-color: var(--ink); }
@@ -274,9 +561,8 @@
 .link-external { text-decoration-style: dotted; }
 .link-contact { text-decoration-style: solid; }
 
-/* Use each face's quote advance so the letters align with the column while
- * the marks stay selectable. */
-:is(.page-name, .doc-title, .prose h1, .prose h2, .prose .pull, .entry h3) {
+/* Use each face's quote advance to align the letters with the column. */
+:is(.page-name, .prose h1, .prose h2, .prose .pull, .entry h3) {
   --single-quote: 0.166em;
   --double-quote: 0.316em;
 }
@@ -325,36 +611,7 @@
 .note { position: relative; padding-left: 20px; }
 .note p { margin: 0; }
 .note-mark { position: absolute; left: 0; top: 1px; font: 400 11px/1.4 var(--mono); color: var(--ink); }
-.note-label { font: 400 10px/1.6 var(--mono) !important; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 4px !important; }
 .note .link { color: var(--faint); }
-
-/* ---------------------------------------------------------------- karaoke */
-
-.karaoke {
-  position: absolute;
-  top: 0;
-  left: 0;
-  background: rgba(255, 206, 0, 0.42);
-  mix-blend-mode: multiply;
-  pointer-events: none;
-  border-radius: 2px;
-  transition: transform 90ms linear, width 90ms linear;
-}
-
-/* ------------------------------------------------------- document fallback */
-
-.document {
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 72px 24px 120px;
-  color: var(--ink);
-  font: 400 18px/1.62 var(--sans);
-}
-.document .doc-head { margin-bottom: 36px; }
-.document .doc-title { margin: 0 0 18px; font: 400 clamp(34px, 6vw, 56px)/1.03 var(--serif); letter-spacing: -0.032em; }
-.document .gutter { position: static; width: auto; left: auto; margin: 32px 0 48px; }
-.document .prose { border-top: 1px solid var(--rule); }
-.document .back { font: 400 12px/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; }
 
 /* ------------------------------------------------------ arrival and distance */
 
@@ -379,7 +636,7 @@
  * surface by the scene, once per frame that it changes, from the same rule
  * the labels are drawn from — one property for the whole plane. */
 .page-node { opacity: var(--prose, 1); }
-.surface.is-distant .page-node { pointer-events: none; }
+.surface.is-distant .page-node { visibility: hidden; pointer-events: none; }
 
 /* -------------------------------------------------------------- map labels */
 
@@ -413,6 +670,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .block.is-fresh { animation-duration: 1ms; animation-delay: 0ms !important; }
+  .offering, .offering button, .offering-detail { transition: none; }
 }
 
 /* ------------------------------------------------------------- the measure */
@@ -432,3 +690,34 @@
 /* Size only — the margins stay on the baseline the desktop measure sets. */
 .surface[data-measure='phone'] .prose .pull { font-size: 23px; }
 .surface[data-measure='phone'] .in-text-mark { left: -16px; }
+
+/* The same server-rendered page reads as a document without JavaScript. */
+@media (scripting: none) {
+  .canvas-page, .canvas-page .viewport, .surface, .page-node.is-focused {
+    position: static;
+    width: auto !important;
+    height: auto;
+    min-height: 0 !important;
+    overflow: visible;
+    touch-action: auto;
+    cursor: auto;
+  }
+  .canvas-page {
+    max-width: 768px;
+    margin: 0 auto;
+    padding: 48px 24px;
+  }
+  .wordmark-frame, .page-node:not(.is-focused), .overlay-layer, .scene-layer { display: none; }
+  .page-head, .gutter, .labels, .page-label { position: static; width: auto; }
+  .page-node.is-focused { display: flex; flex-direction: column; }
+  .page-head { margin-bottom: var(--line); }
+  .gutter { order: 1; margin: 30px 0; }
+  .labels { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 48px; }
+  .labels .page-label { display: block !important; }
+  .page-node .offering, .offering .offering-detail { height: auto; }
+  .offering[data-expanded='false'] .offering-detail { visibility: visible; opacity: 1; pointer-events: auto; }
+  .offering button { text-wrap: wrap; cursor: auto; }
+  .field { grid-template-columns: 1fr; }
+  .offering-case { height: auto; margin-top: var(--line); }
+  .block.is-fresh { animation: none; }
+}

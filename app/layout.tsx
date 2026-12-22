@@ -1,5 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { loadGraph } from "@/lib/graph.server";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { CanvasRoot } from "./canvas/canvas-root";
 import "@fontsource/instrument-serif/400.css";
 import "@fontsource/instrument-serif/400-italic.css";
 import "@fontsource/instrument-sans/400.css";
@@ -17,10 +19,25 @@ export const metadata: Metadata = {
   description: "Closing the gap between what’s imagined and what’s real.",
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export const viewport: Viewport = { viewportFit: "cover" };
+
+const editor = process.env.NODE_ENV === 'development' && process.env.NEXT_PUBLIC_INTRO_EDITOR === '1';
+
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const graph = await loadGraph();
   return (
-    <html lang="en">
-      <body>{children}</body>
+    // The editor sets its own --tweaks-gui-scale on <html> before hydration.
+    <html lang="en" suppressHydrationWarning={editor}>
+      {editor && (
+        <head>
+          <script src="http://localhost:7348/__docked__/iframe.js" />
+        </head>
+      )}
+      <body>
+        {/* The scene survives route changes, including a trip back to Home. */}
+        <CanvasRoot graph={graph} />
+        {children}
+      </body>
     </html>
   );
 }

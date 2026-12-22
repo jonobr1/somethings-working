@@ -1,12 +1,6 @@
-import type { Metadata, Viewport } from 'next';
-import { loadGraph } from '@/lib/graph.server';
-import { CanvasRoot } from './canvas/canvas-root';
+import type { Metadata } from 'next';
 
 export const revalidate = 3600;
-
-export const viewport: Viewport = {
-  viewportFit: 'cover',
-};
 
 export const metadata: Metadata = {
   title: 'Something’s Working — closing the gap between what’s imagined and what’s real',
@@ -16,11 +10,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
 };
 
-export default async function Home() {
-  const graph = await loadGraph();
-  return (
-    <div className="canvas-page">
-      <CanvasRoot graph={graph} />
-    </div>
-  );
+// The shared layout renders the focused page, including its server HTML.
+export default function Home() {
+  return null;
 }

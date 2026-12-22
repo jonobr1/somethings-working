@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-05T05:55:34.904Z",
+  "generatedAt": "2026-12-22T01:45:22.384Z",
   "source": {
     "kind": "google-doc",
     "documentId": "1uANOTinoeWcaUaQ9Im08fZ5qUlIZumx6-9Y3pZ5k3PI"
@@ -21,7 +21,7 @@
     {
       "id": "home",
       "tabId": "t.0",
-      "title": "Something’s Working",
+      "title": "Home",
       "shortTitle": "Home",
       "kind": "home",
       "order": 0,
@@ -32,7 +32,7 @@
         "timescale": null,
         "stage": null,
         "updated": "2026-11-18",
-        "words": 367,
+        "words": 375,
         "readingMinutes": 2
       },
       "blocks": [
@@ -137,7 +137,8 @@
           ]
         },
         {
-          "type": "p",
+          "type": "clients",
+          "attach": null,
           "runs": [
             {
               "text": "Tate Modern · Dataland · Smithsonian · Google · Meta · Stripe · Clockshop · Cooper Hewitt · Sounds Studio · WITHIN"
@@ -287,67 +288,29 @@
           ]
         },
         {
-          "type": "h2",
-          "level": 2,
-          "anchor": "define",
-          "docId": null,
-          "runs": [
+          "type": "cycle",
+          "steps": [
             {
-              "text": "Define"
-            }
-          ]
-        },
-        {
-          "type": "p",
-          "runs": [
+              "title": "Define",
+              "caption": "The problem",
+              "paragraphs": [
+                "Get specific about the problem, the constraints, and what success looks like."
+              ]
+            },
             {
-              "text": "Get specific about the problem, the constraints, and what success looks like."
-            }
-          ]
-        },
-        {
-          "type": "h2",
-          "level": 2,
-          "anchor": "iterate",
-          "docId": null,
-          "runs": [
+              "title": "Iterate",
+              "caption": "What holds up",
+              "paragraphs": [
+                "Turn the idea into a form that teaches us something. Keep what holds up. Rework what doesn’t. Reveal the most important questions and move the strongest version forward.",
+                "These include: apps, websites, posters, books, presentations, working files, codebases, videos, and 3D models."
+              ]
+            },
             {
-              "text": "Iterate"
-            }
-          ]
-        },
-        {
-          "type": "p",
-          "runs": [
-            {
-              "text": "Turn the idea into a form that teaches us something. Keep what holds up. Rework what doesn’t. Reveal the most important questions and move the strongest version forward."
-            }
-          ]
-        },
-        {
-          "type": "p",
-          "runs": [
-            {
-              "text": "These include: apps, websites, posters, books, presentations, working files, codebases, videos, and 3D models."
-            }
-          ]
-        },
-        {
-          "type": "h2",
-          "level": 2,
-          "anchor": "deliver",
-          "docId": null,
-          "runs": [
-            {
-              "text": "Deliver"
-            }
-          ]
-        },
-        {
-          "type": "p",
-          "runs": [
-            {
-              "text": "Put the work in your hands."
+              "title": "Deliver",
+              "caption": "In your hands",
+              "paragraphs": [
+                "Put the work in your hands."
+              ]
             }
           ]
         },
@@ -359,7 +322,7 @@
               "text": "Let’s Talk",
               "link": {
                 "kind": "internal",
-                "id": "home:24:0",
+                "id": "home:18:0",
                 "pageId": "contact",
                 "anchor": null
               }
@@ -1445,7 +1408,8 @@
           ]
         },
         {
-          "type": "p",
+          "type": "clients",
+          "attach": null,
           "runs": [
             {
               "text": "Tate Modern · Dataland · Smithsonian · Google Arts & Culture · Meta · Stripe · Clockshop · Miami City Ballet · Cooper Hewitt"
@@ -1763,7 +1727,7 @@
         "timescale": "Multiyear · 2022–2026",
         "stage": "Research and prototypes, followed by continued development through the museum’s opening",
         "updated": "2026-11-18",
-        "words": 1542,
+        "words": 1576,
         "readingMinutes": 7
       },
       "blocks": [
@@ -2281,102 +2245,210 @@
           "type": "sources",
           "items": [
             {
+              "href": "https://docs.google.com/presentation/d/1Rs1sVOFNbxtlPEJkevuDMaBjvaUCQfbX_hkB2oyuLso/edit?slide=id.g1eefa02227c_0_173",
               "runs": [
                 {
-                  "text": "Ticket Vendor Analysis",
-                  "link": {
-                    "kind": "external",
-                    "href": "https://docs.google.com/presentation/d/1Rs1sVOFNbxtlPEJkevuDMaBjvaUCQfbX_hkB2oyuLso/edit?slide=id.g1eefa02227c_0_173"
-                  }
+                  "style": "author",
+                  "text": "Something’s Working. "
                 },
                 {
-                  "text": " — vendor comparison, feature and architecture assessment, API survey, and ACME recommendation. Updated 5 April 2023."
+                  "style": "title",
+                  "text": "“Ticket Vendor Analysis.” "
+                },
+                {
+                  "style": "publication",
+                  "text": "Google Slides"
+                },
+                {
+                  "style": "author",
+                  "text": ", updated "
+                },
+                {
+                  "style": "detail",
+                  "text": "5 April 2023."
                 }
-              ]
+              ],
+              "note": "Vendor comparison, feature and architecture assessment, API survey, and ACME recommendation."
             },
             {
+              "href": "https://jonofyi.substack.com/p/finding-community-in-the-business",
               "runs": [
                 {
-                  "text": "Finding Community in the Business of Things",
-                  "link": {
-                    "kind": "external",
-                    "href": "https://jonofyi.substack.com/p/finding-community-in-the-business"
-                  }
+                  "style": "author",
+                  "text": "Brandel, Jono. "
                 },
                 {
-                  "text": " — the early-2023 vendor investigation and subsequent collaboration on the ticketing journey. 23 May 2025."
+                  "style": "title",
+                  "text": "“Finding Community in the Business of Things.” "
+                },
+                {
+                  "style": "publication",
+                  "text": "Something’s Working"
+                },
+                {
+                  "style": "author",
+                  "text": " (Substack), "
+                },
+                {
+                  "style": "detail",
+                  "text": "23 May 2025."
+                },
+                {
+                  "style": "detail",
+                  "text": " jonofyi.substack.com/p/finding-community-in-the-business"
                 }
-              ]
+              ],
+              "note": "The early-2023 vendor investigation and the subsequent collaboration on the ticketing journey."
             },
             {
+              "href": "https://jonofyi.substack.com/p/client-project-living-encyclopedia",
               "runs": [
                 {
-                  "text": "Client Project: Living Encyclopedia",
-                  "link": {
-                    "kind": "external",
-                    "href": "https://jonofyi.substack.com/p/client-project-living-encyclopedia"
-                  }
+                  "style": "author",
+                  "text": "Brandel, Jono. "
                 },
                 {
-                  "text": " — public beta access and the experience’s relationship to the museum’s models. 17 December 2024."
+                  "style": "title",
+                  "text": "“Client Project: Living Encyclopedia.” "
+                },
+                {
+                  "style": "publication",
+                  "text": "Something’s Working"
+                },
+                {
+                  "style": "author",
+                  "text": " (Substack), "
+                },
+                {
+                  "style": "detail",
+                  "text": "17 December 2024."
+                },
+                {
+                  "style": "detail",
+                  "text": " jonofyi.substack.com/p/client-project-living-encyclopedia"
                 }
-              ]
+              ],
+              "note": "Public beta access and the experience’s relationship to the museum’s models."
             },
             {
+              "href": "https://jonofyi.substack.com/p/living-encyclopedia-dream-mode",
               "runs": [
                 {
-                  "text": "Dream Mode",
-                  "link": {
-                    "kind": "external",
-                    "href": "https://jonofyi.substack.com/p/living-encyclopedia-dream-mode"
-                  }
+                  "style": "author",
+                  "text": "Brandel, Jono. "
                 },
                 {
-                  "text": " — artistic framing and interaction modes. 22 January 2025."
+                  "style": "title",
+                  "text": "“Dream Mode.” "
+                },
+                {
+                  "style": "publication",
+                  "text": "Something’s Working"
+                },
+                {
+                  "style": "author",
+                  "text": " (Substack), "
+                },
+                {
+                  "style": "detail",
+                  "text": "22 January 2025."
+                },
+                {
+                  "style": "detail",
+                  "text": " jonofyi.substack.com/p/living-encyclopedia-dream-mode"
                 }
-              ]
+              ],
+              "note": "Artistic framing and interaction modes."
             },
             {
+              "href": "https://jonofyi.substack.com/p/living-encyclopedia-research-mode",
               "runs": [
                 {
-                  "text": "Research Mode",
-                  "link": {
-                    "kind": "external",
-                    "href": "https://jonofyi.substack.com/p/living-encyclopedia-research-mode"
-                  }
+                  "style": "author",
+                  "text": "Brandel, Jono. "
                 },
                 {
-                  "text": " — the early Research interface, documented before the later redesign. 25 February 2025."
+                  "style": "title",
+                  "text": "“Research Mode.” "
+                },
+                {
+                  "style": "publication",
+                  "text": "Something’s Working"
+                },
+                {
+                  "style": "author",
+                  "text": " (Substack), "
+                },
+                {
+                  "style": "detail",
+                  "text": "25 February 2025."
+                },
+                {
+                  "style": "detail",
+                  "text": " jonofyi.substack.com/p/living-encyclopedia-research-mode"
                 }
-              ]
+              ],
+              "note": "The early Research interface, documented before the later redesign."
             },
             {
+              "href": "https://jonofyi.substack.com/p/in-review-dataland-at-grand-ave-arts",
               "runs": [
                 {
-                  "text": "Grand Ave Arts retrospective",
-                  "link": {
-                    "kind": "external",
-                    "href": "https://jonofyi.substack.com/p/in-review-dataland-at-grand-ave-arts"
-                  }
+                  "style": "author",
+                  "text": "Brandel, Jono. "
                 },
                 {
-                  "text": " — the October 2025 public presentation and changes to Research, Create, Dream, and sharing. 22 December 2025."
+                  "style": "title",
+                  "text": "“Grand Ave Arts retrospective.” "
+                },
+                {
+                  "style": "publication",
+                  "text": "Something’s Working"
+                },
+                {
+                  "style": "author",
+                  "text": " (Substack), "
+                },
+                {
+                  "style": "detail",
+                  "text": "22 December 2025."
+                },
+                {
+                  "style": "detail",
+                  "text": " jonofyi.substack.com/p/in-review-dataland-at-grand-ave-arts"
                 }
-              ]
+              ],
+              "note": "The October 2025 public presentation and changes to Research, Create, Dream, and sharing."
             },
             {
+              "href": "https://jonofyi.substack.com/p/client-project-dataland",
               "runs": [
                 {
-                  "text": "Client Project: Dataland",
-                  "link": {
-                    "kind": "external",
-                    "href": "https://jonofyi.substack.com/p/client-project-dataland"
-                  }
+                  "style": "author",
+                  "text": "Brandel, Jono. "
                 },
                 {
-                  "text": " — the museum’s June 2026 opening, website modules with Use All Five, accounts, collections, kiosks, and staff workflows. 13 August 2026."
+                  "style": "title",
+                  "text": "“Client Project: Dataland.” "
+                },
+                {
+                  "style": "publication",
+                  "text": "Something’s Working"
+                },
+                {
+                  "style": "author",
+                  "text": " (Substack), "
+                },
+                {
+                  "style": "detail",
+                  "text": "13 August 2026."
+                },
+                {
+                  "style": "detail",
+                  "text": " jonofyi.substack.com/p/client-project-dataland"
                 }
-              ]
+              ],
+              "note": "The museum’s June 2026 opening, website modules with Use All Five, accounts, collections, kiosks, and staff workflows."
             }
           ]
         }
@@ -2396,7 +2468,7 @@
         "timescale": "A couple of months · Spring 2021",
         "stage": "Research, concept development, and pre-production planning",
         "updated": "2026-11-18",
-        "words": 1012,
+        "words": 1016,
         "readingMinutes": 5
       },
       "blocks": [
@@ -2820,32 +2892,56 @@
           "type": "sources",
           "items": [
             {
+              "href": "https://docs.google.com/presentation/d/1ZcfvzK0kubczYUtBGr9UVO3MLLw9sWIPNJPspOe87nc/",
               "runs": [
                 {
-                  "text": "Art and Technology Moodboard",
-                  "link": {
-                    "kind": "external",
-                    "href": "https://docs.google.com/presentation/d/1ZcfvzK0kubczYUtBGr9UVO3MLLw9sWIPNJPspOe87nc/"
-                  }
+                  "style": "author",
+                  "text": "Brandel, Jono. "
                 },
                 {
-                  "text": " — shared vocabulary, annotated reference works, and initial Swan Lake questions. Dated 17 March 2021. Relevant slides 1–4, 17, 28."
+                  "style": "title",
+                  "text": "“Art and Technology Moodboard.” "
+                },
+                {
+                  "style": "publication",
+                  "text": "Google Slides"
+                },
+                {
+                  "style": "author",
+                  "text": ", "
+                },
+                {
+                  "style": "detail",
+                  "text": "17 March 2021."
                 }
-              ]
+              ],
+              "note": "Shared vocabulary, annotated reference works, and initial Swan Lake questions. Relevant slides 1–4, 17, 28."
             },
             {
+              "href": "https://docs.google.com/presentation/d/1MWtrSesVT26oJCQTZW0xNxuvzzEiKFz3FyVhv-C6w-E/",
               "runs": [
                 {
-                  "text": "Swan Lake Concepts",
-                  "link": {
-                    "kind": "external",
-                    "href": "https://docs.google.com/presentation/d/1MWtrSesVT26oJCQTZW0xNxuvzzEiKFz3FyVhv-C6w-E/"
-                  }
+                  "style": "author",
+                  "text": "Brandel, Jono. "
                 },
                 {
-                  "text": " — shortlisted references, proposed directions, physical and digital modalities, and potential production partners. Dated 21 April 2021. Relevant slides 7–12, 19–23, 27–32."
+                  "style": "title",
+                  "text": "“Swan Lake Concepts.” "
+                },
+                {
+                  "style": "publication",
+                  "text": "Google Slides"
+                },
+                {
+                  "style": "author",
+                  "text": ", "
+                },
+                {
+                  "style": "detail",
+                  "text": "21 April 2021."
                 }
-              ]
+              ],
+              "note": "Shortlisted references, proposed directions, physical and digital modalities, and potential production partners. Relevant slides 7–12, 19–23, 27–32."
             }
           ]
         }
@@ -2865,7 +2961,7 @@
         "timescale": "Yearlong program · 2021",
         "stage": "Prototypes, MVP, film production, public presentations",
         "updated": "2026-11-18",
-        "words": 959,
+        "words": 985,
         "readingMinutes": 4
       },
       "blocks": [
@@ -3272,60 +3368,100 @@
           "type": "sources",
           "items": [
             {
+              "href": "https://docs.google.com/presentation/d/1xUMxc2cnSs8USJwpFZmDxdA_YV64IihTSaG8unCOBVA",
               "runs": [
                 {
-                  "text": "Project presentation",
-                  "link": {
-                    "kind": "external",
-                    "href": "https://docs.google.com/presentation/d/1xUMxc2cnSs8USJwpFZmDxdA_YV64IihTSaG8unCOBVA"
-                  }
+                  "style": "title",
+                  "text": "“Writing with Open Access: A Year Long Process.” "
                 },
                 {
-                  "text": " — research context, exhibition premise, interface examples, and findings. Relevant slides 5–16, 18–29."
+                  "style": "publication",
+                  "text": "Google Slides"
+                },
+                {
+                  "style": "author",
+                  "text": "."
                 }
-              ]
+              ],
+              "note": "Research context, exhibition premise, interface examples, and findings. Relevant slides 5–16, 18–29."
             },
             {
+              "href": "https://www.cooperhewitt.org/2021/10/19/design-retrospective-writing-with-open-access/",
               "runs": [
                 {
-                  "text": "Cooper Hewitt design retrospective",
-                  "link": {
-                    "kind": "external",
-                    "href": "https://www.cooperhewitt.org/2021/10/19/design-retrospective-writing-with-open-access/"
-                  }
+                  "style": "author",
+                  "text": "Cooper Hewitt, Smithsonian Design Museum. "
                 },
                 {
-                  "text": " — program context, team roles, prototype development, language support, and inclusive design input. Published 19 October 2021."
+                  "style": "title",
+                  "text": "“Design Retrospective: Writing with Open Access.” "
+                },
+                {
+                  "style": "publication",
+                  "text": "Cooper Hewitt"
+                },
+                {
+                  "style": "author",
+                  "text": ", "
+                },
+                {
+                  "style": "detail",
+                  "text": "19 October 2021."
+                },
+                {
+                  "style": "detail",
+                  "text": " cooperhewitt.org/2021/10/19/design-retrospective-writing-with-open-access"
                 }
-              ]
+              ],
+              "note": "Program context, team roles, prototype development, language support, and inclusive design input."
             },
             {
+              "href": "https://writewithopenaccess.org/faq",
               "runs": [
                 {
-                  "text": "Project FAQ",
-                  "link": {
-                    "kind": "external",
-                    "href": "https://writewithopenaccess.org/faq"
-                  }
+                  "style": "title",
+                  "text": "“Project FAQ.” "
                 },
                 {
-                  "text": " — keyword selection, filtering, chance, relative scale, and image-placement credit."
+                  "style": "publication",
+                  "text": "Write with Open Access"
+                },
+                {
+                  "style": "author",
+                  "text": "."
+                },
+                {
+                  "style": "detail",
+                  "text": " writewithopenaccess.org/faq"
                 }
-              ]
+              ],
+              "note": "Keyword selection, filtering, chance, relative scale, and image-placement credit."
             },
             {
+              "href": "https://www.cooperhewitt.org/activating-smithsonian-open-access/",
               "runs": [
                 {
-                  "text": "Cooper Hewitt program page",
-                  "link": {
-                    "kind": "external",
-                    "href": "https://www.cooperhewitt.org/activating-smithsonian-open-access/"
-                  }
+                  "style": "author",
+                  "text": "Cooper Hewitt, Smithsonian Design Museum. "
                 },
                 {
-                  "text": " — commissioned-project context and public presentation."
+                  "style": "title",
+                  "text": "“Activating Smithsonian Open Access.” "
+                },
+                {
+                  "style": "publication",
+                  "text": "Cooper Hewitt"
+                },
+                {
+                  "style": "author",
+                  "text": "."
+                },
+                {
+                  "style": "detail",
+                  "text": " cooperhewitt.org/activating-smithsonian-open-access"
                 }
-              ]
+              ],
+              "note": "Commissioned-project context and public presentation."
             }
           ]
         }
@@ -3340,7 +3476,7 @@
         "minX": -2760,
         "minY": -2280,
         "maxX": 10260,
-        "maxY": 5280
+        "maxY": 5520
       },
       "pages": {
         "about": {
@@ -3348,7 +3484,7 @@
           "y": -2280,
           "width": 720,
           "height": 2400,
-          "contentHeight": 2100,
+          "contentHeight": 2160,
           "anchors": {
             "about-the-studio": {
               "y": 90,
@@ -3376,7 +3512,7 @@
               "title": "Trusted by"
             },
             "making-tools-for-everyone": {
-              "y": 1530,
+              "y": 1590,
               "docId": null,
               "title": "Making tools for everyone"
             }
@@ -3415,8 +3551,8 @@
           "x": 4680,
           "y": -1680,
           "width": 720,
-          "height": 6240,
-          "contentHeight": 6120,
+          "height": 7200,
+          "contentHeight": 7050,
           "anchors": {
             "dataland-beyond-the-museum-walls": {
               "y": 120,
@@ -3485,7 +3621,7 @@
           "y": 0,
           "width": 720,
           "height": 2400,
-          "contentHeight": 2100,
+          "contentHeight": 2250,
           "anchors": {
             "closing-the-gap": {
               "y": 120,
@@ -3498,34 +3634,19 @@
               "title": "Trusted by"
             },
             "hard-to-categorize": {
-              "y": 600,
+              "y": 660,
               "docId": null,
               "title": "Designed for work that’s hard to categorize."
             },
             "tools-worth-building-on": {
-              "y": 840,
+              "y": 900,
               "docId": null,
               "title": "Tools worth building on"
             },
             "how-we-work": {
-              "y": 1290,
+              "y": 1350,
               "docId": null,
               "title": "How we work"
-            },
-            "define": {
-              "y": 1410,
-              "docId": null,
-              "title": "Define"
-            },
-            "iterate": {
-              "y": 1560,
-              "docId": null,
-              "title": "Iterate"
-            },
-            "deliver": {
-              "y": 1830,
-              "docId": null,
-              "title": "Deliver"
             }
           }
         },
@@ -3533,8 +3654,8 @@
           "x": 6840,
           "y": 480,
           "width": 720,
-          "height": 4320,
-          "contentHeight": 4320,
+          "height": 4800,
+          "contentHeight": 4620,
           "anchors": {
             "art-and-technology-wayfinding": {
               "y": 120,
@@ -3587,8 +3708,8 @@
           "x": -2760,
           "y": 1920,
           "width": 720,
-          "height": 2880,
-          "contentHeight": 2760,
+          "height": 2400,
+          "contentHeight": 2010,
           "anchors": {
             "what-does-your-idea-need-next": {
               "y": 90,
@@ -3606,32 +3727,32 @@
               "title": "Explore a Possibility"
             },
             "build-the-proof": {
-              "y": 810,
+              "y": 630,
               "docId": "h.3k4d6achfrbt",
               "title": "Build the Proof"
             },
             "bring-it-to-life": {
-              "y": 1110,
+              "y": 720,
               "docId": null,
               "title": "Bring it to Life"
             },
             "signature-interaction": {
-              "y": 1440,
+              "y": 810,
               "docId": "h.3hirjfikwstx",
               "title": "Signature Interaction"
             },
             "emerging-technology-survey": {
-              "y": 1740,
+              "y": 900,
               "docId": "h.1lr1kdfnk1zt",
               "title": "Emerging Technology Survey"
             },
             "a-shared-way-of-working": {
-              "y": 2100,
+              "y": 1350,
               "docId": null,
               "title": "A shared way of working"
             },
             "lets-find-the-right-starting-point": {
-              "y": 2400,
+              "y": 1650,
               "docId": null,
               "title": "Let’s find the right starting point"
             }
@@ -3695,8 +3816,8 @@
           "x": 9120,
           "y": -960,
           "width": 720,
-          "height": 4320,
-          "contentHeight": 4230,
+          "height": 4800,
+          "contentHeight": 4770,
           "anchors": {
             "write-with-open-access": {
               "y": 120,
@@ -3875,7 +3996,7 @@
             "side": "w",
             "anchor": "juxtaposition-as-the-methodology",
             "x": 9120,
-            "y": 1740
+            "y": 2040
           },
           "path": {
             "a": [
@@ -3888,11 +4009,11 @@
             ],
             "c2": [
               7220,
-              1740
+              2040
             ],
             "b": [
               9120,
-              1740
+              2040
             ]
           }
         },
@@ -3911,7 +4032,7 @@
             "side": "w",
             "anchor": "give-the-possibilities-a-specific-form",
             "x": 6840,
-            "y": 2640
+            "y": 2880
           },
           "path": {
             "a": [
@@ -3924,11 +4045,11 @@
             ],
             "c2": [
               4940,
-              2640
+              2880
             ],
             "b": [
               6840,
-              2640
+              2880
             ]
           }
         },
@@ -3947,7 +4068,7 @@
             "side": "w",
             "anchor": "build-the-proof",
             "x": 4680,
-            "y": 1723.6363636363635
+            "y": 2247.272727272727
           },
           "path": {
             "a": [
@@ -3960,11 +4081,11 @@
             ],
             "c2": [
               2780,
-              1723.6363636363635
+              2247.272727272727
             ],
             "b": [
               4680,
-              1723.6363636363635
+              2247.272727272727
             ]
           }
         },
@@ -3983,7 +4104,7 @@
             "side": "e",
             "anchor": null,
             "x": -2040,
-            "y": 2026.6666666666667
+            "y": 2008.888888888889
           },
           "path": {
             "a": [
@@ -3991,16 +4112,16 @@
               4128
             ],
             "c1": [
-              -1347.1955671608252,
+              -1353.0751162818844,
               4128
             ],
             "c2": [
-              -692.8044328391748,
-              2026.6666666666667
+              -686.9248837181156,
+              2008.888888888889
             ],
             "b": [
               -2040,
-              2026.6666666666667
+              2008.888888888889
             ]
           }
         },
@@ -4055,7 +4176,7 @@
             "side": "e",
             "anchor": "choose-a-starting-point",
             "x": -2040,
-            "y": 2133.3333333333335
+            "y": 2097.777777777778
           },
           "path": {
             "a": [
@@ -4063,16 +4184,16 @@
               4416
             ],
             "c1": [
-              -1408.2437859657366,
+              -1420.4807650480893,
               4416
             ],
             "c2": [
-              -631.7562140342634,
-              2133.3333333333335
+              -619.5192349519107,
+              2097.777777777778
             ],
             "b": [
               -2040,
-              2133.3333333333335
+              2097.777777777778
             ]
           }
         },
@@ -4091,7 +4212,7 @@
             "side": "e",
             "anchor": null,
             "x": -2040,
-            "y": 2240
+            "y": 2186.6666666666665
           },
           "path": {
             "a": [
@@ -4099,16 +4220,16 @@
               4704
             ],
             "c1": [
-              -1471.4893114120812,
+              -1490.468651368123,
               4704
             ],
             "c2": [
-              -568.5106885879188,
-              2240
+              -549.5313486318771,
+              2186.6666666666665
             ],
             "b": [
               -2040,
-              2240
+              2186.6666666666665
             ]
           }
         },
@@ -4192,31 +4313,31 @@
             "pageId": "dataland",
             "side": "w",
             "x": 4680,
-            "y": 2858.181818181818
+            "y": 3556.363636363637
           },
           "to": {
             "pageId": "offerings",
             "side": "e",
             "anchor": "emerging-technology-survey",
             "x": -2040,
-            "y": 3200
+            "y": 2986.6666666666665
           },
           "path": {
             "a": [
               4680,
-              2858.181818181818
+              3556.363636363637
             ],
             "c1": [
               2780,
-              2858.181818181818
+              3556.363636363637
             ],
             "c2": [
               -140,
-              3200
+              2986.6666666666665
             ],
             "b": [
               -2040,
-              3200
+              2986.6666666666665
             ]
           }
         },
@@ -4228,31 +4349,31 @@
             "pageId": "dataland",
             "side": "w",
             "x": 4680,
-            "y": 3425.454545454546
+            "y": 4210.909090909091
           },
           "to": {
             "pageId": "offerings",
             "side": "e",
             "anchor": "build-the-proof",
             "x": -2040,
-            "y": 3306.6666666666665
+            "y": 3075.5555555555557
           },
           "path": {
             "a": [
               4680,
-              3425.454545454546
+              4210.909090909091
             ],
             "c1": [
               2780,
-              3425.454545454546
+              4210.909090909091
             ],
             "c2": [
               -140,
-              3306.6666666666665
+              3075.5555555555557
             ],
             "b": [
               -2040,
-              3306.6666666666665
+              3075.5555555555557
             ]
           }
         },
@@ -4264,31 +4385,31 @@
             "pageId": "dataland",
             "side": "w",
             "x": 4680,
-            "y": 3992.727272727273
+            "y": 4865.454545454545
           },
           "to": {
             "pageId": "offerings",
             "side": "e",
             "anchor": "emerging-technology-survey",
             "x": -2040,
-            "y": 3413.333333333333
+            "y": 3164.4444444444443
           },
           "path": {
             "a": [
               4680,
-              3992.727272727273
+              4865.454545454545
             ],
             "c1": [
               2780,
-              3992.727272727273
+              4865.454545454545
             ],
             "c2": [
               -140,
-              3413.333333333333
+              3164.4444444444443
             ],
             "b": [
               -2040,
-              3413.333333333333
+              3164.4444444444443
             ]
           }
         },
@@ -4300,7 +4421,7 @@
             "pageId": "dataland",
             "side": "w",
             "x": 4680,
-            "y": 2290.909090909091
+            "y": 2901.818181818182
           },
           "to": {
             "pageId": "contact",
@@ -4312,11 +4433,11 @@
           "path": {
             "a": [
               4680,
-              2290.909090909091
+              2901.818181818182
             ],
             "c1": [
               2780,
-              2290.909090909091
+              2901.818181818182
             ],
             "c2": [
               2620,
@@ -4415,7 +4536,7 @@
             "side": "e",
             "anchor": null,
             "x": -2040,
-            "y": 3093.333333333333
+            "y": 2897.777777777778
           },
           "path": {
             "a": [
@@ -4423,16 +4544,16 @@
               1600
             ],
             "c1": [
-              -1162.958281472059,
+              -1112.1946894139055,
               1600
             ],
             "c2": [
-              -877.0417185279409,
-              3093.333333333333
+              -927.8053105860945,
+              2897.777777777778
             ],
             "b": [
               -2040,
-              3093.333333333333
+              2897.777777777778
             ]
           }
         },
@@ -4487,7 +4608,7 @@
             "side": "w",
             "anchor": null,
             "x": 4680,
-            "y": 1156.3636363636365
+            "y": 1592.7272727272725
           },
           "path": {
             "a": [
@@ -4495,16 +4616,16 @@
               960
             ],
             "c1": [
-              2543.8381441888823,
+              2564.7057511781527,
               960
             ],
             "c2": [
-              2856.1618558111177,
-              1156.3636363636365
+              2835.2942488218473,
+              1592.7272727272725
             ],
             "b": [
               4680,
-              1156.3636363636365
+              1592.7272727272725
             ]
           }
         },
@@ -4523,7 +4644,7 @@
             "side": "w",
             "anchor": null,
             "x": 6840,
-            "y": 2100
+            "y": 2280
           },
           "path": {
             "a": [
@@ -4536,11 +4657,11 @@
             ],
             "c2": [
               4940,
-              2100
+              2280
             ],
             "b": [
               6840,
-              2100
+              2280
             ]
           }
         },
@@ -4559,7 +4680,7 @@
             "side": "w",
             "anchor": null,
             "x": 9120,
-            "y": 1200
+            "y": 1440
           },
           "path": {
             "a": [
@@ -4572,16 +4693,16 @@
             ],
             "c2": [
               7220,
-              1200
+              1440
             ],
             "b": [
               9120,
-              1200
+              1440
             ]
           }
         },
         {
-          "id": "home:24:0",
+          "id": "home:18:0",
           "label": "Let’s Talk",
           "kind": "cta",
           "from": {
@@ -4624,31 +4745,31 @@
             "pageId": "miami-city-ballet",
             "side": "w",
             "x": 6840,
-            "y": 3720
+            "y": 4080
           },
           "to": {
             "pageId": "offerings",
             "side": "e",
             "anchor": "explore-a-possibility",
             "x": -2040,
-            "y": 4586.666666666666
+            "y": 4142.222222222223
           },
           "path": {
             "a": [
               6840,
-              3720
+              4080
             ],
             "c1": [
               4940,
-              3720
+              4080
             ],
             "c2": [
               -140,
-              4586.666666666666
+              4142.222222222223
             ],
             "b": [
               -2040,
-              4586.666666666666
+              4142.222222222223
             ]
           }
         },
@@ -4660,31 +4781,31 @@
             "pageId": "miami-city-ballet",
             "side": "w",
             "x": 6840,
-            "y": 4260
+            "y": 4680
           },
           "to": {
             "pageId": "offerings",
             "side": "e",
             "anchor": "choose-a-starting-point",
             "x": -2040,
-            "y": 4693.333333333333
+            "y": 4231.111111111111
           },
           "path": {
             "a": [
               6840,
-              4260
+              4680
             ],
             "c1": [
               4940,
-              4260
+              4680
             ],
             "c2": [
               -140,
-              4693.333333333333
+              4231.111111111111
             ],
             "b": [
               -2040,
-              4693.333333333333
+              4231.111111111111
             ]
           }
         },
@@ -4696,7 +4817,7 @@
             "pageId": "miami-city-ballet",
             "side": "w",
             "x": 6840,
-            "y": 3180
+            "y": 3480
           },
           "to": {
             "pageId": "contact",
@@ -4708,11 +4829,11 @@
           "path": {
             "a": [
               6840,
-              3180
+              3480
             ],
             "c1": [
               4940,
-              3180
+              3480
             ],
             "c2": [
               2620,
@@ -4732,31 +4853,31 @@
             "pageId": "offerings",
             "side": "e",
             "x": -2040,
-            "y": 2346.6666666666665
+            "y": 2275.5555555555557
           },
           "to": {
             "pageId": "dataland",
             "side": "w",
             "anchor": null,
             "x": 4680,
-            "y": -545.4545454545455
+            "y": -370.90909090909076
           },
           "path": {
             "a": [
               -2040,
-              2346.6666666666665
+              2275.5555555555557
             ],
             "c1": [
               -140,
-              2346.6666666666665
+              2275.5555555555557
             ],
             "c2": [
               2780,
-              -545.4545454545455
+              -370.90909090909076
             ],
             "b": [
               4680,
-              -545.4545454545455
+              -370.90909090909076
             ]
           }
         },
@@ -4768,31 +4889,31 @@
             "pageId": "offerings",
             "side": "e",
             "x": -2040,
-            "y": 2880
+            "y": 2720
           },
           "to": {
             "pageId": "miami-city-ballet",
             "side": "w",
             "anchor": null,
             "x": 6840,
-            "y": 1020
+            "y": 1080
           },
           "path": {
             "a": [
               -2040,
-              2880
+              2720
             ],
             "c1": [
               -140,
-              2880
+              2720
             ],
             "c2": [
               4940,
-              1020
+              1080
             ],
             "b": [
               6840,
-              1020
+              1080
             ]
           }
         },
@@ -4804,31 +4925,31 @@
             "pageId": "offerings",
             "side": "e",
             "x": -2040,
-            "y": 2453.333333333333
+            "y": 2364.4444444444443
           },
           "to": {
             "pageId": "dataland",
             "side": "w",
             "anchor": "build-the-proof",
             "x": 4680,
-            "y": 21.818181818181756
+            "y": 283.6363636363635
           },
           "path": {
             "a": [
               -2040,
-              2453.333333333333
+              2364.4444444444443
             ],
             "c1": [
               -140,
-              2453.333333333333
+              2364.4444444444443
             ],
             "c2": [
               2780,
-              21.818181818181756
+              283.6363636363635
             ],
             "b": [
               4680,
-              21.818181818181756
+              283.6363636363635
             ]
           }
         },
@@ -4840,31 +4961,31 @@
             "pageId": "offerings",
             "side": "e",
             "x": -2040,
-            "y": 2773.333333333333
+            "y": 2631.1111111111113
           },
           "to": {
             "pageId": "write-with-open-access",
             "side": "w",
             "anchor": null,
             "x": 9120,
-            "y": 120
+            "y": 240
           },
           "path": {
             "a": [
               -2040,
-              2773.333333333333
+              2631.1111111111113
             ],
             "c1": [
               -140,
-              2773.333333333333
+              2631.1111111111113
             ],
             "c2": [
               7220,
-              120
+              240
             ],
             "b": [
               9120,
-              120
+              240
             ]
           }
         },
@@ -4876,31 +4997,31 @@
             "pageId": "offerings",
             "side": "e",
             "x": -2040,
-            "y": 2560
+            "y": 2453.333333333333
           },
           "to": {
             "pageId": "dataland",
             "side": "w",
             "anchor": "emerging-technology-survey",
             "x": 4680,
-            "y": 589.090909090909
+            "y": 938.1818181818185
           },
           "path": {
             "a": [
               -2040,
-              2560
+              2453.333333333333
             ],
             "c1": [
               -140,
-              2560
+              2453.333333333333
             ],
             "c2": [
               2780,
-              589.090909090909
+              938.1818181818185
             ],
             "b": [
               4680,
-              589.090909090909
+              938.1818181818185
             ]
           }
         },
@@ -4948,7 +5069,7 @@
             "pageId": "offerings",
             "side": "e",
             "x": -2040,
-            "y": 2986.6666666666665
+            "y": 2808.8888888888887
           },
           "to": {
             "pageId": "contact",
@@ -4960,14 +5081,14 @@
           "path": {
             "a": [
               -2040,
-              2986.6666666666665
+              2808.8888888888887
             ],
             "c1": [
-              -724.1296750143736,
-              2986.6666666666665
+              -665.563866698981,
+              2808.8888888888887
             ],
             "c2": [
-              -1315.8703249856264,
+              -1374.436133301019,
               4992
             ],
             "b": [
@@ -4984,7 +5105,7 @@
             "pageId": "offerings",
             "side": "e",
             "x": -2040,
-            "y": 2666.6666666666665
+            "y": 2542.222222222222
           },
           "to": {
             "pageId": "projects",
@@ -4996,11 +5117,11 @@
           "path": {
             "a": [
               -2040,
-              2666.6666666666665
+              2542.222222222222
             ],
             "c1": [
               -140,
-              2666.6666666666665
+              2542.222222222222
             ],
             "c2": [
               620,
@@ -5027,7 +5148,7 @@
             "side": "e",
             "anchor": "build-the-proof",
             "x": -2040,
-            "y": 3520
+            "y": 3253.3333333333335
           },
           "path": {
             "a": [
@@ -5040,11 +5161,11 @@
             ],
             "c2": [
               -140,
-              3520
+              3253.3333333333335
             ],
             "b": [
               -2040,
-              3520
+              3253.3333333333335
             ]
           }
         },
@@ -5063,7 +5184,7 @@
             "side": "e",
             "anchor": "emerging-technology-survey",
             "x": -2040,
-            "y": 3626.6666666666665
+            "y": 3342.222222222222
           },
           "path": {
             "a": [
@@ -5076,11 +5197,11 @@
             ],
             "c2": [
               -140,
-              3626.6666666666665
+              3342.222222222222
             ],
             "b": [
               -2040,
-              3626.6666666666665
+              3342.222222222222
             ]
           }
         },
@@ -5099,7 +5220,7 @@
             "side": "w",
             "anchor": null,
             "x": 4680,
-            "y": -1112.7272727272727
+            "y": -1025.4545454545455
           },
           "path": {
             "a": [
@@ -5107,16 +5228,16 @@
               1800
             ],
             "c1": [
-              4734.651786529293,
+              4698.772593995286,
               1800
             ],
             "c2": [
-              3185.3482134707074,
-              -1112.7272727272727
+              3221.227406004714,
+              -1025.4545454545455
             ],
             "b": [
               4680,
-              -1112.7272727272727
+              -1025.4545454545455
             ]
           }
         },
@@ -5135,7 +5256,7 @@
             "side": "e",
             "anchor": "explore-a-possibility",
             "x": -2040,
-            "y": 3733.3333333333335
+            "y": 3431.1111111111113
           },
           "path": {
             "a": [
@@ -5148,11 +5269,11 @@
             ],
             "c2": [
               -140,
-              3733.3333333333335
+              3431.1111111111113
             ],
             "b": [
               -2040,
-              3733.3333333333335
+              3431.1111111111113
             ]
           }
         },
@@ -5171,7 +5292,7 @@
             "side": "w",
             "anchor": null,
             "x": 6840,
-            "y": 1560
+            "y": 1680
           },
           "path": {
             "a": [
@@ -5179,16 +5300,16 @@
               2760
             ],
             "c1": [
-              4985.577268412946,
+              4968.914757875587,
               2760
             ],
             "c2": [
-              5094.422731587054,
-              1560
+              5111.085242124413,
+              1680
             ],
             "b": [
               6840,
-              1560
+              1680
             ]
           }
         },
@@ -5207,7 +5328,7 @@
             "side": "e",
             "anchor": "signature-interaction",
             "x": -2040,
-            "y": 3840
+            "y": 3520
           },
           "path": {
             "a": [
@@ -5220,11 +5341,11 @@
             ],
             "c2": [
               -140,
-              3840
+              3520
             ],
             "b": [
               -2040,
-              3840
+              3520
             ]
           }
         },
@@ -5243,7 +5364,7 @@
             "side": "w",
             "anchor": null,
             "x": 9120,
-            "y": 660
+            "y": 840
           },
           "path": {
             "a": [
@@ -5256,11 +5377,11 @@
             ],
             "c2": [
               7220,
-              660
+              840
             ],
             "b": [
               9120,
-              660
+              840
             ]
           }
         },
@@ -5279,7 +5400,7 @@
             "side": "e",
             "anchor": "bring-it-to-life",
             "x": -2040,
-            "y": 3946.666666666667
+            "y": 3608.8888888888887
           },
           "path": {
             "a": [
@@ -5292,11 +5413,11 @@
             ],
             "c2": [
               -140,
-              3946.666666666667
+              3608.8888888888887
             ],
             "b": [
               -2040,
-              3946.666666666667
+              3608.8888888888887
             ]
           }
         },
@@ -5315,7 +5436,7 @@
             "side": "e",
             "anchor": "explore-a-possibility",
             "x": -2040,
-            "y": 4053.333333333333
+            "y": 3697.7777777777774
           },
           "path": {
             "a": [
@@ -5328,11 +5449,11 @@
             ],
             "c2": [
               -140,
-              4053.333333333333
+              3697.7777777777774
             ],
             "b": [
               -2040,
-              4053.333333333333
+              3697.7777777777774
             ]
           }
         },
@@ -5351,7 +5472,7 @@
             "side": "e",
             "anchor": "signature-interaction",
             "x": -2040,
-            "y": 4160
+            "y": 3786.666666666667
           },
           "path": {
             "a": [
@@ -5364,11 +5485,11 @@
             ],
             "c2": [
               -140,
-              4160
+              3786.666666666667
             ],
             "b": [
               -2040,
-              4160
+              3786.666666666667
             ]
           }
         },
@@ -5387,7 +5508,7 @@
             "side": "e",
             "anchor": "emerging-technology-survey",
             "x": -2040,
-            "y": 4266.666666666666
+            "y": 3875.5555555555557
           },
           "path": {
             "a": [
@@ -5400,11 +5521,11 @@
             ],
             "c2": [
               -140,
-              4266.666666666666
+              3875.5555555555557
             ],
             "b": [
               -2040,
-              4266.666666666666
+              3875.5555555555557
             ]
           }
         },
@@ -5459,7 +5580,7 @@
             "side": "e",
             "anchor": null,
             "x": -2040,
-            "y": 4373.333333333334
+            "y": 3964.4444444444443
           },
           "path": {
             "a": [
@@ -5472,11 +5593,11 @@
             ],
             "c2": [
               -140,
-              4373.333333333334
+              3964.4444444444443
             ],
             "b": [
               -2040,
-              4373.333333333334
+              3964.4444444444443
             ]
           }
         },
@@ -5488,31 +5609,31 @@
             "pageId": "write-with-open-access",
             "side": "w",
             "x": 9120,
-            "y": 2820
+            "y": 3240
           },
           "to": {
             "pageId": "offerings",
             "side": "e",
             "anchor": "signature-interaction",
             "x": -2040,
-            "y": 4480
+            "y": 4053.333333333333
           },
           "path": {
             "a": [
               9120,
-              2820
+              3240
             ],
             "c1": [
               7220,
-              2820
+              3240
             ],
             "c2": [
               -140,
-              4480
+              4053.333333333333
             ],
             "b": [
               -2040,
-              4480
+              4053.333333333333
             ]
           }
         },
@@ -5524,7 +5645,7 @@
             "pageId": "write-with-open-access",
             "side": "w",
             "x": 9120,
-            "y": -420
+            "y": -360
           },
           "to": {
             "pageId": "about",
@@ -5536,11 +5657,11 @@
           "path": {
             "a": [
               9120,
-              -420
+              -360
             ],
             "c1": [
               7220,
-              -420
+              -360
             ],
             "c2": [
               -140,
@@ -5560,7 +5681,7 @@
             "pageId": "write-with-open-access",
             "side": "w",
             "x": 9120,
-            "y": 2280
+            "y": 2640
           },
           "to": {
             "pageId": "contact",
@@ -5572,11 +5693,11 @@
           "path": {
             "a": [
               9120,
-              2280
+              2640
             ],
             "c1": [
               7220,
-              2280
+              2640
             ],
             "c2": [
               2620,
@@ -5597,7 +5718,7 @@
         "minX": -2760,
         "minY": -2280,
         "maxX": 9860,
-        "maxY": 6960
+        "maxY": 8400
       },
       "pages": {
         "about": {
@@ -5605,7 +5726,7 @@
           "y": -2280,
           "width": 440,
           "height": 2880,
-          "contentHeight": 2520,
+          "contentHeight": 2550,
           "anchors": {
             "about-the-studio": {
               "y": 90,
@@ -5633,7 +5754,7 @@
               "title": "Trusted by"
             },
             "making-tools-for-everyone": {
-              "y": 1800,
+              "y": 1830,
               "docId": null,
               "title": "Making tools for everyone"
             }
@@ -5672,8 +5793,8 @@
           "x": 4680,
           "y": -1680,
           "width": 440,
-          "height": 8640,
-          "contentHeight": 8370,
+          "height": 10080,
+          "contentHeight": 9690,
           "anchors": {
             "dataland-beyond-the-museum-walls": {
               "y": 150,
@@ -5742,7 +5863,7 @@
           "y": 0,
           "width": 440,
           "height": 2880,
-          "contentHeight": 2640,
+          "contentHeight": 2610,
           "anchors": {
             "closing-the-gap": {
               "y": 120,
@@ -5755,34 +5876,19 @@
               "title": "Trusted by"
             },
             "hard-to-categorize": {
-              "y": 810,
+              "y": 840,
               "docId": null,
               "title": "Designed for work that’s hard to categorize."
             },
             "tools-worth-building-on": {
-              "y": 1110,
+              "y": 1140,
               "docId": null,
               "title": "Tools worth building on"
             },
             "how-we-work": {
-              "y": 1710,
+              "y": 1740,
               "docId": null,
               "title": "How we work"
-            },
-            "define": {
-              "y": 1830,
-              "docId": null,
-              "title": "Define"
-            },
-            "iterate": {
-              "y": 2010,
-              "docId": null,
-              "title": "Iterate"
-            },
-            "deliver": {
-              "y": 2370,
-              "docId": null,
-              "title": "Deliver"
             }
           }
         },
@@ -5790,8 +5896,8 @@
           "x": 6840,
           "y": 480,
           "width": 440,
-          "height": 6240,
-          "contentHeight": 5940,
+          "height": 6720,
+          "contentHeight": 6360,
           "anchors": {
             "art-and-technology-wayfinding": {
               "y": 120,
@@ -5844,8 +5950,8 @@
           "x": -2760,
           "y": 1920,
           "width": 440,
-          "height": 4320,
-          "contentHeight": 4020,
+          "height": 2400,
+          "contentHeight": 2400,
           "anchors": {
             "what-does-your-idea-need-next": {
               "y": 90,
@@ -5863,32 +5969,32 @@
               "title": "Explore a Possibility"
             },
             "build-the-proof": {
-              "y": 1170,
+              "y": 780,
               "docId": "h.3k4d6achfrbt",
               "title": "Build the Proof"
             },
             "bring-it-to-life": {
-              "y": 1740,
+              "y": 870,
               "docId": null,
               "title": "Bring it to Life"
             },
             "signature-interaction": {
-              "y": 2220,
+              "y": 960,
               "docId": "h.3hirjfikwstx",
               "title": "Signature Interaction"
             },
             "emerging-technology-survey": {
-              "y": 2730,
+              "y": 1050,
               "docId": "h.1lr1kdfnk1zt",
               "title": "Emerging Technology Survey"
             },
             "a-shared-way-of-working": {
-              "y": 3270,
+              "y": 1650,
               "docId": null,
               "title": "A shared way of working"
             },
             "lets-find-the-right-starting-point": {
-              "y": 3630,
+              "y": 2010,
               "docId": null,
               "title": "Let’s find the right starting point"
             }
@@ -5952,8 +6058,8 @@
           "x": 9120,
           "y": -960,
           "width": 440,
-          "height": 5760,
-          "contentHeight": 5670,
+          "height": 6720,
+          "contentHeight": 6420,
           "anchors": {
             "write-with-open-access": {
               "y": 120,
@@ -6132,7 +6238,7 @@
             "side": "w",
             "anchor": "juxtaposition-as-the-methodology",
             "x": 9120,
-            "y": 2640
+            "y": 3240
           },
           "path": {
             "a": [
@@ -6145,11 +6251,11 @@
             ],
             "c2": [
               7220,
-              2640
+              3240
             ],
             "b": [
               9120,
-              2640
+              3240
             ]
           }
         },
@@ -6168,7 +6274,7 @@
             "side": "w",
             "anchor": "give-the-possibilities-a-specific-form",
             "x": 6840,
-            "y": 3600
+            "y": 5520
           },
           "path": {
             "a": [
@@ -6181,11 +6287,11 @@
             ],
             "c2": [
               4940,
-              3600
+              5520
             ],
             "b": [
               6840,
-              3600
+              5520
             ]
           }
         },
@@ -6204,7 +6310,7 @@
             "side": "w",
             "anchor": "build-the-proof",
             "x": 4680,
-            "y": 3032.727272727272
+            "y": 6567.272727272728
           },
           "path": {
             "a": [
@@ -6217,11 +6323,11 @@
             ],
             "c2": [
               2780,
-              3032.727272727272
+              6567.272727272728
             ],
             "b": [
               4680,
-              3032.727272727272
+              6567.272727272728
             ]
           }
         },
@@ -6240,7 +6346,7 @@
             "side": "e",
             "anchor": null,
             "x": -2320,
-            "y": 2080
+            "y": 2453.333333333333
           },
           "path": {
             "a": [
@@ -6248,16 +6354,16 @@
               4224
             ],
             "c1": [
-              -1453.129442823316,
+              -1342.5114338598555,
               4224
             ],
             "c2": [
-              -866.8705571766841,
-              2080
+              -977.4885661401445,
+              2453.333333333333
             ],
             "b": [
               -2320,
-              2080
+              2453.333333333333
             ]
           }
         },
@@ -6312,7 +6418,7 @@
             "side": "e",
             "anchor": "choose-a-starting-point",
             "x": -2320,
-            "y": 2240
+            "y": 2542.222222222222
           },
           "path": {
             "a": [
@@ -6320,16 +6426,16 @@
               4608
             ],
             "c1": [
-              -1524.941559011361,
+              -1428.9526528990248,
               4608
             ],
             "c2": [
-              -795.058440988639,
-              2240
+              -891.0473471009752,
+              2542.222222222222
             ],
             "b": [
               -2320,
-              2240
+              2542.222222222222
             ]
           }
         },
@@ -6348,7 +6454,7 @@
             "side": "e",
             "anchor": null,
             "x": -2320,
-            "y": 2400
+            "y": 2631.1111111111113
           },
           "path": {
             "a": [
@@ -6356,16 +6462,16 @@
               4992
             ],
             "c1": [
-              -1600.169623008761,
+              -1522.606694700138,
               4992
             ],
             "c2": [
-              -719.8303769912391,
-              2400
+              -797.393305299862,
+              2631.1111111111113
             ],
             "b": [
               -2320,
-              2400
+              2631.1111111111113
             ]
           }
         },
@@ -6449,31 +6555,31 @@
             "pageId": "dataland",
             "side": "w",
             "x": 4680,
-            "y": 4603.636363636364
+            "y": -763.6363636363636
           },
           "to": {
             "pageId": "offerings",
             "side": "e",
             "anchor": "emerging-technology-survey",
             "x": -2320,
-            "y": 5280
+            "y": 2008.888888888889
           },
           "path": {
             "a": [
               4680,
-              4603.636363636364
+              -763.6363636363636
             ],
             "c1": [
               2780,
-              4603.636363636364
+              -763.6363636363636
             ],
             "c2": [
               -420,
-              5280
+              2008.888888888889
             ],
             "b": [
               -2320,
-              5280
+              2008.888888888889
             ]
           }
         },
@@ -6485,31 +6591,31 @@
             "pageId": "dataland",
             "side": "w",
             "x": 4680,
-            "y": 5389.09090909091
+            "y": 152.72727272727275
           },
           "to": {
             "pageId": "offerings",
             "side": "e",
             "anchor": "build-the-proof",
             "x": -2320,
-            "y": 5440
+            "y": 2097.777777777778
           },
           "path": {
             "a": [
               4680,
-              5389.09090909091
+              152.72727272727275
             ],
             "c1": [
               2780,
-              5389.09090909091
+              152.72727272727275
             ],
             "c2": [
               -420,
-              5440
+              2097.777777777778
             ],
             "b": [
               -2320,
-              5440
+              2097.777777777778
             ]
           }
         },
@@ -6521,31 +6627,31 @@
             "pageId": "dataland",
             "side": "w",
             "x": 4680,
-            "y": 6174.545454545454
+            "y": 1069.090909090909
           },
           "to": {
             "pageId": "offerings",
             "side": "e",
             "anchor": "emerging-technology-survey",
             "x": -2320,
-            "y": 5600
+            "y": 2186.6666666666665
           },
           "path": {
             "a": [
               4680,
-              6174.545454545454
+              1069.090909090909
             ],
             "c1": [
               2780,
-              6174.545454545454
+              1069.090909090909
             ],
             "c2": [
               -420,
-              5600
+              2186.6666666666665
             ],
             "b": [
               -2320,
-              5600
+              2186.6666666666665
             ]
           }
         },
@@ -6557,7 +6663,7 @@
             "pageId": "dataland",
             "side": "w",
             "x": 4680,
-            "y": 3818.181818181818
+            "y": 7483.636363636364
           },
           "to": {
             "pageId": "contact",
@@ -6569,11 +6675,11 @@
           "path": {
             "a": [
               4680,
-              3818.181818181818
+              7483.636363636364
             ],
             "c1": [
               2780,
-              3818.181818181818
+              7483.636363636364
             ],
             "c2": [
               2340,
@@ -6672,7 +6778,7 @@
             "side": "e",
             "anchor": null,
             "x": -2320,
-            "y": 3680
+            "y": 3342.222222222222
           },
           "path": {
             "a": [
@@ -6680,16 +6786,16 @@
               1920
             ],
             "c1": [
-              -1339.5402196276154,
+              -1251.7677724120326,
               1920
             ],
             "c2": [
-              -980.4597803723846,
-              3680
+              -1068.2322275879674,
+              3342.222222222222
             ],
             "b": [
               -2320,
-              3680
+              3342.222222222222
             ]
           }
         },
@@ -6737,31 +6843,31 @@
             "pageId": "home",
             "side": "e",
             "x": 440,
-            "y": 1152
+            "y": 1728
           },
           "to": {
             "pageId": "dataland",
             "side": "w",
             "anchor": null,
             "x": 4680,
-            "y": 2247.272727272727
+            "y": 5650.909090909091
           },
           "path": {
             "a": [
               440,
-              1152
+              1728
             ],
             "c1": [
               2340,
-              1152
+              1728
             ],
             "c2": [
               2780,
-              2247.272727272727
+              5650.909090909091
             ],
             "b": [
               4680,
-              2247.272727272727
+              5650.909090909091
             ]
           }
         },
@@ -6773,31 +6879,31 @@
             "pageId": "home",
             "side": "e",
             "x": 440,
-            "y": 1728
+            "y": 1152
           },
           "to": {
             "pageId": "miami-city-ballet",
             "side": "w",
             "anchor": null,
             "x": 6840,
-            "y": 2820
+            "y": 4680
           },
           "path": {
             "a": [
               440,
-              1728
+              1152
             ],
             "c1": [
               2340,
-              1728
+              1152
             ],
             "c2": [
               4940,
-              2820
+              4680
             ],
             "b": [
               6840,
-              2820
+              4680
             ]
           }
         },
@@ -6816,7 +6922,7 @@
             "side": "w",
             "anchor": null,
             "x": 9120,
-            "y": 1920
+            "y": 2400
           },
           "path": {
             "a": [
@@ -6829,16 +6935,16 @@
             ],
             "c2": [
               7220,
-              1920
+              2400
             ],
             "b": [
               9120,
-              1920
+              2400
             ]
           }
         },
         {
-          "id": "home:24:0",
+          "id": "home:18:0",
           "label": "Let’s Talk",
           "kind": "cta",
           "from": {
@@ -6881,31 +6987,31 @@
             "pageId": "miami-city-ballet",
             "side": "w",
             "x": 6840,
-            "y": 5160
+            "y": 1320
           },
           "to": {
             "pageId": "offerings",
             "side": "e",
             "anchor": "explore-a-possibility",
             "x": -2320,
-            "y": 5920
+            "y": 2275.5555555555557
           },
           "path": {
             "a": [
               6840,
-              5160
+              1320
             ],
             "c1": [
               4940,
-              5160
+              1320
             ],
             "c2": [
               -420,
-              5920
+              2275.5555555555557
             ],
             "b": [
               -2320,
-              5920
+              2275.5555555555557
             ]
           }
         },
@@ -6917,31 +7023,31 @@
             "pageId": "miami-city-ballet",
             "side": "w",
             "x": 6840,
-            "y": 5940
+            "y": 2160
           },
           "to": {
             "pageId": "offerings",
             "side": "e",
             "anchor": "choose-a-starting-point",
             "x": -2320,
-            "y": 6080
+            "y": 2364.4444444444443
           },
           "path": {
             "a": [
               6840,
-              5940
+              2160
             ],
             "c1": [
               4940,
-              5940
+              2160
             ],
             "c2": [
               -420,
-              6080
+              2364.4444444444443
             ],
             "b": [
               -2320,
-              6080
+              2364.4444444444443
             ]
           }
         },
@@ -6953,7 +7059,7 @@
             "pageId": "miami-city-ballet",
             "side": "w",
             "x": 6840,
-            "y": 4380
+            "y": 6360
           },
           "to": {
             "pageId": "contact",
@@ -6965,11 +7071,11 @@
           "path": {
             "a": [
               6840,
-              4380
+              6360
             ],
             "c1": [
               4940,
-              4380
+              6360
             ],
             "c2": [
               2340,
@@ -6989,31 +7095,31 @@
             "pageId": "offerings",
             "side": "e",
             "x": -2320,
-            "y": 2720
+            "y": 2897.777777777778
           },
           "to": {
             "pageId": "dataland",
             "side": "w",
             "anchor": null,
             "x": 4680,
-            "y": -894.5454545454545
+            "y": 1985.4545454545455
           },
           "path": {
             "a": [
               -2320,
-              2720
+              2897.777777777778
             ],
             "c1": [
               -420,
-              2720
+              2897.777777777778
             ],
             "c2": [
               2780,
-              -894.5454545454545
+              1985.4545454545455
             ],
             "b": [
               4680,
-              -894.5454545454545
+              1985.4545454545455
             ]
           }
         },
@@ -7025,31 +7131,31 @@
             "pageId": "offerings",
             "side": "e",
             "x": -2320,
-            "y": 3360
+            "y": 3164.4444444444443
           },
           "to": {
             "pageId": "miami-city-ballet",
             "side": "w",
             "anchor": null,
             "x": 6840,
-            "y": 1260
+            "y": 3000
           },
           "path": {
             "a": [
               -2320,
-              3360
+              3164.4444444444443
             ],
             "c1": [
               -420,
-              3360
+              3164.4444444444443
             ],
             "c2": [
               4940,
-              1260
+              3000
             ],
             "b": [
               6840,
-              1260
+              3000
             ]
           }
         },
@@ -7061,31 +7167,31 @@
             "pageId": "offerings",
             "side": "e",
             "x": -2320,
-            "y": 2880
+            "y": 2986.6666666666665
           },
           "to": {
             "pageId": "dataland",
             "side": "w",
             "anchor": "build-the-proof",
             "x": 4680,
-            "y": -109.09090909090901
+            "y": 2901.818181818182
           },
           "path": {
             "a": [
               -2320,
-              2880
+              2986.6666666666665
             ],
             "c1": [
               -420,
-              2880
+              2986.6666666666665
             ],
             "c2": [
               2780,
-              -109.09090909090901
+              2901.818181818182
             ],
             "b": [
               4680,
-              -109.09090909090901
+              2901.818181818182
             ]
           }
         },
@@ -7097,31 +7203,31 @@
             "pageId": "offerings",
             "side": "e",
             "x": -2320,
-            "y": 3200
+            "y": 2808.8888888888887
           },
           "to": {
             "pageId": "write-with-open-access",
             "side": "w",
             "anchor": null,
             "x": 9120,
-            "y": 480
+            "y": 720
           },
           "path": {
             "a": [
               -2320,
-              3200
+              2808.8888888888887
             ],
             "c1": [
               -420,
-              3200
+              2808.8888888888887
             ],
             "c2": [
               7220,
-              480
+              720
             ],
             "b": [
               9120,
-              480
+              720
             ]
           }
         },
@@ -7133,31 +7239,31 @@
             "pageId": "offerings",
             "side": "e",
             "x": -2320,
-            "y": 3040
+            "y": 3075.5555555555557
           },
           "to": {
             "pageId": "dataland",
             "side": "w",
             "anchor": "emerging-technology-survey",
             "x": 4680,
-            "y": 676.363636363636
+            "y": 3818.181818181818
           },
           "path": {
             "a": [
               -2320,
-              3040
+              3075.5555555555557
             ],
             "c1": [
               -420,
-              3040
+              3075.5555555555557
             ],
             "c2": [
               2780,
-              676.363636363636
+              3818.181818181818
             ],
             "b": [
               4680,
-              676.363636363636
+              3818.181818181818
             ]
           }
         },
@@ -7205,7 +7311,7 @@
             "pageId": "offerings",
             "side": "e",
             "x": -2320,
-            "y": 3520
+            "y": 3253.3333333333335
           },
           "to": {
             "pageId": "contact",
@@ -7217,14 +7323,14 @@
           "path": {
             "a": [
               -2320,
-              3520
+              3253.3333333333335
             ],
             "c1": [
-              -953.3171627623328,
-              3520
+              -873.5129190422135,
+              3253.3333333333335
             ],
             "c2": [
-              -1366.6828372376672,
+              -1446.4870809577865,
               5376
             ],
             "b": [
@@ -7241,7 +7347,7 @@
             "pageId": "offerings",
             "side": "e",
             "x": -2320,
-            "y": 2560
+            "y": 2720
           },
           "to": {
             "pageId": "projects",
@@ -7253,11 +7359,11 @@
           "path": {
             "a": [
               -2320,
-              2560
+              2720
             ],
             "c1": [
               -420,
-              2560
+              2720
             ],
             "c2": [
               620,
@@ -7284,7 +7390,7 @@
             "side": "e",
             "anchor": "build-the-proof",
             "x": -2320,
-            "y": 3840
+            "y": 3431.1111111111113
           },
           "path": {
             "a": [
@@ -7297,11 +7403,11 @@
             ],
             "c2": [
               -420,
-              3840
+              3431.1111111111113
             ],
             "b": [
               -2320,
-              3840
+              3431.1111111111113
             ]
           }
         },
@@ -7320,7 +7426,7 @@
             "side": "e",
             "anchor": "emerging-technology-survey",
             "x": -2320,
-            "y": 4000
+            "y": 3520
           },
           "path": {
             "a": [
@@ -7333,11 +7439,11 @@
             ],
             "c2": [
               -420,
-              4000
+              3520
             ],
             "b": [
               -2320,
-              4000
+              3520
             ]
           }
         },
@@ -7349,31 +7455,31 @@
             "pageId": "projects",
             "side": "e",
             "x": 2960,
-            "y": 2760
+            "y": 3480
           },
           "to": {
             "pageId": "dataland",
             "side": "w",
             "anchor": null,
             "x": 4680,
-            "y": 1461.818181818182
+            "y": 4734.545454545454
           },
           "path": {
             "a": [
               2960,
-              2760
+              3480
             ],
             "c1": [
-              3951.262754568657,
-              2760
+              3939.3014639810217,
+              3480
             ],
             "c2": [
-              3688.737245431343,
-              1461.818181818182
+              3700.6985360189783,
+              4734.545454545454
             ],
             "b": [
               4680,
-              1461.818181818182
+              4734.545454545454
             ]
           }
         },
@@ -7392,7 +7498,7 @@
             "side": "e",
             "anchor": "explore-a-possibility",
             "x": -2320,
-            "y": 4160
+            "y": 3608.8888888888887
           },
           "path": {
             "a": [
@@ -7405,11 +7511,11 @@
             ],
             "c2": [
               -420,
-              4160
+              3608.8888888888887
             ],
             "b": [
               -2320,
-              4160
+              3608.8888888888887
             ]
           }
         },
@@ -7421,31 +7527,31 @@
             "pageId": "projects",
             "side": "e",
             "x": 2960,
-            "y": 3480
+            "y": 2760
           },
           "to": {
             "pageId": "miami-city-ballet",
             "side": "w",
             "anchor": null,
             "x": 6840,
-            "y": 2040
+            "y": 3840
           },
           "path": {
             "a": [
               2960,
-              3480
+              2760
             ],
             "c1": [
-              4860,
-              3480
+              4812.652498446484,
+              2760
             ],
             "c2": [
-              4940,
-              2040
+              4987.347501553516,
+              3840
             ],
             "b": [
               6840,
-              2040
+              3840
             ]
           }
         },
@@ -7464,7 +7570,7 @@
             "side": "e",
             "anchor": "signature-interaction",
             "x": -2320,
-            "y": 4320
+            "y": 3697.7777777777774
           },
           "path": {
             "a": [
@@ -7477,11 +7583,11 @@
             ],
             "c2": [
               -420,
-              4320
+              3697.7777777777774
             ],
             "b": [
               -2320,
-              4320
+              3697.7777777777774
             ]
           }
         },
@@ -7500,7 +7606,7 @@
             "side": "w",
             "anchor": null,
             "x": 9120,
-            "y": 1200
+            "y": 1560
           },
           "path": {
             "a": [
@@ -7513,11 +7619,11 @@
             ],
             "c2": [
               7220,
-              1200
+              1560
             ],
             "b": [
               9120,
-              1200
+              1560
             ]
           }
         },
@@ -7536,7 +7642,7 @@
             "side": "e",
             "anchor": "bring-it-to-life",
             "x": -2320,
-            "y": 4480
+            "y": 3786.666666666667
           },
           "path": {
             "a": [
@@ -7549,11 +7655,11 @@
             ],
             "c2": [
               -420,
-              4480
+              3786.666666666667
             ],
             "b": [
               -2320,
-              4480
+              3786.666666666667
             ]
           }
         },
@@ -7572,7 +7678,7 @@
             "side": "e",
             "anchor": "explore-a-possibility",
             "x": -2320,
-            "y": 4640
+            "y": 3875.5555555555557
           },
           "path": {
             "a": [
@@ -7585,11 +7691,11 @@
             ],
             "c2": [
               -420,
-              4640
+              3875.5555555555557
             ],
             "b": [
               -2320,
-              4640
+              3875.5555555555557
             ]
           }
         },
@@ -7608,7 +7714,7 @@
             "side": "e",
             "anchor": "signature-interaction",
             "x": -2320,
-            "y": 4800
+            "y": 3964.4444444444443
           },
           "path": {
             "a": [
@@ -7621,11 +7727,11 @@
             ],
             "c2": [
               -420,
-              4800
+              3964.4444444444443
             ],
             "b": [
               -2320,
-              4800
+              3964.4444444444443
             ]
           }
         },
@@ -7644,7 +7750,7 @@
             "side": "e",
             "anchor": "emerging-technology-survey",
             "x": -2320,
-            "y": 4960
+            "y": 4053.333333333333
           },
           "path": {
             "a": [
@@ -7657,11 +7763,11 @@
             ],
             "c2": [
               -420,
-              4960
+              4053.333333333333
             ],
             "b": [
               -2320,
-              4960
+              4053.333333333333
             ]
           }
         },
@@ -7716,7 +7822,7 @@
             "side": "e",
             "anchor": null,
             "x": -2320,
-            "y": 5120
+            "y": 4142.222222222223
           },
           "path": {
             "a": [
@@ -7729,11 +7835,11 @@
             ],
             "c2": [
               -420,
-              5120
+              4142.222222222223
             ],
             "b": [
               -2320,
-              5120
+              4142.222222222223
             ]
           }
         },
@@ -7745,31 +7851,31 @@
             "pageId": "write-with-open-access",
             "side": "w",
             "x": 9120,
-            "y": 4080
+            "y": 4920
           },
           "to": {
             "pageId": "offerings",
             "side": "e",
             "anchor": "signature-interaction",
             "x": -2320,
-            "y": 5760
+            "y": 4231.111111111111
           },
           "path": {
             "a": [
               9120,
-              4080
+              4920
             ],
             "c1": [
               7220,
-              4080
+              4920
             ],
             "c2": [
               -420,
-              5760
+              4231.111111111111
             ],
             "b": [
               -2320,
-              5760
+              4231.111111111111
             ]
           }
         },
@@ -7781,7 +7887,7 @@
             "pageId": "write-with-open-access",
             "side": "w",
             "x": 9120,
-            "y": -240
+            "y": -120
           },
           "to": {
             "pageId": "about",
@@ -7793,11 +7899,11 @@
           "path": {
             "a": [
               9120,
-              -240
+              -120
             ],
             "c1": [
               7220,
-              -240
+              -120
             ],
             "c2": [
               -420,
@@ -7817,7 +7923,7 @@
             "pageId": "write-with-open-access",
             "side": "w",
             "x": 9120,
-            "y": 3360
+            "y": 4080
           },
           "to": {
             "pageId": "contact",
@@ -7829,11 +7935,11 @@
           "path": {
             "a": [
               9120,
-              3360
+              4080
             ],
             "c1": [
               7220,
-              3360
+              4080
             ],
             "c2": [
               2340,

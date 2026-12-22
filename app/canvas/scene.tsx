@@ -4,6 +4,8 @@ import { memo, useEffect, useMemo, useRef } from 'react';
 import { Group, useFrame, useTwo, useZUI, type RefGroup } from 'react-two.js';
 import type { Graph, Layout } from '@/lib/graph';
 import { centreOn, planFlight, planFollow, type Flight, type Target } from '@/lib/camera';
+import { editing, introCamera, playIntro } from './intro';
+import { wordmarkBox } from './wordmark';
 import {
   BODY,
   buildOverlay,
@@ -16,14 +18,14 @@ import {
 
 export type FlightCommand = {
   target: Target;
-  token: number;
+  mode: 'intro' | 'snap' | 'fly' | 'resize';
   /** Ride this wire there instead of flying over the plane. */
   viaEdge?: string | null;
-} | null;
+};
 
 export type SceneBridge = {
   /** Set by the host to request a flight. Consumed on the next frame. */
-  command: FlightCommand;
+  command: FlightCommand | null;
   /** Line boxes measured from mounted prose, per page, in scene units. */
   texture: Texture;
   /** Edge id under the pointer, or null. */
@@ -33,17 +35,13 @@ export type SceneBridge = {
   /** Pages the camera has come close enough to that they should mount. */
   onReveal?: (ids: string[]) => void;
   /** Where the camera came to rest, once it has. Drives the address bar. */
-  onPlace?: (at: Place) => void;
+  onPlace?: (at: Place | null) => void;
 };
 
-/** A camera at rest, as the URL understands it: a page if you are looking at
- *  one, and the viewport centre either way. */
+/** A camera at rest after a manual gesture. */
 export type Place = {
-  pageId: string | null;
+  pageId: string;
   anchor: string | null;
-  x: number;
-  y: number;
-  scale: number;
 };
 
 /** Inertia. A pan that stops dead the instant the finger lifts feels like the
@@ -145,7 +143,9 @@ export const Scene = memo(function Scene({
   // change, an endpoint move or a pulse.
   const overlay = useMemo(() => buildOverlay(graph, layout), [graph, layout]);
 
-  const flight = useRef<{ flight: Flight; from: number; token: number } | null>(null);
+  const flight = useRef<{ flight: Flight; from: number } | null>(null);
+  const intro = useRef<ReturnType<typeof playIntro> | null>(null);
+  const logo = useMemo(() => wordmarkBox(layout, graph.units.cell), [layout, graph.units.cell]);
   const clock = useRef(0);
   const ctx = useRef<CanvasRenderingContext2D | null>(null);
 
@@ -158,7 +158,7 @@ export const Scene = memo(function Scene({
   /** A wheel gesture has no end event; this is how we notice it stopped. */
   const wheel = useRef({ last: 0, x: 0, y: 0, live: false });
   const still = useRef(0);
-  const placed = useRef(false);
+  const movedByUser = useRef(false);
   /** Set by the listener effect, called by the frame loop. */
   const stopWheel = useRef<() => void>(() => {});
   const revealed = useRef<Set<string>>(new Set());
@@ -176,6 +176,32 @@ export const Scene = memo(function Scene({
     const view = viewportEl.current;
     // Register after ZUI's listeners for the mounted renderer.
     if (!two || !view) return;
+
+    const skip = () => {
+      if (intro.current && !editing) bridge.current.command = { target: intro.current.target, mode: 'snap' };
+    };
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const onKey = (event: KeyboardEvent) => {
+      if (!intro.current || editing) return;
+      if (event.key === 'Escape' || event.key === 'Tab' || event.key === ' ') {
+        event.preventDefault();
+        skip();
+      }
+    };
+
+    // The viewport clips instead of scrolling. Give keyboard focus the
+    // same protection a scrolling document would, without moving on click.
+    const onFocus = (event: FocusEvent) => {
+      const el = event.target;
+      if (!(el instanceof HTMLElement) || !el.matches(':focus-visible') || intro.current) return;
+      const box = el.getBoundingClientRect();
+      const clip = view.getBoundingClientRect();
+      const dx = box.left < clip.left ? clip.left - box.left + 16
+        : box.right > clip.right ? clip.right - box.right - 16 : 0;
+      const dy = box.top < clip.top ? clip.top - box.top + 16
+        : box.bottom > clip.bottom ? clip.bottom - box.bottom - 16 : 0;
+      if (dx || dy) zui.panBy(dx, dy);
+    };
 
     /* The release velocity of whichever gesture just ended. A wheel moves the
      * camera's translation too — an anchored zoom slides the plane under the
@@ -218,6 +244,7 @@ export const Scene = memo(function Scene({
     };
 
     const down = (event: PointerEvent) => {
+      skip();
       drag.current = true;
       trail.current.length = 0;
       touches.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
@@ -231,6 +258,7 @@ export const Scene = memo(function Scene({
      * moved by this event by the time the sample is taken. */
     const move = (event: PointerEvent) => {
       if (!drag.current) return;
+      movedByUser.current = true;
       if (touches.current.has(event.pointerId)) {
         touches.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
       }
@@ -264,6 +292,8 @@ export const Scene = memo(function Scene({
      * sample is of the camera and not of the deltas — which means trackpad,
      * mouse wheel and pinch all measure the same quantity in the same units. */
     const spin = (event: WheelEvent) => {
+      skip();
+      movedByUser.current = true;
       glide.current.vx = 0;
       glide.current.vy = 0;
       glide.current.vz = 0;
@@ -284,23 +314,31 @@ export const Scene = memo(function Scene({
       launch(false);
     };
 
+    motion.addEventListener('change', skip);
+    window.addEventListener('keydown', onKey);
+    view.addEventListener('focusin', onFocus);
     view.addEventListener('pointerdown', down, { passive: true });
     window.addEventListener('pointermove', move, { passive: true });
     window.addEventListener('pointerup', up, { passive: true });
     window.addEventListener('pointercancel', up, { passive: true });
     view.addEventListener('wheel', spin, { passive: true });
     return () => {
+      motion.removeEventListener('change', skip);
+      window.removeEventListener('keydown', onKey);
+      view.removeEventListener('focusin', onFocus);
       view.removeEventListener('pointerdown', down);
       window.removeEventListener('pointermove', move);
       window.removeEventListener('pointerup', up);
       window.removeEventListener('pointercancel', up);
       view.removeEventListener('wheel', spin);
     };
-  }, [two, viewportEl, zui]);
+  }, [two, viewportEl, zui, bridge]);
+
+  useEffect(() => () => { intro.current?.dispose(); }, []);
 
   useFrame((_elapsed, delta) => {
     const view = viewportEl.current;
-    if (!view) return;
+    if (!view || !zui.instance.current) return;
     clock.current += delta;
 
     const state = zui.state.current;
@@ -308,23 +346,39 @@ export const Scene = memo(function Scene({
 
     /* 1 — advance any flight. One authority for the camera. */
     const cmd = bridge.current.command;
-    if (cmd && flight.current?.token !== cmd.token) {
-      const opts = { minZoom: graph.camera.minZoom, maxZoom: graph.camera.maxZoom };
-      const wire = cmd.viaEdge ? overlay.edges.find((L) => L.id === cmd.viaEdge) : undefined;
-      flight.current = {
-        // The wire's own four points — the same ones being drawn, and the
-        // same ones on the last load — so the camera rides what you clicked.
-        flight: wire
-          ? planFollow(state, wire, cmd.target, viewport, opts)
-          : planFlight(state, cmd.target, viewport, opts),
-        from: clock.current,
-        token: cmd.token,
-      };
+    if (cmd) {
+      bridge.current.command = null;
+      opened.current = true;
+      movedByUser.current = false;
+      flight.current = null;
       glide.current.vx = 0;
       glide.current.vy = 0;
       glide.current.vz = 0;
       wheel.current.live = false;
+      if (intro.current && cmd.mode === 'resize') {
+        intro.current.target = cmd.target;
+      } else {
+        intro.current?.dispose();
+        intro.current = null;
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (cmd.mode === 'intro' && (!reduce || editing)) {
+          intro.current = playIntro(view, cmd.target);
+        } else if (cmd.mode === 'fly' && !reduce) {
+          const wire = cmd.viaEdge ? overlay.edges.find((L) => L.id === cmd.viaEdge) : undefined;
+          flight.current = {
+            flight: wire
+              ? planFollow(state, wire, cmd.target, viewport, graph.camera)
+              : planFlight(state, cmd.target, viewport, graph.camera),
+            from: clock.current,
+          };
+        } else {
+          const at = centreOn(cmd.target, viewport);
+          zui.zoomTo(at.scale, viewport.width / 2, viewport.height / 2);
+          zui.panTo(at.x, at.y);
+        }
+      }
     }
+    if (!opened.current || (intro.current && !intro.current.ready)) return;
 
     // A wheel gesture that has gone quiet is a wheel gesture that ended.
     if (wheel.current.live && !drag.current && !flight.current &&
@@ -333,16 +387,22 @@ export const Scene = memo(function Scene({
       stopWheel.current();
     }
 
-    if (flight.current) {
+    if (intro.current) {
+      const run = intro.current;
+      const at = introCamera(run.shot, logo, run.target, viewport);
+      zui.zoomTo(at.scale, viewport.width / 2, viewport.height / 2);
+      zui.panTo(at.x, at.y);
+      if (run.done) {
+        run.dispose();
+        intro.current = null;
+      }
+    } else if (flight.current) {
       const { flight: f, from } = flight.current;
       const t = Math.min(1, (clock.current - from) / f.duration);
       const next = f.at(t);
       zui.zoomTo(next.scale, viewport.width / 2, viewport.height / 2);
       zui.panTo(next.x, next.y);
-      if (t >= 1) {
-        flight.current = null;
-        bridge.current.command = null;
-      }
+      if (t >= 1) flight.current = null;
     } else if (!drag.current && (glide.current.vx !== 0 || glide.current.vy !== 0 || glide.current.vz !== 0)) {
       const g = glide.current;
       // Integrate against a bounded step. A dropped frame or a tab waking up
@@ -377,7 +437,6 @@ export const Scene = memo(function Scene({
         wrote.current.transform = tf;
         dom.style.transform = tf;
         still.current = 0;
-        placed.current = false;
         /* Promote the prose to its own layer for the duration of the move.
          * While it is promoted the browser reuses one raster, which is what
          * makes the move cheap and what makes the type soft at any scale it
@@ -416,6 +475,7 @@ export const Scene = memo(function Scene({
       }
     }
     bridge.current.scale = s;
+    if (!view.hasAttribute('data-ready')) view.setAttribute('data-ready', '');
 
     /* 3 — mount what the camera has come close to. Only ever grows: a page
      *     that unmounted on the way past would take its measured endpoints and
@@ -428,7 +488,7 @@ export const Scene = memo(function Scene({
      *     zoom would mount everything it crossed; proximity should mount what
      *     *you* went to, not what the camera flew past. */
     if (
-      bridge.current.onReveal && opened.current && !flight.current &&
+      bridge.current.onReveal && !intro.current && !flight.current &&
       bodyPx >= REVEAL.bodyPx
     ) {
       const mx = viewport.width * REVEAL.margin;
@@ -474,14 +534,11 @@ export const Scene = memo(function Scene({
       }
     }
 
-    /* 3c — and the address bar, once the camera has come to rest. Google
-     *      Maps' arrangement: the URL is the camera, plus the place you are
-     *      looking at when you are looking at one. Written on settle rather
-     *      than per frame, and replaced rather than pushed, so Back leaves
-     *      the canvas instead of unwinding every pan. */
-    if (bridge.current.onPlace && opened.current && !flight.current &&
-        !placed.current && still.current >= SETTLE) {
-      placed.current = true;
+    // A deliberate navigation already has a URL. Only infer a new reading
+    // position after the user has moved the camera and let it settle.
+    if (bridge.current.onPlace && movedByUser.current && !intro.current &&
+        !flight.current && !drag.current && still.current >= SETTLE) {
+      movedByUser.current = false;
       const cx = (viewport.width / 2 - after.x) / s;
       const cy = (viewport.height / 2 - after.y) / s;
       let pageId: string | null = null;
@@ -502,7 +559,7 @@ export const Scene = memo(function Scene({
           if (a.y <= probe && a.y > best) { best = a.y; anchor = id; }
         }
       }
-      bridge.current.onPlace({ pageId, anchor, x: Math.round(cx), y: Math.round(cy), scale: s });
+      bridge.current.onPlace(pageId ? { pageId, anchor } : null);
     }
 
     /* 4 — and onto the canvas layer, from the same three numbers. */
@@ -535,39 +592,6 @@ export const Scene = memo(function Scene({
       bridge.current.texture,
     );
   });
-
-  // Frame the overview once. Layout changes are handled by CanvasRoot.
-  useEffect(() => {
-    const view = viewportEl.current;
-    if (!view || opened.current) return;
-    opened.current = true;
-    const { minX, minY, maxX, maxY } = layout.bounds;
-    const pad = graph.camera.overviewPadding;
-    const scale = Math.min(
-      view.clientWidth / (maxX - minX + pad * 2),
-      view.clientHeight / (maxY - minY + pad * 2),
-    );
-    const viewport = { width: view.clientWidth, height: view.clientHeight };
-    const centre = { x: (minX + maxX) / 2, y: (minY + maxY) / 2 };
-
-    /* A deep link claims the camera in a layout effect, which runs before
-     * this one — `/?p=offerings` sets its flight and then this would overrule
-     * it with the overview, and every shared link would land on the map
-     * instead of the page. Leave the flight alone and only put the camera
-     * where the DOM already is, so it departs from the overview the first
-     * paint showed rather than from ZUI's untouched identity transform. */
-    if (bridge.current.command) {
-      const at = centreOn({ ...centre, scale }, viewport);
-      zui.zoomTo(scale, viewport.width / 2, viewport.height / 2);
-      zui.panTo(at.x, at.y);
-      return;
-    }
-
-    bridge.current.command = { token: 1, target: { ...centre, scale } };
-    // Start parked at the destination's scale but off to one side, so the
-    // opening move is a short settle rather than a jump cut.
-    zui.zoomTo(scale * 0.82, viewport.width / 2, viewport.height / 2);
-  }, [graph, layout, viewportEl, zui, bridge]);
 
   return <Group ref={surface} />;
 });

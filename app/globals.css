@@ -75,62 +75,68 @@ body {
 }
 
 .wordmark-frame {
-  position: relative;
-  max-width: 100%;
+  position: absolute;
+  display: grid;
+  place-items: center;
+  font-family: var(--serif);
+  line-height: 0.98;
+  user-select: none;
+  pointer-events: none;
 }
 
 .wordmark {
-  margin: 0;
   white-space: nowrap;
-  font:
-    400 clamp(48px, 6.15vw, 130px)/0.98 'Instrument Serif',
-    Georgia,
-    serif;
   letter-spacing: -0.048em;
-  text-align: center;
 }
 
-.wordmark > div {
+.wordmark > span {
   position: relative;
   display: inline-block;
+  width: 0.36em;
+  font-style: italic;
 }
-.wordmark div.o1 {
+.wordmark .o1 {
   left: 0.012em;
 }
-.wordmark div.o2 {
+.wordmark .o2 {
   left: -0.036em;
 }
 
-.italic-o {
-  font-style: italic;
+/* In the original four-beat cycle, one letter changes each second.
+   Let the Anime.js timeline own both letters until the intro finishes. */
+@keyframes wordmark-tick {
+  0%, 75%, 100% { font-style: normal; }
+  25% { font-style: italic; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .viewport[data-ready]:not([data-intro]) .wordmark[data-in-view] > span {
+    animation: wordmark-tick 4s step-end infinite backwards;
+  }
+  .viewport[data-ready]:not([data-intro]) .wordmark[data-in-view] > .o2 {
+    animation-delay: 1s;
+  }
 }
 
 .registration {
   position: absolute;
-  font:
-    400 clamp(24px, 2.25vw, 48px)/1 'Instrument Serif',
-    Georgia,
-    serif;
-  font-weight: 200;
-  line-height: 0;
+  font-size: 0.366em;
+  line-height: 0.531;
 }
 .registration-tl {
   top: 0;
   left: 0;
-  transform: translateX(-100%);
 }
 .registration-tr {
   top: 0;
-  left: 100%;
+  right: 0;
 }
 .registration-bl {
   bottom: 0;
   left: 0;
-  transform: translateX(-100%);
 }
 .registration-br {
   bottom: 0;
-  left: 100%;
+  right: 0;
 }
 
 a {
@@ -157,17 +163,5 @@ a {
     left: 0;
     right: 0;
     font-size: 16px;
-  }
-  .wordmark {
-    font-size: clamp(38px, 8vw, 60px);
-  }
-  .registration {
-    font-size: 20px;
-  }
-}
-
-@media (max-width: 440px) {
-  .wordmark {
-    font-size: 13.4vw;
   }
 }

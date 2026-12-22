@@ -1,0 +1,473 @@
+import { expect, test, type Page } from '@playwright/test';
+import { pages, layouts } from '../content/graph.json';
+
+async function open(page: Page, path: string) {
+  const response = await page.goto(path);
+  expect(response?.status()).toBe(200);
+  await expect(page.locator('.viewport[data-ready]')).toBeVisible();
+}
+
+async function focused(page: Page, id: string) {
+  await expect(page.locator('.is-focused.is-open')).toHaveAttribute('data-page-node', id);
+  const canonical = page.locator('link[rel=canonical]');
+  await expect(canonical).toHaveCount(1);
+  await expect.poll(() => canonical.evaluate((link: HTMLLinkElement) => new URL(link.href).pathname))
+    .toBe(id === 'home' ? '/' : '/' + id);
+}
+
+test('each direct route frames its full page on the same map', async ({ page }) => {
+  for (const { id } of pages) {
+    await open(page, '/' + id);
+    await focused(page, id);
+    await expect(page.locator('.page-node')).toHaveCount(pages.length);
+    await expect(page.locator('.is-focused .prose:not(.is-preview)')).toBeInViewport();
+    await expect(page.locator('.play, .karaoke')).toHaveCount(0);
+    if (id === 'home') await expect(page.locator('.is-focused .page-name')).toHaveText('Home');
+    const top = await page.locator('.is-focused').evaluate(node => node.getBoundingClientRect().top);
+    expect(Math.abs(top)).toBeLessThan(1);
+  }
+  expect((await page.goto('/no-such-page'))?.status()).toBe(404);
+  await expect(page.locator('.viewport')).toHaveCount(0);
+});
+
+test('the accordion changes one panel at a time without moving the following heading', async ({ page, isMobile }) => {
+  await open(page, '/offerings#explore-a-possibility');
+  const rows = page.locator('.offering');
+  const buttons = rows.locator('button');
+  await expect(buttons).toHaveCount(5);
+  const next = page.locator('#a-shared-way-of-working');
+  const start = await next.evaluate(el => el.getBoundingClientRect().y);
+  for (const index of [0, 1, 2, 3, 4, 0]) {
+    const button = buttons.nth(index);
+    if (await button.getAttribute('aria-expanded') !== 'true') await button.click();
+    await expect(button).toHaveAttribute('aria-expanded', 'true');
+    await expect(rows.locator('button[aria-expanded=true]')).toHaveCount(1);
+    await expect.poll(() => rows.evaluateAll(nodes => nodes.map(n => n.clientHeight)))
+      .toEqual([0, 1, 2, 3, 4].map(i => i === index ? (isMobile ? 540 : 390) : 90));
+    await expect.poll(() => next.evaluate(el => el.getBoundingClientRect().y)).toBeCloseTo(start, 0);
+    await expect(rows.nth(index).locator('dt')).toHaveText(['The situation', 'The work', 'What you get']);
+    const spacing = await rows.nth(index).evaluate(row => {
+      const box = row.getBoundingClientRect();
+      const title = row.querySelector('button span:last-child')!.getBoundingClientRect();
+      const fields = row.querySelector('dl')!.getBoundingClientRect();
+      const footer = row.querySelector('.offering-case')!.getBoundingClientRect();
+      return {
+        indent: title.left - box.left, left: fields.left - box.left, right: box.right - fields.right,
+        gap: footer.top - fields.bottom, bottom: box.bottom - footer.bottom,
+      };
+    });
+    expect(spacing.indent).toBeGreaterThan(0);
+    expect(spacing.left).toBeCloseTo(spacing.indent, 0);
+    expect(spacing.right).toBeCloseTo(spacing.indent, 0);
+    expect(spacing.gap).toBeGreaterThan(0);
+    expect(spacing.bottom).toBeGreaterThan(0);
+    await expect(page).toHaveURL('/offerings#' + await rows.nth(index).getAttribute('id'));
+  }
+});
+
+test('a case link, Back and Forward keep the canvas and restore the chosen panel', async ({ page }) => {
+  await open(page, '/offerings#bring-it-to-life');
+  const original = await page.locator('.surface').elementHandle();
+  await expect(page.locator('#bring-it-to-life .offering-case')).toHaveText('No published case study yet');
+  await page.locator('#build-the-proof button').press('Enter');
+  await expect(page).toHaveURL('/offerings#build-the-proof');
+  await page.locator('#build-the-proof .offering-case a').click();
+  await expect(page).toHaveURL('/dataland#build-the-proof');
+  await focused(page, 'dataland');
+  await expect(page.locator('#build-the-proof')).toHaveCount(1);
+  await expect(page.locator('#build-the-proof')).toBeInViewport();
+  await page.goBack();
+  await focused(page, 'offerings');
+  await expect(page.locator('#build-the-proof button')).toHaveAttribute('aria-expanded', 'true');
+  await page.goBack();
+  await expect(page.locator('#bring-it-to-life button')).toHaveAttribute('aria-expanded', 'true');
+  await page.goForward();
+  await expect(page.locator('#build-the-proof button')).toHaveAttribute('aria-expanded', 'true');
+  expect(await original?.evaluate(el => el === document.querySelector('.surface'))).toBe(true);
+});
+
+test('keyboard focus stays on the visible page and follows accordion headings', async ({ page, browserName }) => {
+  await open(page, '/offerings');
+  await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab');
+  await expect(page.locator('.is-focused :focus')).toBeInViewport();
+  const buttons = page.locator('.offering button');
+  await buttons.first().focus();
+  for (const [key, index] of [['End', 4], ['ArrowDown', 0], ['ArrowUp', 4], ['Home', 0]] as const) {
+    await page.keyboard.press(key);
+    await expect(buttons.nth(index)).toBeFocused();
+    await expect(buttons.nth(index)).toBeInViewport();
+  }
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Space');
+  await expect(page).toHaveURL('/offerings#build-the-proof');
+});
+
+test('bookmarks keep their targets and new map links have clean paths', async ({ page }) => {
+  await open(page, '/?p=about&a=where-do-you-start');
+  await expect(page).toHaveURL('/about#where-do-you-start');
+  await focused(page, 'about');
+  await expect(page.locator('#where-do-you-start')).toBeInViewport();
+  await open(page, '/?c=500,0,0.044');
+  await expect(page).toHaveURL('/');
+  const logo = page.locator('.wordmark-frame');
+  const gaps = await logo.evaluate(el => {
+    const frame = (id: string) => document.querySelector('[data-page-node="' + id + '"]')!.getBoundingClientRect();
+    const name = el.getBoundingClientRect();
+    return [name.left - frame('about').right, frame('dataland').left - name.right, frame('home').top - name.bottom];
+  });
+  for (const gap of gaps) expect(gap).toBeCloseTo(720 * 0.044, 1);
+  await page.locator('.page-label[data-page=about]').click();
+  await expect(page).toHaveURL('/about');
+  await focused(page, 'about');
+  await expect(page.locator('#about-the-studio')).toBeInViewport();
+});
+
+test('dragging and double-clicking the canvas leave the text unselected', async ({ page }) => {
+  await open(page, '/#closing-the-gap');
+  const body = page.locator('.is-focused .lede');
+  const rect = (await body.boundingBox())!;
+  const x = rect.x + 36, y = rect.y + 12;
+  await page.mouse.dblclick(x, y);
+  expect(await page.evaluate(() => window.getSelection()?.toString())).toBe('');
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + 135, y + 48, { steps: 8 });
+  await page.mouse.up();
+  expect(await page.evaluate(() => window.getSelection()?.toString())).toBe('');
+  await expect.poll(async () => (await body.boundingBox())?.x ?? 0).toBeGreaterThan(rect.x + 10);
+});
+
+test('Trusted by loops in a single row, pauses and exposes each client once', async ({ page }) => {
+  for (const id of ['home', 'about']) {
+    await open(page, (id === 'home' ? '/' : '/about') + '#trusted-by');
+    await focused(page, id);
+    const strip = page.locator('.is-focused .trusted-by');
+    const images = strip.getByRole('img');
+    await expect(strip).toBeInViewport();
+    await expect(images).toHaveCount(id === 'home' ? 10 : 9);
+    await expect(strip.getByRole('img', { name: id === 'home' ? 'WITHIN' : 'Miami City Ballet' })).toBeVisible();
+    await expect.poll(() => images.evaluateAll(nodes =>
+      nodes.every(node => (node as HTMLImageElement).naturalWidth > 0))).toBe(true);
+    const state = () => strip.evaluate(el => el.getAnimations({ subtree: true }).map(a => a.playState));
+    await expect(strip.locator('.client-track')).toHaveCount(1);
+    await expect.poll(state).toEqual(['running']);
+    await strip.getByRole('button', { name: 'Pause client logos' }).click();
+    await expect.poll(state).toEqual(['paused']);
+    // The two copies must meet without a change of spacing, even on a phone.
+    const row = await strip.locator('.client-track').evaluate(track => {
+      const [a] = track.getAnimations();
+      const x = () => track.getBoundingClientRect().left;
+      const start = x();
+      a.currentTime = Number(a.currentTime) + 250;
+      const first = track.children[0], second = track.children[1];
+      return {
+        delta: x() - start,
+        lines: new Set([...track.querySelectorAll('li')].map(el => el.offsetTop)).size,
+        length: second.getBoundingClientRect().left - first.getBoundingClientRect().left,
+        width: track.getBoundingClientRect().width,
+        gap: second.firstElementChild!.getBoundingClientRect().left - first.lastElementChild!.getBoundingClientRect().right,
+        internal: first.children[1].getBoundingClientRect().left - first.children[0].getBoundingClientRect().right,
+      };
+    });
+    expect(row.delta).toBeLessThan(0);
+    expect(row.lines).toBe(1);
+    expect(row.length).toBeCloseTo(row.width / 2, 1);
+    expect(row.gap).toBeCloseTo(row.internal, 1);
+    await strip.getByRole('button', { name: 'Play client logos' }).click();
+    await expect.poll(state).toEqual(['running']);
+  }
+});
+
+test('reduced motion fits every client inside the same four lines', async ({ page }) => {
+  await open(page, '/#trusted-by');
+  const strip = page.locator('.is-focused .trusted-by');
+  const next = page.locator('#hard-to-categorize');
+  const y = await next.evaluate(el => el.getBoundingClientRect().top);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(strip.getByRole('button')).toHaveCount(0);
+  await expect(strip.locator('img:visible')).toHaveCount(10);
+  expect(await strip.evaluate(el => {
+    const box = el.getBoundingClientRect();
+    return !el.getAnimations({ subtree: true }).length && el.clientHeight === 120 &&
+      [...el.querySelectorAll('ul:not([aria-hidden]) img')].every(img => {
+        const r = img.getBoundingClientRect();
+        return r.left >= box.left && r.right <= box.right && r.top >= box.top && r.bottom <= box.bottom;
+      });
+  })).toBe(true);
+  expect(await next.evaluate(el => el.getBoundingClientRect().top)).toBeCloseTo(y, 1);
+});
+
+test('How we work follows each arrow with one description, then returns to Define', async ({ page, isMobile }) => {
+  await open(page, '/#how-we-work');
+  const cycle = page.locator('.work-cycle');
+  await expect(cycle).toBeInViewport();
+  const svg = cycle.locator('svg');
+  await expect(svg).toHaveAttribute('width', isMobile ? '440' : '720');
+  const paths = svg.locator('#Ring path');
+  await expect(paths).toHaveCount(6);
+  const lengths = () => paths.evaluateAll(nodes =>
+    nodes.filter((_, i) => i % 2 === 0).map(el => (el as SVGPathElement).getTotalLength()));
+  const full = isMobile ? 159 : 199;
+  const selected = cycle.getByRole('radio', { checked: true });
+  const copy = cycle.locator('.work-copy:visible');
+  const colors = new Set<string>();
+  const luminance = (rgb: string) => {
+    const [r, g, b] = rgb.match(/\d+/g)!.map(channel => Number(channel) / 255)
+      .map(c => c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const paper = await page.locator('.viewport').evaluate(el => getComputedStyle(el).backgroundColor);
+  const descriptions = [
+    ['Define', 'Get specific about the problem'],
+    ['Iterate', 'Turn the idea into a form'],
+    ['Deliver', 'Put the work in your hands.'],
+  ];
+  for (const [i, [title, text]] of descriptions.entries()) {
+    await expect(selected).toHaveAccessibleName(new RegExp(title));
+    await expect(copy).toContainText(text);
+    const color = await cycle.locator('input:checked + span').evaluate(el => getComputedStyle(el).color);
+    colors.add(color);
+    expect((luminance(paper) + 0.05) / (luminance(color) + 0.05)).toBeGreaterThanOrEqual(7);
+    await expect(copy).toHaveCSS('color', color);
+    await expect(copy).toHaveCSS('border-left', `2px solid ${color}`);
+    await expect(copy).toHaveCSS('padding-left', '22px');
+    await expect.poll(async () => {
+      const arcs = await lengths();
+      return arcs[i] > 0 && arcs[i] < full &&
+        arcs.slice(0, i).every(n => Math.round(n) === full) && arcs.slice(i + 1).every(n => n === 0);
+    }, { intervals: [80] }).toBe(true);
+  }
+  expect(colors.size).toBe(3);
+  await expect.poll(async () => (await lengths()).map(Math.round)).toEqual([full, full, full]);
+  await expect(selected).toHaveAccessibleName(/Define/);
+  await expect(copy).toContainText(descriptions[0][1]);
+  expect(await cycle.evaluate(root => [root, ...root.querySelectorAll('.work-ring, svg, ol, li, span')]
+    .every(el => getComputedStyle(el).backgroundColor === 'rgba(0, 0, 0, 0)'))).toBe(true);
+});
+
+test('the work ring lets the reader take over until the next camera entry', async ({ page, isMobile }) => {
+  await open(page, '/#how-we-work');
+  const cycle = page.locator('.work-cycle');
+  const ring = cycle.locator('.work-ring');
+  const copy = cycle.locator('.work-copy:visible');
+  const steps = cycle.getByRole('radio');
+  const links = page.locator('[data-block="cycle"] + [data-block="cta"] a');
+  await expect(links.first()).toHaveAttribute('href', '/contact');
+  await expect(ring.locator('svg')).toHaveCount(1);
+  await page.evaluate(() => document.fonts.ready);
+  const y = await links.first().evaluate(el => el.getBoundingClientRect().top);
+  if (isMobile) await steps.nth(1).tap();
+  else await steps.nth(1).click();
+  await expect(copy.locator('p')).toHaveCount(2);
+  await expect(copy).toContainText('videos, and 3D models.');
+  await steps.nth(1).press('ArrowRight');
+  await expect(steps.last()).toBeChecked();
+  await expect(copy).toHaveText('Put the work in your hands.');
+  await expect(page).toHaveURL('/#how-we-work');
+  expect(await links.first().evaluate(el => el.getBoundingClientRect().top)).toBeCloseTo(y, 1);
+  const layout = isMobile ? layouts.phone : layouts.desktop;
+  expect(await cycle.evaluate(el => el.closest('article')!.offsetHeight)).toBe(layout.pages.home.contentHeight - 120);
+
+  // Pan the actual canvas, first partway and then completely out and back.
+  const { height } = page.viewportSize()!;
+  await page.mouse.move(12, 24);
+  await page.mouse.down();
+  await page.mouse.move(12, height / 2, { steps: 5 });
+  await expect(ring).toBeInViewport();
+  await expect(steps.last()).toBeChecked();
+  await page.mouse.move(12, height - 24, { steps: 5 });
+  await expect(ring).not.toBeInViewport();
+  await page.mouse.move(12, 24, { steps: 5 });
+  await expect(ring).toBeInViewport();
+  await expect(steps.first()).toBeChecked();
+  await expect(copy).toContainText('Get specific about the problem');
+  await expect(steps.nth(1)).toBeChecked();
+  await page.mouse.up();
+});
+
+test('the process ring adapts to a narrower measure and reduced motion', async ({ page }) => {
+  await open(page, '/#how-we-work');
+  await expect(page.locator('.work-ring svg')).toHaveCount(1);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 360, height: 740 });
+  await expect(page.locator('.work-ring svg')).toHaveAttribute('width', '440');
+  await expect.poll(() => page.locator('.work-ring #Ring path[stroke]').evaluateAll(elements =>
+    elements.map(el => Math.round((el as SVGPathElement).getTotalLength())).filter(length => length > 36)
+  )).toEqual([159, 159, 159]);
+  await expect(page.locator('.work-cycle')).toBeInViewport();
+  await page.getByRole('radio', { name: /Deliver/ }).click();
+  await expect(page.locator('.work-copy:visible')).toHaveText('Put the work in your hands.');
+});
+
+test('project credits are numbered in the reading column on both measures', async ({ page, isMobile }) => {
+  const layout = isMobile ? layouts.phone : layouts.desktop;
+  for (const [id, count] of [['dataland', 7], ['miami-city-ballet', 2], ['write-with-open-access', 4]] as const) {
+    await open(page, '/' + id + '#credits');
+    await expect(page.locator('#credits')).toBeInViewport();
+    const body = page.locator('.is-focused .prose');
+    const rows = body.locator('.sources li');
+    await expect(rows).toHaveCount(count);
+    await expect(rows.locator('a[href^="https://"] cite')).toHaveCount(count);
+    await expect(rows.locator('p')).toHaveCount(count);
+    await page.evaluate(() => document.fonts.ready);
+    expect(await rows.evaluateAll(nodes => nodes.every(el =>
+      el.clientWidth >= el.scrollWidth && (el as HTMLElement).offsetHeight % 30 === 0))).toBe(true);
+    expect(await body.evaluate(el => el.clientHeight + el.clientTop)).toBe(layout.pages[id].contentHeight - 120);
+  }
+});
+
+test('reduced motion skips the intro and opens Home immediately', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await open(page, '/');
+  await focused(page, 'home');
+  await expect(page.locator('#closing-the-gap')).toBeInViewport();
+  await expect(page.locator('.wordmark .o2')).toHaveCSS('font-style', 'italic');
+  await page.locator('.is-focused .cta [data-page=offerings]').first().click();
+  await expect(page).toHaveURL('/offerings');
+  await focused(page, 'offerings');
+});
+
+test('skipping and returning to Home never replay the opening', async ({ page, isMobile }) => {
+  await open(page, '/');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#closing-the-gap')).toBeInViewport();
+  const link = page.locator('.is-focused .cta [data-page=offerings]').first();
+  if (isMobile) await link.tap();
+  else await link.click();
+  await focused(page, 'offerings');
+  await expect(page.locator('#what-does-your-idea-need-next')).toBeInViewport();
+  await page.goBack();
+  await expect(page.locator('#closing-the-gap')).toBeInViewport({ timeout: 2000 });
+  await expect(page.locator('.surface')).not.toHaveClass(/is-moving/);
+  if (!isMobile) {
+    await page.mouse.move(120, 400);
+    await page.mouse.wheel(0, 4500);
+    await expect(page.locator('.surface')).toHaveClass(/is-distant/);
+    await expect(page.locator('.surface')).not.toHaveClass(/is-moving/);
+  }
+  await expect(page).toHaveURL('/');
+});
+
+test('the reveal eases out and the zoom into Home keeps one fixed origin', async ({ page }) => {
+  await open(page, '/');
+  const frames = await page.locator('.wordmark-frame').evaluate(async el => {
+    const samples = [];
+    const surface = el.closest('.surface')!;
+    const home = surface.querySelector('[data-page-node="home"]')!;
+    const start = performance.now();
+    do {
+      const rect = el.getBoundingClientRect();
+      const page = home.getBoundingClientRect();
+      samples.push({
+        time: performance.now() - start, left: rect.left, right: rect.right, height: rect.height,
+        homeLeft: page.left, homeTop: page.top,
+        letters: [...el.querySelectorAll('.wordmark span')].map(o => getComputedStyle(o).fontStyle).join(' '),
+      });
+      if (Math.abs(page.top) < 0.05 && !surface.classList.contains('is-moving')) break;
+      await new Promise(requestAnimationFrame);
+    } while (performance.now() - start < 7000);
+    return samples;
+  });
+  const { height, width } = page.viewportSize()!;
+  const pan = frames.slice(0, frames.findIndex(f => f.height < height - 1));
+  expect(pan[0].height).toBeCloseTo(height, 0);
+  expect([...new Set(pan.map(f => f.letters))]).toEqual(['normal normal', 'italic normal', 'italic italic']);
+  expect(pan.at(-1)!.left).toBeLessThan(-width);
+
+  // The right edge used to stick to the viewport until the last few frames.
+  const min = Math.min(...frames.map(f => f.height));
+  const fit = frames.findIndex(f => f.height <= min + 0.01);
+  expect(frames[fit].left).toBeCloseTo(width * 0.06, 0);
+  expect(frames[fit].right).toBeCloseTo(width * 0.94, 0);
+  // Allow for the frames on either side of each 350 ms move.
+  const at = (a: number, b: number, t: number) => {
+    const time = frames[a].time + (frames[b].time - frames[a].time) * t;
+    return frames.slice(a, b + 1).reduce((nearest, f) =>
+      Math.abs(f.time - time) < Math.abs(nearest.time - time) ? f : nearest);
+  };
+  expect(Math.abs(frames[fit].time - pan.at(-1)!.time - 350)).toBeLessThan(65);
+  const middle = at(pan.length - 1, fit, 0.5);
+  expect(Math.abs((height - middle.height) / (height - min) - Math.SQRT1_2)).toBeLessThan(0.09);
+  // The turn can fall between frames. The pan ends with the wordmark's
+  // right edge flush with the viewport, a little past the last pan sample.
+  let previousLeft = width - (pan[0].right - pan[0].left);
+  for (let i = pan.length; i <= fit; i++) {
+    const f = frames[i];
+    const progress = (height - f.height) / (height - min);
+    expect(f.left).toBeGreaterThanOrEqual(previousLeft - 0.1);
+    previousLeft = f.left;
+    expect(f.right).toBeCloseTo(width * (1 - 0.06 * progress), 0);
+  }
+
+  // A fixed zoom origin requires identical progress on both axes and scale.
+  const start = frames.findLastIndex(f => f.height <= min + 0.01);
+  const end = frames.findIndex((f, i) => i > start && Math.abs(f.height - frames.at(-1)!.height) < 0.05);
+  const from = frames[start], to = frames[end];
+  const landing = frames.slice(start, end + 1);
+  expect(landing.length).toBeGreaterThan(4);
+  for (const f of landing) {
+    const zoom = (f.height - min) / (to.height - min);
+    expect(f.homeLeft).toBeCloseTo(from.homeLeft + (to.homeLeft - from.homeLeft) * zoom, 1);
+    expect(f.homeTop).toBeCloseTo(from.homeTop + (to.homeTop - from.homeTop) * zoom, 1);
+  }
+  expect(Math.abs(to.time - from.time - 350)).toBeLessThan(65);
+  for (const t of [0.25, 0.75]) {
+    const remaining = (1 + Math.cos(Math.PI * t)) / 2;
+    expect(Math.abs(at(start, end, t).homeTop / from.homeTop - remaining)).toBeLessThan(0.09);
+  }
+  await expect(page.locator('#closing-the-gap')).toBeInViewport();
+  await expect(page).toHaveURL('/');
+});
+
+test('the visible wordmark alternates one o per second outside the intro', async ({ page }) => {
+  await open(page, '/?c=1200,-1190,0.06');
+  const word = page.locator('.wordmark');
+  const running = () => word.evaluate(el => el.getAnimations({ subtree: true }).length);
+  await expect.poll(running).toBe(2);
+  const phases = await word.evaluate(el => {
+    const animations = el.getAnimations({ subtree: true });
+    for (const a of animations) a.pause();
+    return [500, 1500, 2500, 3500, 4500].map(time => {
+      for (const a of animations) a.currentTime = time;
+      return [...el.children].map(o => getComputedStyle(o).fontStyle).join(' ');
+    });
+  });
+  expect(phases).toEqual(['normal normal', 'italic normal', 'italic italic', 'normal italic', 'normal normal']);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect.poll(running).toBe(0);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await expect.poll(running).toBe(2);
+  await page.locator('.page-label[data-page=home]').click();
+  await focused(page, 'home');
+  await expect.poll(running).toBe(0);
+});
+
+test.describe('without scripting', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('the narrow document keeps the whole process diagram and all three labels', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 760 });
+    await page.goto('/#how-we-work');
+    const cycle = page.locator('.work-cycle');
+    await expect(cycle.getByRole('listitem')).toHaveCount(3);
+    await expect(cycle.locator('.work-ring')).toHaveCSS('background-image', /how-we-work-phone\.svg/);
+    expect(await cycle.evaluate(root => [...root.querySelectorAll('label')].every(label => {
+      const r = label.getBoundingClientRect();
+      return r.left >= 0 && r.right <= window.innerWidth;
+    }))).toBe(true);
+    await cycle.getByRole('radio', { name: /Iterate/ }).click();
+    await expect(cycle.locator('.work-copy:visible')).toContainText('Keep what holds up.');
+  });
+
+  test('the full page and section links remain readable', async ({ page }) => {
+    await page.goto('/offerings');
+    await expect(page.locator('.offering-detail:visible')).toHaveCount(5);
+    const links = page.locator('.labels');
+    expect(await links.evaluate(el => el.getBoundingClientRect().top)).toBeGreaterThan(1000);
+    await links.locator('a[href="/about"]').click();
+    await focused(page, 'about');
+    await expect(page.locator('#our-founder')).toBeVisible();
+    await expect(page.locator('.trusted-by img:visible')).toHaveCount(9);
+    await expect(page.locator('.trusted-by button')).toBeHidden();
+  });
+});

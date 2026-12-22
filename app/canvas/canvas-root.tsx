@@ -9,16 +9,17 @@ import {
   useState,
   useSyncExternalStore,
 } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
 import { Canvas } from 'react-two.js';
 import type { Graph, Layout, LayoutName, Page, Placement } from '@/lib/graph';
-import { runsToText, splitMarginalia } from '@/lib/graph';
+import { pageById, pageHref, runsToText, splitMarginalia } from '@/lib/graph';
 import { assignColors } from '@/lib/palette';
-import { BlockView, CitationBlock, Copy, MarginNote } from './blocks';
+import { BlockView, CitationBlock, Copy, MarginNote, Offering } from './blocks';
 import { BODY } from './overlay';
-import { Playback } from './playback';
-import { Scene, type Place, type SceneBridge } from './scene';
+import { Wordmark, wordmarkBox } from './wordmark';
+import { Scene, type FlightCommand, type Place, type SceneBridge } from './scene';
 
-type Focus = { pageId: string; anchor: string | null };
+type Destination = Place & Pick<FlightCommand, 'viaEdge' | 'mode'>;
 
 /* Which measure this viewport gets.
  *
@@ -61,11 +62,24 @@ const MEASURE_EARLY = 60;
 const MEASURE_SETTLED = STAGGER_MAX + 640;
 
 export function CanvasRoot({ graph }: { graph: Graph }) {
+  const pathname = usePathname();
+  const page = pathname === '/'
+    ? graph.pages.find((p) => p.kind === 'home')
+    : pageById(graph, pathname.slice(1));
+  if (!page) return null; // Leave unknown paths to Next's not-found page.
+  return (
+    <main className="canvas-page">
+      <CanvasWorld graph={graph} routeId={page.id} />
+    </main>
+  );
+}
+
+function CanvasWorld({ graph, routeId }: { graph: Graph; routeId: string }) {
+  const router = useRouter();
   const viewport = useRef<HTMLDivElement | null>(null);
   const surface = useRef<HTMLDivElement | null>(null);
   const overlayEl = useRef<HTMLCanvasElement | null>(null);
   const labels = useRef<HTMLDivElement | null>(null);
-  const tokenRef = useRef(1);
 
   const measure = useMeasure();
   const layout: Layout = graph.layouts[measure];
@@ -76,33 +90,48 @@ export function CanvasRoot({ graph }: { graph: Graph }) {
     highlight: null,
     scale: 1,
   });
-  const getScale = useCallback(() => bridge.current.scale, []);
 
   const [size, setSize] = useState<{ width: number; height: number } | null>(null);
-  const [open, setOpen] = useState<Set<string>>(new Set());
-  const [pending, setPending] = useState<(Focus & { via: string | null }) | null>(null);
-  const [focus, setFocus] = useState<Focus | null>(null);
-
+  // Render the requested page in full on the server, then keep every page
+  // visited by the camera mounted for the lifetime of the shared layout.
+  const [open, setOpen] = useState(() => new Set([routeId]));
+  const [pending, setPending] = useState<Destination | null>(null);
+  const [focus, setFocus] = useState<Place | null>({ pageId: routeId, anchor: null });
   const byId = useMemo(() => new Map(graph.pages.map((p) => [p.id, p])), [graph.pages]);
-
-  /* The page a bare `/` opens on. Chosen by kind, not by id or by position:
-   * the origin of the plane is a coordinate decision and the first page in
-   * reading order is an authoring one, and neither of them has to stay the
-   * front door. */
-  const homeId = useMemo(
-    () => (graph.pages.find((page) => page.kind === 'home') ?? graph.pages[0])?.id ?? null,
-    [graph.pages],
-  );
   const colors = useMemo(() => assignColors(graph.pages.map((p) => p.id)), [graph.pages]);
+  const offerings = useMemo(() => graph.pages.find((p) => p.kind === 'offerings')
+    ?.blocks.filter((b) => b.type === 'offering').map((b) => b.anchor!) ?? [], [graph]);
+  const [offering, setOffering] = useState(offerings[0]);
 
-  /* Mount the destination before the camera leaves, so nothing is ever seen
-   * appearing. Phase one adds it to `open`; phase two, once React has
-   * committed, starts the flight. */
-  const goTo = useCallback((pageId: string, anchor: string | null, via: string | null = null) => {
+  const address = useCallback(({ pageId, anchor }: Place, replace = false) => {
+    const href = pageHref(pageId, anchor);
+    if (href === location.pathname + location.search + location.hash) return;
+    if (replace) router.replace(href, { scroll: false });
+    else router.push(href, { scroll: false });
+  }, [router]);
+
+  const aim = useCallback((destination: Destination) => {
+    const { pageId, anchor } = destination;
     if (!byId.has(pageId)) return;
-    setOpen((prev) => (prev.has(pageId) ? prev : new Set(prev).add(pageId)));
-    setPending({ pageId, anchor, via });
-  }, [byId]);
+    if (byId.get(pageId)?.kind === 'offerings') {
+      setOffering(anchor && offerings.includes(anchor) ? anchor : offerings[0]);
+    }
+    setOpen((prev) => prev.has(pageId) ? prev : new Set(prev).add(pageId));
+    setPending(destination);
+  }, [byId, offerings]);
+
+  const goTo = useCallback((pageId: string, anchor: string | null, viaEdge?: string | null) => {
+    if (!byId.has(pageId)) return;
+    aim({ pageId, anchor, viaEdge, mode: 'fly' });
+    address({ pageId, anchor });
+  }, [aim, address, byId]);
+
+  const selectOffering = useCallback((anchor: string) => {
+    const next = { pageId: 'offerings', anchor };
+    setOffering(anchor);
+    setFocus(next);
+    address(next);
+  }, [address]);
 
   /* Proximity mounting. The scene decides — it is the only thing that knows
    * the camera every frame — and hands over the whole set each time it grows.
@@ -119,32 +148,37 @@ export function CanvasRoot({ graph }: { graph: Graph }) {
     return () => { bridge.current.onReveal = undefined; };
   }, []);
 
-  /* The address bar follows the camera, the way a map's does: the URL names
-   * the page you are looking at, or the camera itself when you are not
-   * looking at one. Written when the camera stops rather than while it moves,
-   * and replaced rather than pushed — Back should leave the canvas, not
-   * unwind every pan. A page URL stays `/?p=…`, which is the canvas; `/…` is
-   * the same page as a plain document, and both are in the sitemap. */
+  // Panning to a page replaces the current entry. A free pan or zoom
+  // leaves the last readable URL alone, and never emits camera coordinates.
   useEffect(() => {
-    bridge.current.onPlace = (at: Place) => {
-      const url = at.pageId
-        ? `/?p=${at.pageId}${at.anchor ? `&a=${at.anchor}` : ''}`
-        : `/?c=${at.x},${at.y},${Number(at.scale.toPrecision(3))}`;
-      if (url === window.location.pathname + window.location.search) return;
-      window.history.replaceState(null, '', url);
-      setFocus(at.pageId ? { pageId: at.pageId, anchor: at.anchor } : null);
+    bridge.current.onPlace = (place) => {
+      if (!place) {
+        // Resizing an overview should preserve the user's camera.
+        setFocus(null);
+        return;
+      }
+      let { pageId, anchor } = place;
+      if (pageId === 'offerings' && anchor && offerings.includes(anchor)) anchor = offering;
+      const next = { pageId, anchor };
+      setFocus(next);
+      address(next, true);
     };
     return () => { bridge.current.onPlace = undefined; };
-  }, []);
+  }, [address, offering, offerings]);
 
-  /* A layout effect, not a frame callback: the destination is already in the
-   * DOM by the time this runs, so the flight can begin in the same commit with
-   * no frame of latency and nothing a throttled rAF can defer. */
+  // Wait for the destination and the correct measure to be committed before
+  // issuing a camera command. A resize during the intro updates its endpoint.
+  const previousSize = useRef(size);
+  const previousMeasure = useRef(measure);
   useLayoutEffect(() => {
-    if (!pending || !open.has(pending.pageId)) return;
-    const view = viewport.current;
-    const place = layout.pages[pending.pageId];
-    if (!view || !place) return;
+    if (!size || (measure === 'phone') !== window.matchMedia(PHONE).matches) return;
+    const resized = previousSize.current !== size || previousMeasure.current !== measure;
+    previousSize.current = size;
+    previousMeasure.current = measure;
+    const destination = pending ?? (resized && focus ? { ...focus, mode: 'resize' as const } : null);
+    if (!destination || !open.has(destination.pageId)) return;
+    const place = layout.pages[destination.pageId];
+    if (!place) return;
 
     /* Frame the column and its margin apparatus together — the notes are part
      * of the page, not an afterthought beside it — but only while both fit at
@@ -158,63 +192,28 @@ export function CanvasRoot({ graph }: { graph: Graph }) {
      * bezel and push the in-text marks, which hang to the left of the measure,
      * off the screen entirely. */
     const spread = place.width + graph.units.gutterGap + layout.gutter;
-    const wide = (view.clientWidth * 0.88 * BODY) / spread >= LEGIBLE;
+    const wide = (size.width * 0.88 * BODY) / spread >= LEGIBLE;
     const framed = wide ? spread : place.width;
     const scale = Math.min(
       graph.camera.maxZoom,
-      Math.max(0.3, (view.clientWidth * (wide ? 0.88 : 0.92)) / framed),
+      Math.max(0.3, (size.width * (wide ? 0.88 : 0.92)) / framed),
     );
 
-    const anchorY = pending.anchor ? place.anchors[pending.anchor]?.y : undefined;
-    const y =
-      anchorY !== undefined
-        ? place.y + anchorY + view.clientHeight / (scale * 3)
-        : place.y + Math.min(place.height, view.clientHeight / scale) / 2;
+    const anchorY = destination.anchor ? place.anchors[destination.anchor]?.y : undefined;
+    const y = anchorY !== undefined
+      ? place.y + anchorY + size.height / (scale * 3)
+      : place.y + Math.min(place.height, size.height / scale) / 2;
 
-    tokenRef.current += 1;
     bridge.current.command = {
-      token: tokenRef.current,
       target: { x: place.x + framed / 2, y, scale },
-      viaEdge: pending.via,
+      mode: destination.mode,
+      viaEdge: pending?.viaEdge,
     };
-    setFocus({ pageId: pending.pageId, anchor: pending.anchor });
-    setPending(null);
-
-    const url = `/?p=${pending.pageId}${pending.anchor ? `&a=${pending.anchor}` : ''}`;
-    window.history.replaceState(null, '', url);
-  }, [pending, open, layout, graph.camera.maxZoom, graph.units.gutterGap]);
-
-  /* The scale the whole plane sits at. The padding is in *scene* units, not
-   * screen pixels: a fixed pixel inset eats a short viewport's height long
-   * before it eats its width, which would frame the same map differently
-   * depending on which axis happened to be tighter. */
-  const fitAll = useCallback(
-    (view: HTMLElement) => {
-      const { minX, minY, maxX, maxY } = layout.bounds;
-      const pad = graph.camera.overviewPadding;
-      return Math.min(
-        view.clientWidth / (maxX - minX + pad * 2),
-        view.clientHeight / (maxY - minY + pad * 2),
-      );
-    },
-    [layout, graph.camera.overviewPadding],
-  );
-
-  /* Place the surface at the overview before anything renders. Two.js owns
-   * the transform from its first tick onward, but that tick is a frame away —
-   * and never arrives at all in a backgrounded tab, where rAF is paused.
-   * Without this the pages would paint once at raw scene coordinates. */
-  useLayoutEffect(() => {
-    const view = viewport.current;
-    const dom = surface.current;
-    if (!view || !dom || dom.style.transform) return;
-    const { minX, minY, maxX, maxY } = layout.bounds;
-    const scale = fitAll(view);
-    dom.style.transform =
-      `translate3d(${view.clientWidth / 2 - ((minX + maxX) / 2) * scale}px, ` +
-      `${view.clientHeight / 2 - ((minY + maxY) / 2) * scale}px, 0) scale(${scale})`;
-    bridge.current.scale = scale;
-  }, [layout, fitAll]);
+    if (pending) {
+      setFocus({ pageId: pending.pageId, anchor: pending.anchor });
+      setPending(null);
+    }
+  }, [pending, open, focus, size, measure, layout, graph.camera.maxZoom, graph.units.gutterGap]);
 
   useLayoutEffect(() => {
     const view = viewport.current;
@@ -243,47 +242,41 @@ export function CanvasRoot({ graph }: { graph: Graph }) {
     };
   }, []);
 
-  /* Deep link on load. Either a page — /?p=offerings&a=explore-a-possibility —
-   * or, when the camera came to rest somewhere that is not a page, the camera
-   * itself: /?c=x,y,scale. Both are what the address bar was last left at, so
-   * a copied URL reopens the view it was copied from.
-   *
-   * With neither — a bare `/`, or coordinates that do not parse — the canvas
-   * opens on the home page. The plane is still the first thing you see,
-   * because the opening flight departs from the overview; it just no longer
-   * stops there, which left the front door on a map with no way in. */
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const p = params.get('p');
-    if (p && byId.has(p)) { goTo(p, params.get('a')); return; }
-
-    const c = params.get('c');
-    const [x, y, z] = (c ?? '').split(',').map(Number);
-    if (c && [x, y, z].every(Number.isFinite)) {
-      tokenRef.current += 1;
-      bridge.current.command = {
-        token: tokenRef.current,
-        target: {
-          x,
-          y,
-          scale: Math.min(graph.camera.maxZoom, Math.max(graph.camera.minZoom, z)),
-        },
-      };
-      return;
+  // The shared canvas handles clicks immediately. Browser history and
+  // directly edited fragments enter here instead, without adding an entry.
+  const initialized = useRef(false);
+  useLayoutEffect(() => {
+    const restore = (initial: boolean) => {
+      const { pathname, search, hash } = window.location;
+      const params = new URLSearchParams(search);
+      const coordinates = pathname === '/' ? params.get('c')?.split(',').map(Number) : null;
+      if (coordinates?.length === 3 && coordinates.every(Number.isFinite)) {
+        const [x, y, z] = coordinates;
+        const scale = Math.min(graph.camera.maxZoom, Math.max(graph.camera.minZoom, z));
+        bridge.current.command = { target: { x, y, scale }, mode: 'snap' };
+        setFocus(null);
+        address({ pageId: 'home', anchor: null }, true);
+        return;
+      }
+      const pageId = pathname === '/' ? 'home' : pathname.slice(1);
+      const anchor = hash.slice(1) || null;
+      const intro = initial && pathname === '/' && !anchor;
+      aim({ pageId, anchor, mode: intro ? 'intro' : initial ? 'snap' : 'fly' });
+    };
+    // An App Router transition can refresh the graph or router object
+    // without remounting the scene. Keep any flight already in progress.
+    if (!initialized.current) {
+      initialized.current = true;
+      restore(true);
     }
-
-    if (homeId) goTo(homeId, null);
-  }, [byId, goTo, homeId, graph.camera.maxZoom, graph.camera.minZoom]);
-
-  /* Changing measure changes every frame on the plane, so whatever the reader
-   * was looking at has moved out from under them. Re-frame it. Skipped on the
-   * first pass, where the deep link or the overview already owns the camera. */
-  const lastMeasure = useRef(measure);
-  useEffect(() => {
-    if (lastMeasure.current === measure) return;
-    lastMeasure.current = measure;
-    if (focus) setPending({ ...focus, via: null });
-  }, [measure, focus]);
+    const onHistory = () => restore(false);
+    window.addEventListener('popstate', onHistory);
+    window.addEventListener('hashchange', onHistory);
+    return () => {
+      window.removeEventListener('popstate', onHistory);
+      window.removeEventListener('hashchange', onHistory);
+    };
+  }, [aim, address, graph.camera]);
 
   /* Intercept internal links. They remain real hrefs for crawlers and for
    * middle-click; on a plain click the camera moves instead — and when the
@@ -292,7 +285,7 @@ export function CanvasRoot({ graph }: { graph: Graph }) {
     (event: React.MouseEvent<HTMLDivElement>) => {
       const el = (event.target as HTMLElement).closest<HTMLAnchorElement>('a[data-page]');
       if (!el) return;
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
       event.preventDefault();
       goTo(el.dataset.page!, el.dataset.anchor || null, el.dataset.edgeId || null);
     },
@@ -302,6 +295,29 @@ export function CanvasRoot({ graph }: { graph: Graph }) {
   const onOver = useCallback((event: React.MouseEvent<HTMLDivElement>) => {
     const el = (event.target as HTMLElement).closest<HTMLAnchorElement>('a[data-edge-id]');
     bridge.current.highlight = el?.dataset.edgeId ?? null;
+  }, []);
+
+  // A page's heading and notes sit outside its frame. Keep its controls
+  // available while any of the three parts can be seen, even during a pan.
+  useLayoutEffect(() => {
+    const host = surface.current;
+    if (!host) return;
+    const visible = new Set<Element>();
+    const observer = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (isIntersecting) visible.add(target);
+        else visible.delete(target);
+        const page = target.parentElement!;
+        page.inert = !Array.from(page.children).some(el => visible.has(el));
+      }
+    });
+    // Tab can arrive before the first intersection report. Until then,
+    // only the requested page should be able to move the camera on focus.
+    for (const page of host.querySelectorAll<HTMLElement>('.page-node')) {
+      page.inert = !page.classList.contains('is-focused');
+      for (const el of page.children) observer.observe(el);
+    }
+    return () => observer.disconnect();
   }, []);
 
   /* Line boxes: a rectangle per line of set type, taken from the browser's own
@@ -333,6 +349,7 @@ export function CanvasRoot({ graph }: { graph: Graph }) {
         const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
         for (let text = walker.nextNode(); text; text = walker.nextNode()) {
           if (!text.nodeValue || !text.nodeValue.trim()) continue;
+          if (text.parentElement?.closest('.offering[data-expanded="false"] .offering-detail, .work-cycle li:not(:has(:checked)) .work-copy')) continue;
           range.selectNodeContents(text);
           // One rect per line fragment, so a paragraph broken around an inline
           // link gives its real pieces and the last line keeps its real rag.
@@ -361,7 +378,7 @@ export function CanvasRoot({ graph }: { graph: Graph }) {
       window.clearTimeout(settled);
       window.removeEventListener('resize', measureTexture);
     };
-  }, [open, layout]);
+  }, [open, layout, offering]);
 
   return (
     <div className="viewport" ref={viewport} onClick={onClick} onMouseOver={onOver}>
@@ -387,19 +404,23 @@ export function CanvasRoot({ graph }: { graph: Graph }) {
       </div>
 
       <div className="surface" ref={surface} data-measure={measure}>
-        {graph.pages.map((page) => (
-          <PageNode
-            key={page.id}
-            page={page}
-            place={layout.pages[page.id]}
-            gutter={layout.gutter}
-            open={open.has(page.id)}
-            focused={focus?.pageId === page.id}
-            color={colors.get(page.id) ?? 'var(--ink)'}
-            getScale={getScale}
-            onOpen={() => goTo(page.id, null)}
-          />
-        ))}
+        <Wordmark box={wordmarkBox(layout, graph.units.cell)} />
+        <div className="pages">
+          {graph.pages.map((page) => (
+            <PageNode
+              key={page.id}
+              page={page}
+              place={layout.pages[page.id]}
+              gutter={layout.gutter}
+              open={open.has(page.id)}
+              focused={focus?.pageId === page.id}
+              color={colors.get(page.id) ?? 'var(--ink)'}
+              offering={offering}
+              onSelectOffering={selectOffering}
+              onOpen={() => goTo(page.id, null)}
+            />
+          ))}
+        </div>
       </div>
 
       {/* The map's own labels, placed every frame by the scene. Anchors, so
@@ -410,7 +431,7 @@ export function CanvasRoot({ graph }: { graph: Graph }) {
           <a
             key={page.id}
             className="page-label"
-            href={`/${page.id}`}
+            href={pageHref(page.id)}
             data-page={page.id}
             data-anchor=""
             style={{ ['--page' as string]: colors.get(page.id), display: 'none' }}
@@ -430,8 +451,9 @@ function PageNode({
   open,
   focused,
   color,
-  getScale,
   onOpen,
+  offering,
+  onSelectOffering,
 }: {
   page: Page;
   place: Placement;
@@ -439,16 +461,14 @@ function PageNode({
   open: boolean;
   focused: boolean;
   color: string;
-  getScale: () => number;
   onOpen: () => void;
+  offering: string;
+  onSelectOffering: (anchor: string) => void;
 }) {
-  const article = useRef<HTMLElement | null>(null);
+  const [startedAsPreview] = useState(!open);
   const { column, notes } = useMemo(() => {
     const split = splitMarginalia(page);
-    /* The map label, the page's own heading and a leading eyebrow that only
-     * repeats one of them are three ways of saying the same word. Keep the
-     * heading — it is the one that is set, anchored and read aloud — and drop
-     * the eyebrow when it adds nothing. */
+    // Omit a leading eyebrow that repeats the page name or map label.
     const said = new Set([page.title, page.shortTitle, page.kind.replace('-', ' ')]
       .map((t) => t.trim().toLowerCase()));
     const column = split.column.filter(
@@ -468,6 +488,7 @@ function PageNode({
     const lede = column.findIndex((b) => b.type === 'lede');
     return column.slice(0, lede >= 0 ? lede + 1 : Math.min(3, column.length));
   }, [column]);
+  const firstOffering = column.findIndex((b) => b.type === 'offering');
   const anchorIndex = useMemo(
     () => new Map(notes.map((n, i) => [n.attach ?? `note-${i}`, i])),
     [notes],
@@ -487,38 +508,33 @@ function PageNode({
         ['--gutter' as string]: `${gutter}px`,
       }}
     >
-      <header className="page-head" data-no-speech>
+      <header className="page-head">
         <div className="page-head-row">
           <span className="page-kind">{kicker}</span>
           <span className="page-tab">{page.tabId}</span>
         </div>
         <h2 className="page-name">
-          <a href={`/${page.id}`} data-page={page.id} data-anchor="">
+          <a href={pageHref(page.id)} data-page={page.id} data-anchor="">
             <Copy text={page.title} />
           </a>
         </h2>
-        <Playback container={article} title={page.title} getScale={getScale} />
       </header>
 
-      <aside className="gutter" data-no-speech>
+      <aside className="gutter">
         <CitationBlock page={page} />
         {notes.map((note, i) => (
           <MarginNote key={i} block={note} index={i} />
         ))}
       </aside>
 
-      <article
-        className={`prose${open ? '' : ' is-preview'}`}
-        ref={article}
-        onPointerDown={(event) => event.stopPropagation()}
-      >
+      <article className={`prose${open ? '' : ' is-preview'}`}>
         {(open ? column : preview).map((block, i) => {
           const mark = open && block.anchor ? anchorIndex.get(block.anchor) : undefined;
           /* Everything the preview already showed is exactly where it was, and
            * is left alone. Only what the opening actually added arrives, in
            * reading order, a beat apart. Opacity and transform only — a block
            * that animated its height would move the blocks below it. */
-          const fresh = open && i >= preview.length;
+          const fresh = startedAsPreview && open && i >= preview.length;
           return (
             <div
               className={`block${fresh ? ' is-fresh' : ''}`}
@@ -531,16 +547,24 @@ function PageNode({
               }
             >
               {mark !== undefined && (
-                <sup className="in-text-mark" data-no-speech aria-hidden="true">
+                <sup className="in-text-mark" aria-hidden="true">
                   {mark + 1}
                 </sup>
               )}
-              <BlockView block={block} />
+              {block.type === 'offering' ? (
+                <Offering
+                  block={block}
+                  index={i - firstOffering}
+                  expanded={block.anchor === offering}
+                  focused={focused}
+                  onSelect={onSelectOffering}
+                />
+              ) : <BlockView block={block} focused={focused} width={place.width} />}
             </div>
           );
         })}
         {!open && (
-          <button type="button" className="open-page" onClick={onOpen} data-no-speech>
+          <button type="button" className="open-page" onClick={onOpen}>
             Open page
           </button>
         )}

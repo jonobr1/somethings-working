@@ -11,7 +11,7 @@ import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { smartQuotes, typesetPageCopy } from '../lib/typography.mjs';
-import { face, wrapLines, packLines } from './font-metrics.mjs';
+import { face, wrapLines, packLines, widthOf } from './font-metrics.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PAGES_DIR = join(ROOT, 'content/pages');
@@ -84,6 +84,29 @@ function parseFields(lines, ctx) {
   return fields;
 }
 
+// A citation is a linked title, author, publication, date and note. Empty
+// fields are intentional when a source has no known byline or date.
+function parseSource(line) {
+  const [link, author, publication, date, note] = line.split('|').map(s => s.trim());
+  const match = link.match(/^\[([^\]]+)\]\((https?:\/\/[^)]+)\)$/);
+  if (!match || !publication || !note) throw new Error('Invalid citation: ' + line);
+  const [, title, href] = match;
+  const url = new URL(href);
+  const runs = [];
+  if (author) runs.push({ style: 'author', text: author + '. ' });
+  runs.push({ style: 'title', text: '“' + title + '.” ' });
+  const [name, platform = ''] = publication.split(/(?= \()/);
+  runs.push({ style: 'publication', text: name });
+  const updated = date.startsWith('updated ');
+  runs.push({ style: 'author', text: platform + (date ? updated ? ', updated ' : ', ' : '.') });
+  if (date) runs.push({ style: 'detail', text: date.replace(/^updated /, '') + '.' });
+  // Keep long Slides IDs in the link, outside the printed reference.
+  if (url.hostname !== 'docs.google.com') {
+    runs.push({ style: 'detail', text: ' ' + url.hostname.replace(/^www\./, '') + url.pathname.replace(/\/$/, '') });
+  }
+  return { href, runs, note: smartQuotes(note) };
+}
+
 const HEADING = /^(#{1,3})\s+(.*?)(?:\s*\{#([\w-]+)\})?\s*$/;
 const DIRECTIVE = /^::(\w+)(.*)$/;
 
@@ -115,7 +138,7 @@ function parsePage(file) {
       const [, type, rest] = dir;
       const attrs = parseAttrs(rest);
       const inner = lines.slice(1);
-      ctx.kind = type === 'cta' ? 'cta' : type === 'note' || type === 'sources' ? 'note' : 'inline';
+      ctx.kind = type === 'cta' ? 'cta' : type === 'note' ? 'note' : 'inline';
 
       if (type === 'offering' || type === 'project') {
         const h = inner[0]?.match(HEADING);
@@ -126,14 +149,18 @@ function parsePage(file) {
           title: h ? h[2].replace(/\*\*/g, '') : '',
           fields: parseFields(inner.slice(h ? 1 : 0), ctx),
         });
-      } else if (type === 'meta' || type === 'sources') {
-        blocks.push({
-          type,
-          items:
-            type === 'sources'
-              ? inner.map((l) => ({ runs: parseInline(l, ctx) }))
-              : parseFields(inner, ctx),
+      } else if (type === 'meta') {
+        blocks.push({ type, items: parseFields(inner, ctx) });
+      } else if (type === 'sources') {
+        blocks.push({ type, items: inner.map(parseSource) });
+      } else if (type === 'cycle') {
+        const steps = inner.map(line => {
+          const [title, caption, ...paragraphs] = line.split('|').map(s => smartQuotes(s.trim()));
+          if (!title || !caption || !paragraphs[0]) throw new Error('Invalid work step: ' + line);
+          return { title, caption, paragraphs };
         });
+        if (steps.length !== 3) throw new Error('The work ring needs one step per arrow (three in total).');
+        blocks.push({ type, steps });
       } else {
         blocks.push({
           type,
@@ -219,6 +246,8 @@ const mono = face(
   woff('dm-mono', 'dm-mono-latin-ext-400-normal.woff'),
 );
 
+// Pull quotes and work descriptions share a 2px rule and 22px of padding.
+const QUOTE_INSET = 2 + 22;
 const TYPE = {
   eyebrow: { face: mono,   size: 12, ls: 0.14,   caps: true },
   h1:      { face: serif,  size: 40, ls: -0.028, phone: 32 },
@@ -226,12 +255,15 @@ const TYPE = {
   h3:      { face: mono,   size: 13, ls: 0.1,    caps: true },
   lede:    { face: sans,   size: 21, ls: -0.014 },
   p:       { face: sans,   size: 18, ls: -0.009 },
-  pull:    { face: italic, size: 24, ls: -0.02,  phone: 23, inset: 22 },
+  pull:    { face: italic, size: 24, ls: -0.02,  phone: 23, inset: QUOTE_INSET },
   caption: { face: sans,   size: 15, ls: -0.009 },
   cta:     { face: mono,   size: 13, ls: 0.08,   caps: true, gap: 18 },
   entry:   { face: serif,  size: 25, ls: -0.02 },
   label:   { face: mono,   size: 11, ls: 0.1,    caps: true },
   value:   { face: sans,   size: 16, ls: -0.009 },
+  publication: { face: italic, size: 17, ls: -0.009 },
+  detail:  { face: mono,   size: 12, ls: 0 },
+  annotation: { face: sans, size: 13, ls: -0.009 },
 };
 
 /** A field's label column, and the gap between it and the value. */
@@ -243,6 +275,26 @@ function specFor(kind, d) {
   const t = TYPE[kind];
   const size = (d < 1 && t.phone) || t.size;
   return { face: t.face, size, letterSpacing: t.ls * size, uppercase: t.caps === true };
+}
+
+// Mixed faces share a line. Each citation also has a line of vertical
+// padding, plus the annotation below the reference in its own smaller face.
+function sourceRows(source, d) {
+  const width = BASE * d - 36;
+  let rows = 1;
+  let used = 0;
+  let space = 0;
+  for (const { style, text } of source.runs) {
+    const font = specFor(style === 'publication' || style === 'detail' ? style : 'value', d);
+    for (const token of text.split(/(\s+|(?<=-))/).filter(Boolean)) {
+      const advance = widthOf(token, font);
+      if (!token.trim()) { space = advance; continue; }
+      if (used && used + space + advance > width) { rows++; used = 0; }
+      used += (used ? space : 0) + advance;
+      space = 0;
+    }
+  }
+  return rows + 1 + wrapLines(source.note, width, specFor('annotation', d));
 }
 
 /* A block's box, in baselines.
@@ -292,13 +344,25 @@ function blockBox(block, d) {
     case 'lede':    return { rows: lines('lede'), before: 0, after: 1 };
     case 'pull':    return { rows: lines('pull'), before: 1, after: 1 };
     case 'cta':     return { rows: ctaRows(), before: 1, after: 1 };
+    case 'clients': return { rows: 4, before: 0, after: 1 };
+    case 'cycle': {
+      // The three descriptions share a grid cell below the ring.
+      const copy = Math.max(...block.steps.map(({ paragraphs }) =>
+        paragraphs.reduce((sum, text) => sum + lines('p', text, column - QUOTE_INSET), paragraphs.length - 1)));
+      return { rows: (phone ? 12 : 16) + copy, before: 0, after: 1 };
+    }
     case 'caption': return { rows: lines('caption'), before: 0, after: 1 };
     case 'note':    return { rows: 0, before: 0, after: 0 };     // lives in the gutter
-    case 'sources': return { rows: 0, before: 0, after: 0 };     // ditto
+    case 'sources': return {
+      rows: 2 + block.items.reduce((sum, source) => sum + sourceRows(source, d), 0),
+      before: 0, after: 0,
+    };
     case 'meta':    return { rows: fieldRows(block.items), before: 0, after: 1 };
     // An entry rules off above itself: a baseline of padding, then its
     // heading, then its fields.
-    case 'offering':
+    // The anchor for each offering is its position when selected. All
+    // preceding rows are then closed, each three baselines tall.
+    case 'offering': return { rows: 3, before: 0, after: 0 };
     case 'project': return { rows: 1 + lines('entry', block.title) + fieldRows(block.fields), before: 1, after: 1 };
     default:        return { rows: lines('p'), before: 0, after: 1 };
   }
@@ -312,7 +376,8 @@ const wordsIn = (text) => text.trim().split(/\s+/).filter(Boolean).length;
 function countWords(block) {
   let text = textOf(block.runs);
   if (block.fields) text += ' ' + block.fields.map((f) => f.label + ' ' + textOf(f.runs)).join(' ');
-  if (block.items) text += ' ' + block.items.map((i) => (i.runs ? textOf(i.runs) : i.label + ' ' + textOf(i.runs))).join(' ');
+  if (block.steps) text += ' ' + block.steps.map(s => [s.title, s.caption, ...s.paragraphs].join(' ')).join(' ');
+  if (block.items) text += ' ' + block.items.map(i => runsToText(i.runs) + ' ' + (i.note ?? '')).join(' ');
   if (block.title) text += ' ' + block.title;
   return wordsIn(text);
 }
@@ -475,6 +540,7 @@ function geometryFor(measure, gutter) {
       first && first.type === 'eyebrow' && said.has(runsToText(first.runs).trim().toLowerCase())
         ? column.slice(1)
         : column;
+    const lastOffering = set.findLast((b) => b.type === 'offering');
     for (const b of set) {
       const box = blockBox(b, d);
       if (box.rows === 0) continue;             // gutter material costs the column nothing
@@ -484,6 +550,8 @@ function geometryFor(measure, gutter) {
       rows += Math.max(prevAfter, box.before);
       const top = rows * LINE;
       rows += box.rows;
+      // Exactly one panel is open in every variant of the accordion.
+      if (b === lastOffering) rows += d < 1 ? 15 : 10;
       prevAfter = box.after;
       if (b.anchor) {
         anchors[b.anchor] = { y: top, docId: b.docId ?? null, title: b.title || runsToText(b.runs) };

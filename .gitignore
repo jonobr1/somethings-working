@@ -12,3 +12,6 @@ node_modules
 
 # verification build, kept out of the dev server's .next
 .next-prod/
+.next-editor/
+test-results/
+playwright-report/

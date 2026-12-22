@@ -1,12 +1,12 @@
-import type { Block, Field, Page, Run } from '@/lib/graph';
-import { runsToText } from '@/lib/graph';
+import type { Block, Field, Page, Run, Source } from '@/lib/graph';
+import { pageHref, runsToText } from '@/lib/graph';
 import { quoteEdges } from '@/lib/typography.mjs';
+import { TrustedBy } from './trusted-by';
+import { WorkCycle } from './work-cycle';
 
 /**
- * One renderer for both surfaces: the canvas mounts these inside the
- * transformed surface, and /[slug] server-renders the same tree as a plain
- * document. Internal links are real <a href> so a crawler follows them; the
- * canvas intercepts them by their data attributes and flies instead.
+ * The server and the interactive canvas render the same blocks. Real links
+ * also work for crawlers, new tabs and readers with scripts disabled.
  */
 
 function textWithClosingQuote(text: string, end: ReturnType<typeof quoteEdges>['end']) {
@@ -41,7 +41,7 @@ function Runs({ runs = [], hang = true }: { runs?: Run[]; hang?: boolean }) {
         if (!link) return <span key={i} data-hang-start={hangingStart}>{content}</span>;
 
         if (link.kind === 'internal') {
-          const href = `/${link.pageId}${link.anchor ? `#${link.anchor}` : ''}`;
+          const href = pageHref(link.pageId, link.anchor);
           return (
             <a
               key={i}
@@ -81,14 +81,14 @@ function Runs({ runs = [], hang = true }: { runs?: Run[]; hang?: boolean }) {
   );
 }
 
-function Fields({ fields }: { fields: Field[] }) {
+function Fields({ fields, hang = true }: { fields: Field[]; hang?: boolean }) {
   return (
     <dl className="fields">
       {fields.map((field, i) => (
         <div className="field" key={i}>
           <dt><Copy text={field.label} /></dt>
           <dd>
-            <Runs runs={field.runs} />
+            <Runs runs={field.runs} hang={hang} />
           </dd>
         </div>
       ))}
@@ -96,7 +96,80 @@ function Fields({ fields }: { fields: Field[] }) {
   );
 }
 
-export function BlockView({ block }: { block: Block }) {
+const offeringLabels: Record<string, string> = {
+  situation: 'The situation',
+  what: 'The work',
+  receive: 'What you get',
+};
+
+function moveBetweenOfferings(event: React.KeyboardEvent<HTMLButtonElement>) {
+  const { key, currentTarget } = event;
+  if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(key)) return;
+  const headings = Array.from(currentTarget.closest('article')!.querySelectorAll<HTMLButtonElement>('.offering button'));
+  const index = headings.indexOf(currentTarget);
+  const next = key === 'Home' ? 0 : key === 'End' ? headings.length - 1
+    : (index + (key === 'ArrowDown' ? 1 : -1) + headings.length) % headings.length;
+  event.preventDefault();
+  headings[next].focus({ preventScroll: true });
+}
+
+export function Offering({
+  block, index, expanded, focused, onSelect,
+}: {
+  block: Block;
+  index: number;
+  expanded: boolean;
+  focused: boolean;
+  onSelect: (anchor: string) => void;
+}) {
+  const anchor = block.anchor!;
+  const fields = (block.fields ?? []).flatMap(({ label, runs }) =>
+    offeringLabels[label] ? [{ label: offeringLabels[label], runs }] : [],
+  );
+  const evidence = block.fields?.find((field) => field.label === 'evidence');
+  const id = `offering-${anchor}`;
+  return (
+    <section
+      className="offering"
+      id={focused ? anchor : undefined}
+      data-doc-id={block.docId ?? undefined}
+      data-expanded={expanded}
+    >
+      <h3>
+        <button
+          type="button"
+          id={`${id}-title`}
+          aria-expanded={expanded}
+          aria-disabled={expanded}
+          aria-controls={id}
+          onKeyDown={moveBetweenOfferings}
+          onClick={() => { if (!expanded) onSelect(anchor); }}
+        >
+          <span className="offering-number" aria-hidden="true">
+            {String(index + 1).padStart(2, '0')}
+          </span>
+          <span>{block.title}</span>
+        </button>
+      </h3>
+      <div
+        className="offering-detail"
+        id={id}
+        role="region"
+        aria-labelledby={`${id}-title`}
+      >
+        <Fields fields={fields} hang={false} />
+        <div className="offering-case">
+          {evidence ? <Runs runs={evidence.runs} /> : 'No published case study yet'}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function BlockView({ block, focused, width }: { block: Block; focused: boolean; width: number }) {
+  // A heading name can occur on several pages (e.g. Build the Proof).
+  // Only the current route owns the document fragment.
+  const id = focused ? block.anchor ?? undefined : undefined;
   switch (block.type) {
     case 'eyebrow':
       return (
@@ -106,19 +179,19 @@ export function BlockView({ block }: { block: Block }) {
       );
     case 'h1':
       return (
-        <h1 id={block.anchor ?? undefined} data-doc-id={block.docId ?? undefined}>
+        <h1 id={id} data-doc-id={block.docId ?? undefined}>
           <Runs runs={block.runs} />
         </h1>
       );
     case 'h2':
       return (
-        <h2 id={block.anchor ?? undefined} data-doc-id={block.docId ?? undefined}>
+        <h2 id={id} data-doc-id={block.docId ?? undefined}>
           <Runs runs={block.runs} />
         </h2>
       );
     case 'h3':
       return (
-        <h3 id={block.anchor ?? undefined} data-doc-id={block.docId ?? undefined}>
+        <h3 id={id} data-doc-id={block.docId ?? undefined}>
           <Runs runs={block.runs} />
         </h3>
       );
@@ -140,6 +213,10 @@ export function BlockView({ block }: { block: Block }) {
           <Runs runs={block.runs} />
         </p>
       );
+    case 'clients':
+      return <TrustedBy names={runsToText(block.runs)} focused={focused} />;
+    case 'cycle':
+      return <WorkCycle phone={width < 720} steps={block.steps!} />;
     case 'cta':
       return (
         <nav className="cta" aria-label="Related">
@@ -150,20 +227,27 @@ export function BlockView({ block }: { block: Block }) {
       return <Fields fields={(block.items ?? []) as Field[]} />;
     case 'sources':
       return (
-        <ol className="sources">
-          {(block.items ?? []).map((item, i) => (
-            <li key={i}>
-              <Runs runs={(item as { runs: Run[] }).runs} />
+        <ol className="sources" aria-label="Sources">
+          {((block.items ?? []) as Source[]).map(({ href, runs, note }, i) => (
+            <li key={href}>
+              <span aria-hidden="true">{i + 1}</span>
+              <div>
+                <a href={href} target="_blank" rel="noreferrer noopener">
+                  {runs.map(({ style, text }, j) => style === 'publication'
+                    ? <cite key={j}>{text}</cite>
+                    : <span key={j} className={'source-' + style}>{text}</span>)}
+                </a>
+                <p>{note}</p>
+              </div>
             </li>
           ))}
         </ol>
       );
-    case 'offering':
     case 'project':
       return (
         <section
           className={`entry entry-${block.type}`}
-          id={block.anchor ?? undefined}
+          id={id}
           data-doc-id={block.docId ?? undefined}
         >
           <h3><Copy text={block.title ?? ''} /></h3>
@@ -213,22 +297,7 @@ export function MarginNote({ block, index }: { block: Block; index: number }) {
       <span className="note-mark" aria-hidden="true">
         {index + 1}
       </span>
-      {block.type === 'sources' ? (
-        <>
-          <p className="note-label">Sources</p>
-          <ol className="sources">
-            {(block.items ?? []).map((item, i) => (
-              <li key={i}>
-                <Runs runs={(item as { runs: Run[] }).runs} />
-              </li>
-            ))}
-          </ol>
-        </>
-      ) : (
-        <p>
-          <Runs runs={block.runs} />
-        </p>
-      )}
+      <p><Runs runs={block.runs} /></p>
     </aside>
   );
 }

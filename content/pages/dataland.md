@@ -119,10 +119,10 @@ Dataland and Refik Anadol Studio provided the museum vision, artistic direction,
 This case describes a collaborative, multiyear engagement. The two offerings identify particular strands of the work; the full relationship also included continued implementation and operational support.
 
 ::sources
-[Ticket Vendor Analysis](https://docs.google.com/presentation/d/1Rs1sVOFNbxtlPEJkevuDMaBjvaUCQfbX_hkB2oyuLso/edit?slide=id.g1eefa02227c_0_173) — vendor comparison, feature and architecture assessment, API survey, and ACME recommendation. Updated 5 April 2023.
-[Finding Community in the Business of Things](https://jonofyi.substack.com/p/finding-community-in-the-business) — the early-2023 vendor investigation and subsequent collaboration on the ticketing journey. 23 May 2025.
-[Client Project: Living Encyclopedia](https://jonofyi.substack.com/p/client-project-living-encyclopedia) — public beta access and the experience's relationship to the museum's models. 17 December 2024.
-[Dream Mode](https://jonofyi.substack.com/p/living-encyclopedia-dream-mode) — artistic framing and interaction modes. 22 January 2025.
-[Research Mode](https://jonofyi.substack.com/p/living-encyclopedia-research-mode) — the early Research interface, documented before the later redesign. 25 February 2025.
-[Grand Ave Arts retrospective](https://jonofyi.substack.com/p/in-review-dataland-at-grand-ave-arts) — the October 2025 public presentation and changes to Research, Create, Dream, and sharing. 22 December 2025.
-[Client Project: Dataland](https://jonofyi.substack.com/p/client-project-dataland) — the museum's June 2026 opening, website modules with Use All Five, accounts, collections, kiosks, and staff workflows. 13 August 2026.
+[Ticket Vendor Analysis](https://docs.google.com/presentation/d/1Rs1sVOFNbxtlPEJkevuDMaBjvaUCQfbX_hkB2oyuLso/edit?slide=id.g1eefa02227c_0_173) | Something's Working | Google Slides | updated 5 April 2023 | Vendor comparison, feature and architecture assessment, API survey, and ACME recommendation.
+[Finding Community in the Business of Things](https://jonofyi.substack.com/p/finding-community-in-the-business) | Brandel, Jono | Something's Working (Substack) | 23 May 2025 | The early-2023 vendor investigation and the subsequent collaboration on the ticketing journey.
+[Client Project: Living Encyclopedia](https://jonofyi.substack.com/p/client-project-living-encyclopedia) | Brandel, Jono | Something's Working (Substack) | 17 December 2024 | Public beta access and the experience's relationship to the museum's models.
+[Dream Mode](https://jonofyi.substack.com/p/living-encyclopedia-dream-mode) | Brandel, Jono | Something's Working (Substack) | 22 January 2025 | Artistic framing and interaction modes.
+[Research Mode](https://jonofyi.substack.com/p/living-encyclopedia-research-mode) | Brandel, Jono | Something's Working (Substack) | 25 February 2025 | The early Research interface, documented before the later redesign.
+[Grand Ave Arts retrospective](https://jonofyi.substack.com/p/in-review-dataland-at-grand-ave-arts) | Brandel, Jono | Something's Working (Substack) | 22 December 2025 | The October 2025 public presentation and changes to Research, Create, Dream, and sharing.
+[Client Project: Dataland](https://jonofyi.substack.com/p/client-project-dataland) | Brandel, Jono | Something's Working (Substack) | 13 August 2026 | The museum's June 2026 opening, website modules with Use All Five, accounts, collections, kiosks, and staff workflows.

@@ -99,5 +99,5 @@ Research, concept development, and presentations by Jono Brandel, in collaborati
 Historical work by Jono Brandel through Jono, LLC, presented here through Something's Working's Explore a Possibility offering. Reference artworks and production partners in the presentations retain their original credits.
 
 ::sources
-[Art and Technology Moodboard](https://docs.google.com/presentation/d/1ZcfvzK0kubczYUtBGr9UVO3MLLw9sWIPNJPspOe87nc/) — shared vocabulary, annotated reference works, and initial Swan Lake questions. Dated 17 March 2021. Relevant slides 1–4, 17, 28.
-[Swan Lake Concepts](https://docs.google.com/presentation/d/1MWtrSesVT26oJCQTZW0xNxuvzzEiKFz3FyVhv-C6w-E/) — shortlisted references, proposed directions, physical and digital modalities, and potential production partners. Dated 21 April 2021. Relevant slides 7–12, 19–23, 27–32.
+[Art and Technology Moodboard](https://docs.google.com/presentation/d/1ZcfvzK0kubczYUtBGr9UVO3MLLw9sWIPNJPspOe87nc/) | Brandel, Jono | Google Slides | 17 March 2021 | Shared vocabulary, annotated reference works, and initial Swan Lake questions. Relevant slides 1–4, 17, 28.
+[Swan Lake Concepts](https://docs.google.com/presentation/d/1MWtrSesVT26oJCQTZW0xNxuvzzEiKFz3FyVhv-C6w-E/) | Brandel, Jono | Google Slides | 21 April 2021 | Shortlisted references, proposed directions, physical and digital modalities, and potential production partners. Relevant slides 7–12, 19–23, 27–32.

@@ -39,6 +39,7 @@ Jono holds a Bachelor's degree in Design | Media Arts and a minor in Latin from 
 
 ## Trusted by {#trusted-by}
 
+::clients
 Tate Modern · Dataland · Smithsonian · Google Arts & Culture · Meta · Stripe · Clockshop · Miami City Ballet · Cooper Hewitt
 
 # Making tools for everyone {#making-tools-for-everyone}

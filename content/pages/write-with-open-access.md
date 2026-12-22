@@ -96,7 +96,7 @@ A project initiated and led by Jono Brandel, with Sunny Oh and Hiro Yamane. Supp
 Historical work by Jono Brandel and collaborators, presented here through Something's Working's Signature Interaction offering.
 
 ::sources
-[Project presentation](https://docs.google.com/presentation/d/1xUMxc2cnSs8USJwpFZmDxdA_YV64IihTSaG8unCOBVA) — research context, exhibition premise, interface examples, and findings. Relevant slides 5–16, 18–29.
-[Cooper Hewitt design retrospective](https://www.cooperhewitt.org/2021/10/19/design-retrospective-writing-with-open-access/) — program context, team roles, prototype development, language support, and inclusive design input. Published 19 October 2021.
-[Project FAQ](https://writewithopenaccess.org/faq) — keyword selection, filtering, chance, relative scale, and image-placement credit.
-[Cooper Hewitt program page](https://www.cooperhewitt.org/activating-smithsonian-open-access/) — commissioned-project context and public presentation.
+[Writing with Open Access: A Year Long Process](https://docs.google.com/presentation/d/1xUMxc2cnSs8USJwpFZmDxdA_YV64IihTSaG8unCOBVA) |  | Google Slides |  | Research context, exhibition premise, interface examples, and findings. Relevant slides 5–16, 18–29.
+[Design Retrospective: Writing with Open Access](https://www.cooperhewitt.org/2021/10/19/design-retrospective-writing-with-open-access/) | Cooper Hewitt, Smithsonian Design Museum | Cooper Hewitt | 19 October 2021 | Program context, team roles, prototype development, language support, and inclusive design input.
+[Project FAQ](https://writewithopenaccess.org/faq) |  | Write with Open Access |  | Keyword selection, filtering, chance, relative scale, and image-placement credit.
+[Activating Smithsonian Open Access](https://www.cooperhewitt.org/activating-smithsonian-open-access/) | Cooper Hewitt, Smithsonian Design Museum | Cooper Hewitt |  | Commissioned-project context and public presentation.

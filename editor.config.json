@@ -1,0 +1,6 @@
+{
+  "$schema": "./node_modules/@animatorkit/editor/editor.config.schema.json",
+  "port": 7348,
+  "allowedOrigins": ["http://127.0.0.1:3148", "http://localhost:3148"],
+  "scan": { "roots": ["app/canvas/intro.ts"] }
+}

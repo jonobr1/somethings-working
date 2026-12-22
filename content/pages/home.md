@@ -1,7 +1,7 @@
 ---
 slug: home
 tabId: t.0
-title: Something's Working
+title: Home
 shortTitle: Home
 kind: home
 author: Something's Working
@@ -24,6 +24,7 @@ Something's Working is a technology innovation studio rooted in graphic design. 
 
 ## Trusted by {#trusted-by}
 
+::clients
 Tate Modern · Dataland · Smithsonian · Google · Meta · Stripe · Clockshop · Cooper Hewitt · Sounds Studio · WITHIN
 
 # Designed for work that's hard to categorize. {#hard-to-categorize}
@@ -49,19 +50,10 @@ This page is drawn with Two.js. The curves between pages, the node ports, and th
 
 # How we work {#how-we-work}
 
-## Define {#define}
-
-Get specific about the problem, the constraints, and what success looks like.
-
-## Iterate {#iterate}
-
-Turn the idea into a form that teaches us something. Keep what holds up. Rework what doesn't. Reveal the most important questions and move the strongest version forward.
-
-These include: apps, websites, posters, books, presentations, working files, codebases, videos, and 3D models.
-
-## Deliver {#deliver}
-
-Put the work in your hands.
+::cycle
+Define | The problem | Get specific about the problem, the constraints, and what success looks like.
+Iterate | What holds up | Turn the idea into a form that teaches us something. Keep what holds up. Rework what doesn't. Reveal the most important questions and move the strongest version forward. | These include: apps, websites, posters, books, presentations, working files, codebases, videos, and 3D models.
+Deliver | In your hands | Put the work in your hands.
 
 ::cta
 [Let's Talk](page:contact) · [Follow us on Substack](https://jonofyi.substack.com/)

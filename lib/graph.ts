@@ -9,10 +9,16 @@ export type LinkTarget =
 
 export type Run = { text: string; link?: LinkTarget };
 export type Field = { label: string; runs: Run[] };
+export type WorkStep = { title: string; caption: string; paragraphs: string[] };
+export type Source = {
+  href: string;
+  runs: { text: string; style: 'author' | 'title' | 'publication' | 'detail' }[];
+  note: string;
+};
 
 export type BlockType =
   | 'eyebrow' | 'h1' | 'h2' | 'h3' | 'p' | 'lede' | 'cta' | 'pull'
-  | 'caption' | 'note' | 'sources' | 'meta' | 'offering' | 'project';
+  | 'caption' | 'note' | 'sources' | 'meta' | 'offering' | 'project' | 'clients' | 'cycle';
 
 export type Block = {
   type: BlockType;
@@ -23,7 +29,8 @@ export type Block = {
   title?: string;
   runs?: Run[];
   fields?: Field[];
-  items?: (Field | { runs: Run[] })[];
+  steps?: WorkStep[];
+  items?: (Field | Source)[];
 };
 
 export type Citation = {
@@ -121,12 +128,18 @@ export function pageById(graph: Graph, id: string): Page | undefined {
   return graph.pages.find((p) => p.id === id);
 }
 
+/** Home has one public address. Fragments identify sections within a page. */
+export function pageHref(pageId: string, anchor?: string | null) {
+  const path = pageId === 'home' ? '/' : `/${pageId}`;
+  return anchor ? `${path}#${anchor}` : path;
+}
+
 /** Gutter notes are pulled out of the column and attached to their anchor. */
 export function splitMarginalia(page: Page) {
   const column: Block[] = [];
   const notes: Block[] = [];
   for (const block of page.blocks) {
-    if (block.type === 'note' || block.type === 'sources') notes.push(block);
+    if (block.type === 'note') notes.push(block);
     else column.push(block);
   }
   return { column, notes };

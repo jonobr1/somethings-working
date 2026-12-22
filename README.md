@@ -1,11 +1,10 @@
 # Something’s Working — infinite canvas prototype
 
-One continuous 2D plane. Each page of the site copy sits at permanent
-coordinates; internal links are drawn as animated bezier curves between the
-pages they join. Pan and zoom behave like Figma, and a camera flies to a page
-or to an anchor inside one.
+Each page sits at a fixed position on one continuous 2D plane. Animated
+Bézier curves connect the pages. Pan and zoom to explore, or follow a
+link to move the camera to a page or a heading.
 
-Design record: [`docs/superpowers/specs/2026-12-01-infinite-canvas-design.md`](docs/superpowers/specs/2026-12-01-infinite-canvas-design.md)
+See the [original design record](docs/superpowers/specs/2026-12-01-infinite-canvas-design.md).
 
 ## Run
 
@@ -14,18 +13,48 @@ npm install
 npm run dev
 ```
 
-To build while the dev server is running, send the build somewhere else —
-they otherwise share `.next/` and the dev server starts returning 500s:
+For a production preview while the dev server is running, keep its build
+in a separate directory.
 
 ```
 NEXT_DIST_DIR=.next-prod npm run build
 NEXT_DIST_DIR=.next-prod npx next start -p 3001
 ```
 
-Worth doing when you are judging motion: React's dev build double-renders
-every component, which costs about 100ms on each navigation. That stall is
-not in the production bundle, so flight smoothness should only ever be
-judged against `next start`.
+## Edit the opening animation
+
+```bash
+npm run editor
+```
+
+This opens the [local Anime.js v5 editor](http://127.0.0.1:3148/)
+with **Studio intro** selected. Scrub the timeline or select a track to
+change its timing and easing. **Save** writes changes to
+[`app/canvas/intro.ts`](app/canvas/intro.ts). The editor starts its own Next
+dev server in `.next-editor` and a local save server on port 7348. Ctrl+C
+stops both. Use `BROWSER=none npm run editor` to open the URL yourself.
+
+**Pan right** moves across the viewport-high HTML wordmark in five 440 ms
+beats. Each “o” has its own italic cue. **Full name** uses Sine Out
+(`outSine`) for a 350 ms pullback. After a 410 ms hold, **Frame Home** uses
+Sine In Out (`inOutSine`) for 350 ms. Its single `home` value drives both
+position and scale, so adjusting the track keeps the zoom origin fixed.
+
+On the public site, a click, a wheel gesture, Escape, Space or Tab skips the
+intro. Direct links and in-app navigation skip it automatically. Outside the
+intro, the two “o”s alternate between upright and italic, one change per
+second while either is in view. Reduced motion disables both animations.
+
+## Browser checks
+
+```bash
+npx playwright install chromium webkit
+npm run test:browser
+```
+
+The suite builds into `.next-prod`, serves on loopback port 3286 and checks a
+desktop Chromium viewport and a touch viewport in WebKit. Stop any preview
+using that directory or port first.
 
 ## Content pipeline
 
@@ -35,46 +64,95 @@ content/pages/*.md  +  content/layout.json
         └── scripts/build-graph.mjs ──► content/graph.json
 ```
 
-`npm run graph` regenerates it; `prebuild` runs it automatically.
+`npm run graph` regenerates the graph, and `prebuild` runs it automatically.
 
 - **`content/pages/*.md`** — the copy. Frontmatter carries the Google Doc tab
   id and the citation metadata. Headings take `{#anchor}`, and `doc=h.xxxx`
   records the doc's own heading id. Internal links are `[label](page:slug#anchor)`.
-- **`content/layout.json`** — authored coordinates. Nothing is computed or
-  simulated; a page is where it is put.
-- **`content/graph.json`** — pages, blocks, citations, edges, ports, and a
-  vector text-density texture per page.
+- **`content/layout.json`** — authored coordinates. The desktop and phone
+  measures share the same page origins.
+- **`content/graph.json`** — pages, blocks, citations, edges, ports and the two
+  layouts. Keep the interactive block heights in `app/canvas.css` and
+  `scripts/build-graph.mjs` in sync and regenerate this file after changes.
 
 `GRAPH_URL` overrides the committed file with a Google Cloud Storage object,
-cached by Next for an hour and tagged `graph` for on-demand revalidation. The
-eventual Doc→JSON importer replaces only the front half of `build-graph.mjs`.
+cached by Next for an hour and tagged `graph` for on-demand revalidation.
+When using this override, update the remote graph after changing the layout
+so shared links land at the new heading positions.
 
-## Architecture
+## Routes and rendering
 
-- **`app/canvas/scene.tsx`** — the Two.js SVG scene: edges, ports, node frames,
-  text texture. One `useFrame` loop is the single clock: it advances the camera
-  flight, mirrors the transform onto the DOM layer, and eases edge endpoints.
-- **`app/canvas/canvas-root.tsx`** — mounting, link interception, anchor
-  measurement, history.
-- **`app/canvas/blocks.tsx`** — blocks to semantic HTML. Used by both the canvas
-  and the document routes.
-- **`lib/camera.ts`** — flight planning. Zoom out, travel, zoom back in, as one
-  arc in log-scale space.
+The Next.js App Router serves each page at its own path, including
+`/about`, `/offerings` and `/dataland`. Home lives at `/`, with `/home`
+as an alias. Fragments such as `/offerings#build-the-proof` select a heading
+or open an accordion panel. The sitemap lists each canonical page once.
+Each route renders its focused page in full on the server. With scripting
+disabled the same HTML reads as a document.
 
-Prose is real DOM, not scene text, because `<Canvas>` accepts only react-two.js
-children and `Two.Text` is a single unwrapped string. Two upstream issues would
-let the prose move into the scene graph:
+- [`app/layout.tsx`](app/layout.tsx) keeps the canvas mounted across routes.
+  [`canvas-root.tsx`](app/canvas/canvas-root.tsx) handles real links,
+  Back and Forward, direct entry and resizing. Following a link adds a
+  history entry. Settling on a page after a gesture replaces the current
+  entry. Free movement keeps the last readable URL.
+- [`middleware.ts`](middleware.ts) redirects old `/?p=…&a=…` bookmarks to the
+  corresponding path and fragment. The client can still restore old
+  `/?c=x,y,scale` bookmarks. It removes the coordinates from the address bar.
+- [`scene.tsx`](app/canvas/scene.tsx) drives the camera with Two.js ZUI.
+  Each frame applies the same transform to the HTML pages and wordmark
+  and to the grid, connectors and page textures in [`overlay.ts`](app/canvas/overlay.ts).
+- [`blocks.tsx`](app/canvas/blocks.tsx) renders the prose and the five
+  offering buttons. Exactly one panel is open. The body has equal side
+  margins matching the title’s indent. Each closed heading takes three
+  baselines, and the shared detail area reserves ten desktop or fifteen
+  phone baselines so the next section stays in place. Use the
+  arrow keys, Home or End to move between headings and Enter or Space
+  to open one.
 
-- jonobr1/react-two.js#41 — `<ForeignObject>`, HTML interleaved in the SVG scene
-- jonobr1/two.js#907 — `Two.TextBlock`, wrapped prose with queryable geometry
+## Trusted by
 
-Until then the DOM layer is a sibling whose transform is written from the same
-camera state in the same frame. The component boundary does not change when
-`<ForeignObject>` lands; step 2 of the frame loop simply disappears.
+Home and About each have a `::clients` block. Edit the names separated by
+`·` in the corresponding Markdown file and run `npm run graph`. Add new
+artwork to [public/clients](public/clients) and set its display width in
+[trusted-by.tsx](app/canvas/trusted-by.tsx).
 
-## SEO
+One row moves left while the page is in focus and the strip is in view.
+A button beside the heading pauses the marquee. Reduced
+motion, inactive pages and the no-script layout use one wrapped list.
 
-Every page is also a complete server-rendered document at `/[slug]`, built from
-the same blocks by the same components, and listed in `/sitemap.xml`. Internal
-links on the canvas are real `<a href>` that the canvas intercepts on click.
-`/dataland` serves ~1,600 visible words with twelve anchored headings.
+The [Figma logo sheet](https://www.figma.com/design/nVVAvp1FVC7w1Ul7UOM6Zn/?node-id=41-1514)
+supplies the marks, including the Google wordmark for Google Arts & Culture,
+the [Clockshop export](https://www.figma.com/design/nVVAvp1FVC7w1Ul7UOM6Zn/?node-id=41-1532)
+and the [WITHIN wordmark](https://www.figma.com/design/nVVAvp1FVC7w1Ul7UOM6Zn/?node-id=185-3801).
+The Smithsonian uses the black secondary signature from page 29 of its
+[brand guidelines](https://logo.si.edu/wp-content/uploads/2018/07/si_brandguide_12-08-22.pdf#page=29).
+
+## How we work
+
+The `::cycle` block uses the [desktop](https://www.figma.com/design/nVVAvp1FVC7w1Ul7UOM6Zn/?node-id=157-470)
+and [phone](https://www.figma.com/design/nVVAvp1FVC7w1Ul7UOM6Zn/?node-id=157-487)
+SVGs in `public/`. Each ring contains three pairs of paths, with the stroke
+first and the arrowhead second. [WorkCycle](app/canvas/work-cycle.tsx) advances
+[Two.Path.ending](https://two.js.org/docs/path/#ending) and turns each arrowhead
+along the curve. Each time the ring enters the viewport, it runs once from
+Define through Iterate and Deliver and back to Define. The description below
+follows the arrows. Selecting a step by click, tap or keyboard keeps its
+description in place until the ring leaves the viewport. Reduced motion shows
+the completed ring immediately. The steps also work without JavaScript.
+
+In [Home](content/pages/home.md), put one step per line under `::cycle` in
+the order of the arrows. Separate the title, caption and each paragraph
+with `|`. The longest description determines the height of the shared area.
+
+## Project credits
+
+Each `::sources` block renders a numbered bibliography in the main column.
+Use one reference per line. Separate fields with a vertical bar and leave
+unknown authors or dates empty. The title links to the original source.
+
+```md
+::sources
+[Title](https://example.org/article) | Author | Publication | Date | Annotation.
+```
+
+The publication can include a platform in parentheses. The layout keeps
+Google Slides IDs in the link and shows shorter web addresses in the text.

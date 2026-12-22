@@ -42,16 +42,16 @@ function hash(s: string): number {
 
 /** Stable colour per key. Sorted input, linear probing: distinct colours for
  *  as many keys as there are seats, and the same answer everywhere. */
-export function assignColors(keys: string[]): Map<string, string> {
+export function assignColors(keys: string[], palette: readonly string[] = PALETTE): Map<string, string> {
   const out = new Map<string, string>();
-  const taken = new Array<boolean>(PALETTE.length).fill(false);
+  const taken = new Array<boolean>(palette.length).fill(false);
   for (const key of [...keys].sort()) {
-    let i = hash(key) % PALETTE.length;
+    let i = hash(key) % palette.length;
     // Past capacity every seat is taken; the probe wraps and we double up,
     // which is the honest degradation rather than an exception.
-    for (let n = 0; n < PALETTE.length && taken[i]; n++) i = (i + 1) % PALETTE.length;
+    for (let n = 0; n < palette.length && taken[i]; n++) i = (i + 1) % palette.length;
     taken[i] = true;
-    out.set(key, PALETTE[i]);
+    out.set(key, palette[i]);
   }
   return out;
 }
