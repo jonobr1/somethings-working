@@ -218,8 +218,8 @@
 .field dt { position: relative; top: 11.5px; }
 .field dd { position: relative; top: 9.5px; }
 
+.prose h1, .founder-heading { margin: calc(var(--line) * 2) 0 var(--line); }
 .prose h1 {
-  margin: calc(var(--line) * 2) 0 var(--line);
   /* A fixed size, not a clamp against `vw`. Scene units are the page's own
    * coordinate system; a heading measured against the browser window would
    * re-wrap — and change the page's height — when the window is resized,
@@ -228,6 +228,11 @@
   font: 400 40px/calc(var(--line) * 2) var(--serif);
   letter-spacing: -0.028em;
 }
+.founder-heading { display: flex; align-items: center; gap: 16px; }
+.founder-heading h1 { margin: 0; }
+.founder-heading a, .founder-heading img { display: block; border-radius: 50%; }
+.founder-heading img { object-fit: cover; }
+.founder-heading a:is(:hover, :focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
 .prose h2 { margin: calc(var(--line) * 2) 0 var(--line); font: 400 27px/var(--line) var(--serif); letter-spacing: -0.022em; }
 .prose h3 { margin: var(--line) 0 0; font: 400 13px/var(--line) var(--mono); letter-spacing: 0.1em; text-transform: uppercase; }
 .prose p { margin: 0 0 var(--line); }

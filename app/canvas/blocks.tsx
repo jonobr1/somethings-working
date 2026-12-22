@@ -234,12 +234,22 @@ export function BlockView({ block, focused, width, colors }: {
           <Runs runs={block.runs} />
         </p>
       );
-    case 'h1':
-      return (
+    case 'h1': {
+      const heading = (
         <h1 id={id} data-doc-id={block.docId ?? undefined}>
           <Runs runs={block.runs} />
         </h1>
       );
+      if (block.anchor !== 'our-founder') return heading;
+      return (
+        <div className="founder-heading">
+          {heading}
+          <a href="https://www.instagram.com/jonofyi/" target="_blank" rel="noreferrer noopener" draggable={false}>
+            <img src="/media/about/jono-brandel.jpg" width={54} height={54} alt="Jono Brandel on Instagram" draggable={false} />
+          </a>
+        </div>
+      );
+    }
     case 'h2':
       return (
         <h2 id={id} data-doc-id={block.docId ?? undefined}>

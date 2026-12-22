@@ -229,6 +229,24 @@ test('the approach card goes to About, which has one contact card after the appr
   )).toBe(true);
 });
 
+test('About shows a local, round Instagram portrait beside Our founder', async ({ page }) => {
+  await open(page, '/about#our-founder');
+  const heading = page.getByRole('heading', { name: 'Our founder', exact: true });
+  const profile = page.getByRole('link', { name: 'Jono Brandel on Instagram' });
+  await expect(heading).toBeInViewport();
+  await expect(profile).toHaveAttribute('href', 'https://www.instagram.com/jonofyi/');
+  const portrait = profile.getByRole('img');
+  await expect(portrait).toHaveAttribute('src', '/media/about/jono-brandel.jpg');
+  await portrait.evaluate((img: HTMLImageElement) => img.decode());
+  await expect(portrait).toHaveCSS('border-radius', '50%');
+  await page.evaluate(() => document.fonts.ready);
+  const title = (await heading.boundingBox())!;
+  const photo = (await portrait.boundingBox())!;
+  expect(photo.width).toBeCloseTo(photo.height, 0);
+  expect(photo.x).toBeGreaterThan(title.x + title.width);
+  expect(photo.y + photo.height / 2).toBeCloseTo(title.y + title.height / 2, 0);
+});
+
 test('a card fills from the icon, reverses on exit and follows the section link', async ({ page, isMobile }) => {
   await open(page, '/contact#where-to-begin');
   await page.getByRole('button', { name: /Show About the Studio/ }).click();
