@@ -11,21 +11,32 @@ import { NewspaperIcon } from '@phosphor-icons/react/dist/ssr/Newspaper';
 import { pageHref, type LinkTarget } from '@/lib/graph';
 
 const destinations: Record<string, { icon: Icon; summary: string; color?: string }> = {
-  contact: { icon: PaperPlaneTiltIcon, summary: 'Tell us about an idea or a question you’re working through.' },
-  projects: { icon: StackIcon, summary: 'See what we made for two museums and a ballet company.' },
-  offerings: { icon: ShapesIcon, summary: 'Compare five ways to work with the studio.' },
-  about: { icon: UsersThreeIcon, summary: 'Meet Jono Brandel and see how the studio works.' },
-  'about#where-do-you-start': { icon: UsersThreeIcon, summary: 'See how we turn questions into working prototypes.' },
+  contact: { icon: PaperPlaneTiltIcon, summary: 'Tell us about your project.' },
+  projects: { icon: StackIcon, summary: 'Explore three case studies.' },
+  offerings: { icon: ShapesIcon, summary: 'Compare five ways to start.' },
+  about: { icon: UsersThreeIcon, summary: 'Meet founder Jono Brandel.' },
+  'about#where-do-you-start': { icon: UsersThreeIcon, summary: 'See how we develop ideas.' },
   'https://jonofyi.substack.com/': {
     icon: NewspaperIcon,
-    summary: 'Read Jono’s notes on design and code.',
+    summary: 'Read Jono’s studio notes.',
     color: '#b7430b',
   },
-  'miami-city-ballet': { icon: MaskHappyIcon, summary: 'See how Swan Lake could move beyond the stage.' },
-  dataland: { icon: CubeIcon, summary: 'Explore the prototype for Dataland’s Living Encyclopedia.' },
-  'dataland#emerging-technology-survey': { icon: CubeIcon, summary: 'See how the museum chose a ticketing platform.' },
-  'write-with-open-access': { icon: PenNibIcon, summary: 'See how writing reveals objects in the Smithsonian’s collection.' },
+  'miami-city-ballet': { icon: MaskHappyIcon, summary: 'See Swan Lake beyond the stage.' },
+  dataland: { icon: CubeIcon, summary: 'Explore the Living Encyclopedia prototype.' },
+  'dataland#emerging-technology-survey': { icon: CubeIcon, summary: 'See how Dataland chose a ticketing system.' },
+  'write-with-open-access': { icon: PenNibIcon, summary: 'Find Smithsonian objects as you write.' },
 };
+
+// The incoming text uses the same slide as the project button. Only the
+// original label contributes to the accessible name and the map preview.
+function CardText({ children }: { children: ReactNode }) {
+  return (
+    <>
+      <span className="card-label">{children}</span>
+      <span className="card-hover" aria-hidden="true">{children}</span>
+    </>
+  );
+}
 
 export function ContentLink({ link, cardColors, hangStart, children }: {
   link: Exclude<LinkTarget, { kind: 'glossary' }>;
@@ -60,9 +71,11 @@ export function ContentLink({ link, cardColors, hangStart, children }: {
       aria-describedby={`${id}-description`}
     >
       <span className="card-icon" aria-hidden="true"><Mark size={21} weight="fill" /></span>
-      <span className="card-copy">
-        <span className="card-title" id={`${id}-title`}>{children}</span>
-        <span className="card-description" id={`${id}-description`}>{card.summary}</span>
+      <span className="card-title" id={`${id}-title`}>
+        <CardText>{children}</CardText>
+      </span>
+      <span className="card-description" id={`${id}-description`}>
+        <CardText>{card.summary}</CardText>
       </span>
     </a>
   );

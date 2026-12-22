@@ -30,7 +30,7 @@ test('each direct route frames its full page on the same map', async ({ page }) 
   await expect(page.locator('.viewport')).toHaveCount(0);
 });
 
-test('CTA cards are centered, compact and use the destination chip colors on paper', async ({ page, isMobile }) => {
+test('detailed cards stack icon, title and description while compact cards stay horizontal', async ({ page, isMobile }) => {
   const layout = isMobile ? layouts.phone : layouts.desktop;
   for (const [id, counts] of [['home', [3, 2]], ['about', [2]], ['projects', [2]], ['offerings', [1, 2]], ['contact', [3]]] as const) {
     await open(page, '/' + id);
@@ -45,28 +45,40 @@ test('CTA cards are centered, compact and use the destination chip colors on pap
       const cards = await group.locator('.link-card').evaluateAll(links => links.map(link => {
         const { page, edgeId } = (link as HTMLElement).dataset;
         const title = link.querySelector('.card-title')!;
+        const description = link.querySelector('.card-description .card-label')!;
         const icon = link.querySelector('svg')!;
+        const iconBox = icon.parentElement!.getBoundingClientRect();
+        const titleBox = title.getBoundingClientRect();
+        const summaryBox = description.getBoundingClientRect();
         const box = link.getBoundingClientRect();
         const parent = link.parentElement!.getBoundingClientRect();
         const paper = getComputedStyle(link.closest('.viewport')!).backgroundColor;
+        const bodySize = getComputedStyle(link.closest('.page-node')!).fontSize;
+        const labels = [...link.querySelectorAll('.card-label')];
         return {
           page, edgeId, top: box.top, left: box.left - parent.left, right: parent.right - box.right,
           width: parseFloat(getComputedStyle(link).width), height: parseFloat(getComputedStyle(link).height),
-          flat: [link, icon.parentElement!].every(el => getComputedStyle(el).backgroundColor === paper &&
-            getComputedStyle(el).backgroundImage === 'none'),
+          stacked: iconBox.bottom < titleBox.top && Math.abs(iconBox.left - titleBox.left) < 1,
+          horizontal: iconBox.right < titleBox.left,
+          copyAligned: titleBox.bottom < summaryBox.top && Math.abs(titleBox.left - summaryBox.left) < 1,
+          flat: getComputedStyle(link).backgroundColor === paper && getComputedStyle(link).backgroundImage === 'none',
+          titleMatchesBody: [...title.children].every(el => getComputedStyle(el).fontSize === bodySize),
+          descriptionSizes: [...link.querySelectorAll('.card-description > span')].map(el => getComputedStyle(el).fontSize),
           filled: icon.getAttribute('fill') === 'currentColor' && !icon.querySelector('[opacity]'),
           color: getComputedStyle(icon).color,
           chip: page && getComputedStyle(document.querySelector(`.page-label[data-page="${page}"]`)!).backgroundColor,
-          fits: title.clientHeight === parseFloat(getComputedStyle(title).lineHeight) &&
-            link.scrollWidth <= link.clientWidth && link.scrollHeight <= link.clientHeight,
-          description: link.querySelector('.card-description')!.textContent,
+          fits: title.clientHeight <= 2 * parseFloat(getComputedStyle(title).lineHeight) &&
+            labels.every(label => label.scrollWidth <= label.clientWidth && label.scrollHeight <= label.clientHeight),
+          description: description.textContent,
         };
       }));
       expect(cards).toHaveLength(count);
       expect(new Set(cards.map(card => card.top)).size).toBe(isMobile ? count : 1);
       expect(cards[0].left).toBeCloseTo(cards[count - 1].right, 0);
       for (const card of cards) {
-        expect(card).toMatchObject({ fits: true, flat: true, filled: true,
+        expect(card).toMatchObject({ fits: true, flat: true, filled: true, titleMatchesBody: true,
+          descriptionSizes: ['16px', '16px'],
+          stacked: !isMobile, horizontal: isMobile, copyAligned: true,
           width: isMobile ? 330 : 171, height: isMobile ? 81 : 157.5 });
         expect(card.description).toMatch(/^[^.!?]+\.$/);
         if (card.page) {
@@ -96,29 +108,45 @@ test('the approach card goes to About, which has one contact card after the appr
   )).toBe(true);
 });
 
-test('a card shimmers into its chip color and follows the section link', async ({ page, isMobile }) => {
+test('a card fills from the icon, reverses on exit and follows the section link', async ({ page, isMobile }) => {
   await open(page, '/contact#where-to-begin');
   const card = page.getByRole('link', { name: 'About the Studio', exact: true });
   await expect(card).toHaveAttribute('href', '/about#about-the-studio');
   await expect(card).toHaveAccessibleDescription(/Jono Brandel/);
   const chip = await card.locator('svg').evaluate(el => getComputedStyle(el).color);
+  const paper = await page.locator('.viewport').evaluate(el => getComputedStyle(el).backgroundColor);
   const title = card.locator('.card-title');
+  const white = 'rgb(255, 255, 255)';
+  const active = async () => {
+    await expect(card).toHaveCSS('background-color', chip);
+    await expect(card).toHaveCSS('border-top-color', white);
+    await expect(card.locator('.card-icon')).toHaveCSS('border-top-color', white);
+    await expect(card.locator('svg')).toHaveCSS('fill', white);
+    await expect(title).toHaveCSS('color', white);
+    await expect(card.locator('.card-description')).toHaveCSS('color', white);
+    await expect(card.locator('.card-hover').first()).toHaveCSS('opacity', '1');
+    await expect(card.locator('.card-label').first()).toHaveCSS('opacity', '0');
+  };
   await expect(title).toHaveCSS('color', 'rgb(2, 2, 2)');
   if (!isMobile) {
+    const circle = () => card.locator('.card-icon').evaluate(el => {
+      const style = getComputedStyle(el, '::before');
+      return { color: style.backgroundColor, scale: new DOMMatrix(style.transform).a, duration: style.transitionDuration };
+    });
+    expect(await circle()).toMatchObject({ color: chip, scale: 0, duration: '0.3s, 0.3s' });
     await card.hover();
-    await expect(title).toHaveCSS('animation-name', 'card-shimmer');
-    await expect(title).toHaveCSS('background-image', /linear-gradient/);
-    await expect(card).toHaveCSS('background-image', 'none');
-    expect(await card.evaluate(el => getComputedStyle(el, '::before').backgroundImage)).toBe('none');
-    await expect(title).toHaveCSS('color', chip);
-    await expect(card.locator('.card-description')).toHaveCSS('color', chip);
+    await active();
+    expect((await circle()).scale).toBeGreaterThan(1);
     await page.mouse.move(0, 0);
+    await expect.poll(async () => (await circle()).scale).toBe(0);
+    await expect(card).toHaveCSS('background-color', paper);
+    await expect(card.locator('svg')).toHaveCSS('fill', chip);
     await expect(title).toHaveCSS('color', 'rgb(2, 2, 2)');
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.keyboard.press('Tab');
     await card.focus();
-    await expect(title).toHaveCSS('animation-name', 'none');
-    await expect(title).toHaveCSS('color', chip);
+    await active();
+    expect(await card.evaluate(el => el.getAnimations({ subtree: true }).length)).toBe(0);
     await page.keyboard.press('Enter');
   } else {
     await card.locator('.card-icon').tap();
@@ -138,6 +166,9 @@ test('the accordion changes one panel at a time without moving the following hea
   for (const index of [0, 1, 2, 3, 4, 0]) {
     const button = buttons.nth(index);
     if (await button.getAttribute('aria-expanded') !== 'true') await button.click();
+    // An expanding panel can slide the case card directly under the pointer.
+    // Check the resting icon color with the pointer clear of the accordion.
+    await page.mouse.move(0, 0);
     await expect(button).toHaveAttribute('aria-expanded', 'true');
     await expect(rows.locator('button[aria-expanded=true]')).toHaveCount(1);
     await expect.poll(() => rows.evaluateAll(nodes => nodes.map(n => n.clientHeight)))
@@ -149,9 +180,23 @@ test('the accordion changes one panel at a time without moving the following hea
       await expect(card).toHaveCount(1);
       await expect(card).toHaveCSS('width', isMobile ? '270px' : '450px');
       await expect(card).toHaveCSS('height', isMobile ? '69px' : '54px');
+      expect(await card.evaluate(el => {
+        const icon = el.querySelector('.card-icon')!.getBoundingClientRect();
+        return [...el.querySelectorAll('.card-title, .card-description')].every(text =>
+          icon.right < text.getBoundingClientRect().left);
+      })).toBe(true);
+      const bodySize = await card.evaluate(el => getComputedStyle(el.closest('.page-node')!).fontSize);
+      await expect(card.locator('.card-title')).toHaveCSS('font-size', bodySize);
+      await expect(card.locator('.card-description')).toHaveCSS('font-size', '16px');
       await expect(card.locator('.card-description')).toBeVisible();
       const chip = page.locator(`.page-label[data-page="${await card.getAttribute('data-page')}"]`);
-      await expect(card.locator('svg')).toHaveCSS('color', await chip.evaluate(el => getComputedStyle(el).backgroundColor));
+      const color = await chip.evaluate(el => getComputedStyle(el).backgroundColor);
+      await expect(card.locator('svg')).toHaveCSS('color', color);
+      if (!isMobile && index === 1) {
+        await card.hover();
+        await expect(card).toHaveCSS('background-color', color);
+        await expect(card.locator('svg')).toHaveCSS('fill', 'rgb(255, 255, 255)');
+      }
     } else {
       await expect(card).toHaveCount(0);
     }
@@ -481,7 +526,7 @@ test('only main external case study links get interactive buttons', async ({ pag
     await expect(body.locator('.cta a.link-internal[href="/contact"]')).toHaveCount(1);
     await page.evaluate(() => document.fonts.ready);
     expect(await buttons.evaluateAll(links => links.every(el => {
-      const { backgroundColor, color, fontFamily, fontWeight } = getComputedStyle(el);
+      const { backgroundColor, color, fontFamily, fontWeight, fontSize } = getComputedStyle(el);
       const paper = getComputedStyle(el.closest('.viewport')!).backgroundColor;
       const body = getComputedStyle(el.closest('.page-node')!);
       const label = el.querySelector('.button-label')!;
@@ -489,7 +534,7 @@ test('only main external case study links get interactive buttons', async ({ pag
       const column = el.closest('article')!.getBoundingClientRect();
       return backgroundColor === 'rgb(0, 0, 0)' && color === paper &&
         getComputedStyle(el, '::before').backgroundColor === paper &&
-        fontFamily === body.fontFamily && fontWeight === body.fontWeight &&
+        fontFamily === body.fontFamily && fontWeight === body.fontWeight && fontSize === body.fontSize &&
         box.left >= column.left && box.right <= column.right && el.clientHeight >= 58 &&
         label.clientHeight === 24 && label.clientWidth >= label.scrollWidth;
     }))).toBe(true);
@@ -519,6 +564,7 @@ test('project credits are numbered in the reading column on both measures', asyn
     await open(page, '/' + id + '#credits');
     await expect(page.locator('#credits')).toBeInViewport();
     const body = page.locator('.is-focused .prose');
+    await expect(body.locator('.sources')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
     const rows = body.locator('.sources li');
     await expect(rows).toHaveCount(count);
     await expect(rows.locator('a[href^="https://"] cite')).toHaveCount(count);

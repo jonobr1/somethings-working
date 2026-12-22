@@ -111,7 +111,9 @@ disabled the same HTML reads as a document.
 ## Link cards
 
 On studio pages, a `::cta` block with an internal link creates a centered
-card. Separate links with `·` or `•` to create a row. Cards stack on phones.
+card. Separate links with `·` or `•` to create a row. Detailed cards stack
+the icon, title and description. Phone cards and compact case study links
+place the icon beside the text.
 Home pairs a contact card with an external Substack card. Each offering
 with a published case study uses a compact card for its evidence link.
 Case study buttons, email links and external-only rows keep their own styles.
@@ -120,8 +122,10 @@ Case study buttons, email links and external-only rows keep their own styles.
 filled Phosphor icon and a short description. A section can have its own
 description, as in the two Dataland links. The link text comes from Markdown.
 Internal cards use the page label color. For an external card, add its URL
-and color to the destination list. Hover and keyboard focus sweep that color
-across the text once. Reduced motion applies it immediately.
+and color to the destination list. Hover or focus a card to expand that color
+from the icon and slide in white text. Card titles and project buttons match
+the 18px body copy. Card descriptions use 16px. Cards and project buttons
+share a 300 ms transition. Reduced motion applies the final colors immediately.
 
 ## Trusted by
 

@@ -355,7 +355,7 @@ function CanvasWorld({ graph, routeId }: { graph: Graph; routeId: string }) {
         const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
         for (let text = walker.nextNode(); text; text = walker.nextNode()) {
           if (!text.nodeValue || !text.nodeValue.trim()) continue;
-          if (text.parentElement?.closest('.offering[data-expanded="false"] .offering-detail, .work-cycle li:not(:has(:checked)) .work-copy, .button-hover, .client-track')) continue;
+          if (text.parentElement?.closest('.offering[data-expanded="false"] .offering-detail, .work-cycle li:not(:has(:checked)) .work-copy, .button-hover, .card-hover, .client-track')) continue;
           range.selectNodeContents(text);
           // One rect per line fragment, so a paragraph broken around an inline
           // link gives its real pieces and the last line keeps its real rag.

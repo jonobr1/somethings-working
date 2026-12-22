@@ -9,6 +9,7 @@
   --accent: #0a5cff;
   --mono: 'DM Mono', ui-monospace, monospace;
   --sans: 'Instrument Sans', system-ui, sans-serif;
+  --body-size: 18px;
   --serif: 'Instrument Serif', Georgia, serif;
   --single-quote: 0.255em;
   --double-quote: 0.409em;
@@ -120,7 +121,7 @@
 .page-node {
   position: absolute;
   color: var(--ink);
-  font: 400 18px/var(--line) var(--sans);
+  font: 400 var(--body-size)/var(--line) var(--sans);
   letter-spacing: -0.009em;
   cursor: default;
 }
@@ -152,7 +153,7 @@
 .page-node.is-focused .page-name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
 
 .open-page {
-  font: 400 12px/1 var(--mono);
+  font: 400 var(--body-size)/1 var(--mono);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink);
@@ -262,86 +263,96 @@
 .prose .caption { font-size: 15px; color: var(--faint); line-height: var(--line); }
 .prose .cta { display: flex; flex-wrap: wrap; gap: 0 18px; margin: var(--line) 0; font: 400 13px/var(--line) var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
 
-/* Group the destinations in the center of the column. Inside each card,
- * the icon, title and sentence share a left edge. */
+/* The middle row accommodates a wrapped title while keeping the icons
+ * and descriptions aligned. Each desktop card takes six baselines with margins. */
 .cta.link-cards { justify-content: center; column-gap: 13.5px; container-type: inline-size; }
 .link-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 15px;
-  padding: 14px 12px;
+  --spread: 56;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  align-content: center;
+  align-items: center;
+  gap: 6px;
+  padding: 12px;
   border: 1px solid var(--rule);
   border-radius: 15px;
   background: var(--paper);
   color: var(--ink);
-  font: 400 14.25px/19px var(--sans);
-  letter-spacing: -0.018em;
+  font: 400 var(--body-size)/21px var(--sans);
+  letter-spacing: -0.009em;
   text-decoration: none;
   text-transform: none;
+  text-wrap: balance;
 }
-/* Each card with its margins occupies six baselines in the graph. */
 .link-cards .link-card {
   flex: 0 0 171px;
   min-height: calc(5.25 * var(--line));
   margin-block: calc(0.375 * var(--line));
 }
 .card-icon {
-  flex: none;
+  position: relative;
   display: grid;
   place-items: center;
   width: 34.5px;
   height: 34.5px;
-  background: var(--paper);
   color: var(--destination);
   border: 1px solid var(--rule);
   border-radius: 8px;
 }
-.card-copy { display: block; min-width: 0; }
-.card-title, .card-description { display: block; }
-.card-description {
-  --rest: var(--soft);
-  margin-top: 6px;
-  color: var(--rest);
-  font-size: 12.5px;
-  line-height: 17px;
-  letter-spacing: -0.009em;
-  text-wrap: balance;
-}
+.card-title, .card-description { display: grid; grid-template-columns: minmax(0, 1fr); }
+.card-title { letter-spacing: -0.018em; }
+.card-description { grid-column: 1 / -1; --rest: var(--soft); color: var(--rest); font-size: 16px; }
+.card-label, .card-hover { grid-area: 1 / 1; }
+.card-label { color: var(--rest, var(--ink)); }
+.card-hover { color: white; }
 .link-card:focus-visible { outline: 2px solid var(--destination); outline-offset: 3px; }
-.link-card:is(:hover, :focus-visible) :is(.card-title, .card-description) { color: var(--destination); }
-
-/* Sweep one glint across the letters, leaving the destination color behind.
- * The plain foreground handles reduced motion, forced colors and print. */
-@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  @supports (background-clip: text) {
-    .link-card:is(:hover, :focus-visible) :is(.card-title, .card-description) {
-      background-image: linear-gradient(105deg, var(--destination) 34%,
-        color-mix(in srgb, var(--destination), white 40%) 46%, var(--rest, var(--ink)) 56%);
-      background-size: 340% 100%;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: card-shimmer 720ms ease-in-out backwards;
-    }
-  }
+.link-card:is(:hover, :focus-visible) { background-color: var(--destination); }
+.link-card:is(:hover, :focus-visible),
+.link-card:is(:hover, :focus-visible) :is(.card-icon, .card-description) {
+  border-color: white;
+  color: white;
 }
-@keyframes card-shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
 
-/* At the phone measure the horizontal cards each take three baselines. */
+/* The compact case links and the phone cards put the icon beside both lines. */
+.offering-case .link-card {
+  --spread: 115;
+  width: 75%;
+  margin-inline: auto;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  gap: 2px 10px;
+  padding: 4px 12px;
+  min-height: 54px;
+  border-radius: 12px;
+}
+.offering-case .card-icon { width: 32px; height: 32px; grid-row: span 2; }
+.offering-case .card-description { grid-column: 2; }
+.surface[data-measure='phone'] .offering-case .link-card {
+  min-height: 69px;
+  padding: 3px 10px;
+  line-height: 20px;
+  row-gap: 1px;
+}
+
+/* At the phone measure each horizontal card takes three baselines. */
 @container (width < 720px) {
   .link-cards .link-card {
+    --spread: 140;
     flex-basis: max(75%, min(330px, 100%));
-    flex-direction: row;
-    align-items: center;
-    gap: 12px;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    gap: 2px 12px;
     min-height: calc(3 * var(--line) - 9px);
     margin-block: 4.5px;
-    padding: 8px 13px;
+    padding: 7px 13px;
     border-radius: 12px;
-    font-size: 16px;
-    line-height: 20px;
   }
-  .link-cards .card-description { margin-top: 3px; font-size: 14px; line-height: 18px; }
+  .link-cards .card-icon { grid-row: span 2; }
+  .link-cards .card-description { grid-column: 2; }
 }
 
 [data-block='project-cta'] .cta { flex-direction: column; align-items: center; gap: var(--line); }
@@ -359,23 +370,35 @@
   overflow: hidden;
   background: #000;
   color: var(--paper);
-  font: 400 20px/24px var(--sans);
+  font: 400 var(--body-size)/24px var(--sans);
   letter-spacing: -0.009em;
   text-align: center;
   text-wrap: balance;
   text-transform: none;
   text-decoration: none;
 }
-.surface[data-measure='phone'] .interactive-hover-button { --inset: 20px; font-size: 17px; }
-.interactive-hover-button::before {
+.surface[data-measure='phone'] .interactive-hover-button { --inset: 16px; }
+
+/* Magic UI's expanding dot starts at the project button's leading dot or
+ * the center of the card icon. The two text layers slide in sync with it. */
+.interactive-hover-button::before, .card-icon::before {
   content: '';
   position: absolute;
-  left: calc(var(--inset) + 7px);
   top: calc(50% - 4px);
   width: 8px;
   height: 8px;
   border-radius: 50%;
+  pointer-events: none;
+}
+.interactive-hover-button::before {
+  left: calc(var(--inset) + 7px);
   background: currentColor;
+}
+.card-icon::before {
+  z-index: -1;
+  left: calc(50% - 4px);
+  background: var(--destination);
+  transform: scale(0);
 }
 .button-label, .button-hover {
   position: relative;
@@ -386,15 +409,32 @@
   gap: 8px;
 }
 .button-label { padding-left: 16px; }
-.button-hover { color: #000; opacity: 0; transform: translateX(48px); }
+.button-hover { color: #000; }
+.button-hover, .card-hover { opacity: 0; transform: translateX(48px); }
 .button-hover svg { flex: none; }
 .interactive-hover-button:focus-visible { outline: 2px solid #000; outline-offset: 4px; }
-.interactive-hover-button:is(:hover, :focus-visible)::before { transform: scale(180); }
-.interactive-hover-button:is(:hover, :focus-visible) .button-label { opacity: 0; transform: translateX(48px); }
-.interactive-hover-button:is(:hover, :focus-visible) .button-hover { opacity: 1; transform: translateX(0); }
+.interactive-hover-button:is(:hover, :focus-visible)::before,
+.link-card:is(:hover, :focus-visible) .card-icon::before { transform: scale(var(--spread, 180)); }
+.interactive-hover-button:is(:hover, :focus-visible) .button-label,
+.link-card:is(:hover, :focus-visible) .card-label { opacity: 0; transform: translateX(48px); }
+.interactive-hover-button:is(:hover, :focus-visible) .button-hover,
+.link-card:is(:hover, :focus-visible) .card-hover { opacity: 1; transform: translateX(0); }
 @media (prefers-reduced-motion: no-preference) {
-  .interactive-hover-button::before, .button-label, .button-hover {
-    transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1), opacity 300ms ease;
+  .interactive-hover-button::before, .button-label, .button-hover,
+  .card-icon::before, .card-label, .card-hover {
+    transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1), opacity var(--fade, 300ms ease);
+  }
+  /* Keep the two lines legible as the circle passes through the copy. */
+  .card-label, .card-hover { --fade: 110ms ease-in; }
+  .link-card:not(:hover, :focus-visible) .card-label,
+  .link-card:is(:hover, :focus-visible) .card-hover { --fade: 190ms ease-out 110ms; }
+  .card-icon { transition: border-color 300ms ease, color 100ms ease 180ms; }
+  .link-card:is(:hover, :focus-visible) .card-icon { transition-delay: 0s; }
+  .link-card { transition: border-color 300ms ease; }
+  /* Let the expanding circle finish before switching the backing color.
+   * On exit the paper returns immediately underneath the shrinking circle. */
+  .link-card:is(:hover, :focus-visible) {
+    transition: border-color 300ms ease, background-color 0s 300ms;
   }
 }
 
@@ -697,31 +737,10 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
-.offering-case .link-card {
-  width: 75%;
-  margin-inline: auto;
-  flex-direction: row;
-  align-items: center;
-  gap: 10px;
-  padding: 7px 12px;
-  min-height: 54px;
-  border-radius: 12px;
-  font-size: 14px;
-  line-height: 18px;
-}
-.offering-case .card-icon { width: 32px; height: 32px; }
-.offering-case .card-description { margin-top: 2px; line-height: 16px; }
-.surface[data-measure='phone'] .offering-case .link-card {
-  min-height: 69px;
-  padding: 6px 10px;
-  font-size: 15px;
-}
-.surface[data-measure='phone'] .offering-case .card-description { font-size: 13.5px; line-height: 17px; }
 
 .sources {
   margin: 0;
   padding: var(--line) 0;
-  background: var(--paper);
   color: var(--soft);
   list-style: none;
   font: 400 16px/var(--line) var(--sans);
