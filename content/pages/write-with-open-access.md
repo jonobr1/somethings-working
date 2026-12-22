@@ -18,18 +18,18 @@ Case study · Signature Interaction
 # Write with Open Access {#write-with-open-access}
 
 ::lede
-What if you could curate a Smithsonian exhibition by writing a paragraph?
+What if you could curate a [Smithsonian](https://www.si.edu/) exhibition by writing a paragraph?
 
-In one demonstration, the balcony scene from Romeo and Juliet became a gallery of portraits and prints. Jono Brandel led the project with Sunny Oh and Hiro Yamane. Their tool lets writers explore the Smithsonian's collection in ten languages, starting with their own words.
+In one demonstration, the balcony scene from Romeo and Juliet became a gallery of portraits and prints. Together with [Sunny Oh](https://sunnyoh.co/) and [Hiro Yamane](https://mnmly.com/), we built a tool that lets writers explore the [Smithsonian's collection](https://www.si.edu/openaccess) in ten languages, starting with their own words.
 
-Write with Open Access was one of seven prototypes Cooper Hewitt commissioned to show what others could build with the collection. Jono has since seen dozens of projects and platforms draw inspiration from those seven experiments.
+[Cooper Hewitt](https://www.cooperhewitt.org/) commissioned seven prototypes, including ours, to show what others could build with the collection. We've since seen dozens of projects and platforms draw inspiration from those seven experiments.
 
 ::meta
-Organization: Cooper Hewitt, Smithsonian Design Museum — Activating Smithsonian Open Access commissioned prototype
+Organization: [Cooper Hewitt, Smithsonian Design Museum](https://www.cooperhewitt.org/) — [Activating Smithsonian Open Access](https://www.cooperhewitt.org/activating-smithsonian-open-access/) commissioned prototype
 Offering: [Signature Interaction](page:offerings#signature-interaction)
 Period: Ten-week prototype build · 2021
-Contribution: Jono Brandel — project initiation, research, team leadership, and technical development in collaboration with the team
-Collaborators: Sunny Oh — visual design; Hiro Yamane — creative technology and image placement
+Contribution: [Jono Brandel](https://www.jono.fyi/) — project initiation, research, team leadership, and technical development in collaboration with the team
+Collaborators: [Sunny Oh](https://sunnyoh.co/) — visual design; [Hiro Yamane](https://mnmly.com/) — creative technology and image placement
 
 ::cta
 [Explore Write with Open Access](https://writewithopenaccess.org/)
@@ -49,7 +49,7 @@ That question gave the project a premise specific enough to design and build.
 
 Write a sentence and the editor highlights nouns and verbs. Select a word and you can see the object it found. Select the image and you can read about the object. Each discovery gives you something new to write about.
 
-This is a graphic design question about how text and image create meaning together. It also became an interaction question. The website brought a text editor into the same experience as a Figma style canvas. Writing supplied the material for a visual composition that someone could explore.
+This is a graphic design question about how text and image create meaning together. It also became an interaction question. The website brought a text editor into the same experience as a canvas like the one in [Figma](https://www.figma.com/). Writing supplied the material for a visual composition that someone could explore.
 
 Juxtaposition shaped both the premise and the build. The relationship between words and objects became a relationship between two familiar interface forms.
 
@@ -93,9 +93,9 @@ For Something's Working, this project illustrates Signature Interaction: design 
 
 # Credits {#credits}
 
-A project initiated and led by Jono Brandel, with Sunny Oh and Hiro Yamane. Supported through Cooper Hewitt's Activating Smithsonian Open Access program, made possible by Verizon 5G Labs. Research developed at NEW INC on the Cultural Futures track, with support from the Knight Foundation. Collection material: Smithsonian Open Access.
+We worked with [Sunny Oh](https://sunnyoh.co/) on visual design and [Hiro Yamane](https://mnmly.com/) on creative technology and image placement. [Cooper Hewitt](https://www.cooperhewitt.org/) commissioned the prototype through [Activating Smithsonian Open Access](https://www.cooperhewitt.org/activating-smithsonian-open-access/), made possible by [Verizon 5G Labs](https://www.verizon.com/about/news/5g-verizon-innovation-labs-helps-business-advance).
 
-Historical work by Jono Brandel and collaborators, presented here through Something's Working's Signature Interaction offering.
+The research began on the Cultural Futures track at [NEW INC](https://www.newmuseum.org/new-inc/) with support from the [Knight Foundation](https://knightfoundation.org/). The collection images come from [Smithsonian Open Access](https://www.si.edu/openaccess).
 
 ::sources
 [Writing with Open Access: A Year Long Process](https://docs.google.com/presentation/d/1xUMxc2cnSs8USJwpFZmDxdA_YV64IihTSaG8unCOBVA) |  | Google Slides |  | Research context, exhibition premise, interface examples, and findings. Relevant slides 5–16, 18–29.

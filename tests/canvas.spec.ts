@@ -489,6 +489,8 @@ test('Trusted by loops in a single row, pauses on hover and exposes each client 
     await expect(strip.locator('.client-skeleton')).toBeHidden();
     const images = strip.getByRole('img');
     await expect(strip).toBeInViewport();
+    await expect(strip.getByRole('link')).toHaveCount(id === 'home' ? 10 : 9);
+    await expect(strip.getByRole('link', { name: 'Dataland' })).toHaveAttribute('href', 'https://www.dataland.art/');
     await expect(images).toHaveCount(id === 'home' ? 10 : 9);
     await expect(strip.getByRole('img', { name: id === 'home' ? 'WITHIN' : 'Miami City Ballet' })).toBeVisible();
     await expect.poll(() => images.evaluateAll(nodes =>
@@ -769,7 +771,7 @@ test('Home centers the Two.js button above its source link', async ({ page }) =>
 });
 
 test('only main links get interactive buttons within case studies', async ({ page, isMobile }) => {
-  for (const [id, count] of [['dataland', 3], ['miami-city-ballet', 3], ['write-with-open-access', 2]] as const) {
+  for (const [id, count] of [['dataland', 3], ['miami-city-ballet', 2], ['write-with-open-access', 2]] as const) {
     await open(page, '/' + id + (id === 'dataland' ? '#build-the-proof' : '#credits'));
     const body = page.locator('.is-focused .prose');
     const buttons = body.locator('.interactive-hover-button');

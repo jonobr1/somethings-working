@@ -20,7 +20,7 @@ You might see an opportunity without knowing what it should become. You might ha
 Each offering responds to a different situation. They can stand on their own or be combined around the needs of a project. Together, we'll agree on what the engagement needs to resolve and what you'll have at the end.
 
 ::note attach=choose-a-starting-point
-You can combine offerings. [Dataland](page:dataland) needed to give people a taste of the museum before it opened and choose a ticketing system that would work once it did. That took a working prototype of Living Encyclopedia and a comparison of ticketing platforms.
+You can combine offerings. [Dataland](page:dataland) needed to give people a taste of the museum before it opened and choose a ticketing system that would work once it did. That took a working prototype of [Living Encyclopedia](https://lnm.dataland.art/) and a comparison of ticketing platforms.
 
 ::offering #explore-a-possibility doc=h.2hnp94gi04wm
 ### Explore a Possibility

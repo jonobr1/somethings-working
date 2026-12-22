@@ -584,6 +584,8 @@
 :where(.surface[data-measure='phone']) .client-track :where(ul:has(> :nth-child(10))) li:where(:nth-child(-n+4)) {
   width: 25%;
 }
+.client-track a { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+.client-track a:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
 .client-track img { display: block; max-width: 82%; max-height: 76%; object-fit: contain; }
 /* Let the page paper show through the light matte on the two PNGs. */
 .client-track img[src$='.png'] { mix-blend-mode: darken; }
@@ -615,20 +617,21 @@
   .viewport:not([data-intro]) .surface:not(.is-distant) .trusted-by[data-visible] {
     --client-motion: running;
   }
-  .trusted-by .client-track {
+  /* Use the still layout for keyboard focus so every link is on screen. */
+  .trusted-by:where(:not(:has(a:focus-visible))) .client-track {
     display: flex;
     width: max-content;
     animation: clients-left 36s linear -21s infinite;
     animation-play-state: var(--client-motion, paused);
   }
-  .trusted-by .client-track ul {
+  .trusted-by:where(:not(:has(a:focus-visible))) .client-track ul {
     display: flex;
     flex-wrap: nowrap;
     gap: 48px;
     padding-right: 48px;
   }
-  .trusted-by .client-track li { width: auto; height: calc(2 * var(--line)); }
-  .trusted-by .client-track img { max-width: none; max-height: none; }
+  .trusted-by:where(:not(:has(a:focus-visible))) .client-track li { width: auto; height: calc(2 * var(--line)); }
+  .trusted-by:where(:not(:has(a:focus-visible))) .client-track img { max-width: none; max-height: none; }
 }
 @media (hover: hover) and (pointer: fine) {
   .trusted-by:hover .client-track { animation-play-state: paused; }

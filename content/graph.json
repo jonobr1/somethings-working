@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-22T19:38:16.160Z",
+  "generatedAt": "2026-12-22T19:46:48.857Z",
   "source": {
     "kind": "google-doc",
     "documentId": "1uANOTinoeWcaUaQ9Im08fZ5qUlIZumx6-9Y3pZ5k3PI"
@@ -32,7 +32,7 @@
         "timescale": null,
         "stage": null,
         "updated": "2026-12-22",
-        "words": 358,
+        "words": 353,
         "readingMinutes": 2
       },
       "blocks": [
@@ -217,7 +217,17 @@
           "type": "p",
           "runs": [
             {
-              "text": "Zoom out and you can see how the pages on this site connect. We built the moving canvas with Two.js, an open-source drawing library created by our founder, Jono Brandel. You can use it to draw and animate graphics on the web, too."
+              "text": "Zoom out and you can see how the pages on this site connect. We built the moving canvas with "
+            },
+            {
+              "text": "Two.js",
+              "link": {
+                "kind": "external",
+                "href": "https://two.js.org/"
+              }
+            },
+            {
+              "text": ", an open-source drawing library. You can use it to draw and animate graphics on the web, too."
             }
           ]
         },
@@ -245,7 +255,17 @@
           "attach": "tools-worth-building-on",
           "runs": [
             {
-              "text": "Follow a curve from a link to another page. Two.js draws the line and the points at either end, keeping them connected as you pan and zoom."
+              "text": "Follow a curve from a link to another page. "
+            },
+            {
+              "text": "Two.js",
+              "link": {
+                "kind": "external",
+                "href": "https://two.js.org/"
+              }
+            },
+            {
+              "text": " draws the line and the points at either end, keeping them connected as you pan and zoom."
             }
           ]
         },
@@ -393,7 +413,17 @@
               }
             },
             {
-              "text": " needed to give people a taste of the museum before it opened and choose a ticketing system that would work once it did. That took a working prototype of Living Encyclopedia and a comparison of ticketing platforms."
+              "text": " needed to give people a taste of the museum before it opened and choose a ticketing system that would work once it did. That took a working prototype of "
+            },
+            {
+              "text": "Living Encyclopedia",
+              "link": {
+                "kind": "external",
+                "href": "https://lnm.dataland.art/"
+              }
+            },
+            {
+              "text": " and a comparison of ticketing platforms."
             }
           ]
         },
@@ -792,7 +822,17 @@
               "label": "question",
               "runs": [
                 {
-                  "text": "How could every encounter with Dataland feel like a visit, even before the museum opened?"
+                  "text": "How could every encounter with "
+                },
+                {
+                  "text": "Dataland",
+                  "link": {
+                    "kind": "external",
+                    "href": "https://www.dataland.art/"
+                  }
+                },
+                {
+                  "text": " feel like a visit, even before the museum opened?"
                 }
               ]
             },
@@ -800,7 +840,21 @@
               "label": "client",
               "runs": [
                 {
-                  "text": "Dataland / Refik Anadol Studio"
+                  "text": "Dataland",
+                  "link": {
+                    "kind": "external",
+                    "href": "https://www.dataland.art/"
+                  }
+                },
+                {
+                  "text": " / "
+                },
+                {
+                  "text": "Refik Anadol Studio",
+                  "link": {
+                    "kind": "external",
+                    "href": "https://refikanadolstudio.com/"
+                  }
                 }
               ]
             },
@@ -878,7 +932,17 @@
               "label": "question",
               "runs": [
                 {
-                  "text": "Could you watch Swan Lake by looking up at the night sky?"
+                  "text": "Could you watch "
+                },
+                {
+                  "text": "Swan Lake",
+                  "link": {
+                    "kind": "external",
+                    "href": "https://www.miamicityballet.org/discover/ballet-repertory/swanlake/"
+                  }
+                },
+                {
+                  "text": " by looking up at the night sky?"
                 }
               ]
             },
@@ -886,7 +950,11 @@
               "label": "client",
               "runs": [
                 {
-                  "text": "Miami City Ballet"
+                  "text": "Miami City Ballet",
+                  "link": {
+                    "kind": "external",
+                    "href": "https://www.miamicityballet.org/"
+                  }
                 }
               ]
             },
@@ -952,7 +1020,17 @@
               "label": "question",
               "runs": [
                 {
-                  "text": "What if you could curate a Smithsonian exhibition by writing a paragraph?"
+                  "text": "What if you could curate a "
+                },
+                {
+                  "text": "Smithsonian",
+                  "link": {
+                    "kind": "external",
+                    "href": "https://www.si.edu/"
+                  }
+                },
+                {
+                  "text": " exhibition by writing a paragraph?"
                 }
               ]
             },
@@ -960,7 +1038,11 @@
               "label": "client",
               "runs": [
                 {
-                  "text": "Cooper Hewitt, Smithsonian Design Museum"
+                  "text": "Cooper Hewitt, Smithsonian Design Museum",
+                  "link": {
+                    "kind": "external",
+                    "href": "https://www.cooperhewitt.org/"
+                  }
                 }
               ]
             },
@@ -1045,7 +1127,7 @@
         "timescale": null,
         "stage": null,
         "updated": "2026-12-22",
-        "words": 309,
+        "words": 304,
         "readingMinutes": 1
       },
       "blocks": [
@@ -1190,7 +1272,14 @@
           "type": "p",
           "runs": [
             {
-              "text": "Jonathan (Jono) Brandel is an award-winning graphic designer and computer programmer. He creates visual and interactive work that gives unfamiliar ideas a form people can explore."
+              "text": "Jonathan (Jono) Brandel",
+              "link": {
+                "kind": "external",
+                "href": "https://www.jono.fyi/"
+              }
+            },
+            {
+              "text": " is an award-winning graphic designer and computer programmer. He creates visual and interactive work that gives unfamiliar ideas a form people can explore."
             }
           ]
         },
@@ -1198,7 +1287,77 @@
           "type": "p",
           "runs": [
             {
-              "text": "Jono holds a Bachelor’s degree in Design | Media Arts and a minor in Latin from the University of California, Los Angeles, as well as an MFA in New Media from Paris College of Art. His work has been shown internationally at TED, Sundance, Tribeca Film Festival, SIGGRAPH, and the Japan Media Arts Festival."
+              "text": "Jono earned a bachelor’s degree in Design | Media Arts with a minor in Latin at "
+            },
+            {
+              "text": "UCLA",
+              "link": {
+                "kind": "external",
+                "href": "https://www.ucla.edu/"
+              }
+            },
+            {
+              "text": " and an MFA in New Media at "
+            },
+            {
+              "text": "Paris College of Art",
+              "link": {
+                "kind": "external",
+                "href": "https://www.paris.edu/"
+              }
+            },
+            {
+              "text": ". His work has appeared at "
+            },
+            {
+              "text": "TED",
+              "link": {
+                "kind": "external",
+                "href": "https://www.ted.com/"
+              }
+            },
+            {
+              "text": ", "
+            },
+            {
+              "text": "Sundance",
+              "link": {
+                "kind": "external",
+                "href": "https://festival.sundance.org/"
+              }
+            },
+            {
+              "text": ", "
+            },
+            {
+              "text": "Tribeca Film Festival",
+              "link": {
+                "kind": "external",
+                "href": "https://tribecafilm.com/festival"
+              }
+            },
+            {
+              "text": ", "
+            },
+            {
+              "text": "SIGGRAPH",
+              "link": {
+                "kind": "external",
+                "href": "https://www.siggraph.org/siggraph-events/conferences/"
+              }
+            },
+            {
+              "text": ", and the "
+            },
+            {
+              "text": "Japan Media Arts Festival",
+              "link": {
+                "kind": "external",
+                "href": "https://www.bunka.go.jp/j-mediaarts-festival/en/index-2.html"
+              }
+            },
+            {
+              "text": "."
             }
           ]
         },
@@ -1245,7 +1404,17 @@
           "type": "p",
           "runs": [
             {
-              "text": "Our founder, Jono Brandel, created Two.js to draw and animate graphics on the web. We use it on this site, and anyone can use it to make something of their own."
+              "text": "Our founder created "
+            },
+            {
+              "text": "Two.js",
+              "link": {
+                "kind": "external",
+                "href": "https://two.js.org/"
+              }
+            },
+            {
+              "text": " to draw and animate graphics on the web. We use it on this site, and anyone can use it to make something of their own."
             }
           ]
         }
@@ -1518,7 +1687,7 @@
         "timescale": "Multiyear · 2022–2026",
         "stage": "Research and prototypes, followed by continued development through the museum’s opening",
         "updated": "2026-12-22",
-        "words": 1540,
+        "words": 1539,
         "readingMinutes": 7
       },
       "blocks": [
@@ -1547,7 +1716,17 @@
           "attach": null,
           "runs": [
             {
-              "text": "How could every encounter with Dataland feel like a visit, even before the museum opened?"
+              "text": "How could every encounter with "
+            },
+            {
+              "text": "Dataland",
+              "link": {
+                "kind": "external",
+                "href": "https://www.dataland.art/"
+              }
+            },
+            {
+              "text": " feel like a visit, even before the museum opened?"
             }
           ]
         },
@@ -1555,7 +1734,47 @@
           "type": "p",
           "runs": [
             {
-              "text": "More than 2,000 people tried Living Encyclopedia at a Los Angeles pop-up while Dataland was under construction. The team still uses it outside the museum to explain Refik Anadol Studio’s Large Nature Model."
+              "text": "More than 2,000 people tried "
+            },
+            {
+              "text": "Living Encyclopedia",
+              "link": {
+                "kind": "external",
+                "href": "https://lnm.dataland.art/"
+              }
+            },
+            {
+              "text": " at a Los Angeles pop-up while "
+            },
+            {
+              "text": "Dataland",
+              "link": {
+                "kind": "external",
+                "href": "https://www.dataland.art/"
+              }
+            },
+            {
+              "text": " was under construction. The team still uses it outside the museum to explain "
+            },
+            {
+              "text": "Refik Anadol Studio",
+              "link": {
+                "kind": "external",
+                "href": "https://refikanadolstudio.com/"
+              }
+            },
+            {
+              "text": "’s "
+            },
+            {
+              "text": "Large Nature Model",
+              "link": {
+                "kind": "external",
+                "href": "https://www.dataland.art/about/living-encyclopedia"
+              }
+            },
+            {
+              "text": "."
             }
           ]
         },
@@ -1563,7 +1782,27 @@
           "type": "p",
           "runs": [
             {
-              "text": "Working with the studio and its partners, Jono Brandel helped build Living Encyclopedia and Dataland’s website and recommended the ticketing system the museum adopted. Those choices still shape how Dataland handles memberships and admission. Visitors use one QR code to enter and collect a biosensor. They can turn their route through the galleries into a T-shirt design."
+              "text": "We worked with the studio and its partners on "
+            },
+            {
+              "text": "Living Encyclopedia",
+              "link": {
+                "kind": "external",
+                "href": "https://lnm.dataland.art/"
+              }
+            },
+            {
+              "text": " and "
+            },
+            {
+              "text": "Dataland",
+              "link": {
+                "kind": "external",
+                "href": "https://www.dataland.art/"
+              }
+            },
+            {
+              "text": "’s website. The museum adopted our ticketing recommendation. Those choices still shape how Dataland handles memberships and admission. Visitors use one QR code to enter and collect a biosensor. They can turn their route through the galleries into a T-shirt design."
             }
           ]
         },
@@ -1582,7 +1821,21 @@
               "label": "Client",
               "runs": [
                 {
-                  "text": "Dataland / Refik Anadol Studio"
+                  "text": "Dataland",
+                  "link": {
+                    "kind": "external",
+                    "href": "https://www.dataland.art/"
+                  }
+                },
+                {
+                  "text": " / "
+                },
+                {
+                  "text": "Refik Anadol Studio",
+                  "link": {
+                    "kind": "external",
+                    "href": "https://refikanadolstudio.com/"
+                  }
                 }
               ]
             },
@@ -1624,7 +1877,14 @@
               "label": "Contribution",
               "runs": [
                 {
-                  "text": "Jono Brandel — technology research, experience and interface design, frontend development, technical coordination, and implementation with the client’s team and partners"
+                  "text": "Jono Brandel",
+                  "link": {
+                    "kind": "external",
+                    "href": "https://www.jono.fyi/"
+                  }
+                },
+                {
+                  "text": " — technology research, experience and interface design, frontend development, technical coordination, and implementation with the client’s team and partners"
                 }
               ]
             },
@@ -1632,7 +1892,17 @@
               "label": "Selected work",
               "runs": [
                 {
-                  "text": "Ticket Vendor Analysis; Living Encyclopedia; website and content modules; account and membership experiences; ticketing and merchandise kiosks; print workflows"
+                  "text": "Ticket Vendor Analysis; "
+                },
+                {
+                  "text": "Living Encyclopedia",
+                  "link": {
+                    "kind": "external",
+                    "href": "https://lnm.dataland.art/"
+                  }
+                },
+                {
+                  "text": "; website and content modules; account and membership experiences; ticketing and merchandise kiosks; print workflows"
                 }
               ]
             }
@@ -1653,7 +1923,37 @@
           "type": "p",
           "runs": [
             {
-              "text": "A museum website needs to help people plan a visit, reserve tickets, and understand what is on view. Dataland also wanted it to become a place to encounter its creative work. Refik Anadol Studio’s Large Nature Model, developed around nature-related data, offered an opportunity to let people explore some of the systems behind the museum’s art."
+              "text": "A museum website needs to help people plan a visit, reserve tickets, and understand what is on view. "
+            },
+            {
+              "text": "Dataland",
+              "link": {
+                "kind": "external",
+                "href": "https://www.dataland.art/"
+              }
+            },
+            {
+              "text": " also wanted it to become a place to encounter its creative work. "
+            },
+            {
+              "text": "Refik Anadol Studio",
+              "link": {
+                "kind": "external",
+                "href": "https://refikanadolstudio.com/"
+              }
+            },
+            {
+              "text": "’s "
+            },
+            {
+              "text": "Large Nature Model",
+              "link": {
+                "kind": "external",
+                "href": "https://www.dataland.art/about/living-encyclopedia"
+              }
+            },
+            {
+              "text": ", developed around nature-related data, offered an opportunity to let people explore some of the systems behind the museum’s art."
             }
           ]
         },
@@ -1691,7 +1991,27 @@
           "type": "p",
           "runs": [
             {
-              "text": "Could a member sign in, find a time to visit, and reserve a ticket at the member price? Jono compared two ticketing platforms by tracing what each would let visitors do. Dataland chose the one he recommended, ACME."
+              "text": "Could a member sign in, find a time to visit, and reserve a ticket at the member price? We compared two ticketing platforms by tracing what each would let visitors do. "
+            },
+            {
+              "text": "Dataland",
+              "link": {
+                "kind": "external",
+                "href": "https://www.dataland.art/"
+              }
+            },
+            {
+              "text": " chose the one we recommended, "
+            },
+            {
+              "text": "ACME",
+              "link": {
+                "kind": "external",
+                "href": "https://www.acmeticketing.com/"
+              }
+            },
+            {
+              "text": "."
             }
           ]
         },
@@ -1699,7 +2019,47 @@
           "type": "p",
           "runs": [
             {
-              "text": "Jono compared ACME with TixTrack’s Ticketure across timed admission, memberships, sales channels, customization, and support. He spoke with both vendors and mapped how their software could exchange information with Dataland’s website."
+              "text": "We compared "
+            },
+            {
+              "text": "ACME",
+              "link": {
+                "kind": "external",
+                "href": "https://www.acmeticketing.com/"
+              }
+            },
+            {
+              "text": " and "
+            },
+            {
+              "text": "TixTrack",
+              "link": {
+                "kind": "external",
+                "href": "https://www.tixtrack.com/"
+              }
+            },
+            {
+              "text": "’s "
+            },
+            {
+              "text": "Ticketure",
+              "link": {
+                "kind": "external",
+                "href": "https://ticketure.com/"
+              }
+            },
+            {
+              "text": " across timed admission, memberships, sales channels, customization, and support. We spoke with both vendors and mapped how their software could exchange information with "
+            },
+            {
+              "text": "Dataland",
+              "link": {
+                "kind": "external",
+                "href": "https://www.dataland.art/"
+              }
+            },
+            {
+              "text": "’s website."
             }
           ]
         },
@@ -1707,7 +2067,24 @@
           "type": "p",
           "runs": [
             {
-              "text": "ACME supported the membership benefits and timed reservations Dataland wanted to offer. The team could customize the experience and work directly with the vendor."
+              "text": "ACME",
+              "link": {
+                "kind": "external",
+                "href": "https://www.acmeticketing.com/"
+              }
+            },
+            {
+              "text": " supported the membership benefits and timed reservations "
+            },
+            {
+              "text": "Dataland",
+              "link": {
+                "kind": "external",
+                "href": "https://www.dataland.art/"
+              }
+            },
+            {
+              "text": " wanted to offer. The team could customize the experience and work directly with the vendor."
             }
           ]
         },
@@ -1778,7 +2155,27 @@
           "type": "p",
           "runs": [
             {
-              "text": "While the museum was taking shape, Living Encyclopedia gave the team a way to put its digital ambition in people’s hands. Jono helped develop the web experience around Refik Anadol Studio’s models and creative direction, moving through visual studies, interactive experiments, a public beta, and subsequent revisions."
+              "text": "While the museum was taking shape, "
+            },
+            {
+              "text": "Living Encyclopedia",
+              "link": {
+                "kind": "external",
+                "href": "https://lnm.dataland.art/"
+              }
+            },
+            {
+              "text": " gave the team a way to put its digital ambition in people’s hands. We helped develop the web experience around "
+            },
+            {
+              "text": "Refik Anadol Studio",
+              "link": {
+                "kind": "external",
+                "href": "https://refikanadolstudio.com/"
+              }
+            },
+            {
+              "text": "’s models and creative direction, moving through visual studies, interactive experiments, a public beta, and subsequent revisions."
             }
           ]
         },
@@ -1821,7 +2218,14 @@
           "type": "p",
           "runs": [
             {
-              "text": "Living Encyclopedia entered public beta in December 2024. The working experience made it possible to evaluate questions that a presentation alone could not settle: how much information to show, how people moved between modes, and where the interface became difficult to use."
+              "text": "Living Encyclopedia",
+              "link": {
+                "kind": "external",
+                "href": "https://lnm.dataland.art/"
+              }
+            },
+            {
+              "text": " entered public beta in December 2024. The working experience made it possible to evaluate questions that a presentation alone could not settle: how much information to show, how people moved between modes, and where the interface became difficult to use."
             }
           ]
         },
@@ -1829,7 +2233,17 @@
           "type": "p",
           "runs": [
             {
-              "text": "The next iteration simplified Research into a more familiar chat experience, added history to Create, improved Dream performance, and made creations viewable through public sharing links. The team presented the revised experience at Grand Ave Arts: All Access in October 2025."
+              "text": "The next iteration simplified Research into a more familiar chat experience, added history to Create, improved Dream performance, and made creations viewable through public sharing links. The team presented the revised experience at "
+            },
+            {
+              "text": "Grand Ave Arts: All Access",
+              "link": {
+                "kind": "external",
+                "href": "https://dataland.art/gaaaa"
+              }
+            },
+            {
+              "text": " in October 2025."
             }
           ]
         },
@@ -1837,7 +2251,27 @@
           "type": "p",
           "runs": [
             {
-              "text": "Build the Proof describes this part of the engagement: make the defining experience work, put it in front of people, and use what it reveals to shape the next version. Living Encyclopedia then continued as a developed product within the wider Dataland experience."
+              "text": "Build the Proof describes this part of the engagement: make the defining experience work, put it in front of people, and use what it reveals to shape the next version. "
+            },
+            {
+              "text": "Living Encyclopedia",
+              "link": {
+                "kind": "external",
+                "href": "https://lnm.dataland.art/"
+              }
+            },
+            {
+              "text": " then continued as a developed product within the wider "
+            },
+            {
+              "text": "Dataland",
+              "link": {
+                "kind": "external",
+                "href": "https://www.dataland.art/"
+              }
+            },
+            {
+              "text": " experience."
             }
           ]
         },
@@ -1914,7 +2348,24 @@
           "type": "p",
           "runs": [
             {
-              "text": "My.Dataland brought memberships, subscriptions, past visits, access to Living Encyclopedia, and collection-related interactions into an account experience. The account became a place where the relationship with the museum could continue after a visit."
+              "text": "My.Dataland",
+              "link": {
+                "kind": "external",
+                "href": "https://www.dataland.art/"
+              }
+            },
+            {
+              "text": " brought memberships, subscriptions, past visits, access to "
+            },
+            {
+              "text": "Living Encyclopedia",
+              "link": {
+                "kind": "external",
+                "href": "https://lnm.dataland.art/"
+              }
+            },
+            {
+              "text": ", and collection-related interactions into an account experience. The account became a place where the relationship with the museum could continue after a visit."
             }
           ]
         },
@@ -1957,7 +2408,27 @@
           "type": "p",
           "runs": [
             {
-              "text": "The work resulted in a delivered technology recommendation adopted by Dataland, a public beta and later iteration of Living Encyclopedia, and contributions to the website and operational experiences documented around the museum’s June 2026 opening."
+              "text": "The work resulted in a delivered technology recommendation adopted by "
+            },
+            {
+              "text": "Dataland",
+              "link": {
+                "kind": "external",
+                "href": "https://www.dataland.art/"
+              }
+            },
+            {
+              "text": ", a public beta and later iteration of "
+            },
+            {
+              "text": "Living Encyclopedia",
+              "link": {
+                "kind": "external",
+                "href": "https://lnm.dataland.art/"
+              }
+            },
+            {
+              "text": ", and contributions to the website and operational experiences documented around the museum’s June 2026 opening."
             }
           ]
         },
@@ -1973,7 +2444,37 @@
           "type": "p",
           "runs": [
             {
-              "text": "The choices Dataland made before opening still guide how the team publishes exhibitions, manages memberships, and welcomes visitors. Living Encyclopedia continues to travel beyond the galleries. The team regularly uses it to show audiences how the Large Nature Model works by letting them ask questions, create images, and explore the relationships between them."
+              "text": "The choices "
+            },
+            {
+              "text": "Dataland",
+              "link": {
+                "kind": "external",
+                "href": "https://www.dataland.art/"
+              }
+            },
+            {
+              "text": " made before opening still guide how the team publishes exhibitions, manages memberships, and welcomes visitors. "
+            },
+            {
+              "text": "Living Encyclopedia",
+              "link": {
+                "kind": "external",
+                "href": "https://lnm.dataland.art/"
+              }
+            },
+            {
+              "text": " continues to travel beyond the galleries. The team regularly uses it to show audiences how the "
+            },
+            {
+              "text": "Large Nature Model",
+              "link": {
+                "kind": "external",
+                "href": "https://www.dataland.art/about/living-encyclopedia"
+              }
+            },
+            {
+              "text": " works by letting them ask questions, create images, and explore the relationships between them."
             }
           ]
         },
@@ -1982,7 +2483,27 @@
           "attach": "what-the-collaboration-produced",
           "runs": [
             {
-              "text": "Jono and Use All Five designed 35 reusable modules. Dataland staff can use them to publish exhibition and membership pages as the museum’s program changes."
+              "text": "Together with "
+            },
+            {
+              "text": "Use All Five",
+              "link": {
+                "kind": "external",
+                "href": "https://www.useallfive.com/work/dataland"
+              }
+            },
+            {
+              "text": ", we designed 35 reusable modules. "
+            },
+            {
+              "text": "Dataland",
+              "link": {
+                "kind": "external",
+                "href": "https://www.dataland.art/"
+              }
+            },
+            {
+              "text": " staff can use them to publish exhibition and membership pages as the museum’s program changes."
             }
           ]
         },
@@ -2022,7 +2543,82 @@
           "type": "p",
           "runs": [
             {
-              "text": "Dataland and Refik Anadol Studio provided the museum vision, artistic direction, models, and artwork. Jono Brandel contributed research, design, development, and technical coordination through Jono, LLC. Use All Five collaborated on the website’s design and development, including the custom content modules. The Living Encyclopedia v2 project brief names Jono Brandel, Lala Alimova, and Yuin Chien as its project team."
+              "text": "Dataland",
+              "link": {
+                "kind": "external",
+                "href": "https://www.dataland.art/"
+              }
+            },
+            {
+              "text": " and "
+            },
+            {
+              "text": "Refik Anadol Studio",
+              "link": {
+                "kind": "external",
+                "href": "https://refikanadolstudio.com/"
+              }
+            },
+            {
+              "text": " provided the museum vision, artistic direction, models, and artwork. We collaborated with "
+            },
+            {
+              "text": "Use All Five",
+              "link": {
+                "kind": "external",
+                "href": "https://www.useallfive.com/work/dataland"
+              }
+            },
+            {
+              "text": " on the website’s design and development, including the publishing tools."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "Core collaborators on "
+            },
+            {
+              "text": "Living Encyclopedia",
+              "link": {
+                "kind": "external",
+                "href": "https://lnm.dataland.art/"
+              }
+            },
+            {
+              "text": " included "
+            },
+            {
+              "text": "Simon Burke",
+              "link": {
+                "kind": "external",
+                "href": "https://refikanadol.com/works/echoes-of-the-earth-living-archive/"
+              }
+            },
+            {
+              "text": ", "
+            },
+            {
+              "text": "Alexander Morosow",
+              "link": {
+                "kind": "external",
+                "href": "https://analognative.net/work/latent-being/"
+              }
+            },
+            {
+              "text": ", Lala Alimova, and "
+            },
+            {
+              "text": "Yuin Chien",
+              "link": {
+                "kind": "external",
+                "href": "https://yuinchien.com/"
+              }
+            },
+            {
+              "text": "."
             }
           ]
         },
@@ -2261,7 +2857,7 @@
         "timescale": "A couple of months · Spring 2021",
         "stage": "Research, concept development, and pre-production planning",
         "updated": "2026-12-22",
-        "words": 1067,
+        "words": 1014,
         "readingMinutes": 5
       },
       "blocks": [
@@ -2290,7 +2886,17 @@
           "attach": null,
           "runs": [
             {
-              "text": "Could you watch Swan Lake by looking up at the night sky?"
+              "text": "Could you watch "
+            },
+            {
+              "text": "Swan Lake",
+              "link": {
+                "kind": "external",
+                "href": "https://www.miamicityballet.org/discover/ballet-repertory/swanlake/"
+              }
+            },
+            {
+              "text": " by looking up at the night sky?"
             }
           ]
         },
@@ -2298,7 +2904,27 @@
           "type": "p",
           "runs": [
             {
-              "text": "In one concept Jono Brandel developed with Miami City Ballet, each dancer in Swan Lake would steer a beam of light over the city. Another would let you send a friend a short dance film by typing a message."
+              "text": "In one concept we developed with "
+            },
+            {
+              "text": "Miami City Ballet",
+              "link": {
+                "kind": "external",
+                "href": "https://www.miamicityballet.org/"
+              }
+            },
+            {
+              "text": ", each dancer in "
+            },
+            {
+              "text": "Swan Lake",
+              "link": {
+                "kind": "external",
+                "href": "https://www.miamicityballet.org/discover/ballet-repertory/swanlake/"
+              }
+            },
+            {
+              "text": " would steer a beam of light over the city. Another would let you send a friend a short dance film by typing a message."
             }
           ]
         },
@@ -2306,7 +2932,27 @@
           "type": "p",
           "runs": [
             {
-              "text": "Working through both ideas gave artistic director Lourdes Lopez and her team the confidence to pursue a different direction. Jono introduced them to other artists as they prepared a grant application. The Knight Foundation funded the company’s new programming."
+              "text": "Working through both ideas gave artistic director "
+            },
+            {
+              "text": "Lourdes Lopez",
+              "link": {
+                "kind": "external",
+                "href": "https://www.lourdeslopezarts.com/biography"
+              }
+            },
+            {
+              "text": " and her team the confidence to pursue a different direction. We introduced them to other artists as they prepared a grant application. The "
+            },
+            {
+              "text": "Knight Foundation",
+              "link": {
+                "kind": "external",
+                "href": "https://knightfoundation.org/"
+              }
+            },
+            {
+              "text": " funded the company’s new programming."
             }
           ]
         },
@@ -2317,7 +2963,11 @@
               "label": "Client",
               "runs": [
                 {
-                  "text": "Miami City Ballet"
+                  "text": "Miami City Ballet",
+                  "link": {
+                    "kind": "external",
+                    "href": "https://www.miamicityballet.org/"
+                  }
                 }
               ]
             },
@@ -2347,7 +2997,14 @@
               "label": "Contribution",
               "runs": [
                 {
-                  "text": "Jono Brandel — research, reference curation, visual presentations, concept development, and facilitated discussions"
+                  "text": "Jono Brandel",
+                  "link": {
+                    "kind": "external",
+                    "href": "https://www.jono.fyi/"
+                  }
+                },
+                {
+                  "text": " — research, reference curation, visual presentations, concept development, and facilitated discussions"
                 }
               ]
             },
@@ -2355,7 +3012,21 @@
               "label": "Client collaborators",
               "runs": [
                 {
-                  "text": "Lourdes Lopez and her team, including Stephanie Zappala"
+                  "text": "Lourdes Lopez",
+                  "link": {
+                    "kind": "external",
+                    "href": "https://www.lourdeslopezarts.com/biography"
+                  }
+                },
+                {
+                  "text": " and her team, including "
+                },
+                {
+                  "text": "Stephanie Zappala",
+                  "link": {
+                    "kind": "external",
+                    "href": "https://lajollaplayhouse.org/who-we-are/the-team/"
+                  }
                 }
               ]
             },
@@ -2396,7 +3067,27 @@
           "type": "p",
           "runs": [
             {
-              "text": "The collaboration followed Miami City Ballet’s outdoor presentation of The Nutcracker in December 2020. Large video screens had accompanied the dancers, opening a conversation about how technology might support future work."
+              "text": "The collaboration followed "
+            },
+            {
+              "text": "Miami City Ballet",
+              "link": {
+                "kind": "external",
+                "href": "https://www.miamicityballet.org/"
+              }
+            },
+            {
+              "text": "’s outdoor presentation of "
+            },
+            {
+              "text": "The Nutcracker",
+              "link": {
+                "kind": "external",
+                "href": "https://www.miamicityballet.org/discover/ballet-repertory/the-nutcracker/"
+              }
+            },
+            {
+              "text": " in December 2020. Large video screens had accompanied the dancers, opening a conversation about how technology might support future work."
             }
           ]
         },
@@ -2432,7 +3123,7 @@
           "type": "p",
           "runs": [
             {
-              "text": "The first presentation approached technology through works of art. Jono assembled a survey of installations, performances, and digital experiences, drawing on his own research and contributions from a wider network of artists."
+              "text": "We gathered installations, performances, and digital experiences from our research and recommendations from other artists. The first presentation gave the team a shared set of examples to discuss."
             }
           ]
         },
@@ -2448,7 +3139,17 @@
           "type": "p",
           "runs": [
             {
-              "text": "The approach came from graphic design: select, organize, and place material so a relationship becomes legible. It gave unfamiliar technologies a context in artistic expression and helped focus discussion on the qualities Miami City Ballet wanted to convey."
+              "text": "The approach came from graphic design: select, organize, and place material so a relationship becomes legible. It gave unfamiliar technologies a context in artistic expression and helped focus discussion on the qualities "
+            },
+            {
+              "text": "Miami City Ballet",
+              "link": {
+                "kind": "external",
+                "href": "https://www.miamicityballet.org/"
+              }
+            },
+            {
+              "text": " wanted to convey."
             }
           ]
         },
@@ -2488,7 +3189,17 @@
           "type": "p",
           "runs": [
             {
-              "text": "The next presentation brought the discussion closer to Swan Lake. Reference works were placed alongside proposed concepts, linking the language developed in the survey to possible experiences for the ballet."
+              "text": "The next presentation brought the discussion closer to "
+            },
+            {
+              "text": "Swan Lake",
+              "link": {
+                "kind": "external",
+                "href": "https://www.miamicityballet.org/discover/ballet-repertory/swanlake/"
+              }
+            },
+            {
+              "text": ". Reference works were placed alongside proposed concepts, linking the language developed in the survey to possible experiences for the ballet."
             }
           ]
         },
@@ -2561,7 +3272,17 @@
               }
             },
             {
-              "text": ". Reference photograph credited to Miami City Ballet in the deck."
+              "text": ". Reference photograph credited to "
+            },
+            {
+              "text": "Miami City Ballet",
+              "link": {
+                "kind": "external",
+                "href": "https://www.miamicityballet.org/"
+              }
+            },
+            {
+              "text": " in the deck."
             }
           ]
         },
@@ -2588,7 +3309,17 @@
           "type": "p",
           "runs": [
             {
-              "text": "Jono introduced potential production partners and outlined key milestones for developing work at this scale. Planning brought the creative concepts into relation with the company’s existing assets, partnerships, schedule, and budget. The team could begin discussing both the experience and the conditions needed to realize it."
+              "text": "We introduced potential production partners, including "
+            },
+            {
+              "text": "Red Paper Heart",
+              "link": {
+                "kind": "external",
+                "href": "https://redpaperheart.com/"
+              }
+            },
+            {
+              "text": ", and outlined the milestones a production would require. The team could weigh each idea against the company’s available footage, equipment, partnerships, schedule, and budget."
             }
           ]
         },
@@ -2623,7 +3354,27 @@
           "type": "p",
           "runs": [
             {
-              "text": "Lourdes Lopez and her team decided to take another direction. They left the sessions with a clearer sense of what they wanted to pursue and who could help. As Miami City Ballet prepared its grant application, Jono connected the team with other artists in the field. The Knight Foundation funded the company’s new programming."
+              "text": "The team chose a different direction for its grant proposal. We connected "
+            },
+            {
+              "text": "Miami City Ballet",
+              "link": {
+                "kind": "external",
+                "href": "https://www.miamicityballet.org/"
+              }
+            },
+            {
+              "text": " with other artists as the company prepared its application. The "
+            },
+            {
+              "text": "Knight Foundation",
+              "link": {
+                "kind": "external",
+                "href": "https://knightfoundation.org/"
+              }
+            },
+            {
+              "text": " awarded the company funding for new programming."
             }
           ]
         },
@@ -2672,7 +3423,77 @@
           "type": "p",
           "runs": [
             {
-              "text": "Research, concept development, and presentations by Jono Brandel, in collaboration with Lourdes Lopez and the Miami City Ballet team. With thanks to Stephanie Zappala, Stephanie Pereira and Kelsa Trom at NEW INC, the Knight Foundation, and the artists and cultural practitioners whose work and conversations informed the survey."
+              "text": "We developed the research, concepts, and presentations with "
+            },
+            {
+              "text": "Lourdes Lopez",
+              "link": {
+                "kind": "external",
+                "href": "https://www.lourdeslopezarts.com/biography"
+              }
+            },
+            {
+              "text": " and the "
+            },
+            {
+              "text": "Miami City Ballet",
+              "link": {
+                "kind": "external",
+                "href": "https://www.miamicityballet.org/"
+              }
+            },
+            {
+              "text": " team. With thanks to "
+            },
+            {
+              "text": "Stephanie Zappala",
+              "link": {
+                "kind": "external",
+                "href": "https://lajollaplayhouse.org/who-we-are/the-team/"
+              }
+            },
+            {
+              "text": ", "
+            },
+            {
+              "text": "Stephanie Pereira",
+              "link": {
+                "kind": "external",
+                "href": "https://stephanie.land/"
+              }
+            },
+            {
+              "text": " and "
+            },
+            {
+              "text": "Kelsa Trom",
+              "link": {
+                "kind": "external",
+                "href": "https://www.simonsfoundation.org/people/kelsa-trom/"
+              }
+            },
+            {
+              "text": " at "
+            },
+            {
+              "text": "NEW INC",
+              "link": {
+                "kind": "external",
+                "href": "https://www.newmuseum.org/new-inc/"
+              }
+            },
+            {
+              "text": ", the "
+            },
+            {
+              "text": "Knight Foundation",
+              "link": {
+                "kind": "external",
+                "href": "https://knightfoundation.org/"
+              }
+            },
+            {
+              "text": ", and the artists who shared their work and ideas."
             }
           ]
         },
@@ -2680,7 +3501,7 @@
           "type": "p",
           "runs": [
             {
-              "text": "Originally titled Art and Technology Wayfinding. Historical work by Jono Brandel through Jono, LLC, presented here through Something’s Working’s Explore a Possibility offering. Reference artworks and production partners in the presentations retain their original credits."
+              "text": "The original study was titled Art and Technology Wayfinding. The presentations retain the credits for reference artworks and production partners."
             }
           ]
         },
@@ -2783,7 +3604,7 @@
         "timescale": "Ten-week prototype build · 2021",
         "stage": "Prototypes, MVP, film production, public presentations",
         "updated": "2026-12-22",
-        "words": 979,
+        "words": 974,
         "readingMinutes": 4
       },
       "blocks": [
@@ -2812,7 +3633,17 @@
           "attach": null,
           "runs": [
             {
-              "text": "What if you could curate a Smithsonian exhibition by writing a paragraph?"
+              "text": "What if you could curate a "
+            },
+            {
+              "text": "Smithsonian",
+              "link": {
+                "kind": "external",
+                "href": "https://www.si.edu/"
+              }
+            },
+            {
+              "text": " exhibition by writing a paragraph?"
             }
           ]
         },
@@ -2820,7 +3651,37 @@
           "type": "p",
           "runs": [
             {
-              "text": "In one demonstration, the balcony scene from Romeo and Juliet became a gallery of portraits and prints. Jono Brandel led the project with Sunny Oh and Hiro Yamane. Their tool lets writers explore the Smithsonian’s collection in ten languages, starting with their own words."
+              "text": "In one demonstration, the balcony scene from Romeo and Juliet became a gallery of portraits and prints. Together with "
+            },
+            {
+              "text": "Sunny Oh",
+              "link": {
+                "kind": "external",
+                "href": "https://sunnyoh.co/"
+              }
+            },
+            {
+              "text": " and "
+            },
+            {
+              "text": "Hiro Yamane",
+              "link": {
+                "kind": "external",
+                "href": "https://mnmly.com/"
+              }
+            },
+            {
+              "text": ", we built a tool that lets writers explore the "
+            },
+            {
+              "text": "Smithsonian’s collection",
+              "link": {
+                "kind": "external",
+                "href": "https://www.si.edu/openaccess"
+              }
+            },
+            {
+              "text": " in ten languages, starting with their own words."
             }
           ]
         },
@@ -2828,7 +3689,14 @@
           "type": "p",
           "runs": [
             {
-              "text": "Write with Open Access was one of seven prototypes Cooper Hewitt commissioned to show what others could build with the collection. Jono has since seen dozens of projects and platforms draw inspiration from those seven experiments."
+              "text": "Cooper Hewitt",
+              "link": {
+                "kind": "external",
+                "href": "https://www.cooperhewitt.org/"
+              }
+            },
+            {
+              "text": " commissioned seven prototypes, including ours, to show what others could build with the collection. We’ve since seen dozens of projects and platforms draw inspiration from those seven experiments."
             }
           ]
         },
@@ -2839,7 +3707,24 @@
               "label": "Organization",
               "runs": [
                 {
-                  "text": "Cooper Hewitt, Smithsonian Design Museum — Activating Smithsonian Open Access commissioned prototype"
+                  "text": "Cooper Hewitt, Smithsonian Design Museum",
+                  "link": {
+                    "kind": "external",
+                    "href": "https://www.cooperhewitt.org/"
+                  }
+                },
+                {
+                  "text": " — "
+                },
+                {
+                  "text": "Activating Smithsonian Open Access",
+                  "link": {
+                    "kind": "external",
+                    "href": "https://www.cooperhewitt.org/activating-smithsonian-open-access/"
+                  }
+                },
+                {
+                  "text": " commissioned prototype"
                 }
               ]
             },
@@ -2869,7 +3754,14 @@
               "label": "Contribution",
               "runs": [
                 {
-                  "text": "Jono Brandel — project initiation, research, team leadership, and technical development in collaboration with the team"
+                  "text": "Jono Brandel",
+                  "link": {
+                    "kind": "external",
+                    "href": "https://www.jono.fyi/"
+                  }
+                },
+                {
+                  "text": " — project initiation, research, team leadership, and technical development in collaboration with the team"
                 }
               ]
             },
@@ -2877,7 +3769,24 @@
               "label": "Collaborators",
               "runs": [
                 {
-                  "text": "Sunny Oh — visual design; Hiro Yamane — creative technology and image placement"
+                  "text": "Sunny Oh",
+                  "link": {
+                    "kind": "external",
+                    "href": "https://sunnyoh.co/"
+                  }
+                },
+                {
+                  "text": " — visual design; "
+                },
+                {
+                  "text": "Hiro Yamane",
+                  "link": {
+                    "kind": "external",
+                    "href": "https://mnmly.com/"
+                  }
+                },
+                {
+                  "text": " — creative technology and image placement"
                 }
               ]
             }
@@ -2962,7 +3871,17 @@
           "type": "p",
           "runs": [
             {
-              "text": "This is a graphic design question about how text and image create meaning together. It also became an interaction question. The website brought a text editor into the same experience as a Figma style canvas. Writing supplied the material for a visual composition that someone could explore."
+              "text": "This is a graphic design question about how text and image create meaning together. It also became an interaction question. The website brought a text editor into the same experience as a canvas like the one in "
+            },
+            {
+              "text": "Figma",
+              "link": {
+                "kind": "external",
+                "href": "https://www.figma.com/"
+              }
+            },
+            {
+              "text": ". Writing supplied the material for a visual composition that someone could explore."
             }
           ]
         },
@@ -3187,7 +4106,57 @@
           "type": "p",
           "runs": [
             {
-              "text": "A project initiated and led by Jono Brandel, with Sunny Oh and Hiro Yamane. Supported through Cooper Hewitt’s Activating Smithsonian Open Access program, made possible by Verizon 5G Labs. Research developed at NEW INC on the Cultural Futures track, with support from the Knight Foundation. Collection material: Smithsonian Open Access."
+              "text": "We worked with "
+            },
+            {
+              "text": "Sunny Oh",
+              "link": {
+                "kind": "external",
+                "href": "https://sunnyoh.co/"
+              }
+            },
+            {
+              "text": " on visual design and "
+            },
+            {
+              "text": "Hiro Yamane",
+              "link": {
+                "kind": "external",
+                "href": "https://mnmly.com/"
+              }
+            },
+            {
+              "text": " on creative technology and image placement. "
+            },
+            {
+              "text": "Cooper Hewitt",
+              "link": {
+                "kind": "external",
+                "href": "https://www.cooperhewitt.org/"
+              }
+            },
+            {
+              "text": " commissioned the prototype through "
+            },
+            {
+              "text": "Activating Smithsonian Open Access",
+              "link": {
+                "kind": "external",
+                "href": "https://www.cooperhewitt.org/activating-smithsonian-open-access/"
+              }
+            },
+            {
+              "text": ", made possible by "
+            },
+            {
+              "text": "Verizon 5G Labs",
+              "link": {
+                "kind": "external",
+                "href": "https://www.verizon.com/about/news/5g-verizon-innovation-labs-helps-business-advance"
+              }
+            },
+            {
+              "text": "."
             }
           ]
         },
@@ -3195,7 +4164,37 @@
           "type": "p",
           "runs": [
             {
-              "text": "Historical work by Jono Brandel and collaborators, presented here through Something’s Working’s Signature Interaction offering."
+              "text": "The research began on the Cultural Futures track at "
+            },
+            {
+              "text": "NEW INC",
+              "link": {
+                "kind": "external",
+                "href": "https://www.newmuseum.org/new-inc/"
+              }
+            },
+            {
+              "text": " with support from the "
+            },
+            {
+              "text": "Knight Foundation",
+              "link": {
+                "kind": "external",
+                "href": "https://knightfoundation.org/"
+              }
+            },
+            {
+              "text": ". The collection images come from "
+            },
+            {
+              "text": "Smithsonian Open Access",
+              "link": {
+                "kind": "external",
+                "href": "https://www.si.edu/openaccess"
+              }
+            },
+            {
+              "text": "."
             }
           ]
         },
@@ -3319,7 +4318,7 @@
           "y": -2280,
           "width": 720,
           "height": 2400,
-          "contentHeight": 1980,
+          "contentHeight": 1950,
           "anchors": {
             "about-the-studio": {
               "y": 90,
@@ -3342,12 +4341,12 @@
               "title": "Our founder"
             },
             "trusted-by": {
-              "y": 1350,
+              "y": 1320,
               "docId": null,
               "title": "Trusted by"
             },
             "making-tools-for-everyone": {
-              "y": 1590,
+              "y": 1560,
               "docId": null,
               "title": "Making tools for everyone"
             }
@@ -3387,7 +4386,7 @@
           "y": -1680,
           "width": 720,
           "height": 7200,
-          "contentHeight": 7080,
+          "contentHeight": 7110,
           "anchors": {
             "dataland-beyond-the-museum-walls": {
               "y": 120,
@@ -3489,8 +4488,8 @@
           "x": 6840,
           "y": 480,
           "width": 720,
-          "height": 5280,
-          "contentHeight": 4950,
+          "height": 4800,
+          "contentHeight": 4800,
           "anchors": {
             "art-and-technology-wayfinding": {
               "y": 120,
@@ -3528,12 +4527,12 @@
               "title": "Connect the ideas to production"
             },
             "what-the-engagement-delivered": {
-              "y": 3390,
+              "y": 3360,
               "docId": null,
               "title": "What the engagement delivered"
             },
             "credits": {
-              "y": 4050,
+              "y": 3990,
               "docId": null,
               "title": "Credits"
             }
@@ -3627,7 +4626,7 @@
           "y": -960,
           "width": 720,
           "height": 5280,
-          "contentHeight": 4860,
+          "contentHeight": 4830,
           "anchors": {
             "write-with-open-access": {
               "y": 120,
@@ -3806,7 +4805,7 @@
             "side": "w",
             "anchor": "give-the-possibilities-a-specific-form",
             "x": 6840,
-            "y": 3120
+            "y": 2880
           },
           "path": {
             "a": [
@@ -3819,11 +4818,11 @@
             ],
             "c2": [
               4940,
-              3120
+              2880
             ],
             "b": [
               6840,
-              3120
+              2880
             ]
           }
         },
@@ -4267,7 +5266,7 @@
             "pageId": "home",
             "side": "e",
             "x": 720,
-            "y": 1728
+            "y": 2304
           },
           "to": {
             "pageId": "projects",
@@ -4279,14 +5278,14 @@
           "path": {
             "a": [
               720,
-              1728
+              2304
             ],
             "c1": [
-              1548.294347680823,
-              1728
+              1596.3423769281046,
+              2304
             ],
             "c2": [
-              1691.705652319177,
+              1643.6576230718954,
               1680
             ],
             "b": [
@@ -4411,31 +5410,31 @@
             "pageId": "home",
             "side": "e",
             "x": 720,
-            "y": 2304
+            "y": 1728
           },
           "to": {
             "pageId": "miami-city-ballet",
             "side": "w",
             "anchor": null,
             "x": 6840,
-            "y": 1800
+            "y": 2280
           },
           "path": {
             "a": [
               720,
-              2304
+              1728
             ],
             "c1": [
               2620,
-              2304
+              1728
             ],
             "c2": [
               4940,
-              1800
+              2280
             ],
             "b": [
               6840,
-              1800
+              2280
             ]
           }
         },
@@ -4519,7 +5518,7 @@
             "pageId": "miami-city-ballet",
             "side": "w",
             "x": 6840,
-            "y": 4440
+            "y": 4080
           },
           "to": {
             "pageId": "offerings",
@@ -4531,11 +5530,11 @@
           "path": {
             "a": [
               6840,
-              4440
+              4080
             ],
             "c1": [
               4940,
-              4440
+              4080
             ],
             "c2": [
               -140,
@@ -4555,7 +5554,7 @@
             "pageId": "miami-city-ballet",
             "side": "w",
             "x": 6840,
-            "y": 5100
+            "y": 4680
           },
           "to": {
             "pageId": "offerings",
@@ -4567,11 +5566,11 @@
           "path": {
             "a": [
               6840,
-              5100
+              4680
             ],
             "c1": [
               4940,
-              5100
+              4680
             ],
             "c2": [
               -140,
@@ -4591,7 +5590,7 @@
             "pageId": "miami-city-ballet",
             "side": "w",
             "x": 6840,
-            "y": 3780
+            "y": 3480
           },
           "to": {
             "pageId": "contact",
@@ -4603,11 +5602,11 @@
           "path": {
             "a": [
               6840,
-              3780
+              3480
             ],
             "c1": [
               4940,
-              3780
+              3480
             ],
             "c2": [
               2620,
@@ -4670,7 +5669,7 @@
             "side": "w",
             "anchor": null,
             "x": 6840,
-            "y": 1140
+            "y": 1080
           },
           "path": {
             "a": [
@@ -4683,11 +5682,11 @@
             ],
             "c2": [
               4940,
-              1140
+              1080
             ],
             "b": [
               6840,
-              1140
+              1080
             ]
           }
         },
@@ -5102,7 +6101,7 @@
             "side": "w",
             "anchor": null,
             "x": 6840,
-            "y": 2460
+            "y": 1680
           },
           "path": {
             "a": [
@@ -5110,16 +6109,16 @@
               2400
             ],
             "c1": [
-              4896.229984029997,
+              4928.795262901931,
               2400
             ],
             "c2": [
-              5183.770015970003,
-              2460
+              5151.204737098069,
+              1680
             ],
             "b": [
               6840,
-              2460
+              1680
             ]
           }
         },
@@ -5392,7 +6391,7 @@
           "y": -2280,
           "width": 440,
           "height": 2400,
-          "contentHeight": 2220,
+          "contentHeight": 2190,
           "anchors": {
             "about-the-studio": {
               "y": 90,
@@ -5415,12 +6414,12 @@
               "title": "Our founder"
             },
             "trusted-by": {
-              "y": 1530,
+              "y": 1500,
               "docId": null,
               "title": "Trusted by"
             },
             "making-tools-for-everyone": {
-              "y": 1770,
+              "y": 1740,
               "docId": null,
               "title": "Making tools for everyone"
             }
@@ -5460,7 +6459,7 @@
           "y": -1680,
           "width": 440,
           "height": 9600,
-          "contentHeight": 9600,
+          "contentHeight": 9570,
           "anchors": {
             "dataland-beyond-the-museum-walls": {
               "y": 150,
@@ -5468,57 +6467,57 @@
               "title": "Dataland, Beyond the Museum Walls"
             },
             "a-website-with-a-larger-role": {
-              "y": 1530,
+              "y": 1500,
               "docId": null,
               "title": "A website with a larger role"
             },
             "emerging-technology-survey": {
-              "y": 2100,
+              "y": 2070,
               "docId": null,
               "title": "Emerging Technology Survey"
             },
             "evaluate-through-the-visitor": {
-              "y": 2220,
+              "y": 2190,
               "docId": null,
               "title": "Evaluate the technology through the visitor’s experience"
             },
             "build-the-proof": {
-              "y": 3150,
+              "y": 3120,
               "docId": null,
               "title": "Build the Proof"
             },
             "before-the-building-opens": {
-              "y": 3270,
+              "y": 3240,
               "docId": null,
               "title": "Let people encounter the idea before the building opens"
             },
             "revise-around-what-people-need": {
-              "y": 4380,
+              "y": 4350,
               "docId": null,
               "title": "Revise the experience around what people need"
             },
             "carry-the-design-into-everyday-use": {
-              "y": 5190,
+              "y": 5160,
               "docId": null,
               "title": "Carry the design into everyday use"
             },
             "a-graphic-system-to-publish-with": {
-              "y": 5460,
+              "y": 5430,
               "docId": null,
               "title": "A graphic system that staff could publish with"
             },
             "connect-the-visit-afterward": {
-              "y": 5880,
+              "y": 5850,
               "docId": null,
               "title": "Connect the visit to what happens afterward"
             },
             "what-the-collaboration-produced": {
-              "y": 6630,
+              "y": 6600,
               "docId": null,
               "title": "What the collaboration produced"
             },
             "credits": {
-              "y": 7650,
+              "y": 7620,
               "docId": null,
               "title": "Credits"
             }
@@ -5529,7 +6528,7 @@
           "y": 0,
           "width": 440,
           "height": 2880,
-          "contentHeight": 2610,
+          "contentHeight": 2580,
           "anchors": {
             "closing-the-gap": {
               "y": 120,
@@ -5552,7 +6551,7 @@
               "title": "Tools worth building on"
             },
             "how-we-work": {
-              "y": 1620,
+              "y": 1590,
               "docId": null,
               "title": "How we work"
             }
@@ -5563,7 +6562,7 @@
           "y": 480,
           "width": 440,
           "height": 6720,
-          "contentHeight": 6720,
+          "contentHeight": 6480,
           "anchors": {
             "art-and-technology-wayfinding": {
               "y": 120,
@@ -5581,32 +6580,32 @@
               "title": "Start with the experience, then describe the technology"
             },
             "give-the-possibilities-a-specific-form": {
-              "y": 2670,
+              "y": 2640,
               "docId": null,
               "title": "Give the possibilities a specific form"
             },
             "broadcasting-swan-lake": {
-              "y": 3150,
+              "y": 3120,
               "docId": null,
               "title": "Broadcasting Swan Lake to the sky"
             },
             "writing-a-message-through-ballet": {
-              "y": 3450,
+              "y": 3420,
               "docId": null,
               "title": "Writing a message through ballet"
             },
             "connect-the-ideas-to-production": {
-              "y": 3960,
+              "y": 3930,
               "docId": null,
               "title": "Connect the ideas to production"
             },
             "what-the-engagement-delivered": {
-              "y": 4560,
+              "y": 4500,
               "docId": null,
               "title": "What the engagement delivered"
             },
             "credits": {
-              "y": 5460,
+              "y": 5340,
               "docId": null,
               "title": "Credits"
             }
@@ -5700,7 +6699,7 @@
           "y": -960,
           "width": 440,
           "height": 6720,
-          "contentHeight": 6450,
+          "contentHeight": 6420,
           "anchors": {
             "write-with-open-access": {
               "y": 120,

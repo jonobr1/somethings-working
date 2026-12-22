@@ -1,19 +1,19 @@
 import { useEffect, useRef } from 'react';
 
 // Optical widths in the two-baseline row. Each mark keeps its aspect ratio.
-const logos: Record<string, [file: string, width: number]> = {
-  'Tate Modern': ['tate.svg', 111],
-  Dataland: ['dataland.svg', 120],
-  Smithsonian: ['smithsonian.svg', 102],
-  Google: ['google.svg', 80],
-  'Google Arts & Culture': ['google.svg', 80],
-  Meta: ['meta.svg', 72],
-  Stripe: ['stripe.svg', 67],
-  Clockshop: ['clockshop.png', 80],
-  'Cooper Hewitt': ['cooper-hewitt.svg', 73],
-  'Sounds Studio': ['sounds-studio.png', 102],
-  WITHIN: ['within.svg', 106],
-  'Miami City Ballet': ['miami-city-ballet.svg', 114],
+const logos: Record<string, [file: string, width: number, url: string]> = {
+  'Tate Modern': ['tate.svg', 111, 'https://www.tate.org.uk/visit/tate-modern'],
+  Dataland: ['dataland.svg', 120, 'https://www.dataland.art/'],
+  Smithsonian: ['smithsonian.svg', 102, 'https://www.si.edu/'],
+  Google: ['google.svg', 80, 'https://www.google.com/'],
+  'Google Arts & Culture': ['google.svg', 80, 'https://artsandculture.google.com/'],
+  Meta: ['meta.svg', 72, 'https://www.meta.com/about/'],
+  Stripe: ['stripe.svg', 67, 'https://stripe.com/'],
+  Clockshop: ['clockshop.png', 80, 'https://clockshop.org/'],
+  'Cooper Hewitt': ['cooper-hewitt.svg', 73, 'https://www.cooperhewitt.org/'],
+  'Sounds Studio': ['sounds-studio.png', 102, 'https://jonofyi.substack.com/p/client-project-sounds-studio'],
+  WITHIN: ['within.svg', 106, 'https://with.in/'],
+  'Miami City Ballet': ['miami-city-ballet.svg', 114, 'https://www.miamicityballet.org/'],
 };
 
 function Marks({ clients, copy = false }: { clients: string[]; copy?: boolean }) {
@@ -24,7 +24,9 @@ function Marks({ clients, copy = false }: { clients: string[]; copy?: boolean })
         return (
           <li key={name}>
             {logo ? (
-              <img src={'/clients/' + logo[0]} width={logo[1]} alt={copy ? '' : name} draggable={false} />
+              <a href={logo[2]} target="_blank" rel="noopener noreferrer" tabIndex={copy ? -1 : undefined}>
+                <img src={'/clients/' + logo[0]} width={logo[1]} alt={copy ? '' : name} draggable={false} />
+              </a>
             ) : name}
           </li>
         );

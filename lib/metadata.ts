@@ -15,7 +15,7 @@ const previews: Record<string, { title?: string; description: string }> = {
     description: 'A Los Angeles design innovation studio rooted in graphic design and creative technology. We help teams explore ideas, test prototypes, and launch new experiences.',
   },
   about: {
-    description: 'Work directly with the designers and developers at Something’s Working. Meet founder Jono Brandel and see how our Los Angeles studio explores new ideas.',
+    description: 'Work directly with the designers and developers at Something’s Working. See how our Los Angeles studio turns a question into a working prototype.',
   },
   offerings: {
     description: 'Compare five ways to work with our design innovation studio. Choose a direction, test a prototype, bring an idea to life, or refine an interaction.',

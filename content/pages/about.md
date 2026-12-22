@@ -28,9 +28,9 @@ See how we paired a text editor with a canvas in [Write with Open Access](page:w
 
 # Our founder {#our-founder}
 
-Jonathan (Jono) Brandel is an award-winning graphic designer and computer programmer. He creates visual and interactive work that gives unfamiliar ideas a form people can explore.
+[Jonathan (Jono) Brandel](https://www.jono.fyi/) is an award-winning graphic designer and computer programmer. He creates visual and interactive work that gives unfamiliar ideas a form people can explore.
 
-Jono holds a Bachelor's degree in Design | Media Arts and a minor in Latin from the University of California, Los Angeles, as well as an MFA in New Media from Paris College of Art. His work has been shown internationally at TED, Sundance, Tribeca Film Festival, SIGGRAPH, and the Japan Media Arts Festival.
+Jono earned a bachelor's degree in Design | Media Arts with a minor in Latin at [UCLA](https://www.ucla.edu/) and an MFA in New Media at [Paris College of Art](https://www.paris.edu/). His work has appeared at [TED](https://www.ted.com/), [Sundance](https://festival.sundance.org/), [Tribeca Film Festival](https://tribecafilm.com/festival), [SIGGRAPH](https://www.siggraph.org/siggraph-events/conferences/), and the [Japan Media Arts Festival](https://www.bunka.go.jp/j-mediaarts-festival/en/index-2.html).
 
 ## Trusted by {#trusted-by}
 
@@ -41,4 +41,4 @@ Tate Modern · Dataland · Smithsonian · Google Arts & Culture · Meta · Strip
 
 Custom software is part of how we give ideas form. Open source extends that work to other people: a tool can become material for someone else's experiment, artwork, or application.
 
-Our founder, Jono Brandel, created Two.js to draw and animate graphics on the web. We use it on this site, and anyone can use it to make something of their own.
+Our founder created [Two.js](https://two.js.org/) to draw and animate graphics on the web. We use it on this site, and anyone can use it to make something of their own.

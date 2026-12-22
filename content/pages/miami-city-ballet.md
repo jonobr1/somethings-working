@@ -18,18 +18,18 @@ Case study · Explore a Possibility
 # Imagining Swan Lake Beyond the Stage {#art-and-technology-wayfinding}
 
 ::lede
-Could you watch Swan Lake by looking up at the night sky?
+Could you watch [Swan Lake](https://www.miamicityballet.org/discover/ballet-repertory/swanlake/) by looking up at the night sky?
 
-In one concept Jono Brandel developed with Miami City Ballet, each dancer in Swan Lake would steer a beam of light over the city. Another would let you send a friend a short dance film by typing a message.
+In one concept we developed with [Miami City Ballet](https://www.miamicityballet.org/), each dancer in [Swan Lake](https://www.miamicityballet.org/discover/ballet-repertory/swanlake/) would steer a beam of light over the city. Another would let you send a friend a short dance film by typing a message.
 
-Working through both ideas gave artistic director Lourdes Lopez and her team the confidence to pursue a different direction. Jono introduced them to other artists as they prepared a grant application. The Knight Foundation funded the company's new programming.
+Working through both ideas gave artistic director [Lourdes Lopez](https://www.lourdeslopezarts.com/biography) and her team the confidence to pursue a different direction. We introduced them to other artists as they prepared a grant application. The [Knight Foundation](https://knightfoundation.org/) funded the company's new programming.
 
 ::meta
-Client: Miami City Ballet
+Client: [Miami City Ballet](https://www.miamicityballet.org/)
 Offering: [Explore a Possibility](page:offerings#explore-a-possibility)
 Period: A couple of months · Research, concept development, and pre-production planning
-Contribution: Jono Brandel — research, reference curation, visual presentations, concept development, and facilitated discussions
-Client collaborators: Lourdes Lopez and her team, including Stephanie Zappala
+Contribution: [Jono Brandel](https://www.jono.fyi/) — research, reference curation, visual presentations, concept development, and facilitated discussions
+Client collaborators: [Lourdes Lopez](https://www.lourdeslopezarts.com/biography) and her team, including [Stephanie Zappala](https://lajollaplayhouse.org/who-we-are/the-team/)
 Delivered: Three hour-long presentations covering a new media survey, shortlisted directions, production partners, and key planning milestones
 
 ::cta
@@ -37,7 +37,7 @@ Delivered: Three hour-long presentations covering a new media survey, shortliste
 
 # The question behind the engagement {#the-question-behind-the-engagement}
 
-The collaboration followed Miami City Ballet's outdoor presentation of The Nutcracker in December 2020. Large video screens had accompanied the dancers, opening a conversation about how technology might support future work.
+The collaboration followed [Miami City Ballet](https://www.miamicityballet.org/)'s outdoor presentation of [The Nutcracker](https://www.miamicityballet.org/discover/ballet-repertory/the-nutcracker/) in December 2020. Large video screens had accompanied the dancers, opening a conversation about how technology might support future work.
 
 ::pull
 What can be done with art and technology?
@@ -46,18 +46,18 @@ The question was open, but the organization already had material to work with: p
 
 # Start with the experience, then describe the technology {#start-with-the-experience}
 
-The first presentation approached technology through works of art. Jono assembled a survey of installations, performances, and digital experiences, drawing on his own research and contributions from a wider network of artists.
+We gathered installations, performances, and digital experiences from our research and recommendations from other artists. The first presentation gave the team a shared set of examples to discuss.
 
 Each work was described through a simple vocabulary: embodied, public, interactive, digital, and sonic. These terms gave the team ways to discuss what a work did, where it lived, and how someone encountered it. Color-coded labels carried the vocabulary across the visual references, making their relationships easier to compare.
 
-The approach came from graphic design: select, organize, and place material so a relationship becomes legible. It gave unfamiliar technologies a context in artistic expression and helped focus discussion on the qualities Miami City Ballet wanted to convey.
+The approach came from graphic design: select, organize, and place material so a relationship becomes legible. It gave unfamiliar technologies a context in artistic expression and helped focus discussion on the qualities [Miami City Ballet](https://www.miamicityballet.org/) wanted to convey.
 
 ::note attach=start-with-the-experience
 A vocabulary is a deliverable. The five terms are what let a ballet company and a technologist disagree productively — the same function the five named [offerings](page:offerings#choose-a-starting-point) perform for a client conversation.
 
 # Give the possibilities a specific form {#give-the-possibilities-a-specific-form}
 
-The next presentation brought the discussion closer to Swan Lake. Reference works were placed alongside proposed concepts, linking the language developed in the survey to possible experiences for the ballet.
+The next presentation brought the discussion closer to [Swan Lake](https://www.miamicityballet.org/discover/ballet-repertory/swanlake/). Reference works were placed alongside proposed concepts, linking the language developed in the survey to possible experiences for the ballet.
 
 Juxtaposition provided a way to generate those directions. Choreography could be paired with a system of lights; ballet positions could be paired with the structure of a written message. Each pairing suggested a new form of expression that the team could examine.
 
@@ -72,13 +72,13 @@ Another direction paired letters with ballet movements, proposing that someone c
 These were proposals for discussion. Their role was to make an opportunity specific enough to compare, question, and develop.
 
 ::caption
-Proposed direction: a written message could become a short ballet video. [Concept presentation, slide 23](https://docs.google.com/presentation/d/1MWtrSesVT26oJCQTZW0xNxuvzzEiKFz3FyVhv-C6w-E/edit?slide=id.gd356456c58_0_115). Reference photograph credited to Miami City Ballet in the deck.
+Proposed direction: a written message could become a short ballet video. [Concept presentation, slide 23](https://docs.google.com/presentation/d/1MWtrSesVT26oJCQTZW0xNxuvzzEiKFz3FyVhv-C6w-E/edit?slide=id.gd356456c58_0_115). Reference photograph credited to [Miami City Ballet](https://www.miamicityballet.org/) in the deck.
 
 # Connect the ideas to production {#connect-the-ideas-to-production}
 
 The exploration also considered how the work might be made. The concept presentation distinguished physical elements, such as spotlights, sculpture, and projection mapping, from digital material, including positions, footage, and choreography. These could be combined in different ways depending on the direction.
 
-Jono introduced potential production partners and outlined key milestones for developing work at this scale. Planning brought the creative concepts into relation with the company's existing assets, partnerships, schedule, and budget. The team could begin discussing both the experience and the conditions needed to realize it.
+We introduced potential production partners, including [Red Paper Heart](https://redpaperheart.com/), and outlined the milestones a production would require. The team could weigh each idea against the company's available footage, equipment, partnerships, schedule, and budget.
 
 # What the engagement delivered {#what-the-engagement-delivered}
 
@@ -86,7 +86,7 @@ The collaboration produced a framework for exploring technology through artistic
 
 For Something's Working, this illustrates Explore a Possibility. The deliverable was a body of research and concept work that the artistic team could use to discuss a future project. It gave the initial question a set of forms, references, and practical considerations.
 
-Lourdes Lopez and her team decided to take another direction. They left the sessions with a clearer sense of what they wanted to pursue and who could help. As Miami City Ballet prepared its grant application, Jono connected the team with other artists in the field. The Knight Foundation funded the company's new programming.
+The team chose a different direction for its grant proposal. We connected [Miami City Ballet](https://www.miamicityballet.org/) with other artists as the company prepared its application. The [Knight Foundation](https://knightfoundation.org/) awarded the company funding for new programming.
 
 ::note attach=what-the-engagement-delivered
 The light installation would have required a way to follow each dancer live. The message idea raised a different question. Could the company use its existing footage to build an alphabet of movement?
@@ -96,9 +96,9 @@ The light installation would have required a way to follow each dancer live. The
 
 # Credits {#credits}
 
-Research, concept development, and presentations by Jono Brandel, in collaboration with Lourdes Lopez and the Miami City Ballet team. With thanks to Stephanie Zappala, Stephanie Pereira and Kelsa Trom at NEW INC, the Knight Foundation, and the artists and cultural practitioners whose work and conversations informed the survey.
+We developed the research, concepts, and presentations with [Lourdes Lopez](https://www.lourdeslopezarts.com/biography) and the [Miami City Ballet](https://www.miamicityballet.org/) team. With thanks to [Stephanie Zappala](https://lajollaplayhouse.org/who-we-are/the-team/), [Stephanie Pereira](https://stephanie.land/) and [Kelsa Trom](https://www.simonsfoundation.org/people/kelsa-trom/) at [NEW INC](https://www.newmuseum.org/new-inc/), the [Knight Foundation](https://knightfoundation.org/), and the artists who shared their work and ideas.
 
-Originally titled Art and Technology Wayfinding. Historical work by Jono Brandel through Jono, LLC, presented here through Something's Working's Explore a Possibility offering. Reference artworks and production partners in the presentations retain their original credits.
+The original study was titled Art and Technology Wayfinding. The presentations retain the credits for reference artworks and production partners.
 
 ::sources
 [Art and Technology Moodboard](https://docs.google.com/presentation/d/1ZcfvzK0kubczYUtBGr9UVO3MLLw9sWIPNJPspOe87nc/) | Brandel, Jono | Google Slides | 17 March 2021 | Shared vocabulary, annotated reference works, and initial Swan Lake questions. Relevant slides 1–4, 17, 28.

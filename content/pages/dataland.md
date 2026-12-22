@@ -18,24 +18,24 @@ Case study · Build the Proof + Emerging Technology Survey
 # Dataland, Beyond the Museum Walls {#dataland-beyond-the-museum-walls}
 
 ::lede
-How could every encounter with Dataland feel like a visit, even before the museum opened?
+How could every encounter with [Dataland](https://www.dataland.art/) feel like a visit, even before the museum opened?
 
-More than 2,000 people tried Living Encyclopedia at a Los Angeles pop-up while Dataland was under construction. The team still uses it outside the museum to explain Refik Anadol Studio's Large Nature Model.
+More than 2,000 people tried [Living Encyclopedia](https://lnm.dataland.art/) at a Los Angeles pop-up while [Dataland](https://www.dataland.art/) was under construction. The team still uses it outside the museum to explain [Refik Anadol Studio](https://refikanadolstudio.com/)'s [Large Nature Model](https://www.dataland.art/about/living-encyclopedia).
 
-Working with the studio and its partners, Jono Brandel helped build Living Encyclopedia and Dataland's website and recommended the ticketing system the museum adopted. Those choices still shape how Dataland handles memberships and admission. Visitors use one QR code to enter and collect a biosensor. They can turn their route through the galleries into a T-shirt design.
+We worked with the studio and its partners on [Living Encyclopedia](https://lnm.dataland.art/) and [Dataland](https://www.dataland.art/)'s website. The museum adopted our ticketing recommendation. Those choices still shape how Dataland handles memberships and admission. Visitors use one QR code to enter and collect a biosensor. They can turn their route through the galleries into a T-shirt design.
 
 The approach came from graphic design: organizing information, establishing visual relationships, and giving an idea a form people could understand. That work continued into software, where layout, motion, sound, and interaction could become part of the experience itself.
 
 ::meta
-Client: Dataland / Refik Anadol Studio
+Client: [Dataland](https://www.dataland.art/) / [Refik Anadol Studio](https://refikanadolstudio.com/)
 Offerings: [Emerging Technology Survey](page:offerings#emerging-technology-survey) · [Build the Proof](page:offerings#build-the-proof)
 Period: Multiyear · Research and prototypes, followed by continued development through the museum's opening
-Contribution: Jono Brandel — technology research, experience and interface design, frontend development, technical coordination, and implementation with the client's team and partners
-Selected work: Ticket Vendor Analysis; Living Encyclopedia; website and content modules; account and membership experiences; ticketing and merchandise kiosks; print workflows
+Contribution: [Jono Brandel](https://www.jono.fyi/) — technology research, experience and interface design, frontend development, technical coordination, and implementation with the client's team and partners
+Selected work: Ticket Vendor Analysis; [Living Encyclopedia](https://lnm.dataland.art/); website and content modules; account and membership experiences; ticketing and merchandise kiosks; print workflows
 
 # A website with a larger role {#a-website-with-a-larger-role}
 
-A museum website needs to help people plan a visit, reserve tickets, and understand what is on view. Dataland also wanted it to become a place to encounter its creative work. Refik Anadol Studio's Large Nature Model, developed around nature-related data, offered an opportunity to let people explore some of the systems behind the museum's art.
+A museum website needs to help people plan a visit, reserve tickets, and understand what is on view. [Dataland](https://www.dataland.art/) also wanted it to become a place to encounter its creative work. [Refik Anadol Studio](https://refikanadolstudio.com/)'s [Large Nature Model](https://www.dataland.art/about/living-encyclopedia), developed around nature-related data, offered an opportunity to let people explore some of the systems behind the museum's art.
 
 This created two intertwined design questions. Which existing services could support a new cultural institution's practical needs? And what should the digital experience feel like when the material itself was unfamiliar? Answering them required both careful comparison and something people could actually try.
 
@@ -43,11 +43,11 @@ This created two intertwined design questions. Which existing services could sup
 
 ## Evaluate the technology through the visitor's experience {#evaluate-through-the-visitor}
 
-Could a member sign in, find a time to visit, and reserve a ticket at the member price? Jono compared two ticketing platforms by tracing what each would let visitors do. Dataland chose the one he recommended, ACME.
+Could a member sign in, find a time to visit, and reserve a ticket at the member price? We compared two ticketing platforms by tracing what each would let visitors do. [Dataland](https://www.dataland.art/) chose the one we recommended, [ACME](https://www.acmeticketing.com/).
 
-Jono compared ACME with TixTrack's Ticketure across timed admission, memberships, sales channels, customization, and support. He spoke with both vendors and mapped how their software could exchange information with Dataland's website.
+We compared [ACME](https://www.acmeticketing.com/) and [TixTrack](https://www.tixtrack.com/)'s [Ticketure](https://ticketure.com/) across timed admission, memberships, sales channels, customization, and support. We spoke with both vendors and mapped how their software could exchange information with [Dataland](https://www.dataland.art/)'s website.
 
-ACME supported the membership benefits and timed reservations Dataland wanted to offer. The team could customize the experience and work directly with the vendor.
+[ACME](https://www.acmeticketing.com/) supported the membership benefits and timed reservations [Dataland](https://www.dataland.art/) wanted to offer. The team could customize the experience and work directly with the vendor.
 
 This is how the Emerging Technology Survey offering appears in the project: translate technical capabilities into specific applications for the audience, make the tradeoffs visible, and deliver a recommendation the team can act on. Here, the outcome was a platform choice that became part of the museum's operations.
 
@@ -61,7 +61,7 @@ This is the clearest evidence for the [Emerging Technology Survey](page:offering
 
 ## Let people encounter the idea before the building opens {#before-the-building-opens}
 
-While the museum was taking shape, Living Encyclopedia gave the team a way to put its digital ambition in people's hands. Jono helped develop the web experience around Refik Anadol Studio's models and creative direction, moving through visual studies, interactive experiments, a public beta, and subsequent revisions.
+While the museum was taking shape, [Living Encyclopedia](https://lnm.dataland.art/) gave the team a way to put its digital ambition in people's hands. We helped develop the web experience around [Refik Anadol Studio](https://refikanadolstudio.com/)'s models and creative direction, moving through visual studies, interactive experiments, a public beta, and subsequent revisions.
 
 The defining juxtaposition was between a tool and an artwork. A visitor could ask a question or generate an image, but could also step back and drift through a visual and sonic interpretation of the model's latent space — the relationships represented within it. The interface needed to accommodate both deliberate action and a more open, contemplative encounter.
 
@@ -71,11 +71,11 @@ The early Research interface used the density of a graphic composition: adjacent
 
 ## Revise the experience around what people need {#revise-around-what-people-need}
 
-Living Encyclopedia entered public beta in December 2024. The working experience made it possible to evaluate questions that a presentation alone could not settle: how much information to show, how people moved between modes, and where the interface became difficult to use.
+[Living Encyclopedia](https://lnm.dataland.art/) entered public beta in December 2024. The working experience made it possible to evaluate questions that a presentation alone could not settle: how much information to show, how people moved between modes, and where the interface became difficult to use.
 
-The next iteration simplified Research into a more familiar chat experience, added history to Create, improved Dream performance, and made creations viewable through public sharing links. The team presented the revised experience at Grand Ave Arts: All Access in October 2025.
+The next iteration simplified Research into a more familiar chat experience, added history to Create, improved Dream performance, and made creations viewable through public sharing links. The team presented the revised experience at [Grand Ave Arts: All Access](https://dataland.art/gaaaa) in October 2025.
 
-Build the Proof describes this part of the engagement: make the defining experience work, put it in front of people, and use what it reveals to shape the next version. Living Encyclopedia then continued as a developed product within the wider Dataland experience.
+Build the Proof describes this part of the engagement: make the defining experience work, put it in front of people, and use what it reveals to shape the next version. [Living Encyclopedia](https://lnm.dataland.art/) then continued as a developed product within the wider [Dataland](https://www.dataland.art/) experience.
 
 ::cta
 [Read the public demonstration retrospective](https://jonofyi.substack.com/p/in-review-dataland-at-grand-ave-arts)
@@ -92,7 +92,7 @@ This was graphic design carried into a working publishing system. A page's hiera
 
 ## Connect the visit to what happens afterward {#connect-the-visit-afterward}
 
-My.Dataland brought memberships, subscriptions, past visits, access to Living Encyclopedia, and collection-related interactions into an account experience. The account became a place where the relationship with the museum could continue after a visit.
+[My.Dataland](https://www.dataland.art/) brought memberships, subscriptions, past visits, access to [Living Encyclopedia](https://lnm.dataland.art/), and collection-related interactions into an account experience. The account became a place where the relationship with the museum could continue after a visit.
 
 Inside the museum, a ticketing kiosk lets visitors reserve and print admission tickets. A separate merchandise kiosk reads their Data.Token, a paper disc with an NFC chip.
 
@@ -102,21 +102,23 @@ For the visitor, the design is a record of a particular trip through the museum.
 
 # What the collaboration produced {#what-the-collaboration-produced}
 
-The work resulted in a delivered technology recommendation adopted by Dataland, a public beta and later iteration of Living Encyclopedia, and contributions to the website and operational experiences documented around the museum's June 2026 opening.
+The work resulted in a delivered technology recommendation adopted by [Dataland](https://www.dataland.art/), a public beta and later iteration of [Living Encyclopedia](https://lnm.dataland.art/), and contributions to the website and operational experiences documented around the museum's June 2026 opening.
 
 The two offerings played different roles within that larger partnership. Emerging Technology Survey helped the team choose how existing technology could serve its audience. Build the Proof turned an unfamiliar creative premise into an experience people could use and respond to. Continued design and development carried that work into the museum's day-to-day life.
 
-The choices Dataland made before opening still guide how the team publishes exhibitions, manages memberships, and welcomes visitors. Living Encyclopedia continues to travel beyond the galleries. The team regularly uses it to show audiences how the Large Nature Model works by letting them ask questions, create images, and explore the relationships between them.
+The choices [Dataland](https://www.dataland.art/) made before opening still guide how the team publishes exhibitions, manages memberships, and welcomes visitors. [Living Encyclopedia](https://lnm.dataland.art/) continues to travel beyond the galleries. The team regularly uses it to show audiences how the [Large Nature Model](https://www.dataland.art/about/living-encyclopedia) works by letting them ask questions, create images, and explore the relationships between them.
 
 ::note attach=what-the-collaboration-produced
-Jono and Use All Five designed 35 reusable modules. Dataland staff can use them to publish exhibition and membership pages as the museum's program changes.
+Together with [Use All Five](https://www.useallfive.com/work/dataland), we designed 35 reusable modules. [Dataland](https://www.dataland.art/) staff can use them to publish exhibition and membership pages as the museum's program changes.
 
 ::cta
 [Explore the Dataland project recap](https://jonofyi.substack.com/p/client-project-dataland) · [Let's Talk](page:contact)
 
 # Credits {#credits}
 
-Dataland and Refik Anadol Studio provided the museum vision, artistic direction, models, and artwork. Jono Brandel contributed research, design, development, and technical coordination through Jono, LLC. Use All Five collaborated on the website's design and development, including the custom content modules. The Living Encyclopedia v2 project brief names Jono Brandel, Lala Alimova, and Yuin Chien as its project team.
+[Dataland](https://www.dataland.art/) and [Refik Anadol Studio](https://refikanadolstudio.com/) provided the museum vision, artistic direction, models, and artwork. We collaborated with [Use All Five](https://www.useallfive.com/work/dataland) on the website's design and development, including the publishing tools.
+
+Core collaborators on [Living Encyclopedia](https://lnm.dataland.art/) included [Simon Burke](https://refikanadol.com/works/echoes-of-the-earth-living-archive/), [Alexander Morosow](https://analognative.net/work/latent-being/), Lala Alimova, and [Yuin Chien](https://yuinchien.com/).
 
 This case describes a collaborative, multiyear engagement. The two offerings identify particular strands of the work; the full relationship also included continued implementation and operational support.
 

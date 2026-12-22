@@ -36,13 +36,13 @@ Three projects carry this claim: [Dataland](page:dataland), [Miami City Ballet](
 
 # Tools worth building on {#tools-worth-building-on}
 
-Zoom out and you can see how the pages on this site connect. We built the moving canvas with Two.js, an open-source drawing library created by our founder, Jono Brandel. You can use it to draw and animate graphics on the web, too.
+Zoom out and you can see how the pages on this site connect. We built the moving canvas with [Two.js](https://two.js.org/), an open-source drawing library. You can use it to draw and animate graphics on the web, too.
 
 ::cta
 [Explore Two.js](https://two.js.org/) · [View the source code](https://github.com/jonobr1/two.js)
 
 ::note attach=tools-worth-building-on
-Follow a curve from a link to another page. Two.js draws the line and the points at either end, keeping them connected as you pan and zoom.
+Follow a curve from a link to another page. [Two.js](https://two.js.org/) draws the line and the points at either end, keeping them connected as you pan and zoom.
 
 # How we work {#how-we-work}
 
