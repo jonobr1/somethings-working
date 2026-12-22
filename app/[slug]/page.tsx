@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { loadGraph } from '@/lib/graph.server';
-import { pageById, pageHref, runsToText } from '@/lib/graph';
-import { documentTitle } from '@/lib/site';
+import { pageById } from '@/lib/graph';
+import { metadataForPage } from '@/lib/metadata';
 
 export const revalidate = 3600;
 
@@ -17,20 +17,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const graph = await loadGraph();
-  const page = pageById(graph, slug);
-  if (!page) return {};
-
-  const lede = page.blocks.find((b) => b.type === 'lede') ?? page.blocks.find((b) => b.type === 'h1');
-  const description = runsToText(lede?.runs).slice(0, 180);
-  const canonical = pageHref(page.id);
-
-  return {
-    title: documentTitle(page.title),
-    description,
-    alternates: { canonical },
-    openGraph: { title: page.title, description, type: 'article', url: canonical },
-  };
+  return metadataForPage(slug);
 }
 
 // The shared layout owns the canvas and renders this route's full text.
