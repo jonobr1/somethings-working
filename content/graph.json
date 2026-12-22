@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-22T03:13:49.207Z",
+  "generatedAt": "2026-12-22T05:07:15.355Z",
   "source": {
     "kind": "google-doc",
     "documentId": "1uANOTinoeWcaUaQ9Im08fZ5qUlIZumx6-9Y3pZ5k3PI"
@@ -344,7 +344,7 @@
         "timescale": null,
         "stage": null,
         "updated": "2026-11-18",
-        "words": 566,
+        "words": 582,
         "readingMinutes": 3
       },
       "blocks": [
@@ -459,7 +459,7 @@
               "label": "evidence",
               "runs": [
                 {
-                  "text": "Miami City Ballet",
+                  "text": "See it in action: Miami City Ballet",
                   "link": {
                     "kind": "internal",
                     "id": "offerings:6:0",
@@ -513,7 +513,7 @@
               "label": "evidence",
               "runs": [
                 {
-                  "text": "Dataland",
+                  "text": "See it in action: Dataland",
                   "link": {
                     "kind": "internal",
                     "id": "offerings:7:0",
@@ -607,7 +607,7 @@
               "label": "evidence",
               "runs": [
                 {
-                  "text": "Write with Open Access",
+                  "text": "See it in action: Write with Open Access",
                   "link": {
                     "kind": "internal",
                     "id": "offerings:9:0",
@@ -661,7 +661,7 @@
               "label": "evidence",
               "runs": [
                 {
-                  "text": "Dataland",
+                  "text": "See it in action: Dataland",
                   "link": {
                     "kind": "internal",
                     "id": "offerings:10:0",
@@ -4604,7 +4604,7 @@
         },
         {
           "id": "offerings:6:0",
-          "label": "Miami City Ballet",
+          "label": "See it in action: Miami City Ballet",
           "kind": "inline",
           "from": {
             "pageId": "offerings",
@@ -4640,7 +4640,7 @@
         },
         {
           "id": "offerings:7:0",
-          "label": "Dataland",
+          "label": "See it in action: Dataland",
           "kind": "inline",
           "from": {
             "pageId": "offerings",
@@ -4676,7 +4676,7 @@
         },
         {
           "id": "offerings:9:0",
-          "label": "Write with Open Access",
+          "label": "See it in action: Write with Open Access",
           "kind": "inline",
           "from": {
             "pageId": "offerings",
@@ -4712,7 +4712,7 @@
         },
         {
           "id": "offerings:10:0",
-          "label": "Dataland",
+          "label": "See it in action: Dataland",
           "kind": "inline",
           "from": {
             "pageId": "offerings",
@@ -5303,7 +5303,7 @@
           "y": -2280,
           "width": 440,
           "height": 2880,
-          "contentHeight": 2640,
+          "contentHeight": 2580,
           "anchors": {
             "about-the-studio": {
               "y": 90,
@@ -5321,17 +5321,17 @@
               "title": "Where do you start when the questions feel daunting?"
             },
             "our-founder": {
-              "y": 1200,
+              "y": 1140,
               "docId": null,
               "title": "Our founder"
             },
             "trusted-by": {
-              "y": 1680,
+              "y": 1620,
               "docId": null,
               "title": "Trusted by"
             },
             "making-tools-for-everyone": {
-              "y": 1920,
+              "y": 1860,
               "docId": null,
               "title": "Making tools for everyone"
             }
@@ -5341,8 +5341,8 @@
           "x": 0,
           "y": 3840,
           "width": 440,
-          "height": 2400,
-          "contentHeight": 2010,
+          "height": 1920,
+          "contentHeight": 1920,
           "anchors": {
             "tell-us": {
               "y": 120,
@@ -5360,7 +5360,7 @@
               "title": "Where to begin"
             },
             "where-to-find-us": {
-              "y": 1500,
+              "y": 1410,
               "docId": null,
               "title": "Where to find us"
             }
@@ -5439,8 +5439,8 @@
           "x": 0,
           "y": 0,
           "width": 440,
-          "height": 3360,
-          "contentHeight": 3030,
+          "height": 2880,
+          "contentHeight": 2880,
           "anchors": {
             "closing-the-gap": {
               "y": 120,
@@ -5448,22 +5448,22 @@
               "title": "Closing the gap between what’s imagined and what’s real."
             },
             "trusted-by": {
-              "y": 810,
+              "y": 720,
               "docId": null,
               "title": "Trusted by"
             },
             "hard-to-categorize": {
-              "y": 1050,
+              "y": 960,
               "docId": null,
               "title": "Designed for work that’s hard to categorize."
             },
             "tools-worth-building-on": {
-              "y": 1350,
+              "y": 1260,
               "docId": null,
               "title": "Tools worth building on"
             },
             "how-we-work": {
-              "y": 1950,
+              "y": 1860,
               "docId": null,
               "title": "How we work"
             }
@@ -5528,7 +5528,7 @@
           "y": 1920,
           "width": 440,
           "height": 2880,
-          "contentHeight": 2640,
+          "contentHeight": 2550,
           "anchors": {
             "what-does-your-idea-need-next": {
               "y": 90,
@@ -5571,7 +5571,7 @@
               "title": "A shared way of working"
             },
             "lets-find-the-right-starting-point": {
-              "y": 2100,
+              "y": 2070,
               "docId": null,
               "title": "Let’s find the right starting point"
             }
@@ -5582,7 +5582,7 @@
           "y": 1320,
           "width": 440,
           "height": 1920,
-          "contentHeight": 1680,
+          "contentHeight": 1620,
           "anchors": {
             "projects-intro": {
               "y": 90,
@@ -5855,7 +5855,7 @@
             "pageId": "contact",
             "side": "w",
             "x": 0,
-            "y": 4320
+            "y": 4224
           },
           "to": {
             "pageId": "offerings",
@@ -5867,14 +5867,14 @@
           "path": {
             "a": [
               0,
-              4320
+              4224
             ],
             "c1": [
-              -1416.3506910366514,
-              4320
+              -1387.716037811771,
+              4224
             ],
             "c2": [
-              -903.6493089633486,
+              -932.283962188229,
               2295.6521739130435
             ],
             "b": [
@@ -5927,7 +5927,7 @@
             "pageId": "contact",
             "side": "w",
             "x": 0,
-            "y": 4800
+            "y": 4608
           },
           "to": {
             "pageId": "offerings",
@@ -5939,14 +5939,14 @@
           "path": {
             "a": [
               0,
-              4800
+              4608
             ],
             "c1": [
-              -1528.6030223704256,
-              4800
+              -1466.6672446059467,
+              4608
             ],
             "c2": [
-              -791.3969776295744,
+              -853.3327553940533,
               2420.8695652173915
             ],
             "b": [
@@ -5963,7 +5963,7 @@
             "pageId": "contact",
             "side": "w",
             "x": 0,
-            "y": 5280
+            "y": 4992
           },
           "to": {
             "pageId": "offerings",
@@ -5975,14 +5975,14 @@
           "path": {
             "a": [
               0,
-              5280
+              4992
             ],
             "c1": [
-              -1649.3858250876294,
-              5280
+              -1550.7452577390009,
+              4992
             ],
             "c2": [
-              -670.6141749123706,
+              -769.2547422609991,
               2546.086956521739
             ],
             "b": [
@@ -6186,7 +6186,7 @@
             "side": "e",
             "anchor": null,
             "x": 440,
-            "y": 4440
+            "y": 4320
           },
           "path": {
             "a": [
@@ -6199,11 +6199,11 @@
             ],
             "c2": [
               2340,
-              4440
+              4320
             ],
             "b": [
               440,
-              4440
+              4320
             ]
           }
         },
@@ -6215,7 +6215,7 @@
             "pageId": "home",
             "side": "s",
             "x": 146.66666666666666,
-            "y": 3360
+            "y": 2880
           },
           "to": {
             "pageId": "contact",
@@ -6227,15 +6227,15 @@
           "path": {
             "a": [
               146.66666666666666,
-              3360
+              2880
             ],
             "c1": [
               146.66666666666666,
-              3600
+              3325.528331808926
             ],
             "c2": [
               275,
-              3600
+              3394.471668191074
             ],
             "b": [
               275,
@@ -6251,7 +6251,7 @@
             "pageId": "home",
             "side": "e",
             "x": 440,
-            "y": 1344
+            "y": 1152
           },
           "to": {
             "pageId": "projects",
@@ -6263,14 +6263,14 @@
           "path": {
             "a": [
               440,
-              1344
+              1152
             ],
             "c1": [
-              1419.5230970222192,
-              1344
+              1442.1566376570083,
+              1152
             ],
             "c2": [
-              1540.4769029777808,
+              1517.8433623429917,
               1800
             ],
             "b": [
@@ -6287,7 +6287,7 @@
             "pageId": "home",
             "side": "w",
             "x": 0,
-            "y": 2240
+            "y": 1920
           },
           "to": {
             "pageId": "offerings",
@@ -6299,14 +6299,14 @@
           "path": {
             "a": [
               0,
-              2240
+              1920
             ],
             "c1": [
-              -1225.0870989443974,
-              2240
+              -1303.6937063589744,
+              1920
             ],
             "c2": [
-              -1094.9129010556026,
+              -1016.3062936410256,
               3547.8260869565215
             ],
             "b": [
@@ -6323,7 +6323,7 @@
             "pageId": "home",
             "side": "w",
             "x": 0,
-            "y": 1120
+            "y": 960
           },
           "to": {
             "pageId": "about",
@@ -6335,14 +6335,14 @@
           "path": {
             "a": [
               0,
-              1120
+              960
             ],
             "c1": [
-              -1548.772933647796,
-              1120
+              -1496.2945164639214,
+              960
             ],
             "c2": [
-              -771.227066352204,
+              -823.7054835360786,
               -1320
             ],
             "b": [
@@ -6359,7 +6359,7 @@
             "pageId": "home",
             "side": "e",
             "x": 440,
-            "y": 2688
+            "y": 2304
           },
           "to": {
             "pageId": "dataland",
@@ -6371,11 +6371,11 @@
           "path": {
             "a": [
               440,
-              2688
+              2304
             ],
             "c1": [
               2340,
-              2688
+              2304
             ],
             "c2": [
               2780,
@@ -6395,7 +6395,7 @@
             "pageId": "home",
             "side": "e",
             "x": 440,
-            "y": 2016
+            "y": 1728
           },
           "to": {
             "pageId": "miami-city-ballet",
@@ -6407,11 +6407,11 @@
           "path": {
             "a": [
               440,
-              2016
+              1728
             ],
             "c1": [
               2340,
-              2016
+              1728
             ],
             "c2": [
               4940,
@@ -6431,7 +6431,7 @@
             "pageId": "home",
             "side": "e",
             "x": 440,
-            "y": 672
+            "y": 576
           },
           "to": {
             "pageId": "write-with-open-access",
@@ -6443,11 +6443,11 @@
           "path": {
             "a": [
               440,
-              672
+              576
             ],
             "c1": [
               2340,
-              672
+              576
             ],
             "c2": [
               7220,
@@ -6467,7 +6467,7 @@
             "pageId": "home",
             "side": "s",
             "x": 293.3333333333333,
-            "y": 3360
+            "y": 2880
           },
           "to": {
             "pageId": "contact",
@@ -6479,15 +6479,15 @@
           "path": {
             "a": [
               293.3333333333333,
-              3360
+              2880
             ],
             "c1": [
               293.3333333333333,
-              3600
+              3321.9219890936006
             ],
             "c2": [
               330,
-              3600
+              3398.0780109063994
             ],
             "b": [
               330,
@@ -6582,7 +6582,7 @@
             "side": "e",
             "anchor": null,
             "x": 440,
-            "y": 5640
+            "y": 5280
           },
           "path": {
             "a": [
@@ -6595,11 +6595,11 @@
             ],
             "c2": [
               2340,
-              5640
+              5280
             ],
             "b": [
               440,
-              5640
+              5280
             ]
           }
         },
@@ -6641,7 +6641,7 @@
         },
         {
           "id": "offerings:6:0",
-          "label": "Miami City Ballet",
+          "label": "See it in action: Miami City Ballet",
           "kind": "inline",
           "from": {
             "pageId": "offerings",
@@ -6677,7 +6677,7 @@
         },
         {
           "id": "offerings:7:0",
-          "label": "Dataland",
+          "label": "See it in action: Dataland",
           "kind": "inline",
           "from": {
             "pageId": "offerings",
@@ -6713,7 +6713,7 @@
         },
         {
           "id": "offerings:9:0",
-          "label": "Write with Open Access",
+          "label": "See it in action: Write with Open Access",
           "kind": "inline",
           "from": {
             "pageId": "offerings",
@@ -6749,7 +6749,7 @@
         },
         {
           "id": "offerings:10:0",
-          "label": "Dataland",
+          "label": "See it in action: Dataland",
           "kind": "inline",
           "from": {
             "pageId": "offerings",
@@ -6834,7 +6834,7 @@
             "side": "w",
             "anchor": null,
             "x": 0,
-            "y": 5760
+            "y": 5376
           },
           "path": {
             "a": [
@@ -6842,16 +6842,16 @@
               3422.608695652174
             ],
             "c1": [
-              -805.0838703083261,
+              -924.8921498321356,
               3422.608695652174
             ],
             "c2": [
-              -1514.9161296916739,
-              5760
+              -1395.1078501678644,
+              5376
             ],
             "b": [
               0,
-              5760
+              5376
             ]
           }
         },
@@ -7302,7 +7302,7 @@
             "side": "e",
             "anchor": null,
             "x": 440,
-            "y": 5040
+            "y": 4800
           },
           "path": {
             "a": [
@@ -7315,11 +7315,11 @@
             ],
             "c2": [
               2340,
-              5040
+              4800
             ],
             "b": [
               440,
-              5040
+              4800
             ]
           }
         }

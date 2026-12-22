@@ -265,7 +265,8 @@
 
 /* The middle row accommodates a wrapped title while keeping the icons
  * and descriptions aligned. Each desktop card takes six baselines with margins. */
-.cta.link-cards { justify-content: center; column-gap: 13.5px; container-type: inline-size; }
+.cta.link-cards, .offering { container-type: inline-size; }
+.cta.link-cards { justify-content: center; column-gap: 13.5px; }
 .link-card {
   --spread: 56;
   position: relative;
@@ -273,7 +274,6 @@
   overflow: clip;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto 1fr auto;
   align-content: center;
   align-items: center;
   gap: 6px;
@@ -290,6 +290,7 @@
 }
 .link-cards .link-card {
   flex: 0 0 171px;
+  grid-template-rows: auto 1fr auto;
   min-height: calc(5.25 * var(--line));
   margin-block: calc(0.375 * var(--line));
 }
@@ -317,13 +318,12 @@
   color: white;
 }
 
-/* The compact case links and the phone cards put the icon beside both lines. */
+/* Compact case links put the icon beside the title and description. */
 .offering-case .link-card {
   --spread: 115;
   width: 75%;
   margin-inline: auto;
   grid-template-columns: auto minmax(0, 1fr);
-  grid-template-rows: auto auto;
   gap: 2px 10px;
   padding: 4px 12px;
   min-height: 54px;
@@ -331,28 +331,51 @@
 }
 .offering-case .card-icon { width: 32px; height: 32px; grid-row: span 2; }
 .offering-case .card-description { grid-column: 2; }
-.surface[data-measure='phone'] .offering-case .link-card {
-  min-height: 69px;
-  padding: 3px 10px;
-  line-height: 20px;
-  row-gap: 1px;
+
+/* The repeat sits outside the measured track. Without motion or scripting,
+ * the complete title wraps inside the same card. */
+.marquee { min-width: 0; overflow: clip; }
+.marquee-track, .marquee-repeat { display: grid; }
+.marquee-track { position: relative; }
+/* Match the track's transform exactly. WebKit rounds a percentage left
+ * differently at some scales, which would shift the title at the seam. */
+.marquee-repeat {
+  position: absolute;
+  inset: 0;
+  transform: translateX(calc(100% + var(--marquee-gap)));
+}
+@keyframes marquee {
+  to { transform: translateX(calc(-100% - var(--marquee-gap))); }
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .marquee-track { width: max-content; white-space: nowrap; }
+  .marquee[data-overflow] {
+    mask-image: linear-gradient(to right, transparent, black 6px, black calc(100% - 6px), transparent);
+  }
+  .surface:not(.is-zoomed-out) .marquee[data-visible][data-overflow] .marquee-track {
+    animation-name: marquee;
+    animation-delay: 600ms;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
 }
 
-/* At the phone measure each horizontal card takes three baselines. */
+/* Phone cards show just the icon and title. Each row with its margins
+ * occupies two baselines in the canvas layout. */
 @container (width < 720px) {
+  .card-description { display: none; }
+  .offering-case .card-icon { grid-row: auto; }
   .link-cards .link-card {
     --spread: 140;
     flex-basis: max(75%, min(330px, 100%));
     grid-template-columns: auto minmax(0, 1fr);
-    grid-template-rows: auto auto;
-    gap: 2px 12px;
-    min-height: calc(3 * var(--line) - 9px);
-    margin-block: 4.5px;
+    grid-template-rows: auto;
+    column-gap: 12px;
+    min-height: calc(2 * var(--line) - 6px);
+    margin-block: 3px;
     padding: 7px 13px;
     border-radius: 12px;
   }
-  .link-cards .card-icon { grid-row: span 2; }
-  .link-cards .card-description { grid-column: 2; }
 }
 
 [data-block='project-cta'] .cta { flex-direction: column; align-items: center; gap: var(--line); }
@@ -746,12 +769,17 @@
   font: 400 16px/var(--line) var(--sans);
 }
 .sources li {
+  /* The 16px reference baseline sits 21 units into its line. Split one
+   * line of space around the row so both the type and divider stay ruled. */
+  --reference-baseline: 21px;
   display: grid;
   grid-template-columns: 36px minmax(0, 1fr);
+  align-items: baseline;
   border-top: 1px solid var(--rule);
-  padding: calc(var(--line) / 2 - 1px) 0 calc(var(--line) / 2);
+  padding: calc(var(--line) - var(--reference-baseline) - 1px) 0 var(--reference-baseline);
 }
-.sources li > span { font: 400 11px/var(--line) var(--mono); letter-spacing: 0; }
+/* A short number box can share the first baseline without enlarging the row. */
+.sources li > span { font: 400 11px/1 var(--mono); letter-spacing: 0; }
 .sources a { color: inherit; text-decoration: none; overflow-wrap: anywhere; }
 .source-title { color: var(--ink); }
 .sources a:hover .source-title, .sources a:focus-visible .source-title {
@@ -762,7 +790,8 @@
  * mono runs have different ascents. */
 .sources cite { font: italic 400 17px/1 var(--serif); }
 .source-detail { font: 400 12px/1 var(--mono); letter-spacing: 0; }
-.sources p { margin: 0; font-size: 13px; }
+/* The smaller annotation's baseline is one unit higher than the reference. */
+.sources p { margin: 0; font-size: 13px; position: relative; top: 1px; }
 
 .link { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: var(--rule); }
 .link:hover { text-decoration-color: var(--ink); }
@@ -928,6 +957,8 @@
   .offering button { text-wrap: wrap; cursor: auto; }
   .field { grid-template-columns: 1fr; }
   .offering-case { height: auto; margin-top: var(--line); }
+  /* Keep the phone card's measure when the document's side padding allows it. */
+  .offering-case:has(a) { align-self: center; width: 100%; min-width: min(270px, 100cqi); }
   .offering-case .link-card { width: min(450px, 100%); }
   .block.is-fresh { animation: none; }
 }

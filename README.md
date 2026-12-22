@@ -111,11 +111,15 @@ disabled the same HTML reads as a document.
 ## Link cards
 
 On studio pages, a `::cta` block with an internal link creates a centered
-card. Separate links with `·` or `•` to create a row. Detailed cards stack
-the icon, title and description. Phone cards and compact case study links
-place the icon beside the text.
+card. Separate links with `·` or `•` to create a row. On desktop, detailed
+cards stack the icon, title and description. Compact case study cards place
+the icon beside the text. On phones, both show only the icon and title.
 Home pairs a contact card with an external Substack card. Each offering
 with a published case study uses a compact card for its evidence link.
+Use “See it in action: Project Name” as the link text in the Markdown.
+[Marquee](app/canvas/marquee.tsx) scrolls the title only when it exceeds
+the available width and the card is in view. With reduced motion or
+scripting disabled, the full title can wrap inside the card.
 Case study buttons, email links and external-only rows keep their own styles.
 
 [ContentLink](app/canvas/content-link.tsx) pairs each destination with a

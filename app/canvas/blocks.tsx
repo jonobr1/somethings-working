@@ -31,11 +31,12 @@ export function Copy({ text }: { text: string }) {
 
 type PageColors = ReadonlyMap<string, string>;
 
-function Runs({ runs = [], hang = true, buttons = false, cardColors }: {
+function Runs({ runs = [], hang = true, buttons = false, cardColors, marquee }: {
   runs?: Run[];
   hang?: boolean;
   buttons?: boolean;
   cardColors?: PageColors;
+  marquee?: boolean;
 }) {
   const { start, end } = hang ? quoteEdges(runsToText(runs)) : {};
   const first = start ? runs.findIndex((run) => run.text.trim()) : -1;
@@ -60,7 +61,7 @@ function Runs({ runs = [], hang = true, buttons = false, cardColors }: {
           );
         }
         return (
-          <ContentLink key={i} link={link} cardColors={cardColors} hangStart={hangingStart}>
+          <ContentLink key={i} link={link} cardColors={cardColors} hangStart={hangingStart} marquee={marquee}>
             {content}
           </ContentLink>
         );
@@ -69,14 +70,14 @@ function Runs({ runs = [], hang = true, buttons = false, cardColors }: {
   );
 }
 
-function Fields({ fields, hang = true }: { fields: Field[]; hang?: boolean }) {
+function Fields({ fields }: { fields: Field[] }) {
   return (
     <dl className="fields">
       {fields.map((field, i) => (
         <div className="field" key={i}>
           <dt><Copy text={field.label} /></dt>
           <dd>
-            <Runs runs={field.runs} hang={hang} />
+            <Runs runs={field.runs} />
           </dd>
         </div>
       ))}
@@ -146,9 +147,9 @@ export function Offering({
         role="region"
         aria-labelledby={`${id}-title`}
       >
-        <Fields fields={fields} hang={false} />
+        <Fields fields={fields} />
         <div className="offering-case">
-          {evidence ? <Runs runs={evidence.runs} cardColors={colors} /> : 'No published case study yet'}
+          {evidence ? <Runs runs={evidence.runs} cardColors={colors} marquee /> : 'No published case study yet'}
         </div>
       </div>
     </section>

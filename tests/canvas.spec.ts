@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { pages, layouts } from '../content/graph.json';
+import { pages, layouts, units } from '../content/graph.json';
 
 async function open(page: Page, path: string) {
   const response = await page.goto(path);
@@ -30,7 +30,7 @@ test('each direct route frames its full page on the same map', async ({ page }) 
   await expect(page.locator('.viewport')).toHaveCount(0);
 });
 
-test('detailed cards stack icon, title and description while compact cards stay horizontal', async ({ page, isMobile }) => {
+test('link cards stack on desktop and show one icon and title row on phones', async ({ page, isMobile }) => {
   const layout = isMobile ? layouts.phone : layouts.desktop;
   for (const [id, counts] of [['home', [3, 2]], ['about', [2]], ['projects', [2]], ['offerings', [1, 2]], ['contact', [3]]] as const) {
     await open(page, '/' + id);
@@ -59,7 +59,10 @@ test('detailed cards stack icon, title and description while compact cards stay 
           page, edgeId, top: box.top, left: box.left - parent.left, right: parent.right - box.right,
           width: parseFloat(getComputedStyle(link).width), height: parseFloat(getComputedStyle(link).height),
           stacked: iconBox.bottom < titleBox.top && Math.abs(iconBox.left - titleBox.left) < 1,
-          horizontal: iconBox.right < titleBox.left,
+          singleRow: iconBox.right < titleBox.left &&
+            Math.abs(iconBox.top + iconBox.bottom - titleBox.top - titleBox.bottom) < 1 &&
+            title.clientHeight === parseFloat(getComputedStyle(title).lineHeight),
+          hasDescription: description.getClientRects().length > 0,
           copyAligned: titleBox.bottom < summaryBox.top && Math.abs(titleBox.left - summaryBox.left) < 1,
           flat: getComputedStyle(link).backgroundColor === paper && getComputedStyle(link).backgroundImage === 'none',
           titleMatchesBody: [...title.children].every(el => getComputedStyle(el).fontSize === bodySize),
@@ -78,8 +81,8 @@ test('detailed cards stack icon, title and description while compact cards stay 
       for (const card of cards) {
         expect(card).toMatchObject({ fits: true, flat: true, filled: true, titleMatchesBody: true,
           descriptionSizes: ['16px', '16px'],
-          stacked: !isMobile, horizontal: isMobile, copyAligned: true,
-          width: isMobile ? 330 : 171, height: isMobile ? 81 : 157.5 });
+          stacked: !isMobile, singleRow: isMobile, hasDescription: !isMobile, copyAligned: !isMobile,
+          width: isMobile ? 330 : 171, height: isMobile ? 54 : 157.5 });
         expect(card.description).toMatch(/^[^.!?]+\.$/);
         if (card.page) {
           expect(card.color).toBe(card.chip);
@@ -158,6 +161,7 @@ test('a card fills from the icon, reverses on exit and follows the section link'
 
 test('the accordion changes one panel at a time without moving the following heading', async ({ page, isMobile }) => {
   await open(page, '/offerings#explore-a-possibility');
+  const studies = ['Miami City Ballet', 'Dataland', null, 'Write with Open Access', 'Dataland'];
   const rows = page.locator('.offering');
   const buttons = rows.locator('button');
   await expect(buttons).toHaveCount(5);
@@ -175,20 +179,31 @@ test('the accordion changes one panel at a time without moving the following hea
       .toEqual([0, 1, 2, 3, 4].map(i => i === index ? (isMobile ? 570 : 420) : 90));
     await expect.poll(() => next.evaluate(el => el.getBoundingClientRect().y)).toBeCloseTo(start, 0);
     await expect(rows.nth(index).locator('dt')).toHaveText(['The situation', 'The work', 'What you get']);
+    const situation = rows.nth(index).locator('dd').first();
+    expect(await situation.evaluate(el => {
+      const start = el.querySelector('[data-hang-start="double"]');
+      const end = el.querySelector('[data-hang-end="double"]');
+      return start && end && start.getBoundingClientRect().left < el.getBoundingClientRect().left &&
+        parseFloat(getComputedStyle(end).marginInlineEnd) < 0 && /\S+”$/.test(end.textContent!);
+    })).toBe(true);
     const card = rows.nth(index).locator('.offering-case .link-card');
-    if (index !== 2) {
+    if (studies[index]) {
       await expect(card).toHaveCount(1);
+      await expect(card).toHaveAccessibleName('See it in action: ' + studies[index]);
+      const ticker = isMobile && studies[index] !== 'Dataland';
+      await expect(card.locator('.marquee-repeat')).toHaveCount(ticker ? 1 : 0);
       await expect(card).toHaveCSS('width', isMobile ? '270px' : '450px');
-      await expect(card).toHaveCSS('height', isMobile ? '69px' : '54px');
+      await expect(card).toHaveCSS('height', '54px');
       expect(await card.evaluate(el => {
         const icon = el.querySelector('.card-icon')!.getBoundingClientRect();
         return [...el.querySelectorAll('.card-title, .card-description')].every(text =>
-          icon.right < text.getBoundingClientRect().left);
+          !text.getClientRects().length || icon.right < text.getBoundingClientRect().left);
       })).toBe(true);
       const bodySize = await card.evaluate(el => getComputedStyle(el.closest('.page-node')!).fontSize);
       await expect(card.locator('.card-title')).toHaveCSS('font-size', bodySize);
+      await expect(card.locator('.card-title')).toHaveCSS('height', '21px');
       await expect(card.locator('.card-description')).toHaveCSS('font-size', '16px');
-      await expect(card.locator('.card-description')).toBeVisible();
+      await expect(card.locator('.card-description')).toBeVisible({ visible: !isMobile });
       const chip = page.locator(`.page-label[data-page="${await card.getAttribute('data-page')}"]`);
       const color = await chip.evaluate(el => getComputedStyle(el).backgroundColor);
       await expect(card.locator('svg')).toHaveCSS('color', color);
@@ -217,6 +232,46 @@ test('the accordion changes one panel at a time without moving the following hea
     expect(spacing.bottom).toBeGreaterThan(0);
     await expect(page).toHaveURL('/offerings#' + await rows.nth(index).getAttribute('id'));
   }
+});
+
+test('overflowing case titles loop at a steady speed and fit again on resize', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page, '/offerings#signature-interaction');
+  const card = page.locator('#signature-interaction .link-card');
+  const track = card.locator('.marquee-track');
+  await page.evaluate(() => document.fonts.ready);
+  await expect(track.locator('.marquee-repeat')).toHaveAttribute('aria-hidden', 'true');
+  await expect(card).toHaveAccessibleName('See it in action: Write with Open Access');
+  await expect.poll(() => track.evaluate(el => el.getAnimations().length)).toBe(1);
+  const loop = await track.evaluate(el => {
+    const animation = el.getAnimations()[0];
+    const { delay = 0, duration } = animation.effect!.getComputedTiming();
+    const repeat = el.querySelector('.marquee-repeat')!;
+    animation.pause();
+    animation.currentTime = delay;
+    const start = el.getBoundingClientRect().left;
+    const distance = repeat.getBoundingClientRect().left - start;
+    animation.currentTime = delay + Number(duration) / 2;
+    const halfway = start - el.getBoundingClientRect().left;
+    animation.currentTime = delay + Number(duration) - 1;
+    const seam = Math.abs(repeat.getBoundingClientRect().left - start);
+    return { width: (el as HTMLElement).offsetWidth, duration, halfway, distance, seam };
+  });
+  expect(loop.duration).toBeCloseTo((loop.width + 32) / 50 * 1000, 1);
+  expect(loop.halfway).toBeCloseTo(loop.distance / 2, 1);
+  expect(loop.seam).toBeLessThan(0.1);
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(track.locator('.marquee-repeat')).toHaveCount(0);
+  await expect(track).toHaveCSS('height', '42px');
+  await expect(card).toHaveCSS('height', '54px');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await expect(track.locator('.marquee-repeat')).toHaveCount(1);
+  await page.setViewportSize({ width: 1280, height: 960 });
+  await expect(track.locator('.marquee-repeat')).toHaveCount(0);
+  await expect(track).toHaveCSS('height', '21px');
+  await expect(card.locator('.card-description')).toBeVisible();
+  expect(await track.evaluate(el => el.getAnimations().length)).toBe(0);
 });
 
 test('a case link, Back and Forward keep the canvas and restore the chosen panel', async ({ page }) => {
@@ -558,20 +613,37 @@ test('only main external case study links get interactive buttons', async ({ pag
   }
 });
 
-test('project credits are numbered in the reading column on both measures', async ({ page, isMobile }) => {
+test('project credits follow the canvas baseline grid on both measures', async ({ page, isMobile }) => {
   const layout = isMobile ? layouts.phone : layouts.desktop;
   for (const [id, count] of [['dataland', 7], ['miami-city-ballet', 2], ['write-with-open-access', 4]] as const) {
     await open(page, '/' + id + '#credits');
     await expect(page.locator('#credits')).toBeInViewport();
     const body = page.locator('.is-focused .prose');
-    await expect(body.locator('.sources')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
-    const rows = body.locator('.sources li');
+    const list = body.locator('.sources');
+    await expect(list).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+    const rows = list.locator('li');
     await expect(rows).toHaveCount(count);
     await expect(rows.locator('a[href^="https://"] cite')).toHaveCount(count);
     await expect(rows.locator('p')).toHaveCount(count);
     await page.evaluate(() => document.fonts.ready);
-    expect(await rows.evaluateAll(nodes => nodes.every(el =>
-      el.clientWidth >= el.scrollWidth && (el as HTMLElement).offsetHeight % 30 === 0))).toBe(true);
+    expect(await rows.evaluateAll((nodes, line) => nodes.every(el =>
+      el.clientWidth >= el.scrollWidth && (el as HTMLElement).offsetHeight % line === 0), units.baseline)).toBe(true);
+    // Probe the actual text baselines in world units. Whole-line row heights
+    // alone don't catch text sitting several pixels below the grid.
+    const maxError = await list.evaluate((el, line) => {
+      const origin = el.closest('.surface')!.getBoundingClientRect().top;
+      const scale = el.getBoundingClientRect().width / (el as HTMLElement).offsetWidth;
+      const marker = document.createElement('span');
+      marker.style.cssText = 'display:inline-block; width:0; height:0; vertical-align:baseline';
+      const errors = [...el.querySelectorAll('li > span, a > *, p')].map(run => {
+        run.append(marker);
+        const y = (marker.getBoundingClientRect().top - origin) / scale;
+        marker.remove();
+        return Math.abs(y - Math.round(y / line) * line);
+      });
+      return Math.max(...errors);
+    }, units.baseline);
+    expect(maxError).toBeLessThan(0.5);
     expect(await body.evaluate(el => el.clientHeight + el.clientTop)).toBe(layout.pages[id].contentHeight - 120);
   }
 });
@@ -719,9 +791,15 @@ test.describe('without scripting', () => {
     await expect(cycle.locator('.work-copy:visible')).toContainText('Keep what holds up.');
   });
 
-  test('the full page and section links remain readable', async ({ page }) => {
+  test('the full page and section links remain readable', async ({ page, isMobile }) => {
+    if (isMobile) await page.setViewportSize({ width: 320, height: 760 });
     await page.goto('/offerings');
     await expect(page.locator('.offering-detail:visible')).toHaveCount(5);
+    await page.evaluate(() => document.fonts.ready);
+    await expect(page.locator('.is-focused .card-description:visible')).toHaveCount(isMobile ? 0 : 7);
+    const title = page.locator('.offering-case [data-page="write-with-open-access"] .card-title');
+    await expect(title).toHaveCSS('height', isMobile ? '42px' : '21px');
+    expect(await title.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
     const links = page.locator('.labels');
     expect(await links.evaluate(el => el.getBoundingClientRect().top)).toBeGreaterThan(1000);
     await links.locator('a[href="/about"]').click();

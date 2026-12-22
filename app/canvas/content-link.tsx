@@ -9,6 +9,7 @@ import { MaskHappyIcon } from '@phosphor-icons/react/dist/ssr/MaskHappy';
 import { PenNibIcon } from '@phosphor-icons/react/dist/ssr/PenNib';
 import { NewspaperIcon } from '@phosphor-icons/react/dist/ssr/Newspaper';
 import { pageHref, type LinkTarget } from '@/lib/graph';
+import { Marquee } from './marquee';
 
 const destinations: Record<string, { icon: Icon; summary: string; color?: string }> = {
   contact: { icon: PaperPlaneTiltIcon, summary: 'Tell us about your project.' },
@@ -38,10 +39,11 @@ function CardText({ children }: { children: ReactNode }) {
   );
 }
 
-export function ContentLink({ link, cardColors, hangStart, children }: {
+export function ContentLink({ link, cardColors, hangStart, marquee, children }: {
   link: Exclude<LinkTarget, { kind: 'glossary' }>;
   cardColors?: ReadonlyMap<string, string>;
   hangStart?: string;
+  marquee?: boolean;
   children: ReactNode;
 }) {
   const id = useId();
@@ -62,6 +64,7 @@ export function ContentLink({ link, cardColors, hangStart, children }: {
 
   const color = link.kind === 'internal' ? cardColors.get(link.pageId) : card.color;
   const Mark = card.icon;
+  const title = <CardText>{children}</CardText>;
   return (
     <a
       {...target}
@@ -72,7 +75,7 @@ export function ContentLink({ link, cardColors, hangStart, children }: {
     >
       <span className="card-icon" aria-hidden="true"><Mark size={21} weight="fill" /></span>
       <span className="card-title" id={`${id}-title`}>
-        <CardText>{children}</CardText>
+        {marquee ? <Marquee>{title}</Marquee> : title}
       </span>
       <span className="card-description" id={`${id}-description`}>
         <CardText>{card.summary}</CardText>

@@ -28,7 +28,7 @@ situation: "We see an opportunity, but don't yet know what the experience should
 what: Meetings to frame the question, investigate relevant technology, and make a small set of experiential sketches.
 resolves: Between seeing an opportunity and knowing what it could become.
 receive: Digital presentation, usually Google Slides.
-evidence: [Miami City Ballet](page:miami-city-ballet)
+evidence: [See it in action: Miami City Ballet](page:miami-city-ballet)
 
 ::offering #build-the-proof doc=h.3k4d6achfrbt
 ### Build the Proof
@@ -36,7 +36,7 @@ situation: "We have a promising concept, but there are too many hypotheticals."
 what: A working prototype of the defining experience, with appropriate technical investigation, feedback, and a recommendation for what comes next.
 resolves: Between believing in an idea and having something real to evaluate. This process often reveals the real questions core to stakeholders.
 receive: Playable demo — a website, a TestFlight mobile application, and so on.
-evidence: [Dataland](page:dataland#build-the-proof)
+evidence: [See it in action: Dataland](page:dataland#build-the-proof)
 
 ::offering #bring-it-to-life
 ### Bring it to Life
@@ -51,7 +51,7 @@ situation: "We have a working product, but it's missing the spark that our brand
 what: Design and implement the interactions that give it character: motion, sound, feedback, generative visuals, or an unusual mode of participation.
 resolves: Between a functional experience and one that is uniquely you or your brand.
 receive: A drop-in replacement component for your working project.
-evidence: [Write with Open Access](page:write-with-open-access)
+evidence: [See it in action: Write with Open Access](page:write-with-open-access)
 
 ::offering #emerging-technology-survey doc=h.1lr1kdfnk1zt
 ### Emerging Technology Survey
@@ -59,7 +59,7 @@ situation: "What does this new capability, technology, or dataset mean for our a
 what: Concrete use cases tailored to your company or brand's already established mission.
 resolves: Between a new technical capability and a meaningful application for your audience.
 receive: Product or feature brainstorms in the form of a digital presentation with clear technical and cultural citations.
-evidence: [Dataland](page:dataland#emerging-technology-survey)
+evidence: [See it in action: Dataland](page:dataland#emerging-technology-survey)
 
 # A shared way of working {#a-shared-way-of-working}
 
