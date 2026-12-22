@@ -813,29 +813,32 @@ test('Projects shows the published studies and keeps its closing links', async (
   await expect(body.locator('.interactive-hover-button')).toHaveCount(0);
 });
 
-test('Home centers the Two.js button above its source link', async ({ page }) => {
-  await open(page, '/#tools-worth-building-on');
-  const group = page.locator('.is-focused [data-block="project-cta"] .cta');
-  await expect(group.getByRole('link')).toHaveCount(2);
-  await expect(group).not.toContainText(/[·•]/);
-  const button = group.locator('.interactive-hover-button');
-  const source = group.locator('.link-external');
-  await expect(button).toHaveAccessibleName('Explore Two.js');
-  await expect(button).toHaveAttribute('href', 'https://two.js.org/');
-  await expect(source).toHaveAccessibleName('View the source code');
-  await expect(source).toHaveAttribute('href', 'https://github.com/jonobr1/two.js');
-  await expect(group.locator('a[target="_blank"][rel~="noopener"]')).toHaveCount(2);
-  await page.evaluate(() => document.fonts.ready);
-  const [column, primary, secondary] = await group.evaluate(el =>
-    [el.closest('article')!, ...el.querySelectorAll('a')].map(link => {
-      const box = link.getBoundingClientRect();
-      return { center: box.left + box.width / 2, top: box.top, bottom: box.bottom };
-    }));
-  expect(primary.center).toBeCloseTo(column.center, 0);
-  expect(secondary.center).toBeCloseTo(column.center, 0);
-  expect(secondary.top).toBeGreaterThan(primary.bottom);
-  expect(await group.evaluate(el => el.clientHeight)).toBe(4 * units.baseline);
-});
+for (const [name, path] of [['Home', '/#tools-worth-building-on'], ['About', '/about#making-tools-for-everyone']]) {
+  test(`${name} centers the Two.js button above its source link`, async ({ page }) => {
+    await open(page, path);
+    const group = page.locator('.is-focused [data-block="project-cta"] .cta');
+    await expect(group).toBeInViewport();
+    await expect(group.getByRole('link')).toHaveCount(2);
+    await expect(group).not.toContainText(/[·•]/);
+    const button = group.locator('.interactive-hover-button');
+    const source = group.locator('.link-external');
+    await expect(button).toHaveAccessibleName('Explore Two.js');
+    await expect(button).toHaveAttribute('href', 'https://two.js.org/');
+    await expect(source).toHaveAccessibleName('View the source code');
+    await expect(source).toHaveAttribute('href', 'https://github.com/jonobr1/two.js');
+    await expect(group.locator('a[target="_blank"][rel~="noopener"]')).toHaveCount(2);
+    await page.evaluate(() => document.fonts.ready);
+    const [column, primary, secondary] = await group.evaluate(el =>
+      [el.closest('article')!, ...el.querySelectorAll('a')].map(link => {
+        const box = link.getBoundingClientRect();
+        return { center: box.left + box.width / 2, top: box.top, bottom: box.bottom };
+      }));
+    expect(primary.center).toBeCloseTo(column.center, 0);
+    expect(secondary.center).toBeCloseTo(column.center, 0);
+    expect(secondary.top).toBeGreaterThan(primary.bottom);
+    expect(await group.evaluate(el => el.clientHeight)).toBe(4 * units.baseline);
+  });
+}
 
 test('only main links get interactive buttons within case studies', async ({ page, isMobile }) => {
   for (const [id, count] of [['dataland', 3], ['miami-city-ballet', 2], ['write-with-open-access', 2]] as const) {
