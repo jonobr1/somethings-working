@@ -116,9 +116,9 @@ Together with [Use All Five](https://www.useallfive.com/work/dataland), we desig
 
 # Credits {#credits}
 
-[Dataland](https://www.dataland.art/) and [Refik Anadol Studio](https://refikanadolstudio.com/) provided the museum vision, artistic direction, models, and artwork. We collaborated with [Use All Five](https://www.useallfive.com/work/dataland) on the website's design and development, including the publishing tools.
+[Dataland](https://www.dataland.art/) and [Refik Anadol Studio](https://refikanadolstudio.com/studio/) provided the museum vision, artistic direction, models, and artwork. We collaborated with [Use All Five](https://www.useallfive.com/work/dataland) on the website's design and development, including the publishing tools.
 
-Core collaborators on [Living Encyclopedia](https://lnm.dataland.art/) included [Simon Burke](https://refikanadol.com/works/echoes-of-the-earth-living-archive/), [Alexander Morosow](https://analognative.net/work/latent-being/), Lala Alimova, and [Yuin Chien](https://yuinchien.com/).
+Core collaborators on [Living Encyclopedia](https://lnm.dataland.art/) included [Simon Burke](https://refikanadol.com/works/echoes-of-the-earth-living-archive/), [Alexander Morosow](https://analognative.net/work/latent-being/), [Lala Alimova](https://www.linkedin.com/in/lala-alimova/), and [Yuin Chien](https://yuinchien.com/).
 
 This case describes a collaborative, multiyear engagement. The two offerings identify particular strands of the work; the full relationship also included continued implementation and operational support.
 

@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-22T19:46:48.857Z",
+  "generatedAt": "2026-12-22T19:50:10.548Z",
   "source": {
     "kind": "google-doc",
     "documentId": "1uANOTinoeWcaUaQ9Im08fZ5qUlIZumx6-9Y3pZ5k3PI"
@@ -1687,7 +1687,7 @@
         "timescale": "Multiyear · 2022–2026",
         "stage": "Research and prototypes, followed by continued development through the museum’s opening",
         "updated": "2026-12-22",
-        "words": 1539,
+        "words": 1540,
         "readingMinutes": 7
       },
       "blocks": [
@@ -2556,7 +2556,7 @@
               "text": "Refik Anadol Studio",
               "link": {
                 "kind": "external",
-                "href": "https://refikanadolstudio.com/"
+                "href": "https://refikanadolstudio.com/studio/"
               }
             },
             {
@@ -2608,7 +2608,17 @@
               }
             },
             {
-              "text": ", Lala Alimova, and "
+              "text": ", "
+            },
+            {
+              "text": "Lala Alimova",
+              "link": {
+                "kind": "external",
+                "href": "https://www.linkedin.com/in/lala-alimova/"
+              }
+            },
+            {
+              "text": ", and "
             },
             {
               "text": "Yuin Chien",
