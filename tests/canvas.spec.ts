@@ -481,6 +481,67 @@ test('dragging and double-clicking the canvas leave the text unselected', async 
   await expect.poll(async () => (await body.boundingBox())?.x ?? 0).toBeGreaterThan(rect.x + 10);
 });
 
+test('dragging a card pans the canvas and the next click or tap still follows it', async ({ page, isMobile }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await open(page, '/');
+  const card = page.locator('.is-focused .card-carousel a[data-page="contact"]').first();
+  await expect(card).toBeInViewport();
+  const box = (await card.boundingBox())!;
+  const x = box.x + box.width / 2, y = box.y + box.height / 2;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + 32, y - 48, { steps: 8 });
+  // Release over the same link once the camera has caught up and the throw has expired.
+  await expect.poll(async () => (await card.boundingBox())?.y).toBeCloseTo(box.y - 48, 0);
+  await expect(page.locator('.surface')).not.toHaveClass(/is-moving/);
+  await page.mouse.up();
+  await focused(page, 'home');
+  expect(new URL(page.url()).pathname).toBe('/');
+  await (isMobile ? card.tap() : card.click());
+  await expect(page).toHaveURL('/contact');
+});
+
+test('touch drags and pinches cancel the release click before it reaches an external link', async ({ page }) => {
+  await open(page, '/#tools-worth-building-on');
+  const link = page.locator('.is-focused .prose a[href="https://two.js.org/"]').first();
+  await expect(link).toBeInViewport();
+  const result = await link.evaluate(el => {
+    // Simulate browsers that send a compatibility click after the touch ends.
+    const { x, y } = el.getBoundingClientRect();
+    const pointer = (type: string, dx = 0, id = 1) => el.dispatchEvent(new PointerEvent('pointer' + type, {
+      bubbles: true, pointerType: 'touch', pointerId: id, isPrimary: id === 1, clientX: x + dx, clientY: y,
+    }));
+    let activations = 0;
+    el.addEventListener('click', event => { activations++; event.preventDefault(); });
+    const release = (dx = 0) => {
+      pointer('up', dx);
+      const click = new MouseEvent('click', { bubbles: true, cancelable: true, detail: 1 });
+      el.dispatchEvent(click);
+      return click.defaultPrevented;
+    };
+    pointer('down');
+    pointer('move', 48);
+    pointer('move');
+    const roundTrip = release();
+    pointer('down');
+    const fastDrag = release(30);
+    pointer('down');
+    pointer('down', 80, 2);
+    pointer('up', 80, 2);
+    const pinch = release();
+    const blocked = activations === 0;
+    // Firefox can give an Enter activation a nonzero click count.
+    el.dispatchEvent(new PointerEvent('click', { bubbles: true, cancelable: true, detail: 1, pointerId: -1 }));
+    const keyboard = activations === 1;
+    pointer('down');
+    release(3);
+    return { roundTrip, fastDrag, pinch, blocked, keyboard, slightMovement: activations === 2 };
+  });
+  expect(result).toEqual({
+    roundTrip: true, fastDrag: true, pinch: true, blocked: true, keyboard: true, slightMovement: true,
+  });
+});
+
 test('Trusted by loops in a single row, pauses on hover and exposes each client once', async ({ page, isMobile }) => {
   for (const id of ['home', 'about']) {
     await open(page, (id === 'home' ? '/' : '/about') + '#trusted-by');

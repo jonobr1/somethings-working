@@ -87,6 +87,7 @@ const ZOOM = {
 };
 
 const TAP_ZOOM_MS = 350;
+const CLICK_SLOP = 6; // CSS pixels, independent of the camera scale.
 
 type ActiveFlight =
   | { kind: 'page'; from: number; flight: Flight }
@@ -161,6 +162,7 @@ export const Scene = memo(function Scene({
   const ctx = useRef<CanvasRenderingContext2D | null>(null);
 
   const drag = useRef(false);
+  const press = useRef({ x: 0, y: 0, dragged: false });
   const trail = useRef<{ t: number; x: number; y: number; z: number }[]>([]);
   const glide = useRef({ vx: 0, vy: 0, vz: 0, ax: 0, ay: 0 });
   /** Live pointers, so a pinch is only released when the last finger lifts. */
@@ -255,7 +257,25 @@ export const Scene = memo(function Scene({
       }
     };
 
+    // A link moves with the pointer during a pan. Remember any excursion
+    // beyond tap tolerance, even if the pointer returns to its starting point.
+    const trackTravel = (event: PointerEvent) => {
+      const start = press.current;
+      if (Math.hypot(event.clientX - start.x, event.clientY - start.y) > CLICK_SLOP) start.dragged = true;
+    };
+    const guardClick = (event: MouseEvent) => {
+      if (!press.current.dragged || event.detail === 0) return;
+      // Firefox can report detail 1 for Enter, with no pointing device.
+      if (event instanceof PointerEvent && event.pointerId === -1) return;
+      event.preventDefault();
+      event.stopPropagation();
+    };
+    // Keep the pointer stream on the canvas in browsers without -webkit-user-drag.
+    const preventNativeDrag = (event: DragEvent) => {
+      if (event.target instanceof Element && event.target.closest('a, img')) event.preventDefault();
+    };
     const down = (event: PointerEvent) => {
+      press.current = { x: event.clientX, y: event.clientY, dragged: touches.current.size > 0 };
       // Stop the animation immediately. A quick repeat should reverse the
       // intended step even when the camera has barely started moving.
       const depth = flight.current?.kind === 'tap' ? flight.current.end : zui.state.current.scale;
@@ -278,6 +298,7 @@ export const Scene = memo(function Scene({
     const move = (event: PointerEvent) => {
       const previous = touches.current.get(event.pointerId);
       if (!previous) return;
+      trackTravel(event);
       touches.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
       const zoom = touchZoom.move(event, previous, zui.state.current.scale);
       if (zoom) {
@@ -306,6 +327,9 @@ export const Scene = memo(function Scene({
 
     const up = (event: PointerEvent) => {
       if (!touches.current.delete(event.pointerId)) return;
+      // The final movement can arrive with the release instead of a move.
+      if (event.type === 'pointerup') trackTravel(event);
+      else press.current.dragged = true;
       const step = touchZoom.up(event, touches.current.size, readingScale);
       // One finger of a pinch lifting is not the end of the gesture; the
       // other is still driving the camera, and throwing now would fight it.
@@ -356,6 +380,9 @@ export const Scene = memo(function Scene({
     motion.addEventListener('change', skip);
     window.addEventListener('keydown', onKey);
     view.addEventListener('focusin', onFocus);
+    view.addEventListener('click', guardClick, true);
+    view.addEventListener('auxclick', guardClick, true);
+    view.addEventListener('dragstart', preventNativeDrag);
     view.addEventListener('pointerdown', down, { passive: true });
     window.addEventListener('pointermove', move, { passive: true });
     window.addEventListener('pointerup', up, { passive: true });
@@ -366,6 +393,9 @@ export const Scene = memo(function Scene({
       motion.removeEventListener('change', skip);
       window.removeEventListener('keydown', onKey);
       view.removeEventListener('focusin', onFocus);
+      view.removeEventListener('click', guardClick, true);
+      view.removeEventListener('auxclick', guardClick, true);
+      view.removeEventListener('dragstart', preventNativeDrag);
       view.removeEventListener('pointerdown', down);
       window.removeEventListener('pointermove', move);
       window.removeEventListener('pointerup', up);
