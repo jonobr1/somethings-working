@@ -30,6 +30,21 @@ test('each direct route frames its full page on the same map', async ({ page }) 
   await expect(page.locator('.viewport')).toHaveCount(0);
 });
 
+test('only outbound links carry a single external page icon', async ({ page }) => {
+  for (const { id } of pages) {
+    await open(page, '/' + id);
+    const mismatches = await page.locator('.is-focused a[href]').evaluateAll(links =>
+      links.flatMap(link => {
+        const url = new URL(link.getAttribute('href')!, location.href);
+        const external = /^https?:$/.test(url.protocol) && url.origin !== location.origin;
+        const icons = link.querySelectorAll('.external-icon[aria-hidden="true"] svg');
+        return icons.length === Number(external) ? [] : [{ href: url.href, icons: icons.length }];
+      })
+    );
+    expect(mismatches, id).toEqual([]);
+  }
+});
+
 test('cards occupy one row with a preview only in mobile carousels', async ({ page, isMobile }) => {
   const layout = isMobile ? layouts.phone : layouts.desktop;
   for (const [id, counts] of [['home', [3, 2]], ['about', [2]], ['projects', [2]], ['offerings', [1, 2]], ['contact', [3]]] as const) {
@@ -574,9 +589,11 @@ test('Trusted by loops in a single row, pauses on hover and exposes each client 
     await expect(strip.locator('.client-skeleton')).toBeHidden();
     const images = strip.getByRole('img');
     await expect(strip).toBeInViewport();
-    await expect(strip.getByRole('link')).toHaveCount(id === 'home' ? 10 : 9);
+    await expect(strip.getByRole('link')).toHaveCount(id === 'home' ? 12 : 11);
+    await expect(strip.getByRole('link', { name: 'The Rivalry' })).toHaveAttribute('href', 'https://therivalry.co/');
+    await expect(strip.getByRole('link', { name: 'Cartwheel' })).toHaveAttribute('href', 'https://getcartwheel.com/');
     await expect(strip.getByRole('link', { name: 'Dataland' })).toHaveAttribute('href', 'https://www.dataland.art/');
-    await expect(images).toHaveCount(id === 'home' ? 10 : 9);
+    await expect(images).toHaveCount(id === 'home' ? 12 : 11);
     await expect(strip.getByRole('img', { name: id === 'home' ? 'WITHIN' : 'Miami City Ballet' })).toBeVisible();
     await expect.poll(() => images.evaluateAll(nodes =>
       nodes.every(node => (node as HTMLImageElement).naturalWidth > 0))).toBe(true);
@@ -672,7 +689,7 @@ test('reduced motion fits every client inside the same four lines', async ({ pag
   const y = await next.evaluate(el => el.getBoundingClientRect().top);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(strip.getByRole('button')).toHaveCount(0);
-  await expect(strip.locator('img:visible')).toHaveCount(10);
+  await expect(strip.locator('img:visible')).toHaveCount(12);
   expect(await strip.evaluate(el => {
     const box = el.getBoundingClientRect();
     return !el.getAnimations({ subtree: true }).length && el.clientHeight === 120 &&
@@ -759,7 +776,7 @@ test('the work ring lets the reader take over until the next camera entry', asyn
     await links.locator('.card-peek').tap();
     await expect(substack).toBeInViewport({ ratio: 0.99 });
     expect(page.context().pages()).toHaveLength(1);
-    const color = await substack.locator('svg').evaluate(el => getComputedStyle(el).color);
+    const color = await substack.locator('.card-icon svg').evaluate(el => getComputedStyle(el).color);
     await expect(links.locator('.card-dot[aria-current]')).toHaveCSS('color', color);
   }
   await expect(substack).toHaveAttribute('href', 'https://jonofyi.substack.com/');
@@ -1098,7 +1115,7 @@ test.describe('without scripting', () => {
     await links.locator('a[href="/about"]').click();
     await focused(page, 'about');
     await expect(page.locator('#our-founder')).toBeVisible();
-    await expect(page.locator('.trusted-by img:visible')).toHaveCount(9);
+    await expect(page.locator('.trusted-by img:visible')).toHaveCount(11);
     await expect(page.locator('.trusted-by button')).toBeHidden();
   });
 });

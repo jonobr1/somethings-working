@@ -36,7 +36,7 @@ Selected work: Ticket Vendor Analysis; [Living Encyclopedia](https://lnm.datalan
 
 # A website with a larger role {#a-website-with-a-larger-role}
 
-A museum website needs to help people plan a visit, reserve tickets, and understand what is on view. [Dataland](https://www.dataland.art/) also wanted it to become a place to encounter its creative work. [Refik Anadol Studio](https://refikanadolstudio.com/)'s [Large Nature Model](https://www.dataland.art/about/living-encyclopedia), developed around nature-related data, offered an opportunity to let people explore some of the systems behind the museum's art.
+A museum website needs to help people plan a visit, reserve tickets, and understand what is on view. [Dataland](https://www.dataland.art/) also wanted it to become a place to encounter its creative work. [Refik Anadol Studio's](https://refikanadolstudio.com/) [Large Nature Model](https://www.dataland.art/about/living-encyclopedia), developed around nature-related data, offered an opportunity to let people explore some of the systems behind the museum's art.
 
 This created two intertwined design questions. Which existing services could support a new cultural institution's practical needs? And what should the digital experience feel like when the material itself was unfamiliar? Answering them required both careful comparison and something people could actually try.
 
@@ -49,7 +49,7 @@ Could a member sign in, find a time to visit, and reserve a ticket at the member
 ::media
 calendar.webp | The May 2025 calendar has buttons for Today, Tomorrow and Next Available. | Our 2025 working staging site let you skip straight to the next available date.
 
-We compared [ACME](https://www.acmeticketing.com/) and [TixTrack](https://www.tixtrack.com/)'s [Ticketure](https://ticketure.com/) across timed admission, memberships, sales channels, customization, and support. We spoke with both vendors and mapped how their software could exchange information with [Dataland](https://www.dataland.art/)'s website.
+We compared [ACME](https://www.acmeticketing.com/) and [TixTrack's](https://www.tixtrack.com/) [Ticketure](https://ticketure.com/) across timed admission, memberships, sales channels, customization, and support. We spoke with both vendors and mapped how their software could exchange information with [Dataland's](https://www.dataland.art/) website.
 
 [ACME](https://www.acmeticketing.com/) supported the membership benefits and timed reservations [Dataland](https://www.dataland.art/) wanted to offer. The team could customize the experience and work directly with the vendor.
 

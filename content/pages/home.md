@@ -25,7 +25,7 @@ A sketch lets a team see an idea. A working prototype lets them try it. Moving b
 ## Trusted by {#trusted-by}
 
 ::clients
-Tate Modern · Dataland · Smithsonian · Google · Meta · Stripe · Clockshop · Cooper Hewitt · Sounds Studio · WITHIN
+Tate Modern · Dataland · Smithsonian · Google · Meta · Stripe · Clockshop · Cooper Hewitt · Sounds Studio · WITHIN · The Rivalry · Cartwheel
 
 # Designed for work that's hard to categorize. {#hard-to-categorize}
 

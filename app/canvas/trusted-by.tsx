@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { ExternalIcon } from './external-icon';
 
 // Optical widths in the two-baseline row. Each mark keeps its aspect ratio.
 const logos: Record<string, [file: string, width: number, url: string]> = {
@@ -14,6 +15,8 @@ const logos: Record<string, [file: string, width: number, url: string]> = {
   'Sounds Studio': ['sounds-studio.png', 102, 'https://jonofyi.substack.com/p/client-project-sounds-studio'],
   WITHIN: ['within.svg', 106, 'https://with.in/'],
   'Miami City Ballet': ['miami-city-ballet.svg', 114, 'https://www.miamicityballet.org/'],
+  'The Rivalry': ['the-rivalry.png', 110, 'https://therivalry.co/'],
+  Cartwheel: ['cartwheel.svg', 124, 'https://getcartwheel.com/'],
 };
 
 function Marks({ clients, copy = false }: { clients: string[]; copy?: boolean }) {
@@ -26,6 +29,7 @@ function Marks({ clients, copy = false }: { clients: string[]; copy?: boolean })
             {logo ? (
               <a href={logo[2]} target="_blank" rel="noopener noreferrer" tabIndex={copy ? -1 : undefined}>
                 <img src={'/clients/' + logo[0]} width={logo[1]} alt={copy ? '' : name} draggable={false} />
+                <ExternalIcon />
               </a>
             ) : name}
           </li>

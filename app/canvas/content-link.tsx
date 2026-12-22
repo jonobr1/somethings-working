@@ -10,6 +10,7 @@ import { MaskHappyIcon } from '@phosphor-icons/react/dist/ssr/MaskHappy';
 import { PenNibIcon } from '@phosphor-icons/react/dist/ssr/PenNib';
 import { NewspaperIcon } from '@phosphor-icons/react/dist/ssr/Newspaper';
 import { pageHref, type LinkTarget } from '@/lib/graph';
+import { ExternalIcon } from './external-icon';
 import { Marquee } from './marquee';
 
 const destinations: Record<string, { icon: Icon; summary?: string; color?: string }> = {
@@ -69,7 +70,11 @@ export function ContentLink({ link, cardColors, hangStart, marquee, coverLabel, 
     return <a {...target} className="project-cover" data-media-link aria-label={coverLabel} draggable={false}>{children}</a>;
   }
   if (!card) {
-    return <a {...target} className={`link link-${link.kind}`} data-hang-start={hangStart}>{children}</a>;
+    return (
+      <a {...target} className={`link link-${link.kind}`} data-hang-start={hangStart}>
+        {children}{link.kind === 'external' && <ExternalIcon />}
+      </a>
+    );
   }
 
   const color = cardColor(link, cardColors);
@@ -86,6 +91,7 @@ export function ContentLink({ link, cardColors, hangStart, marquee, coverLabel, 
       <span className="card-icon" aria-hidden="true"><Mark size={21} weight="fill" /></span>
       <span className="card-title" id={`${id}-title`}>
         {marquee ? <Marquee>{title}</Marquee> : title}
+        {link.kind === 'external' && <ExternalIcon />}
       </span>
       {card.summary && (
         <span className="card-description" id={`${id}-description`}>

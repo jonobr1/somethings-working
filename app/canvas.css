@@ -231,6 +231,16 @@
 .founder-heading { display: flex; align-items: center; gap: 16px; }
 .founder-heading h1 { margin: 0; }
 .founder-heading a, .founder-heading img { display: block; border-radius: 50%; }
+.founder-heading a { position: relative; }
+.founder-heading .external-icon {
+  position: absolute;
+  right: -3px;
+  bottom: -2px;
+  padding: 3px;
+  border-radius: 50%;
+  font-size: 14px;
+  background: var(--paper);
+}
 .founder-heading img { object-fit: cover; }
 .founder-heading a:is(:hover, :focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
 .prose h2 { margin: calc(var(--line) * 2) 0 var(--line); font: 400 27px/var(--line) var(--serif); letter-spacing: -0.022em; }
@@ -388,6 +398,13 @@
 }
 .card-title, .card-description { display: grid; grid-template-columns: minmax(0, 1fr); }
 .card-title { letter-spacing: -0.018em; }
+.link-card[target='_blank'] .card-title {
+  grid-template-columns: minmax(0, max-content) auto;
+  justify-content: start;
+  align-items: center;
+  gap: 4px;
+}
+.card-title .external-icon { grid-area: 1 / 2; }
 .card-description { grid-column: 1 / -1; --rest: var(--soft); color: var(--rest); font-size: 16px; }
 .card-label, .card-hover { grid-area: 1 / 1; }
 .card-label { color: var(--rest, var(--ink)); }
@@ -398,7 +415,7 @@
 @media (hover: none), (pointer: coarse) {
   .link-card .card-icon::before { content: none; }
   .link-card:is(:active, :focus-visible) { background-color: var(--destination); border-color: white; }
-  .link-card:is(:active, :focus-visible) :is(.card-icon, .card-label) { color: white; border-color: white; }
+  .link-card:is(:active, :focus-visible) :is(.card-icon, .card-label, .external-icon) { color: white; border-color: white; }
 }
 
 /* Case links use the same icon and title layout at both measures. */
@@ -462,14 +479,15 @@
 
 [data-block='project-cta'] .cta { flex-direction: column; align-items: center; gap: var(--line); }
 .interactive-hover-button {
-  --inset: 30px;
   position: relative;
   isolation: isolate;
   display: inline-grid;
+  /* The outer tracks give way first so long labels keep a single line. */
+  grid-template-columns: minmax(0, 30px) max-content max-content minmax(0, 30px);
   align-items: center;
   max-width: 100%;
   min-height: calc(2 * var(--line));
-  padding: 8px var(--inset);
+  padding: 8px 12px;
   border: 1px solid #000;
   border-radius: 999px;
   overflow: hidden;
@@ -482,7 +500,6 @@
   text-transform: none;
   text-decoration: none;
 }
-.surface[data-measure='phone'] .interactive-hover-button { --inset: 16px; }
 
 /* Magic UI's expanding dot starts at the project button's leading dot or
  * the center of the card icon. The two text layers slide in sync with it. */
@@ -496,7 +513,8 @@
   pointer-events: none;
 }
 .interactive-hover-button::before {
-  left: calc(var(--inset) + 7px);
+  grid-area: 1 / 2;
+  left: 0;
   background: currentColor;
 }
 .card-icon::before {
@@ -507,7 +525,7 @@
 }
 .button-label, .button-hover {
   position: relative;
-  grid-area: 1 / 1;
+  grid-area: 1 / 2;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -516,7 +534,8 @@
 .button-label { padding-left: 16px; }
 .button-hover { color: #000; }
 .button-hover, .card-hover { opacity: 0; transform: translateX(48px); }
-.button-hover svg { flex: none; }
+.interactive-hover-button .external-icon { position: relative; grid-area: 1 / 3; margin-left: 5px; }
+.interactive-hover-button:is(:hover, :focus-visible) .external-icon { color: #000; }
 .interactive-hover-button:focus-visible { outline: 2px solid #000; outline-offset: 4px; }
 .interactive-hover-button:is(:hover, :focus-visible)::before { transform: scale(180); }
 .interactive-hover-button:is(:hover, :focus-visible) .button-label { opacity: 0; transform: translateX(48px); }
@@ -578,18 +597,16 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 20%;
+  width: 16.666%;
   height: 50px;
   background: var(--paper);
 }
-:where(.surface[data-measure='phone']) .client-track li { width: 33.333%; height: 36px; }
-/* A tenth mark needs a fourth slot in the first row of the still layout. */
-:where(.surface[data-measure='phone']) .client-track :where(ul:has(> :nth-child(10))) li:where(:nth-child(-n+4)) {
-  width: 25%;
-}
+:where(.surface[data-measure='phone']) .client-track li { width: 25%; height: 36px; }
 .client-track a { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
 .client-track a:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
-.client-track img { display: block; max-width: 82%; max-height: 76%; object-fit: contain; }
+.client-track img { display: block; max-width: calc(100% - 30px); max-height: 76%; object-fit: contain; }
+.client-track .external-icon { margin-left: 4px; color: var(--soft); font-size: 14px; }
+.client-track a:is(:hover, :focus-visible) .external-icon { color: var(--ink); }
 /* Let the page paper show through the light matte on the two PNGs. */
 .client-track img[src$='.png'] { mix-blend-mode: darken; }
 .client-track ul[aria-hidden] { display: none; }
@@ -902,6 +919,19 @@ a[data-media-link]:focus-visible { outline: 2px solid var(--ink); outline-offset
 }
 
 .hosted-frame { position: relative; width: 100%; }
+/* With scripting, the poster plays here. Only the provider link leaves the site. */
+.hosted-frame .external-icon { display: none; }
+@media (scripting: none) {
+  .hosted-frame a .external-icon {
+    display: flex;
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    padding: 5px;
+    border-radius: 50%;
+    background: var(--paper);
+  }
+}
 .hosted-frame:has(iframe) a { visibility: hidden; }
 .hosted-frame iframe, .media-dialog iframe { display: block; width: 100%; border: 0; background: #000; }
 .hosted-frame iframe { position: absolute; inset: 0; height: 100%; }
@@ -1049,6 +1079,23 @@ a[data-media-link]:focus-visible { outline: 2px solid var(--ink); outline-offset
 .link-internal { text-decoration-style: solid; }
 .link-external { text-decoration-style: dotted; }
 .link-contact { text-decoration-style: solid; }
+
+.external-icon { display: flex; flex: none; pointer-events: none; }
+/* Inline padding travels with the final word, even when a link spans lines.
+ * Its advance also feeds the build's line measurements in font-metrics.mjs. */
+:is(.link-external, .sources a) .external-icon {
+  display: inline;
+  position: relative;
+  padding-inline-end: 0.9em;
+}
+:is(.link-external, .sources a) .external-icon svg {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0.8em;
+  height: 0.8em;
+}
 
 /* Use each face's quote advance to align the letters with the column. */
 :is(.page-name, .prose h1, .prose h2, .prose .pull, .entry h3) {
@@ -1201,6 +1248,7 @@ a[data-media-link]:focus-visible { outline: 2px solid var(--ink); outline-offset
   .page-head, .gutter, .labels, .page-label { position: static; width: auto; }
   .page-node.is-focused { display: flex; flex-direction: column; }
   .page-head { margin-bottom: var(--line); }
+  .interactive-hover-button { grid-template-columns: 0 minmax(0, 1fr) auto 0; }
   .gutter { order: 1; margin: 30px 0; }
   .labels { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 48px; }
   .labels .page-label { display: block !important; }

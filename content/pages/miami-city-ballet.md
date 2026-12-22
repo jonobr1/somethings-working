@@ -40,7 +40,7 @@ Delivered: Three hour-long presentations covering a new media survey, shortliste
 
 # The question behind the engagement {#the-question-behind-the-engagement}
 
-The collaboration followed [Miami City Ballet](https://www.miamicityballet.org/)'s outdoor presentation of [The Nutcracker](https://www.miamicityballet.org/discover/ballet-repertory/the-nutcracker/) in December 2020. Large video screens had accompanied the dancers, opening a conversation about how technology might support future work.
+The collaboration followed [Miami City Ballet's](https://www.miamicityballet.org/) outdoor presentation of [The Nutcracker](https://www.miamicityballet.org/discover/ballet-repertory/the-nutcracker/) in December 2020. Large video screens had accompanied the dancers, opening a conversation about how technology might support future work.
 
 ::pull
 What can be done with art and technology?
@@ -75,9 +75,9 @@ spotlights.webp | A black-and-white photomontage shows dancers onstage beneath c
 In the second proposal, you’d type a message and each letter would add a step to the dance. Your friend would get a short film of the whole sequence.
 
 ::media
-positions.webp | Four diagrams break down ballet turns into a series of poses. | We started with four turns from [The Last Dancer](https://thelastdancer.com/)’s chart of ballet positions. · 2021 | Positions
+positions.webp | Four diagrams break down ballet turns into a series of poses. | We started with four turns from [The Last Dancer’s](https://thelastdancer.com/) chart of ballet positions. · 2021 | Positions
 letter-study.webp | A marks a soutenu turn and B a piqué soutenu. C and D mark the turns below. | Type A for a turn in place, B for a traveling turn. Chart by [The Last Dancer](https://thelastdancer.com/). · 2021 | A–D
-alphabet.webp | The same four diagrams repeat under a grid of red letters from A to P. | We repeated [The Last Dancer](https://thelastdancer.com/)’s chart to sketch the alphabet through P. · 2021 | A–P
+alphabet.webp | The same four diagrams repeat under a grid of red letters from A to P. | We repeated [The Last Dancer’s](https://thelastdancer.com/) chart to sketch the alphabet through P. · 2021 | A–P
 message.webp | A dancer balances in a sunlit studio behind the words “Write Your Message.” | “Write Your Message,” [slide 23 of the proposal](https://docs.google.com/presentation/d/1MWtrSesVT26oJCQTZW0xNxuvzzEiKFz3FyVhv-C6w-E/edit?slide=id.gd356456c58_0_115). Photo credited to [Miami City Ballet](https://www.miamicityballet.org/). · 2021 | Message
 
 # Connect the ideas to production {#connect-the-ideas-to-production}

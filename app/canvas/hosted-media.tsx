@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { ArrowUpRightIcon } from '@phosphor-icons/react/dist/ssr/ArrowUpRight';
 import { InstagramLogoIcon } from '@phosphor-icons/react/dist/ssr/InstagramLogo';
 import { PlayIcon } from '@phosphor-icons/react/dist/ssr/Play';
 import { XIcon } from '@phosphor-icons/react/dist/ssr/X';
 import type { Media } from '@/lib/graph';
 import { useMediaVisibility } from './use-media-visibility';
+import { ExternalIcon } from './external-icon';
 
 /** Keep provider code off the canvas until a reader asks to watch. */
 export function HostedMedia({ embed, label, focused, children }: {
@@ -50,7 +50,7 @@ export function HostedMedia({ embed, label, focused, children }: {
   );
   const source = (
     <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`Open ${label} on ${provider}`}>
-      {provider}<ArrowUpRightIcon size={16} aria-hidden="true" />
+      {provider}<ExternalIcon />
     </a>
   );
   const Icon = view === 'inline' ? XIcon : post ? InstagramLogoIcon : PlayIcon;
@@ -73,6 +73,7 @@ export function HostedMedia({ embed, label, focused, children }: {
             }}
           >
             {children}
+            <ExternalIcon />
           </a>
           {view === 'inline' && player}
         </div>

@@ -7,6 +7,7 @@ import { quoteEdges } from '@/lib/typography.mjs';
 import { TrustedBy } from './trusted-by';
 import { WorkCycle } from './work-cycle';
 import { InteractiveHoverButton } from './interactive-hover-button';
+import { ExternalIcon } from './external-icon';
 import { cardColor, ContentLink } from './content-link';
 import { CardCarousel } from './card-carousel';
 import { Clip } from './clip';
@@ -246,6 +247,7 @@ export function BlockView({ block, focused, width, colors }: {
           {heading}
           <a href="https://www.instagram.com/jonofyi/" target="_blank" rel="noreferrer noopener" draggable={false}>
             <img src="/media/about/jono-brandel.jpg" width={54} height={54} alt="Jono Brandel on Instagram" draggable={false} />
+            <ExternalIcon />
           </a>
         </div>
       );
@@ -323,6 +325,7 @@ export function BlockView({ block, focused, width, colors }: {
                   {runs.map(({ style, text }, j) => style === 'publication'
                     ? <cite key={j}>{text}</cite>
                     : <span key={j} className={'source-' + style}>{text}</span>)}
+                  <ExternalIcon />
                 </a>
                 <p>{note}</p>
               </div>

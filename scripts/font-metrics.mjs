@@ -288,6 +288,11 @@ function kerning(gpos) {
  * added after every character including the last one on a line, so it is part
  * of each character's own width rather than something applied between them. */
 
+// The object replacement character represents a non-text inline box during
+// measurement only. Match the padding on inline .external-icon in canvas.css.
+export const EXTERNAL_ICON = '\uFFFC';
+export const EXTERNAL_ICON_EM = 0.9;
+
 /** The width of one unbroken line of text, in CSS pixels. */
 export function widthOf(text, spec) {
   const s = spec.uppercase ? text.toUpperCase() : text;
@@ -296,6 +301,11 @@ export function widthOf(text, spec) {
   let w = 0;
   let prev = null;
   for (const ch of s) {
+    if (ch === EXTERNAL_ICON) {
+      w += EXTERNAL_ICON_EM * spec.size;
+      prev = null;
+      continue;
+    }
     const code = ch.codePointAt(0);
     w += (f.widths.get(code) ?? f.fallback) * spec.size + ls;
     const at = f.glyphs.get(code) ?? null;
@@ -311,17 +321,18 @@ export function widthOf(text, spec) {
 
 /**
  * Lines a string needs in a column, wrapped the way a browser wraps it:
- * greedily, breaking at spaces, and never breaking a word that would fit on a
- * line of its own.
+ * greedily, breaking at spaces or after hyphens.
  *
  * The candidate line is measured whole rather than word by word, because
  * kerning crosses the join: what a line holds depends on the pairs it makes,
  * and the space is a glyph that kerns like any other.
  */
 export function wrapLines(text, width, spec) {
-  const copy = text.trim();
-  const words = copy.split(/\s+/).filter(Boolean);
-  if (!words.length) return 0;
+  const copy = text.trim().replace(/\s+/g, ' ');
+  if (!copy) return 0;
+  // Keep the leading space with the next word. A break inside a hyphenated
+  // compound doesn't introduce one when both parts fit on the same line.
+  const words = copy.split(/(?<=\S)(?= )|(?<=-)(?=\S)/);
   const { start, end } = quoteEdges(copy);
   // Match the inline margins in canvas.css: hang just the glyph advance.
   const tracking = spec.letterSpacing ?? 0;
@@ -331,10 +342,10 @@ export function wrapLines(text, width, spec) {
   let line = '';
   for (const [index, word] of words.entries()) {
     if (!line) { line = word; continue; }
-    const next = line + ' ' + word;
+    const next = line + word;
     const overhang = (lines === 1 ? startOverhang : 0) + (index === words.length - 1 ? endOverhang : 0);
     if (widthOf(next, spec) - overhang <= width) line = next;
-    else { lines++; line = word; }
+    else { lines++; line = word.trimStart(); }
   }
   return lines;
 }

@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { mediaSize } from '../lib/media.mjs';
 import { smartQuotes, typesetPageCopy } from '../lib/typography.mjs';
-import { face, wrapLines, packLines, widthOf } from './font-metrics.mjs';
+import { EXTERNAL_ICON, EXTERNAL_ICON_EM, face, wrapLines, packLines, widthOf } from './font-metrics.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PAGES_DIR = join(ROOT, 'content/pages');
@@ -41,6 +41,10 @@ function parseFrontmatter(src) {
 
 function runsToText(runs) {
   return (runs ?? []).map((r) => r.text).join('');
+}
+
+function measuredText(runs) {
+  return (runs ?? []).map(r => r.text + (r.link?.kind === 'external' ? EXTERNAL_ICON : '')).join('');
 }
 
 const INLINE = /\[([^\]]+)\]\(([^)]+)\)/g;
@@ -336,6 +340,8 @@ function sourceRows(source, d) {
       space = 0;
     }
   }
+  // One link wraps the whole reference, regardless of its final typeface.
+  if (used + EXTERNAL_ICON_EM * TYPE.value.size > width) rows++;
   return rows + 1 + wrapLines(source.note, width, specFor('annotation', d));
 }
 
@@ -353,7 +359,7 @@ function blockBox(block, d) {
   // A fractional scale can turn 440 into 440.00000000000006, pushing a
   // picture that fits exactly on the grid onto one extra baseline.
   const column = Math.round(BASE * d);
-  const own = runsToText(block.runs);
+  const own = measuredText(block.runs);
   const lines = (kind, text = own, width = column - (TYPE[kind].inset ?? 0)) =>
     wrapLines(text, width, specFor(kind, d));
 
@@ -365,7 +371,7 @@ function blockBox(block, d) {
    * (`.surface[data-measure='phone'] .field`). */
   const fieldRows = (list) =>
     (list ?? []).reduce((n, f) => {
-      const value = Math.max(1, lines('value', runsToText(f.runs), phone ? column : column - LABEL - LABEL_GAP));
+      const value = Math.max(1, lines('value', measuredText(f.runs), phone ? column : column - LABEL - LABEL_GAP));
       const label = f.label ? Math.max(1, lines('label', f.label, phone ? column : LABEL)) : 0;
       return n + (phone ? label + value : Math.max(label, value));
     }, 0);
@@ -374,7 +380,7 @@ function blockBox(block, d) {
    * breaks between its items and never inside one. */
   const ctaRows = () =>
     packLines(
-      (block.runs ?? []).map((r) => r.text.trim()).filter(Boolean),
+      (block.runs ?? []).map((r) => measuredText([r]).trim()).filter(Boolean),
       TYPE.cta.gap,
       column,
       specFor('cta', d),
@@ -409,7 +415,7 @@ function blockBox(block, d) {
       const first = block.media[0];
       const { width, rows } = mediaSize(first, column);
       // The stacked slides share a frame and reserve their longest caption.
-      const caption = Math.max(...block.media.map(m => lines('caption', runsToText(m.caption), width)));
+      const caption = Math.max(...block.media.map(m => lines('caption', measuredText(m.caption), width)));
       const controls = first.poster || first.embed || block.media.length > 1 ? 2 : 0;
       return { rows: rows + caption + controls, before: 1, after: 1 };
     }
