@@ -6,6 +6,7 @@ import { Group, useFrame, useTwo, useZUI, type RefGroup } from 'react-two.js';
 import type { Graph, Layout } from '@/lib/graph';
 import { centreOn, planFlight, planFollow, type Flight, type Target } from '@/lib/camera';
 import { editing, introCamera, playIntro } from './intro';
+import { TouchZoom } from './touch-zoom';
 import { wordmarkBox } from './wordmark';
 import {
   BODY,
@@ -85,12 +86,7 @@ const ZOOM = {
   ceiling: 0.005,
 };
 
-// Times in milliseconds, distances in CSS pixels. Allow more space between
-// two finger placements than within either tap.
-const TAP = { hold: 250, interval: 320, travel: 10, radius: 32, zoomDuration: 350 };
-type Tap = { x: number; y: number; time: number };
-const distance = (tap: Tap, event: PointerEvent) =>
-  Math.hypot(event.clientX - tap.x, event.clientY - tap.y);
+const TAP_ZOOM_MS = 350;
 
 type ActiveFlight =
   | { kind: 'page'; from: number; flight: Flight }
@@ -169,7 +165,7 @@ export const Scene = memo(function Scene({
   const glide = useRef({ vx: 0, vy: 0, vz: 0, ax: 0, ay: 0 });
   /** Live pointers, so a pinch is only released when the last finger lifts. */
   const touches = useRef(new Map<number, { x: number; y: number }>());
-  const tap = useRef<{ down?: Tap; previous?: Tap }>({});
+  const touchZoom = useMemo(() => new TouchZoom(), []);
   const centre = useRef({ x: 0, y: 0 });
   /** A wheel gesture has no end event; this is how we notice it stopped. */
   const wheel = useRef({ last: 0, x: 0, y: 0, live: false });
@@ -260,15 +256,12 @@ export const Scene = memo(function Scene({
     };
 
     const down = (event: PointerEvent) => {
-      // Let the next gesture take over at the current zoom, even mid-flight.
+      // Stop the animation immediately. A quick repeat should reverse the
+      // intended step even when the camera has barely started moving.
+      const depth = flight.current?.kind === 'tap' ? flight.current.end : zui.state.current.scale;
       if (flight.current?.kind === 'tap') flight.current = null;
-      if (event.pointerType === 'touch' && event.isPrimary && !touches.current.size &&
-          !intro.current && !flight.current && !bridge.current.command &&
-          !(event.target instanceof Element && event.target.closest('a, button, input, label, select, textarea'))) {
-        tap.current.down = { x: event.clientX, y: event.clientY, time: event.timeStamp };
-      } else {
-        tap.current = {};
-      }
+      if (intro.current || flight.current || bridge.current.command) touchZoom.reset();
+      else touchZoom.down(event, touches.current.size, depth);
       skip();
       drag.current = true;
       wheel.current.live = false;
@@ -283,10 +276,21 @@ export const Scene = memo(function Scene({
     /* Registered after ZUI's own pointermove, so the camera has already been
      * moved by this event by the time the sample is taken. */
     const move = (event: PointerEvent) => {
-      if (!touches.current.has(event.pointerId)) return;
-      if (tap.current.down && distance(tap.current.down, event) > TAP.travel) tap.current = {};
-      movedByUser.current = true;
+      const previous = touches.current.get(event.pointerId);
+      if (!previous) return;
       touches.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      const zoom = touchZoom.move(event, previous, zui.state.current.scale);
+      if (zoom) {
+        // ZUI already panned by this pointer delta. Undo it before the next
+        // paint so only the zoom around the second tap reaches the screen.
+        zui.panBy(previous.x - event.clientX, previous.y - event.clientY);
+        if (zoom.delta) {
+          zui.zoomBy(zoom.delta, zoom.anchor.x, zoom.anchor.y);
+          movedByUser.current = true;
+        }
+        return;
+      }
+      movedByUser.current = true;
       // Two fingers zoom about the point between them, so that is where the
       // zoom glide has to carry on from.
       let cx = 0, cy = 0;
@@ -302,6 +306,7 @@ export const Scene = memo(function Scene({
 
     const up = (event: PointerEvent) => {
       if (!touches.current.delete(event.pointerId)) return;
+      const step = touchZoom.up(event, touches.current.size, readingScale);
       // One finger of a pinch lifting is not the end of the gesture; the
       // other is still driving the camera, and throwing now would fight it.
       if (touches.current.size > 0) {
@@ -309,34 +314,22 @@ export const Scene = memo(function Scene({
         return;
       }
       drag.current = false;
-      const { down, previous } = tap.current;
-      tap.current = {};
-      if (event.type !== 'pointerup') return;
-      if (down && event.timeStamp - down.time <= TAP.hold && distance(down, event) <= TAP.travel) {
-        const { clientX: x, clientY: y, timeStamp: time } = event;
-        if (!previous || time - previous.time > TAP.interval || distance(previous, event) > TAP.radius) {
-          tap.current.previous = { x, y, time };
-          return;
-        }
-
-        // Double the map scale in steps. Once magnified, return to the
-        // fitted column. ZUI keeps the tapped point under the finger.
-        const start = zui.state.current.scale;
-        const reading = Math.min(readingScale, graph.camera.maxZoom / 2);
-        const end = start >= reading * 1.5 ? reading : Math.min(start * 2, reading * 2);
-        movedByUser.current = true;
-        if (motion.matches) zui.zoomTo(end, x, y);
-        else flight.current = { kind: 'tap', from: clock.current, x, y, start, end };
-        return;
-      }
-      launch(true);
+      if (!step) return;
+      if (step === 'pan') return launch(true);
+      const { x, y } = step;
+      const start = zui.state.current.scale;
+      const end = Math.max(graph.camera.minZoom, Math.min(graph.camera.maxZoom, step.scale));
+      if (start === end) return;
+      movedByUser.current = true;
+      if (motion.matches) zui.zoomTo(end, x, y);
+      else flight.current = { kind: 'tap', from: clock.current, x, y, start, end };
     };
 
     /* ZUI has already applied this event's zoom by the time this runs, so the
      * sample is of the camera and not of the deltas — which means trackpad,
      * mouse wheel and pinch all measure the same quantity in the same units. */
     const spin = (event: WheelEvent) => {
-      tap.current = {};
+      touchZoom.reset();
       if (flight.current?.kind === 'tap') flight.current = null;
       skip();
       movedByUser.current = true;
@@ -380,7 +373,7 @@ export const Scene = memo(function Scene({
       window.removeEventListener('lostpointercapture', up);
       view.removeEventListener('wheel', spin);
     };
-  }, [two, viewportEl, zui, bridge, readingScale, graph.camera.maxZoom]);
+  }, [two, viewportEl, zui, bridge, touchZoom, readingScale, graph.camera]);
 
   useEffect(() => () => { intro.current?.dispose(); }, []);
 
@@ -398,7 +391,7 @@ export const Scene = memo(function Scene({
       bridge.current.command = null;
       opened.current = true;
       movedByUser.current = false;
-      tap.current = {};
+      touchZoom.reset();
       flight.current = null;
       glide.current.vx = 0;
       glide.current.vy = 0;
@@ -448,7 +441,7 @@ export const Scene = memo(function Scene({
       }
     } else if (flight.current?.kind === 'tap') {
       const { from, start, end, x, y } = flight.current;
-      const t = Math.min(1, (clock.current - from) / TAP.zoomDuration);
+      const t = Math.min(1, (clock.current - from) / TAP_ZOOM_MS);
       zui.zoomTo(start + (end - start) * eases.inOutSine(t), x, y);
       if (t >= 1) flight.current = null;
     } else if (flight.current) {
