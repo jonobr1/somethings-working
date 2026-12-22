@@ -284,7 +284,7 @@ test('a card fills from the icon, reverses on exit and follows the section link'
 
 test('the accordion changes one panel at a time without moving the following heading', async ({ page, isMobile }) => {
   await open(page, '/offerings#explore-a-possibility');
-  const studies = ['Miami City Ballet', 'Dataland', null, 'Write with Open Access', 'Dataland'];
+  const studies = ['Miami City Ballet', 'Dataland', 'Dataland', 'Write with Open Access', 'Dataland'];
   const rows = page.locator('.offering');
   const buttons = rows.locator('button');
   await expect(buttons).toHaveCount(5);
@@ -400,7 +400,7 @@ test('overflowing case titles loop at a steady speed and fit again on resize', a
 test('a case link, Back and Forward keep the canvas and restore the chosen panel', async ({ page }) => {
   await open(page, '/offerings#bring-it-to-life');
   const original = await page.locator('.surface').elementHandle();
-  await expect(page.locator('#bring-it-to-life .offering-case')).toHaveText('No published case study yet');
+  await expect(page.locator('#bring-it-to-life .offering-case a')).toHaveAttribute('href', '/dataland#connect-the-visit-afterward');
   await page.locator('#build-the-proof button').press('Enter');
   await expect(page).toHaveURL('/offerings#build-the-proof');
   await page.locator('#build-the-proof .offering-case a').click();
@@ -621,7 +621,7 @@ test('How we work follows each arrow with one description, then returns to Defin
   const descriptions = [
     ['Define', 'Get specific about the problem'],
     ['Iterate', 'Turn the idea into a form'],
-    ['Deliver', 'Put the work in your hands.'],
+    ['Deliver', 'You might leave with a set of concepts to choose from, a prototype to test, or a working experience ready for your audience.'],
   ];
   for (const [i, [title, text]] of descriptions.entries()) {
     await expect(selected).toHaveAccessibleName(new RegExp(title));
@@ -697,7 +697,7 @@ test('the work ring lets the reader take over until the next camera entry', asyn
   expect(words.at(-1)!.delay + words.at(-1)!.duration).toBeLessThanOrEqual(0.85);
   await steps.nth(1).press('ArrowRight');
   await expect(steps.last()).toBeChecked();
-  await expect(copy).toHaveText('Put the work in your hands.');
+  await expect(copy).toHaveText('You might leave with a set of concepts to choose from, a prototype to test, or a working experience ready for your audience.');
   await expect(page).toHaveURL('/#how-we-work');
   expect(await links.evaluate(el => el.getBoundingClientRect().top)).toBeCloseTo(y, 1);
   const layout = isMobile ? layouts.phone : layouts.desktop;
@@ -731,7 +731,7 @@ test('the process ring adapts to a narrower measure and reduced motion', async (
   )).toEqual([159, 159, 159]);
   await expect(page.locator('.work-cycle')).toBeInViewport();
   await page.getByRole('radio', { name: /Deliver/ }).click();
-  await expect(page.locator('.work-copy:visible')).toHaveText('Put the work in your hands.');
+  await expect(page.locator('.work-copy:visible')).toHaveText('You might leave with a set of concepts to choose from, a prototype to test, or a working experience ready for your audience.');
   await expect(page.locator('.work-copy:visible span').first()).toHaveCSS('animation-name', 'none');
 });
 
@@ -769,7 +769,7 @@ test('Home centers the Two.js button above its source link', async ({ page }) =>
 });
 
 test('only main links get interactive buttons within case studies', async ({ page, isMobile }) => {
-  for (const [id, count] of [['dataland', 3], ['miami-city-ballet', 2], ['write-with-open-access', 2]] as const) {
+  for (const [id, count] of [['dataland', 3], ['miami-city-ballet', 3], ['write-with-open-access', 2]] as const) {
     await open(page, '/' + id + (id === 'dataland' ? '#build-the-proof' : '#credits'));
     const body = page.locator('.is-focused .prose');
     const buttons = body.locator('.interactive-hover-button');
@@ -812,7 +812,7 @@ test('only main links get interactive buttons within case studies', async ({ pag
 
 test('project credits follow the canvas baseline grid on both measures', async ({ page, isMobile }) => {
   const layout = isMobile ? layouts.phone : layouts.desktop;
-  for (const [id, count] of [['dataland', 7], ['miami-city-ballet', 2], ['write-with-open-access', 4]] as const) {
+  for (const [id, count] of [['dataland', 7], ['miami-city-ballet', 3], ['write-with-open-access', 4]] as const) {
     await open(page, '/' + id + '#credits');
     await expect(page.locator('#credits')).toBeInViewport();
     const body = page.locator('.is-focused .prose');
@@ -999,7 +999,7 @@ test.describe('without scripting', () => {
     await page.goto('/offerings');
     await expect(page.locator('.offering-detail:visible')).toHaveCount(5);
     await page.evaluate(() => document.fonts.ready);
-    await expect(page.locator('.is-focused .card-description:visible')).toHaveCount(isMobile ? 0 : 7);
+    await expect(page.locator('.is-focused .card-description:visible')).toHaveCount(isMobile ? 0 : 8);
     const title = page.locator('.offering-case [data-page="write-with-open-access"] .card-title');
     await expect(title).toHaveCSS('height', isMobile ? '42px' : '21px');
     expect(await title.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);

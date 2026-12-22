@@ -6,10 +6,10 @@ shortTitle: Open Access
 kind: case-study
 client: Cooper Hewitt, Smithsonian Design Museum
 offering: Signature Interaction
-timescale: Yearlong program · 2021
+timescale: Ten-week prototype build · 2021
 stage: Prototypes, MVP, film production, public presentations
 author: Jono Brandel, with Sunny Oh and Hiro Yamane
-updated: 2026-11-18
+updated: 2026-12-22
 ---
 
 ::eyebrow
@@ -18,14 +18,16 @@ Case study · Signature Interaction
 # Write with Open Access {#write-with-open-access}
 
 ::lede
-Turning your writing into a way to explore the Smithsonian's collection.
+What if you could curate a Smithsonian exhibition by writing a paragraph?
 
-Write with Open Access pairs a text editor with a visual canvas, connecting someone's words to images of objects in the Smithsonian's collection. Developed through Cooper Hewitt's Activating Smithsonian Open Access program, the project began with a question about exhibition making and became a tool for exploring ideas through writing. Jono Brandel led the project with Sunny Oh and Hiro Yamane, bringing research, visual design, and creative technology together in a working web application.
+In one demonstration, the balcony scene from Romeo and Juliet became a gallery of portraits and prints. Jono Brandel led the project with Sunny Oh and Hiro Yamane. Their tool lets writers explore the Smithsonian's collection in ten languages, starting with their own words.
+
+Write with Open Access was one of seven prototypes Cooper Hewitt commissioned to show what others could build with the collection. Jono has since seen dozens of projects and platforms draw inspiration from those seven experiments.
 
 ::meta
 Organization: Cooper Hewitt, Smithsonian Design Museum — Activating Smithsonian Open Access commissioned prototype
 Offering: [Signature Interaction](page:offerings#signature-interaction)
-Period: Yearlong program · Prototypes, MVP, film production, public presentations
+Period: Ten-week prototype build · 2021
 Contribution: Jono Brandel — project initiation, research, team leadership, and technical development in collaboration with the team
 Collaborators: Sunny Oh — visual design; Hiro Yamane — creative technology and image placement
 
@@ -43,9 +45,9 @@ Can we turn your writing into an intro statement of an exhibition?
 
 That question gave the project a premise specific enough to design and build.
 
-# Juxtaposition as the methodology {#juxtaposition-as-the-methodology}
+# From a sentence to a gallery {#juxtaposition-as-the-methodology}
 
-The idea came from putting two practices into relation: writing a statement and composing an exhibition. A piece of writing could frame a group of objects; those objects could, in turn, suggest a different reading of the words.
+Write a sentence and the editor highlights nouns and verbs. Select a word and you can see the object it found. Select the image and you can read about the object. Each discovery gives you something new to write about.
 
 This is a graphic design question about how text and image create meaning together. It also became an interaction question. The website brought a text editor into the same experience as a Figma style canvas. Writing supplied the material for a visual composition that someone could explore.
 
@@ -58,7 +60,7 @@ The same pairing is the method described on [About](page:about#where-do-you-star
 
 ## Keep the words and their visual response connected {#keep-the-words-connected}
 
-The editor highlights nouns and verbs, giving the writer a visible connection between their language and the collection search. Selecting a highlighted word reveals its matching image; selecting an image opens information about the object. The interface lets someone move between the text, its visual interpretation, and the collection record.
+The writing stays beside the gallery as you move from one object to the next. That makes it easy to return to the passage, change a word, and see how the collection responds.
 
 The application retrieves existing collection images. Its creative work lies in selecting and composing those images in response to the writing. The writer's words remain present alongside the result.
 
@@ -70,7 +72,7 @@ The system also introduces chance into image selection. Repeated searches need n
 
 ## Build the relationship in testable parts {#build-in-testable-parts}
 
-The ten-week program called for a working prototype. The team separated the central behavior into parts: identify keywords, search the collection, and return corresponding images. Testing those parts independently gave the team a way to investigate feasibility before combining them into the interface.
+The team had ten weeks to build a working prototype. They tested how the editor identified keywords, searched the collection, and returned images before combining those steps in the interface.
 
 Mentor feedback helped extend the experience to ten languages and informed screen-reader support. These additions developed the original premise by making room for more ways of writing and encountering the collection.
 
@@ -82,7 +84,7 @@ The examples in the presentation range from exhibition prose to poetry and ficti
 
 # What the project established {#what-the-project-established}
 
-The prototype made the proposed relationship tangible. It showed how a museum collection could enter a writing process through an interaction with its own visual character.
+The team published [a guide](https://writewithopenaccess.org/faq) that follows one word from a writer's sentence to a museum object. Anyone building with the collection can see how the team chose search terms, filtered the results, and used chance to make a familiar passage yield unexpected results.
 
 For Something's Working, this project illustrates Signature Interaction: design and technical execution developed around a defining behavior. Its value is visible in the encounter between the writer's words and the objects returned. It offers a specific example of juxtaposition carrying from an artistic premise into a working experience.
 

@@ -12,29 +12,28 @@ const image = {
 const previews: Record<string, { title?: string; description: string }> = {
   home: {
     title: `${SITE_NAME} — Design Innovation Studio`,
-    description: 'A Los Angeles design innovation studio rooted in graphic design and creative technology. We turn early ideas into prototypes and interactive experiences.',
+    description: 'A Los Angeles design innovation studio rooted in graphic design and creative technology. We help teams explore ideas, test prototypes, and launch new experiences.',
   },
   about: {
-    description: 'Meet founder Jono Brandel and see how our independent Los Angeles studio uses sketches, software, and prototypes to explore ideas with clients.',
+    description: 'Work directly with the designers and developers at Something’s Working. Meet founder Jono Brandel and see how our Los Angeles studio explores new ideas.',
   },
   offerings: {
-    description: 'Explore five ways to work with Something’s Working, from researching emerging technology and testing a prototype to designing a signature interaction.',
+    description: 'Compare five ways to work with our design innovation studio. Choose a direction, test a prototype, bring an idea to life, or refine an interaction.',
   },
   projects: {
-    description: 'See how we explored Swan Lake with Miami City Ballet, built tools for Dataland, and connected writing to the Smithsonian’s collection.',
+    description: 'Explore design projects with Dataland, Miami City Ballet, and Cooper Hewitt, from a museum experience before opening day to a ballet imagined in light.',
   },
   contact: {
-    description: 'Tell us what you’re making, who it’s for, and what’s still unresolved. We work with teams in Los Angeles and around the world.',
+    description: 'Who are you trying to reach? What would you like them to be able to do? Tell us where you’re stuck, even if you’re still figuring out what to make.',
   },
   dataland: {
-    description: 'How Jono Brandel worked with Refik Anadol Studio on Dataland’s museum website, Living Encyclopedia, and interactive kiosks.',
+    description: 'More than 2,000 people tried Living Encyclopedia at one pop-up before Dataland opened. See how the website and ticketing decisions still shape a visit.',
   },
   'miami-city-ballet': {
-    title: documentTitle('Art and Technology at Miami City Ballet'),
-    description: 'How Jono Brandel and Miami City Ballet explored light, motion, and new media art as ways to bring Swan Lake beyond the stage.',
+    description: 'Two Swan Lake concepts helped Miami City Ballet choose a different direction. The company went on to secure Knight Foundation funding for new programming.',
   },
   'write-with-open-access': {
-    description: 'As you write, this text editor finds images from the Smithsonian’s collection. See how the team built the prototype for Cooper Hewitt.',
+    description: 'Discover Smithsonian objects through your own words in ten languages. Write with Open Access was one of seven prototypes commissioned by Cooper Hewitt.',
   },
 };
 

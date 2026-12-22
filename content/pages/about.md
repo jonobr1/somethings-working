@@ -4,29 +4,27 @@ tabId: t.sco2xb3jc9tp
 title: About
 kind: about
 author: Something's Working
-updated: 2026-11-18
+updated: 2026-12-22
 ---
 
 ::eyebrow
 About
 
-# A small, independent studio designed for close collaboration, senior attention, and fewer layers between idea and execution. {#about-the-studio}
+# A small, independent design studio in Los Angeles. You work directly with the people who design and build your project. {#about-the-studio}
 
-# Based in Los Angeles {#based-in-los-angeles}
+# Where we work {#based-in-los-angeles}
 
-Ready for in-person or remote collaborations the world over.
-
-Based in Silverlake, Los Angeles.
+We work with teams around the world, in person in Los Angeles or remotely.
 
 # Where do you start when the questions feel daunting? {#where-do-you-start}
 
-We use juxtaposition to generate and develop ideas: bringing distinct images, words, tools, or ways of thinking into a relationship that suggests something new. We frame that relationship as a focused question, then give it form through sketches, compositions, and working prototypes.
+What happens when you put a text editor beside a museum collection? You can start to imagine an exhibition that takes shape as you write. We call this juxtaposition. We bring two familiar things together, sketch what connects them, and build enough of the idea for someone to try it.
 
 ::cta
 [Let's Work Together](page:contact) · [Explore Our Offerings](page:offerings)
 
 ::note attach=where-do-you-start
-Juxtaposition appears as a method in every case study, not as a description applied afterward: a text editor beside a canvas in [Write with Open Access](page:write-with-open-access#juxtaposition-as-the-methodology), choreography beside a system of lights at [Miami City Ballet](page:miami-city-ballet#give-the-possibilities-a-specific-form), a tool beside an artwork at [Dataland](page:dataland#build-the-proof).
+See how we paired a text editor with a canvas in [Write with Open Access](page:write-with-open-access#juxtaposition-as-the-methodology), choreography with light at [Miami City Ballet](page:miami-city-ballet#give-the-possibilities-a-specific-form), and a tool with an artwork at [Dataland](page:dataland#build-the-proof).
 
 # Our founder {#our-founder}
 
@@ -43,6 +41,4 @@ Tate Modern · Dataland · Smithsonian · Google Arts & Culture · Meta · Strip
 
 Custom software is part of how we give ideas form. Open source extends that work to other people: a tool can become material for someone else's experiment, artwork, or application.
 
-Free and open source software (FOSS) gives people the freedom to use, study, modify, and share software, supporting a culture of collaboration and shared understanding; giving our customers durable techniques and strategies that are verified outside of business hours.
-
-Something's Working proudly supports its team members participating in FOSS research, development, and maintenance. It gives new opportunities to hone our unique approach and results in authentic work for our clients.
+Our founder, Jono Brandel, created Two.js to draw and animate graphics on the web. We use it on this site, and anyone can use it to make something of their own.

@@ -1,11 +1,11 @@
 ---
 slug: contact
-tabId: null
+tabId: t.hh8h61qde190
 title: Contact
 shortTitle: Contact
 kind: contact
 author: Something's Working
-updated: 2026-12-03
+updated: 2026-12-22
 ---
 
 ::eyebrow
@@ -14,7 +14,7 @@ Contact · Silverlake, Los Angeles
 # Tell us what you're working on. {#tell-us}
 
 ::lede
-A couple of sentences is enough to begin. What you're making, who it's for, and what still feels unresolved about it gives us something to answer.
+A couple of sentences is enough. Who are you trying to reach? What would you like them to be able to do? Tell us where you're stuck, even if you're still figuring out what to make.
 
 ::cta
 [hello@somethingsworking.com](mailto:hello@somethingsworking.com)
@@ -30,7 +30,7 @@ The two constraints that shape an engagement most are when the thing has to exis
 
 # Where to begin {#where-to-begin}
 
-If you already know roughly what you need, the [offerings](page:offerings#choose-a-starting-point) are ordered by distance from a finished product, and naming one is a fast way to set the scope of a first call. If you don't, that is the more common case, and the first conversation is about finding the question underneath the request.
+If one of our [offerings](page:offerings#choose-a-starting-point) sounds close, mention it. If you're still exploring, send us the question you keep coming back to.
 
 ::cta
 [Explore Our Offerings](page:offerings) · [See Our Projects](page:projects) · [About the Studio](page:about#about-the-studio)

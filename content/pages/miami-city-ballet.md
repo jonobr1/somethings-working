@@ -1,7 +1,7 @@
 ---
 slug: miami-city-ballet
 tabId: t.51em3x8mq21o
-title: Art and Technology Wayfinding
+title: Imagining Swan Lake Beyond the Stage
 shortTitle: Miami City Ballet
 kind: case-study
 client: Miami City Ballet
@@ -9,18 +9,20 @@ offering: Explore a Possibility
 timescale: A couple of months · Spring 2021
 stage: Research, concept development, and pre-production planning
 author: Jono Brandel
-updated: 2026-11-18
+updated: 2026-12-22
 ---
 
 ::eyebrow
 Case study · Explore a Possibility
 
-# Art and Technology Wayfinding {#art-and-technology-wayfinding}
+# Imagining Swan Lake Beyond the Stage {#art-and-technology-wayfinding}
 
 ::lede
-Exploring new forms of expression with Miami City Ballet.
+Could you watch Swan Lake by looking up at the night sky?
 
-Miami City Ballet wanted to explore what technology could bring to its performances and public encounters. Working with artistic director Lourdes Lopez and her team, Jono Brandel developed a survey of new media art, a shared vocabulary, and a set of possible directions around Swan Lake. The engagement turned a broad field of technologies into concrete creative discussions, supported by reference works, concept studies, potential production partners, and an outline of the milestones a future project would require.
+In one concept Jono Brandel developed with Miami City Ballet, each dancer in Swan Lake would steer a beam of light over the city. Another would let you send a friend a short dance film by typing a message.
+
+Working through both ideas gave artistic director Lourdes Lopez and her team the confidence to pursue a different direction. Jono introduced them to other artists as they prepared a grant application. The Knight Foundation funded the company's new programming.
 
 ::meta
 Client: Miami City Ballet
@@ -70,7 +72,7 @@ Another direction paired letters with ballet movements, proposing that someone c
 These were proposals for discussion. Their role was to make an opportunity specific enough to compare, question, and develop.
 
 ::caption
-Proposed direction: a written message could become a short ballet video. [Concept presentation, slide 23](https://docs.google.com/presentation/d/1MWtrSesVT26oJCQTZW0xNxuvzzEiKFz3FyVhv-C6w-E/edit?slide=id.gd356456c58_0_115). Reference photograph credited to Miami City Ballet in the deck. This is a concept study, not a record of a produced installation.
+Proposed direction: a written message could become a short ballet video. [Concept presentation, slide 23](https://docs.google.com/presentation/d/1MWtrSesVT26oJCQTZW0xNxuvzzEiKFz3FyVhv-C6w-E/edit?slide=id.gd356456c58_0_115). Reference photograph credited to Miami City Ballet in the deck.
 
 # Connect the ideas to production {#connect-the-ideas-to-production}
 
@@ -84,10 +86,10 @@ The collaboration produced a framework for exploring technology through artistic
 
 For Something's Working, this illustrates Explore a Possibility. The deliverable was a body of research and concept work that the artistic team could use to discuss a future project. It gave the initial question a set of forms, references, and practical considerations.
 
-The work shows how design can contribute before a build begins. A clear presentation of possibilities can make the relationship between an organization's existing practice and an unfamiliar medium easier to explore together.
+Lourdes Lopez and her team decided to take another direction. They left the sessions with a clearer sense of what they wanted to pursue and who could help. As Miami City Ballet prepared its grant application, Jono connected the team with other artists in the field. The Knight Foundation funded the company's new programming.
 
 ::note attach=what-the-engagement-delivered
-The Swan Lake directions are proposed concepts. The supplied records do not establish that they were built or staged, and this case makes no such claim.
+The light installation would have required a way to follow each dancer live. The message idea raised a different question. Could the company use its existing footage to build an alphabet of movement?
 
 ::cta
 [View the Swan Lake concept presentation](https://docs.google.com/presentation/d/1MWtrSesVT26oJCQTZW0xNxuvzzEiKFz3FyVhv-C6w-E/) · [Let's talk about your project](page:contact)
@@ -96,8 +98,9 @@ The Swan Lake directions are proposed concepts. The supplied records do not esta
 
 Research, concept development, and presentations by Jono Brandel, in collaboration with Lourdes Lopez and the Miami City Ballet team. With thanks to Stephanie Zappala, Stephanie Pereira and Kelsa Trom at NEW INC, the Knight Foundation, and the artists and cultural practitioners whose work and conversations informed the survey.
 
-Historical work by Jono Brandel through Jono, LLC, presented here through Something's Working's Explore a Possibility offering. Reference artworks and production partners in the presentations retain their original credits.
+Originally titled Art and Technology Wayfinding. Historical work by Jono Brandel through Jono, LLC, presented here through Something's Working's Explore a Possibility offering. Reference artworks and production partners in the presentations retain their original credits.
 
 ::sources
 [Art and Technology Moodboard](https://docs.google.com/presentation/d/1ZcfvzK0kubczYUtBGr9UVO3MLLw9sWIPNJPspOe87nc/) | Brandel, Jono | Google Slides | 17 March 2021 | Shared vocabulary, annotated reference works, and initial Swan Lake questions. Relevant slides 1–4, 17, 28.
 [Swan Lake Concepts](https://docs.google.com/presentation/d/1MWtrSesVT26oJCQTZW0xNxuvzzEiKFz3FyVhv-C6w-E/) | Brandel, Jono | Google Slides | 21 April 2021 | Shortlisted references, proposed directions, physical and digital modalities, and potential production partners. Relevant slides 7–12, 19–23, 27–32.
+[Grants and Contributions Paid During the Year](https://knightfoundation.org/wp-content/uploads/2024/11/Tax-year-2023-Knight-Foundation-990PF.pdf#page=118) | | Knight Foundation | 2023 | Support for Miami City Ballet to create new work with digital technology, page 118.

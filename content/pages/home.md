@@ -36,24 +36,20 @@ Three projects carry this claim: [Dataland](page:dataland), [Miami City Ballet](
 
 # Tools worth building on {#tools-worth-building-on}
 
-Our practice includes making tools available for others to use and develop freely.
-
-Free and open source software (FOSS) gives people the ability to use, study, modify, and share software, supporting a culture of collaboration and shared learning.
-
-Two.js, created by founder Jono Brandel, helps designers and developers draw and animate graphics on the web. Its source code, examples, and documentation offer a starting point for others to communicate visual ideas.
+Zoom out and you can see how the pages on this site connect. We built the moving canvas with Two.js, an open-source drawing library created by our founder, Jono Brandel. You can use it to draw and animate graphics on the web, too.
 
 ::cta
 [Explore Two.js](https://two.js.org/) · [View the source code](https://github.com/jonobr1/two.js)
 
 ::note attach=tools-worth-building-on
-This page is drawn with Two.js. The curves between pages, the node ports, and the margin leaders are all scene geometry from the same library the paragraph above describes.
+Follow a curve from a link to another page. Two.js draws the line and the points at either end, keeping them connected as you pan and zoom.
 
 # How we work {#how-we-work}
 
 ::cycle
 Define | The problem | Get specific about the problem, the constraints, and what success looks like.
 Iterate | What holds up | Turn the idea into a form that teaches us something. Keep what holds up. Rework what doesn't. Reveal the most important questions and move the strongest version forward. | These include: apps, websites, posters, books, presentations, working files, codebases, videos, and 3D models.
-Deliver | In your hands | Put the work in your hands.
+Deliver | In your hands | You might leave with a set of concepts to choose from, a prototype to test, or a working experience ready for your audience.
 
 ::cta
 [Let's Talk](page:contact) · [Follow us on Substack](https://jonofyi.substack.com/)

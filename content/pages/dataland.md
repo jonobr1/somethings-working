@@ -9,7 +9,7 @@ offering: Build the Proof · Emerging Technology Survey
 timescale: Multiyear · 2022–2026
 stage: Research and prototypes, followed by continued development through the museum's opening
 author: Jono Brandel
-updated: 2026-11-18
+updated: 2026-12-22
 ---
 
 ::eyebrow
@@ -18,9 +18,11 @@ Case study · Build the Proof + Emerging Technology Survey
 # Dataland, Beyond the Museum Walls {#dataland-beyond-the-museum-walls}
 
 ::lede
-Designing the digital experience for a new kind of museum.
+How could every encounter with Dataland feel like a visit, even before the museum opened?
 
-Dataland asked a question that reached beyond its building: how could a museum's digital experience evoke the art encountered inside? Beginning in 2022, Jono Brandel joined Refik Anadol Studio and its partners to help give that ambition form. The collaboration connected technology research, interactive prototypes, and sustained design and development across the museum's website, Living Encyclopedia, and in-museum kiosks.
+More than 2,000 people tried Living Encyclopedia at a Los Angeles pop-up while Dataland was under construction. The team still uses it outside the museum to explain Refik Anadol Studio's Large Nature Model.
+
+Working with the studio and its partners, Jono Brandel helped build Living Encyclopedia and Dataland's website and recommended the ticketing system the museum adopted. Those choices still shape how Dataland handles memberships and admission. Visitors use one QR code to enter and collect a biosensor. They can turn their route through the galleries into a T-shirt design.
 
 The approach came from graphic design: organizing information, establishing visual relationships, and giving an idea a form people could understand. That work continued into software, where layout, motion, sound, and interaction could become part of the experience itself.
 
@@ -41,11 +43,11 @@ This created two intertwined design questions. Which existing services could sup
 
 ## Evaluate the technology through the visitor's experience {#evaluate-through-the-visitor}
 
-The ticketing investigation began with Dataland's needs, then worked into the capabilities of potential vendors. Jono compared ACME and TixTrack's Ticketure across timed admission, memberships, sales channels, customization, support, and the ways their systems could exchange information with Dataland's website.
+Could a member sign in, find a time to visit, and reserve a ticket at the member price? Jono compared two ticketing platforms by tracing what each would let visitors do. Dataland chose the one he recommended, ACME.
 
-The research combined vendor conversations, feature comparisons, architecture diagrams, and an API survey mapped onto the proposed site. An API is a way for separate systems to exchange information. Mapping those connections onto the visitor journey made a technical comparison concrete: could the service support the accounts, benefits, reservations, and interactions the museum wanted to offer?
+Jono compared ACME with TixTrack's Ticketure across timed admission, memberships, sales channels, customization, and support. He spoke with both vendors and mapped how their software could exchange information with Dataland's website.
 
-The delivered Ticket Vendor Analysis recommended ACME. Its cultural-sector features, customization options, and willingness to collaborate made it a fit for the new institution. Dataland adopted the recommendation and currently uses ACME.
+ACME supported the membership benefits and timed reservations Dataland wanted to offer. The team could customize the experience and work directly with the vendor.
 
 This is how the Emerging Technology Survey offering appears in the project: translate technical capabilities into specific applications for the audience, make the tradeoffs visible, and deliver a recommendation the team can act on. Here, the outcome was a platform choice that became part of the museum's operations.
 
@@ -80,11 +82,11 @@ Build the Proof describes this part of the engagement: make the defining experie
 
 # Carry the design into everyday use {#carry-the-design-into-everyday-use}
 
-The partnership extended well beyond the initial survey and prototypes. As the museum moved toward opening, the same attention to the visitor's experience informed the website's content system, membership and account journeys, and interfaces used inside the building.
+As opening day approached, the team turned to the people who would run the museum. What would it take to publish an exhibition, check in a member, or print a visitor's design on demand?
 
 ## A graphic system that staff could publish with {#a-graphic-system-to-publish-with}
 
-Jono co-created 35 custom website modules with Use All Five. These supported pages for exhibitions, memberships, and other museum content. The system connected expressive media with a consistent editorial structure: grids, typography, and reusable arrangements that staff could assemble into pages.
+The museum's publishing system gives staff a set of grids, type styles, and ways to combine images and text. Staff can reuse these arrangements across exhibition and membership pages.
 
 This was graphic design carried into a working publishing system. A page's hierarchy had to survive different content and screen sizes. The underlying software had to let the museum keep using that design after the initial page was built.
 
@@ -92,11 +94,11 @@ This was graphic design carried into a working publishing system. A page's hiera
 
 My.Dataland brought memberships, subscriptions, past visits, access to Living Encyclopedia, and collection-related interactions into an account experience. The account became a place where the relationship with the museum could continue after a visit.
 
-The website also became a surface for the museum's kiosks. A ticketing kiosk supported reserving and printing admission tickets. At a merchandise kiosk, visitors could scan their Data.Token, an NFC-enabled paper disc, review data from their visit, and use it to create a custom design for a T-shirt.
+Inside the museum, a ticketing kiosk lets visitors reserve and print admission tickets. A separate merchandise kiosk reads their Data.Token, a paper disc with an NFC chip.
 
-That experience needed a corresponding staff workflow. Orders moved into a print queue where staff could see the work and access print-ready imagery. The design therefore reached from an expressive interaction at the kiosk to the practical steps required to produce a physical object.
+At the merchandise kiosk, visitors scan a paper disc to see their route through the galleries. They can turn that route into a T-shirt design and send it straight to the print queue, where staff can find the order and print the shirt on site.
 
-This is another juxtaposition made tangible: a museum visit paired with a personal data visualization, and that digital record paired with something a visitor could take home. The value of the connection depended on the full sequence working, including the less visible interfaces used by staff.
+For the visitor, the design is a record of a particular trip through the museum. For the person printing the shirt, it's an order with a print-ready file.
 
 # What the collaboration produced {#what-the-collaboration-produced}
 
@@ -104,10 +106,10 @@ The work resulted in a delivered technology recommendation adopted by Dataland, 
 
 The two offerings played different roles within that larger partnership. Emerging Technology Survey helped the team choose how existing technology could serve its audience. Build the Proof turned an unfamiliar creative premise into an experience people could use and respond to. Continued design and development carried that work into the museum's day-to-day life.
 
-The lesson is specific: a cultural institution's digital presence can carry its creative ideas into new forms of participation. At Dataland, that meant designing the relationships between information, art, software, and the people using them.
+The choices Dataland made before opening still guide how the team publishes exhibitions, manages memberships, and welcomes visitors. Living Encyclopedia continues to travel beyond the galleries. The team regularly uses it to show audiences how the Large Nature Model works by letting them ask questions, create images, and explore the relationships between them.
 
 ::note attach=what-the-collaboration-produced
-Outcomes here are stated as recommendations, public releases, and documented working systems. No increase in revenue, attendance, conversion, or retention is attributed to this engagement.
+Jono and Use All Five designed 35 reusable modules. Dataland staff can use them to publish exhibition and membership pages as the museum's program changes.
 
 ::cta
 [Explore the Dataland project recap](https://jonofyi.substack.com/p/client-project-dataland) · [Let's Talk](page:contact)
