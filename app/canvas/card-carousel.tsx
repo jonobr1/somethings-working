@@ -16,7 +16,6 @@ export function CardCarousel({ cards, capacity, focused }: {
   const [motion, setMotion] = useState<boolean | null>(null);
   const [hovered, setHovered] = useState(false);
   const [keyboard, setKeyboard] = useState(false);
-  const [paused, setPaused] = useState(false);
   const [interacting, setInteracting] = useState(false);
   const resume = useRef(0);
   const count = cards.length;
@@ -42,13 +41,13 @@ export function CardCarousel({ cards, capacity, focused }: {
   }
 
   useEffect(() => {
-    if (!focused || !visible || !motion || hovered || keyboard || paused || interacting) return;
+    if (!focused || !visible || !motion || hovered || keyboard || interacting) return;
     const timer = window.setInterval(() => {
       if (document.hidden || root.current?.closest('[data-intro], .is-zoomed-out')) return;
       setSlide(({ index }) => ({ index: (index + 1) % count, direction: 1 }));
     }, ADVANCE_MS);
     return () => window.clearInterval(timer);
-  }, [count, focused, visible, motion, hovered, keyboard, paused, interacting]);
+  }, [count, focused, visible, motion, hovered, keyboard, interacting]);
 
   // Keep the original links available in server HTML and without scripting.
   // During a forward slide the outgoing card occupies slot zero and slides
@@ -76,9 +75,9 @@ export function CardCarousel({ cards, capacity, focused }: {
       <div className="card-window" key={slide.index} data-direction={slide.direction}>
         {cards.map((_, slot) => {
           const index = (first + slot) % count;
-          const outside = slot < leading || slot >= leading + capacity;
+          const outside = motion !== null && (slot < leading || slot >= leading + capacity);
           return (
-            <div className="card-slot" key={index} inert={motion !== null && outside}>
+            <div className="card-slot" key={index} inert={outside} aria-hidden={outside || undefined}>
               {cards[index].content}
             </div>
           );
@@ -100,15 +99,6 @@ export function CardCarousel({ cards, capacity, focused }: {
             }}
           />
         ))}
-        {motion && (
-          <button
-            type="button"
-            className="card-playback"
-            aria-label={paused ? 'Play cards' : 'Pause cards'}
-            data-paused={paused || undefined}
-            onClick={() => setPaused(!paused)}
-          />
-        )}
       </div>
     </nav>
   );

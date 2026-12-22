@@ -319,7 +319,6 @@
   }
   .card-window[data-direction='1'] .card-slot { transform: translateX(calc(-100% - var(--gap))); }
   .card-controls {
-    position: relative;
     flex: 0 0 100%;
     display: flex;
     justify-content: center;
@@ -345,15 +344,6 @@
   }
   .card-dot[aria-current]::before { width: 10px; height: 10px; background: currentColor; }
   .card-dot:focus-visible::before, .card-dot:active::before { background: currentColor; }
-  .card-playback { position: absolute; right: 6px; inset-block: 0; color: var(--soft); }
-  .card-playback::before { content: ''; width: 3px; height: 10px; border-inline: 2px solid; }
-  .card-playback[data-paused]::before {
-    width: 0;
-    height: 0;
-    border: 6px solid transparent;
-    border-right: none;
-    border-left: 9px solid currentColor;
-  }
   @container (width < 720px) {
     .card-window { width: 342px; }
     .card-slot .link-card:focus-visible { outline-offset: 1px; }
@@ -361,7 +351,6 @@
 }
 @media (hover: hover) {
   .card-dot:hover::before { background: currentColor; }
-  .card-playback:hover { color: var(--ink); }
 }
 @keyframes card-shift {
   from { transform: translateX(0); }
@@ -590,7 +579,7 @@
 .client-track img { display: block; max-width: 82%; max-height: 76%; object-fit: contain; }
 /* Let the page paper show through the light matte on the two PNGs. */
 .client-track img[src$='.png'] { mix-blend-mode: darken; }
-.trusted-by button, .client-track ul[aria-hidden] { display: none; }
+.client-track ul[aria-hidden] { display: none; }
 
 /* The canvas can measure the row even while the live marquee covers it. */
 .client-skeleton {
@@ -607,8 +596,7 @@
 .surface:not(.is-zoomed-out) .is-focused .client-skeleton { visibility: hidden; }
 @media (scripting: enabled) {
   .page-node:not(.is-focused) .client-track,
-  .surface.is-zoomed-out .client-track,
-  .surface.is-zoomed-out .trusted-by button { display: none; }
+  .surface.is-zoomed-out .client-track { display: none; }
 }
 @media (scripting: none) {
   .client-skeleton { display: none; }
@@ -619,7 +607,7 @@
 @keyframes clients-left { to { transform: translateX(-50%); } }
 
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  .viewport:not([data-intro]) .surface:not(.is-distant) .trusted-by[data-visible]:not([data-paused]) {
+  .viewport:not([data-intro]) .surface:not(.is-distant) .trusted-by[data-visible] {
     --client-motion: running;
   }
   .is-focused .client-track {
@@ -636,33 +624,9 @@
   }
   .is-focused .client-track li { width: auto; height: calc(2 * var(--line)); }
   .is-focused .client-track img { max-width: none; max-height: none; }
-  .trusted-by button {
-    display: grid;
-    place-items: center;
-    position: absolute;
-    right: 0;
-    top: calc(-2 * var(--line));
-    width: 44px;
-    height: 44px;
-    background: none;
-    border: none;
-    color: var(--soft);
-    cursor: pointer;
-  }
-  .trusted-by button:hover, .trusted-by button:focus-visible { color: var(--ink); }
-  .trusted-by button::before {
-    content: '';
-    width: 4px;
-    height: 14px;
-    border-inline: 3px solid;
-  }
-  .trusted-by[data-paused] button::before {
-    width: 0;
-    height: 0;
-    border: solid transparent;
-    border-width: 8px 0 8px 12px;
-    border-left-color: currentColor;
-  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .trusted-by:hover .client-track { animation-play-state: paused; }
 }
 
 /* How we work. The SVG is also the still view before Two.js loads. */

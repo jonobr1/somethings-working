@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 
 // Optical widths in the two-baseline row. Each mark keeps its aspect ratio.
 const logos: Record<string, [file: string, width: number]> = {
@@ -36,7 +36,6 @@ function Marks({ clients, copy = false }: { clients: string[]; copy?: boolean })
 export function TrustedBy({ names, focused }: { names: string; focused: boolean }) {
   const clients = names.split('·').map(name => name.trim()).filter(Boolean);
   const strip = useRef<HTMLDivElement>(null);
-  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     if (!focused) return;
@@ -49,14 +48,7 @@ export function TrustedBy({ names, focused }: { names: string; focused: boolean 
   }, [focused]);
 
   return (
-    <div className="trusted-by" ref={strip} data-paused={paused || undefined}>
-      {focused && (
-        <button
-          type="button"
-          aria-label={paused ? 'Play client logos' : 'Pause client logos'}
-          onClick={() => setPaused(!paused)}
-        />
-      )}
+    <div className="trusted-by" ref={strip}>
       <div className="client-row">
         <div className="client-skeleton" aria-hidden="true">
           {clients.slice(0, 5).map(name => (

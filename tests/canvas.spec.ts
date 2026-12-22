@@ -96,6 +96,47 @@ test('cards occupy one centered row with dots only when they overflow', async ({
   }
 });
 
+test('the carousel advances one card, pauses for interaction and loops without moving the page', async ({ page, isMobile }) => {
+  await page.clock.install();
+  await open(page, '/home');
+  const group = page.locator('.is-focused .card-carousel').first();
+  const buttons = group.locator('.card-dot');
+  const nextBlock = page.locator('.is-focused .trusted-by');
+  const top = await nextBlock.evaluate(el => el.getBoundingClientRect().top);
+  const check = async (index: number) => {
+    const titles = ['Let’s Work Together', 'Our Projects', 'Our Offerings'];
+    await expect(group.locator('[aria-current]')).toHaveCount(1);
+    await expect(buttons.nth(index)).toHaveAttribute('aria-current', 'true');
+    await expect(group.getByRole('link').first()).toHaveAccessibleName(titles[index]);
+    if (!isMobile) await expect(group.getByRole('link').last()).toHaveAccessibleName(titles[(index + 1) % 3]);
+    expect(await nextBlock.evaluate(el => el.getBoundingClientRect().top)).toBeCloseTo(top, 0);
+  };
+  await check(0);
+  await page.clock.fastForward(4100);
+  await check(1);
+  if (!isMobile) {
+    await group.hover();
+    await page.clock.fastForward(6000);
+    await check(1);
+  }
+  await buttons.nth(2).click();
+  await check(2);
+  if (!isMobile) await page.mouse.move(0, 0);
+  // Resume the normal four-second rotation after a second of quiet.
+  await page.clock.fastForward(1100);
+  await page.clock.fastForward(3100);
+  await check(2);
+  await page.clock.fastForward(1100);
+  await check(0);
+  await expect(group.getByRole('button')).toHaveCount(3);
+  await page.keyboard.press('Tab');
+  await buttons.nth(1).focus();
+  await page.keyboard.press('Enter');
+  await page.clock.fastForward(1200);
+  await page.clock.fastForward(6000);
+  await check(1);
+});
+
 test('cards recover their full height when switching between phone and desktop', async ({ page }) => {
   await open(page, '/offerings#lets-find-the-right-starting-point');
   const card = page.locator('.is-focused .link-cards .link-card').last();
@@ -364,7 +405,7 @@ test('dragging and double-clicking the canvas leave the text unselected', async 
   await expect.poll(async () => (await body.boundingBox())?.x ?? 0).toBeGreaterThan(rect.x + 10);
 });
 
-test('Trusted by loops in a single row, pauses and exposes each client once', async ({ page, isMobile }) => {
+test('Trusted by loops in a single row, pauses on hover and exposes each client once', async ({ page, isMobile }) => {
   for (const id of ['home', 'about']) {
     await open(page, (id === 'home' ? '/' : '/about') + '#trusted-by');
     await focused(page, id);
@@ -379,8 +420,13 @@ test('Trusted by loops in a single row, pauses and exposes each client once', as
     const state = () => strip.evaluate(el => el.getAnimations({ subtree: true }).map(a => a.playState));
     await expect(strip.locator('.client-track')).toHaveCount(1);
     await expect.poll(state).toEqual(['running']);
-    await strip.getByRole('button', { name: 'Pause client logos' }).click();
-    await expect.poll(state).toEqual(['paused']);
+    await expect(strip.getByRole('button')).toHaveCount(0);
+    if (!isMobile) {
+      await strip.hover();
+      await expect.poll(state).toEqual(['paused']);
+      await page.mouse.move(0, 0);
+      await expect.poll(state).toEqual(['running']);
+    }
     // The two copies must meet without a change of spacing, even on a phone.
     const row = await strip.locator('.client-track').evaluate(track => {
       const [a] = track.getAnimations();
@@ -411,9 +457,8 @@ test('Trusted by loops in a single row, pauses and exposes each client once', as
       await expect(page.locator('.surface')).not.toHaveClass(/is-moving/);
       await page.mouse.wheel(0, -1200);
       await expect(strip.locator('.client-skeleton')).toBeHidden();
-      await expect.poll(state).toEqual(['paused']);
+      await page.mouse.move(0, 0);
     }
-    await strip.getByRole('button', { name: 'Play client logos' }).click();
     await expect.poll(state).toEqual(['running']);
   }
 });
@@ -673,7 +718,7 @@ test('reduced motion skips the intro and opens Home immediately', async ({ page 
   await expect(page.locator('#closing-the-gap')).toBeInViewport();
   await expect(page.locator('.wordmark .o2')).toHaveCSS('font-style', 'italic');
   const group = page.locator('.is-focused .card-carousel').first();
-  await expect(group.locator('.card-playback')).toHaveCount(0);
+  await expect(group.getByRole('button')).toHaveCount(3);
   await group.getByRole('button', { name: /Show Our Offerings/ }).click();
   expect(await group.evaluate(el => el.getAnimations({ subtree: true }).length)).toBe(0);
   await group.getByRole('link', { name: 'Our Offerings' }).click();

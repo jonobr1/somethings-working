@@ -111,9 +111,17 @@ disabled the same HTML reads as a document.
 ## Link cards
 
 On studio pages, a `::cta` block with an internal link creates a centered
-card. Separate links with `·` or `•` to create a row. On desktop, detailed
-cards stack the icon, title and description. Compact case study cards place
-the icon beside the text. On phones, both show only the icon and title.
+card. Separate links with `·` or `•` to create a row. On desktop, 5:2 cards
+stack the icon, title and description. Compact case study cards place the
+icon beside the text. On phones, both show only the icon and title.
+
+Rows with more than two desktop cards or one phone card become a
+[carousel](app/canvas/card-carousel.tsx). The dots select the leading card.
+While in view, the row advances one card every four seconds. Hover or
+keyboard focus suspends rotation. After a click, tap or pointer exit,
+the timer restarts after one second of quiet. Reduced motion leaves the
+dots available for manual navigation. Without JavaScript, all links wrap.
+
 Home pairs a contact card with an external Substack card. Each offering
 with a published case study uses a compact card for its evidence link.
 Use “See it in action: Project Name” as the link text in the Markdown.
@@ -129,7 +137,8 @@ Internal cards use the page label color. For an external card, add its URL
 and color to the destination list. Hover or focus a card to expand that color
 from the icon and slide in white text. Card titles and project buttons match
 the 18px body copy. Card descriptions use 16px. Cards and project buttons
-share a 300 ms transition. Reduced motion applies the final colors immediately.
+share a 300 ms transition. Touch devices use a solid pressed state on cards.
+Reduced motion applies the final colors immediately.
 
 ## Trusted by
 
@@ -139,7 +148,7 @@ artwork to [public/clients](public/clients) and set its display width in
 [trusted-by.tsx](app/canvas/trusted-by.tsx).
 
 One row moves left while the page is in focus and the strip is in view.
-A button beside the heading pauses the marquee. Inactive and zoomed-out
+Hovering over the logos pauses the marquee. Inactive and zoomed-out
 pages show a single row of gray blocks, also used in the canvas map.
 Reduced motion and the no-script layout show all the logos in a static list
 at reading size.
@@ -157,8 +166,9 @@ The `::cycle` block uses the [desktop](https://www.figma.com/design/nVVAvp1FVC7w
 and [phone](https://www.figma.com/design/nVVAvp1FVC7w1Ul7UOM6Zn/?node-id=157-487)
 SVGs in `public/`. Each ring contains three pairs of paths, with the stroke
 first and the arrowhead second. [WorkCycle](app/canvas/work-cycle.tsx) advances
-[Two.Path.ending](https://two.js.org/docs/path/#ending) and turns each arrowhead
-along the curve. Each time the ring enters the viewport, it runs once from
+[Two.Path.ending](https://two.js.org/docs/path/#ending) with Ease In Out Sine
+on each stroke and turns its arrowhead along the curve. Each time the ring
+enters the viewport, it runs once from
 Define through Iterate and Deliver and back to Define. The panel below matches
 the active step's color and reveals its description word by word. Selecting
 a step by click, tap or keyboard keeps its description in place until the ring
