@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { eases } from 'animejs';
 import Two from 'two.js';
 import type { WorkStep } from '@/lib/graph';
 import { assignColors } from '@/lib/palette';
@@ -82,7 +83,7 @@ export function WorkCycle({ phone, steps }: { phone: boolean; steps: WorkStep[] 
         const start = performance.now();
         function tick(now: number) {
           const progress = Math.min(1, Math.max(0, now - start) / DRAW_MS);
-          draw(index + progress);
+          draw(index + eases.inOutSine(progress));
           if (progress < 1) frame = requestAnimationFrame(tick);
           else visit(index + 1);
         }

@@ -355,7 +355,7 @@ function CanvasWorld({ graph, routeId }: { graph: Graph; routeId: string }) {
         const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
         for (let text = walker.nextNode(); text; text = walker.nextNode()) {
           if (!text.nodeValue || !text.nodeValue.trim()) continue;
-          if (text.parentElement?.closest('.offering[data-expanded="false"] .offering-detail, .work-cycle li:not(:has(:checked)) .work-copy, .button-hover, .card-hover, .marquee-repeat, .client-track')) continue;
+          if (text.parentElement?.closest('.offering[data-expanded="false"] .offering-detail, .work-cycle li:not(:has(:checked)) .work-copy, .button-hover, .card-hover, .card-slot[inert], .marquee-repeat, .client-track')) continue;
           // A moving title leaves one stationary line inside its card on the map.
           const marquee = text.parentElement?.closest('.marquee[data-overflow]');
           if (marquee) {

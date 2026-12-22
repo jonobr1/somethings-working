@@ -357,7 +357,7 @@ function blockBox(block, d) {
     case 'pull':    return { rows: lines('pull'), before: 1, after: 1 };
     case 'cta':     return { rows: ctaRows(), before: 1, after: 1 };
     case 'link-cards': return {
-      rows: phone ? 2 * block.runs.length : 6 * Math.ceil(block.runs.length / 3),
+      rows: (phone ? 2 : 5) + (block.runs.length > (phone ? 1 : 2) ? 1 : 0),
       before: 1, after: 1,
     };
     case 'project-cta': return {

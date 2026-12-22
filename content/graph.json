@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-22T05:07:15.355Z",
+  "generatedAt": "2026-12-22T07:27:55.589Z",
   "source": {
     "kind": "google-doc",
     "documentId": "1uANOTinoeWcaUaQ9Im08fZ5qUlIZumx6-9Y3pZ5k3PI"
@@ -3266,7 +3266,7 @@
           "y": -2280,
           "width": 720,
           "height": 2400,
-          "contentHeight": 2250,
+          "contentHeight": 2220,
           "anchors": {
             "about-the-studio": {
               "y": 90,
@@ -3284,17 +3284,17 @@
               "title": "Where do you start when the questions feel daunting?"
             },
             "our-founder": {
-              "y": 1050,
+              "y": 1020,
               "docId": null,
               "title": "Our founder"
             },
             "trusted-by": {
-              "y": 1440,
+              "y": 1410,
               "docId": null,
               "title": "Trusted by"
             },
             "making-tools-for-everyone": {
-              "y": 1680,
+              "y": 1650,
               "docId": null,
               "title": "Making tools for everyone"
             }
@@ -3403,7 +3403,7 @@
           "y": 0,
           "width": 720,
           "height": 2880,
-          "contentHeight": 2640,
+          "contentHeight": 2610,
           "anchors": {
             "closing-the-gap": {
               "y": 120,
@@ -3491,7 +3491,7 @@
           "y": 1920,
           "width": 720,
           "height": 2400,
-          "contentHeight": 2340,
+          "contentHeight": 2280,
           "anchors": {
             "what-does-your-idea-need-next": {
               "y": 90,
@@ -3534,7 +3534,7 @@
               "title": "A shared way of working"
             },
             "lets-find-the-right-starting-point": {
-              "y": 1830,
+              "y": 1800,
               "docId": null,
               "title": "Let’s find the right starting point"
             }
@@ -3545,7 +3545,7 @@
           "y": 1320,
           "width": 720,
           "height": 1440,
-          "contentHeight": 1200,
+          "contentHeight": 1170,
           "anchors": {
             "projects-intro": {
               "y": 90,
@@ -5303,7 +5303,7 @@
           "y": -2280,
           "width": 440,
           "height": 2880,
-          "contentHeight": 2580,
+          "contentHeight": 2550,
           "anchors": {
             "about-the-studio": {
               "y": 90,
@@ -5321,17 +5321,17 @@
               "title": "Where do you start when the questions feel daunting?"
             },
             "our-founder": {
-              "y": 1140,
+              "y": 1110,
               "docId": null,
               "title": "Our founder"
             },
             "trusted-by": {
-              "y": 1620,
+              "y": 1590,
               "docId": null,
               "title": "Trusted by"
             },
             "making-tools-for-everyone": {
-              "y": 1860,
+              "y": 1830,
               "docId": null,
               "title": "Making tools for everyone"
             }
@@ -5342,7 +5342,7 @@
           "y": 3840,
           "width": 440,
           "height": 1920,
-          "contentHeight": 1920,
+          "contentHeight": 1830,
           "anchors": {
             "tell-us": {
               "y": 120,
@@ -5360,7 +5360,7 @@
               "title": "Where to begin"
             },
             "where-to-find-us": {
-              "y": 1410,
+              "y": 1320,
               "docId": null,
               "title": "Where to find us"
             }
@@ -5440,7 +5440,7 @@
           "y": 0,
           "width": 440,
           "height": 2880,
-          "contentHeight": 2880,
+          "contentHeight": 2760,
           "anchors": {
             "closing-the-gap": {
               "y": 120,
@@ -5448,22 +5448,22 @@
               "title": "Closing the gap between what’s imagined and what’s real."
             },
             "trusted-by": {
-              "y": 720,
+              "y": 630,
               "docId": null,
               "title": "Trusted by"
             },
             "hard-to-categorize": {
-              "y": 960,
+              "y": 870,
               "docId": null,
               "title": "Designed for work that’s hard to categorize."
             },
             "tools-worth-building-on": {
-              "y": 1260,
+              "y": 1170,
               "docId": null,
               "title": "Tools worth building on"
             },
             "how-we-work": {
-              "y": 1860,
+              "y": 1770,
               "docId": null,
               "title": "How we work"
             }
@@ -5528,7 +5528,7 @@
           "y": 1920,
           "width": 440,
           "height": 2880,
-          "contentHeight": 2550,
+          "contentHeight": 2520,
           "anchors": {
             "what-does-your-idea-need-next": {
               "y": 90,
@@ -5582,7 +5582,7 @@
           "y": 1320,
           "width": 440,
           "height": 1920,
-          "contentHeight": 1620,
+          "contentHeight": 1590,
           "anchors": {
             "projects-intro": {
               "y": 90,

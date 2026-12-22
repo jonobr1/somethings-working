@@ -30,7 +30,7 @@ test('each direct route frames its full page on the same map', async ({ page }) 
   await expect(page.locator('.viewport')).toHaveCount(0);
 });
 
-test('link cards stack on desktop and show one icon and title row on phones', async ({ page, isMobile }) => {
+test('cards occupy one centered row with dots only when they overflow', async ({ page, isMobile }) => {
   const layout = isMobile ? layouts.phone : layouts.desktop;
   for (const [id, counts] of [['home', [3, 2]], ['about', [2]], ['projects', [2]], ['offerings', [1, 2]], ['contact', [3]]] as const) {
     await open(page, '/' + id);
@@ -40,7 +40,9 @@ test('link cards stack on desktop and show one icon and title row on phones', as
     await page.evaluate(() => document.fonts.ready);
     for (const [index, count] of counts.entries()) {
       const group = groups.nth(index);
-      await expect(group.getByRole('link')).toHaveCount(count);
+      const shown = Math.min(count, isMobile ? 1 : 2);
+      await expect(group.getByRole('link')).toHaveCount(shown);
+      await expect(group.locator('.card-dot')).toHaveCount(count > shown ? count : 0);
       await expect(group).not.toContainText(/[·•]/);
       const cards = await group.locator('.link-card').evaluateAll(links => links.map(link => {
         const { page, edgeId } = (link as HTMLElement).dataset;
@@ -51,7 +53,7 @@ test('link cards stack on desktop and show one icon and title row on phones', as
         const titleBox = title.getBoundingClientRect();
         const summaryBox = description.getBoundingClientRect();
         const box = link.getBoundingClientRect();
-        const parent = link.parentElement!.getBoundingClientRect();
+        const parent = link.closest('.link-cards')!.getBoundingClientRect();
         const paper = getComputedStyle(link.closest('.viewport')!).backgroundColor;
         const bodySize = getComputedStyle(link.closest('.page-node')!).fontSize;
         const labels = [...link.querySelectorAll('.card-label')];
@@ -76,13 +78,13 @@ test('link cards stack on desktop and show one icon and title row on phones', as
         };
       }));
       expect(cards).toHaveLength(count);
-      expect(new Set(cards.map(card => card.top)).size).toBe(isMobile ? count : 1);
-      expect(cards[0].left).toBeCloseTo(cards[count - 1].right, 0);
+      expect(new Set(cards.map(card => card.top)).size).toBe(1);
+      expect(cards[0].left).toBeCloseTo(cards[shown - 1].right, 0);
       for (const card of cards) {
         expect(card).toMatchObject({ fits: true, flat: true, filled: true, titleMatchesBody: true,
           descriptionSizes: ['16px', '16px'],
           stacked: !isMobile, singleRow: isMobile, hasDescription: !isMobile, copyAligned: !isMobile,
-          width: isMobile ? 330 : 171, height: isMobile ? 54 : 157.5 });
+          width: 330, height: isMobile ? 54 : 132 });
         expect(card.description).toMatch(/^[^.!?]+\.$/);
         if (card.page) {
           expect(card.color).toBe(card.chip);
@@ -91,6 +93,17 @@ test('link cards stack on desktop and show one icon and title row on phones', as
       }
     }
     expect(await body.evaluate(el => el.clientHeight + el.clientTop)).toBe(layout.pages[id].contentHeight - 120);
+  }
+});
+
+test('cards recover their full height when switching between phone and desktop', async ({ page }) => {
+  await open(page, '/offerings#lets-find-the-right-starting-point');
+  const card = page.locator('.is-focused .link-cards .link-card').last();
+  for (const width of [1024, 390, 1024]) {
+    await page.setViewportSize({ width, height: 844 });
+    const detailed = width === 1024;
+    await expect(card).toHaveCSS('height', detailed ? '132px' : '54px');
+    await expect(card.locator('.card-description')).toBeVisible({ visible: detailed });
   }
 });
 
@@ -113,6 +126,7 @@ test('the approach card goes to About, which has one contact card after the appr
 
 test('a card fills from the icon, reverses on exit and follows the section link', async ({ page, isMobile }) => {
   await open(page, '/contact#where-to-begin');
+  await page.getByRole('button', { name: /Show About the Studio/ }).click();
   const card = page.getByRole('link', { name: 'About the Studio', exact: true });
   await expect(card).toHaveAttribute('href', '/about#about-the-studio');
   await expect(card).toHaveAccessibleDescription(/Jono Brandel/);
@@ -152,6 +166,10 @@ test('a card fills from the icon, reverses on exit and follows the section link'
     expect(await card.evaluate(el => el.getAnimations({ subtree: true }).length)).toBe(0);
     await page.keyboard.press('Enter');
   } else {
+    expect(await card.evaluate(el => ({
+      tap: getComputedStyle(el).getPropertyValue('-webkit-tap-highlight-color'),
+      circle: getComputedStyle(el.querySelector('.card-icon')!, '::before').content,
+    }))).toEqual({ tap: 'rgba(0, 0, 0, 0)', circle: 'none' });
     await card.locator('.card-icon').tap();
   }
   await expect(page).toHaveURL('/about#about-the-studio');
@@ -654,7 +672,11 @@ test('reduced motion skips the intro and opens Home immediately', async ({ page 
   await focused(page, 'home');
   await expect(page.locator('#closing-the-gap')).toBeInViewport();
   await expect(page.locator('.wordmark .o2')).toHaveCSS('font-style', 'italic');
-  await page.locator('.is-focused .cta [data-page=offerings]').first().click();
+  const group = page.locator('.is-focused .card-carousel').first();
+  await expect(group.locator('.card-playback')).toHaveCount(0);
+  await group.getByRole('button', { name: /Show Our Offerings/ }).click();
+  expect(await group.evaluate(el => el.getAnimations({ subtree: true }).length)).toBe(0);
+  await group.getByRole('link', { name: 'Our Offerings' }).click();
   await expect(page).toHaveURL('/offerings');
   await focused(page, 'offerings');
 });
@@ -663,7 +685,9 @@ test('skipping and returning to Home never replay the opening', async ({ page, i
   await open(page, '/');
   await page.keyboard.press('Escape');
   await expect(page.locator('#closing-the-gap')).toBeInViewport();
-  const link = page.locator('.is-focused .cta [data-page=offerings]').first();
+  const group = page.locator('.is-focused .card-carousel').first();
+  await group.getByRole('button', { name: /Show Our Offerings/ }).click();
+  const link = group.getByRole('link', { name: 'Our Offerings' });
   if (isMobile) await link.tap();
   else await link.click();
   await focused(page, 'offerings');

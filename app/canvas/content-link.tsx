@@ -4,7 +4,8 @@ import { PaperPlaneTiltIcon } from '@phosphor-icons/react/dist/ssr/PaperPlaneTil
 import { StackIcon } from '@phosphor-icons/react/dist/ssr/Stack';
 import { ShapesIcon } from '@phosphor-icons/react/dist/ssr/Shapes';
 import { UsersThreeIcon } from '@phosphor-icons/react/dist/ssr/UsersThree';
-import { CubeIcon } from '@phosphor-icons/react/dist/ssr/Cube';
+import { VectorThreeIcon } from '@phosphor-icons/react/dist/ssr/VectorThree';
+import { TicketIcon } from '@phosphor-icons/react/dist/ssr/Ticket';
 import { MaskHappyIcon } from '@phosphor-icons/react/dist/ssr/MaskHappy';
 import { PenNibIcon } from '@phosphor-icons/react/dist/ssr/PenNib';
 import { NewspaperIcon } from '@phosphor-icons/react/dist/ssr/Newspaper';
@@ -23,8 +24,8 @@ const destinations: Record<string, { icon: Icon; summary: string; color?: string
     color: '#b7430b',
   },
   'miami-city-ballet': { icon: MaskHappyIcon, summary: 'See Swan Lake beyond the stage.' },
-  dataland: { icon: CubeIcon, summary: 'Explore the Living Encyclopedia prototype.' },
-  'dataland#emerging-technology-survey': { icon: CubeIcon, summary: 'See how Dataland chose a ticketing system.' },
+  dataland: { icon: VectorThreeIcon, summary: 'Explore the Living Encyclopedia prototype.' },
+  'dataland#emerging-technology-survey': { icon: TicketIcon, summary: 'See how Dataland chose a ticketing system.' },
   'write-with-open-access': { icon: PenNibIcon, summary: 'Find Smithsonian objects as you write.' },
 };
 

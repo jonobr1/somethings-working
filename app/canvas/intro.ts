@@ -19,7 +19,7 @@ function createIntro(view: HTMLElement, shot: Shot) {
   intro.set(first, { id: 'First italic o', fontStyle: 'italic' }, 280);
   intro.set(second, { id: 'Second italic o', fontStyle: 'italic' }, 1620);
   intro.add(shot, { id: 'Full name', reveal: [0, 1], duration: 350, ease: 'outSine' }, 2320);
-  intro.add(shot, { id: 'Frame Home', home: [0, 1], duration: 350, ease: 'inOutSine' }, 3080);
+  intro.add(shot, { id: 'Frame Home', home: [0, 1], duration: 350, ease: 'inOutSine' }, 3600);
   return intro.init();
 }
 

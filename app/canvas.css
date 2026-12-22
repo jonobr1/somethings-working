@@ -263,12 +263,15 @@
 .prose .caption { font-size: 15px; color: var(--faint); line-height: var(--line); }
 .prose .cta { display: flex; flex-wrap: wrap; gap: 0 18px; margin: var(--line) 0; font: 400 13px/var(--line) var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
 
-/* The middle row accommodates a wrapped title while keeping the icons
- * and descriptions aligned. Each desktop card takes six baselines with margins. */
+/* Two 330 × 132 cards fit the desktop column. Each row takes five
+ * baselines including the margins, matching the canvas layout. */
 .cta.link-cards, .offering { container-type: inline-size; }
-.cta.link-cards { justify-content: center; column-gap: 13.5px; }
+/* Stretching a flex row can leave WebKit with a stale height after a
+ * phone-to-desktop resize. Let each card resolve its own aspect ratio. */
+.cta.link-cards { justify-content: center; align-items: flex-start; }
 .link-card {
-  --spread: 56;
+  --spread: 80;
+  -webkit-tap-highlight-color: transparent;
   position: relative;
   isolation: isolate;
   overflow: clip;
@@ -277,7 +280,7 @@
   align-content: center;
   align-items: center;
   gap: 6px;
-  padding: 12px;
+  padding: 18px;
   border: 1px solid var(--rule);
   border-radius: 15px;
   background: var(--paper);
@@ -289,11 +292,88 @@
   text-wrap: balance;
 }
 .link-cards .link-card {
-  flex: 0 0 171px;
+  flex: 0 0 330px;
+  aspect-ratio: 5 / 2;
   grid-template-rows: auto 1fr auto;
-  min-height: calc(5.25 * var(--line));
-  margin-block: calc(0.375 * var(--line));
+  margin-block: 9px;
 }
+
+/* The document fallback wraps normally. The canvas shows a single row
+ * with one extra baseline for the controls, including on a phone. */
+.card-window, .card-slot { display: contents; }
+.card-controls { display: none; }
+@media (scripting: enabled) {
+  .card-window {
+    --gap: 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--gap);
+    width: calc(2 * 330px + var(--gap) + 12px);
+    padding-inline: 6px;
+    overflow: clip;
+  }
+  .card-slot {
+    flex: 0 0 330px;
+    display: flex;
+    align-items: flex-start;
+  }
+  .card-window[data-direction='1'] .card-slot { transform: translateX(calc(-100% - var(--gap))); }
+  .card-controls {
+    position: relative;
+    flex: 0 0 100%;
+    display: flex;
+    justify-content: center;
+    height: var(--line);
+  }
+  .card-controls button {
+    display: grid;
+    place-items: center;
+    width: var(--line);
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .card-controls button:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+  .card-dot::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--rule);
+  }
+  .card-dot[aria-current]::before { width: 10px; height: 10px; background: currentColor; }
+  .card-dot:focus-visible::before, .card-dot:active::before { background: currentColor; }
+  .card-playback { position: absolute; right: 6px; inset-block: 0; color: var(--soft); }
+  .card-playback::before { content: ''; width: 3px; height: 10px; border-inline: 2px solid; }
+  .card-playback[data-paused]::before {
+    width: 0;
+    height: 0;
+    border: 6px solid transparent;
+    border-right: none;
+    border-left: 9px solid currentColor;
+  }
+  @container (width < 720px) {
+    .card-window { width: 342px; }
+    .card-slot .link-card:focus-visible { outline-offset: 1px; }
+  }
+}
+@media (hover: hover) {
+  .card-dot:hover::before { background: currentColor; }
+  .card-playback:hover { color: var(--ink); }
+}
+@keyframes card-shift {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-100% - var(--gap))); }
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .card-window:not([data-direction='0']) .card-slot {
+    animation: card-shift 350ms cubic-bezier(0.37, 0, 0.63, 1);
+  }
+  .card-window[data-direction='-1'] .card-slot { animation-direction: reverse; }
+}
+
 .card-icon {
   position: relative;
   display: grid;
@@ -311,11 +391,12 @@
 .card-label { color: var(--rest, var(--ink)); }
 .card-hover { color: white; }
 .link-card:focus-visible { outline: 2px solid var(--destination); outline-offset: 3px; }
-.link-card:is(:hover, :focus-visible) { background-color: var(--destination); }
-.link-card:is(:hover, :focus-visible),
-.link-card:is(:hover, :focus-visible) :is(.card-icon, .card-description) {
-  border-color: white;
-  color: white;
+/* Touch Safari can keep :hover after a tap. Paint the pressed card directly
+ * so there is no oversized transformed circle in its tap highlight. */
+@media (hover: none), (pointer: coarse) {
+  .link-card .card-icon::before { content: none; }
+  .link-card:is(:active, :focus-visible) { background-color: var(--destination); border-color: white; }
+  .link-card:is(:active, :focus-visible) :is(.card-icon, .card-label) { color: white; border-color: white; }
 }
 
 /* Compact case links put the icon beside the title and description. */
@@ -368,6 +449,7 @@
   .link-cards .link-card {
     --spread: 140;
     flex-basis: max(75%, min(330px, 100%));
+    aspect-ratio: auto;
     grid-template-columns: auto minmax(0, 1fr);
     grid-template-rows: auto;
     column-gap: 12px;
@@ -436,14 +518,26 @@
 .button-hover, .card-hover { opacity: 0; transform: translateX(48px); }
 .button-hover svg { flex: none; }
 .interactive-hover-button:focus-visible { outline: 2px solid #000; outline-offset: 4px; }
-.interactive-hover-button:is(:hover, :focus-visible)::before,
-.link-card:is(:hover, :focus-visible) .card-icon::before { transform: scale(var(--spread, 180)); }
-.interactive-hover-button:is(:hover, :focus-visible) .button-label,
-.link-card:is(:hover, :focus-visible) .card-label { opacity: 0; transform: translateX(48px); }
-.interactive-hover-button:is(:hover, :focus-visible) .button-hover,
-.link-card:is(:hover, :focus-visible) .card-hover { opacity: 1; transform: translateX(0); }
+.interactive-hover-button:is(:hover, :focus-visible)::before { transform: scale(180); }
+.interactive-hover-button:is(:hover, :focus-visible) .button-label { opacity: 0; transform: translateX(48px); }
+.interactive-hover-button:is(:hover, :focus-visible) .button-hover { opacity: 1; transform: translateX(0); }
+@media (hover: hover) and (pointer: fine) {
+  .link-card:is(:hover, :focus-visible) { background-color: var(--destination); }
+  .link-card:is(:hover, :focus-visible),
+  .link-card:is(:hover, :focus-visible) :is(.card-icon, .card-description) {
+    border-color: white;
+    color: white;
+  }
+  .link-card:is(:hover, :focus-visible) .card-icon::before { transform: scale(var(--spread)); }
+  .link-card:is(:hover, :focus-visible) .card-label { opacity: 0; transform: translateX(48px); }
+  .link-card:is(:hover, :focus-visible) .card-hover { opacity: 1; transform: translateX(0); }
+}
 @media (prefers-reduced-motion: no-preference) {
-  .interactive-hover-button::before, .button-label, .button-hover,
+  .interactive-hover-button::before, .button-label, .button-hover {
+    transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1), opacity 300ms ease;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
   .card-icon::before, .card-label, .card-hover {
     transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1), opacity var(--fade, 300ms ease);
   }

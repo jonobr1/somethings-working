@@ -5,6 +5,7 @@ import { TrustedBy } from './trusted-by';
 import { WorkCycle } from './work-cycle';
 import { InteractiveHoverButton } from './interactive-hover-button';
 import { ContentLink } from './content-link';
+import { CardCarousel } from './card-carousel';
 
 /**
  * The server and the interactive canvas render the same blocks. Real links
@@ -212,12 +213,23 @@ export function BlockView({ block, focused, width, colors }: {
       return <TrustedBy names={runsToText(block.runs)} focused={focused} />;
     case 'cycle':
       return <WorkCycle phone={width < 720} steps={block.steps!} />;
-    case 'link-cards':
+    case 'link-cards': {
+      const runs = block.runs ?? [];
+      const capacity = width < 720 ? 1 : 2;
+      if (runs.length > capacity) {
+        const cards = runs.map(run => ({
+          label: run.text,
+          color: run.link?.kind === 'internal' ? colors.get(run.link.pageId) : undefined,
+          content: <Runs runs={[run]} hang={false} cardColors={colors} />,
+        }));
+        return <CardCarousel cards={cards} capacity={capacity} focused={focused} />;
+      }
       return (
         <nav className="cta link-cards" aria-label="Related">
-          <Runs runs={block.runs} hang={false} cardColors={colors} />
+          <Runs runs={runs} hang={false} cardColors={colors} />
         </nav>
       );
+    }
     case 'project-cta':
     case 'cta':
       return (
