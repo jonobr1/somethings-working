@@ -1,6 +1,7 @@
 'use client';
 
 import { memo, useEffect, useMemo, useRef } from 'react';
+import { eases } from 'animejs';
 import { Group, useFrame, useTwo, useZUI, type RefGroup } from 'react-two.js';
 import type { Graph, Layout } from '@/lib/graph';
 import { centreOn, planFlight, planFollow, type Flight, type Target } from '@/lib/camera';
@@ -84,6 +85,17 @@ const ZOOM = {
   ceiling: 0.005,
 };
 
+// Times in milliseconds, distances in CSS pixels. Allow more space between
+// two finger placements than within either tap.
+const TAP = { hold: 250, interval: 320, travel: 10, radius: 32, zoomDuration: 350 };
+type Tap = { x: number; y: number; time: number };
+const distance = (tap: Tap, event: PointerEvent) =>
+  Math.hypot(event.clientX - tap.x, event.clientY - tap.y);
+
+type ActiveFlight =
+  | { kind: 'page'; from: number; flight: Flight }
+  | { kind: 'tap'; from: number; x: number; y: number; start: number; end: number };
+
 /** The camera has to be this still before the prose is re-rastered and the
  *  address bar is rewritten. */
 const SETTLE = 180;
@@ -108,6 +120,7 @@ const REVEAL = {
 export const Scene = memo(function Scene({
   graph,
   layout,
+  readingScale,
   bridge,
   surfaceEl,
   viewportEl,
@@ -116,6 +129,7 @@ export const Scene = memo(function Scene({
 }: {
   graph: Graph;
   layout: Layout;
+  readingScale: number;
   bridge: React.MutableRefObject<SceneBridge>;
   surfaceEl: React.RefObject<HTMLDivElement | null>;
   viewportEl: React.RefObject<HTMLDivElement | null>;
@@ -144,7 +158,7 @@ export const Scene = memo(function Scene({
   // change, an endpoint move or a pulse.
   const overlay = useMemo(() => buildOverlay(graph, layout), [graph, layout]);
 
-  const flight = useRef<{ flight: Flight; from: number } | null>(null);
+  const flight = useRef<ActiveFlight | null>(null);
   const intro = useRef<ReturnType<typeof playIntro> | null>(null);
   const logo = useMemo(() => wordmarkBox(layout, graph.units.cell), [layout, graph.units.cell]);
   const clock = useRef(0);
@@ -155,6 +169,7 @@ export const Scene = memo(function Scene({
   const glide = useRef({ vx: 0, vy: 0, vz: 0, ax: 0, ay: 0 });
   /** Live pointers, so a pinch is only released when the last finger lifts. */
   const touches = useRef(new Map<number, { x: number; y: number }>());
+  const tap = useRef<{ down?: Tap; previous?: Tap }>({});
   const centre = useRef({ x: 0, y: 0 });
   /** A wheel gesture has no end event; this is how we notice it stopped. */
   const wheel = useRef({ last: 0, x: 0, y: 0, live: false });
@@ -245,8 +260,18 @@ export const Scene = memo(function Scene({
     };
 
     const down = (event: PointerEvent) => {
+      // Let the next gesture take over at the current zoom, even mid-flight.
+      if (flight.current?.kind === 'tap') flight.current = null;
+      if (event.pointerType === 'touch' && event.isPrimary && !touches.current.size &&
+          !intro.current && !flight.current && !bridge.current.command &&
+          !(event.target instanceof Element && event.target.closest('a, button, input, label, select, textarea'))) {
+        tap.current.down = { x: event.clientX, y: event.clientY, time: event.timeStamp };
+      } else {
+        tap.current = {};
+      }
       skip();
       drag.current = true;
+      wheel.current.live = false;
       trail.current.length = 0;
       touches.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
       centre.current = { x: event.clientX, y: event.clientY };
@@ -258,11 +283,10 @@ export const Scene = memo(function Scene({
     /* Registered after ZUI's own pointermove, so the camera has already been
      * moved by this event by the time the sample is taken. */
     const move = (event: PointerEvent) => {
-      if (!drag.current) return;
+      if (!touches.current.has(event.pointerId)) return;
+      if (tap.current.down && distance(tap.current.down, event) > TAP.travel) tap.current = {};
       movedByUser.current = true;
-      if (touches.current.has(event.pointerId)) {
-        touches.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
-      }
+      touches.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
       // Two fingers zoom about the point between them, so that is where the
       // zoom glide has to carry on from.
       let cx = 0, cy = 0;
@@ -277,8 +301,7 @@ export const Scene = memo(function Scene({
     };
 
     const up = (event: PointerEvent) => {
-      if (!drag.current) return;
-      touches.current.delete(event.pointerId);
+      if (!touches.current.delete(event.pointerId)) return;
       // One finger of a pinch lifting is not the end of the gesture; the
       // other is still driving the camera, and throwing now would fight it.
       if (touches.current.size > 0) {
@@ -286,6 +309,26 @@ export const Scene = memo(function Scene({
         return;
       }
       drag.current = false;
+      const { down, previous } = tap.current;
+      tap.current = {};
+      if (event.type !== 'pointerup') return;
+      if (down && event.timeStamp - down.time <= TAP.hold && distance(down, event) <= TAP.travel) {
+        const { clientX: x, clientY: y, timeStamp: time } = event;
+        if (!previous || time - previous.time > TAP.interval || distance(previous, event) > TAP.radius) {
+          tap.current.previous = { x, y, time };
+          return;
+        }
+
+        // Double the map scale in steps. Once magnified, return to the
+        // fitted column. ZUI keeps the tapped point under the finger.
+        const start = zui.state.current.scale;
+        const reading = Math.min(readingScale, graph.camera.maxZoom / 2);
+        const end = start >= reading * 1.5 ? reading : Math.min(start * 2, reading * 2);
+        movedByUser.current = true;
+        if (motion.matches) zui.zoomTo(end, x, y);
+        else flight.current = { kind: 'tap', from: clock.current, x, y, start, end };
+        return;
+      }
       launch(true);
     };
 
@@ -293,6 +336,8 @@ export const Scene = memo(function Scene({
      * sample is of the camera and not of the deltas — which means trackpad,
      * mouse wheel and pinch all measure the same quantity in the same units. */
     const spin = (event: WheelEvent) => {
+      tap.current = {};
+      if (flight.current?.kind === 'tap') flight.current = null;
       skip();
       movedByUser.current = true;
       glide.current.vx = 0;
@@ -322,6 +367,7 @@ export const Scene = memo(function Scene({
     window.addEventListener('pointermove', move, { passive: true });
     window.addEventListener('pointerup', up, { passive: true });
     window.addEventListener('pointercancel', up, { passive: true });
+    window.addEventListener('lostpointercapture', up, { passive: true });
     view.addEventListener('wheel', spin, { passive: true });
     return () => {
       motion.removeEventListener('change', skip);
@@ -331,9 +377,10 @@ export const Scene = memo(function Scene({
       window.removeEventListener('pointermove', move);
       window.removeEventListener('pointerup', up);
       window.removeEventListener('pointercancel', up);
+      window.removeEventListener('lostpointercapture', up);
       view.removeEventListener('wheel', spin);
     };
-  }, [two, viewportEl, zui, bridge]);
+  }, [two, viewportEl, zui, bridge, readingScale, graph.camera.maxZoom]);
 
   useEffect(() => () => { intro.current?.dispose(); }, []);
 
@@ -351,6 +398,7 @@ export const Scene = memo(function Scene({
       bridge.current.command = null;
       opened.current = true;
       movedByUser.current = false;
+      tap.current = {};
       flight.current = null;
       glide.current.vx = 0;
       glide.current.vy = 0;
@@ -367,6 +415,7 @@ export const Scene = memo(function Scene({
         } else if (cmd.mode === 'fly' && !reduce) {
           const wire = cmd.viaEdge ? overlay.edges.find((L) => L.id === cmd.viaEdge) : undefined;
           flight.current = {
+            kind: 'page',
             flight: wire
               ? planFollow(state, wire, cmd.target, viewport, graph.camera)
               : planFlight(state, cmd.target, viewport, graph.camera),
@@ -397,6 +446,11 @@ export const Scene = memo(function Scene({
         run.dispose();
         intro.current = null;
       }
+    } else if (flight.current?.kind === 'tap') {
+      const { from, start, end, x, y } = flight.current;
+      const t = Math.min(1, (clock.current - from) / TAP.zoomDuration);
+      zui.zoomTo(start + (end - start) * eases.inOutSine(t), x, y);
+      if (t >= 1) flight.current = null;
     } else if (flight.current) {
       const { flight: f, from } = flight.current;
       const t = Math.min(1, (clock.current - from) / f.duration);

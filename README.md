@@ -4,6 +4,12 @@ Each page sits at a fixed position on one continuous 2D plane. Animated
 Bézier curves connect the pages. Pan and zoom to explore, or follow a
 link to move the camera to a page or a heading.
 
+On a touch screen, double-tap the canvas or text to zoom in around that
+point. Each step doubles the scale up to twice the page’s reading size.
+At 1.5× reading size or higher, a double-tap returns to reading size.
+The zoom takes 350 ms and keeps the tapped point fixed. Touch again to
+interrupt it. With reduced motion, zoom changes are immediate.
+
 See the [original design record](docs/superpowers/specs/2026-12-01-infinite-canvas-design.md).
 
 ## Run

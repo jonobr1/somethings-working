@@ -89,6 +89,13 @@ function CanvasWorld({ graph, routeId }: { graph: Graph; routeId: string }) {
   });
 
   const [size, setSize] = useState<{ width: number; height: number } | null>(null);
+  // Page navigation and touch zoom share the same reading size. Include
+  // the notes only when the resulting type is still large enough to read.
+  const width = size?.width ?? 0;
+  const spread = layout.measure + graph.units.gutterGap + layout.gutter;
+  const wide = (width * 0.88 * BODY) / spread >= LEGIBLE;
+  const framed = wide ? spread : layout.measure;
+  const readingScale = Math.min(graph.camera.maxZoom, Math.max(0.3, width * (wide ? 0.88 : 0.92) / framed));
   // Render the requested page in full on the server, then keep every page
   // visited by the camera mounted for the lifetime of the shared layout.
   const [open, setOpen] = useState(() => new Set([routeId]));
@@ -177,32 +184,13 @@ function CanvasWorld({ graph, routeId }: { graph: Graph; routeId: string }) {
     const place = layout.pages[destination.pageId];
     if (!place) return;
 
-    /* Frame the column and its margin apparatus together — the notes are part
-     * of the page, not an afterthought beside it — but only while both fit at
-     * a size anyone would read. When they do not, frame the measure and leave
-     * the notes a pan to the right, which is where marginalia has always
-     * been. On a phone that is the difference between fifteen pixels of body
-     * text and seven.
-     *
-     * Either way the frame gets a little less than the window. A column that
-     * met both edges exactly would put the first glyph of every line on the
-     * bezel and push the in-text marks, which hang to the left of the measure,
-     * off the screen entirely. */
-    const spread = place.width + graph.units.gutterGap + layout.gutter;
-    const wide = (size.width * 0.88 * BODY) / spread >= LEGIBLE;
-    const framed = wide ? spread : place.width;
-    const scale = Math.min(
-      graph.camera.maxZoom,
-      Math.max(0.3, (size.width * (wide ? 0.88 : 0.92)) / framed),
-    );
-
     const anchorY = destination.anchor ? place.anchors[destination.anchor]?.y : undefined;
     const y = anchorY !== undefined
-      ? place.y + anchorY + size.height / (scale * 3)
-      : place.y + Math.min(place.height, size.height / scale) / 2;
+      ? place.y + anchorY + size.height / (readingScale * 3)
+      : place.y + Math.min(place.height, size.height / readingScale) / 2;
 
     bridge.current.command = {
-      target: { x: place.x + framed / 2, y, scale },
+      target: { x: place.x + framed / 2, y, scale: readingScale },
       mode: destination.mode,
       viaEdge: pending?.viaEdge,
     };
@@ -210,7 +198,7 @@ function CanvasWorld({ graph, routeId }: { graph: Graph; routeId: string }) {
       setFocus({ pageId: pending.pageId, anchor: pending.anchor });
       setPending(null);
     }
-  }, [pending, open, focus, size, measure, layout, graph.camera.maxZoom, graph.units.gutterGap]);
+  }, [pending, open, focus, size, measure, layout, framed, readingScale]);
 
   useLayoutEffect(() => {
     const view = viewport.current;
@@ -397,6 +385,7 @@ function CanvasWorld({ graph, routeId }: { graph: Graph; routeId: string }) {
             <Scene
               graph={graph}
               layout={layout}
+              readingScale={readingScale}
               bridge={bridge}
               surfaceEl={surface}
               viewportEl={viewport}
