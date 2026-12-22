@@ -589,8 +589,10 @@
 .client-track img[src$='.png'] { mix-blend-mode: darken; }
 .client-track ul[aria-hidden] { display: none; }
 
-/* The canvas can measure the row even while the live marquee covers it. */
+/* Measurement only. The canvas draws these boxes in the same pass as the
+ * text bands. The real logos inherit the page's zoom-dependent opacity. */
 .client-skeleton {
+  visibility: hidden;
   position: absolute;
   inset: 0;
   display: flex;
@@ -599,13 +601,8 @@
   padding-inline: var(--line);
   pointer-events: none;
 }
-.client-skeleton span { height: var(--line); background: rgba(2, 2, 2, 0.25); }
+.client-skeleton span { height: var(--line); }
 .surface[data-measure='phone'] .client-skeleton span:nth-child(n+4) { display: none; }
-.surface:not(.is-zoomed-out) .is-focused .client-skeleton { visibility: hidden; }
-@media (scripting: enabled) {
-  .page-node:not(.is-focused) .client-track,
-  .surface.is-zoomed-out .client-track { display: none; }
-}
 @media (scripting: none) {
   .client-skeleton { display: none; }
   .client-row { height: auto; padding-block: var(--line); }
@@ -618,20 +615,20 @@
   .viewport:not([data-intro]) .surface:not(.is-distant) .trusted-by[data-visible] {
     --client-motion: running;
   }
-  .is-focused .client-track {
+  .trusted-by .client-track {
     display: flex;
     width: max-content;
     animation: clients-left 36s linear -21s infinite;
     animation-play-state: var(--client-motion, paused);
   }
-  .is-focused .client-track ul {
+  .trusted-by .client-track ul {
     display: flex;
     flex-wrap: nowrap;
     gap: 48px;
     padding-right: 48px;
   }
-  .is-focused .client-track li { width: auto; height: calc(2 * var(--line)); }
-  .is-focused .client-track img { max-width: none; max-height: none; }
+  .trusted-by .client-track li { width: auto; height: calc(2 * var(--line)); }
+  .trusted-by .client-track img { max-width: none; max-height: none; }
 }
 @media (hover: hover) and (pointer: fine) {
   .trusted-by:hover .client-track { animation-play-state: paused; }

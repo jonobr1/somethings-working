@@ -44,7 +44,10 @@ export function TrustedBy({ names, focused }: { names: string; focused: boolean 
       el.toggleAttribute('data-visible', entry.isIntersecting);
     });
     observer.observe(el);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      el.removeAttribute('data-visible');
+    };
   }, [focused]);
 
   return (
@@ -57,7 +60,7 @@ export function TrustedBy({ names, focused }: { names: string; focused: boolean 
         </div>
         <div className="client-track">
           <Marks clients={clients} />
-          {focused && <Marks clients={clients} copy />}
+          <Marks clients={clients} copy />
         </div>
       </div>
     </div>

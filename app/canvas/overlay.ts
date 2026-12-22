@@ -96,7 +96,7 @@ const FLOW = { dash: 15, gap: 10, speed: 233, visibleAt: [1, 2.6] };
  * experiences, and a phone and a desktop sit at very different scales while
  * reading the same column. */
 export const BODY = 18;
-/** Below this screen size, use the page preview instead of detailed logos or marginalia. */
+/** Minimum body size for framing margin notes and running card animations. */
 export const LEGIBLE = 11;
 
 /* The one body size the prose hands over at. Above it a page is set type;

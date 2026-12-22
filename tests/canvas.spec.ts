@@ -524,31 +524,58 @@ test('Trusted by loops in a single row, pauses on hover and exposes each client 
     expect(row.length).toBeCloseTo(row.width / 2, 1);
     expect(row.gap).toBeCloseTo(row.internal, 1);
     if (!isMobile) {
-      // At this scale the page still has focus, but it is too small for a marquee.
+      // Crossing the card animation threshold must leave the real logos in place.
       const { width, height } = page.viewportSize()!;
       await page.mouse.move(width / 2, height / 2);
       await page.mouse.wheel(0, 1200);
-      await expect(strip.locator('.client-skeleton')).toBeVisible();
-      await expect.poll(state).toEqual([]);
+      await expect(page.locator('.surface')).toHaveClass(/is-zoomed-out/);
+      await expect(strip.locator('.client-skeleton')).toBeHidden();
+      await expect(images.first()).toBeVisible();
       await expect(page.locator('.surface')).not.toHaveClass(/is-moving/);
       await page.mouse.wheel(0, -1200);
-      await expect(strip.locator('.client-skeleton')).toBeHidden();
+      await expect(page.locator('.surface')).not.toHaveClass(/is-zoomed-out/);
       await page.mouse.move(0, 0);
     }
     await expect.poll(state).toEqual(['running']);
   }
 });
 
-test('zooming out replaces the client marquee with one row of gray blocks', async ({ page, isMobile }) => {
-  await open(page, isMobile ? '/?c=220,720,0.5' : '/?c=360,630,0.5');
+test('unfocused client logos stay visible as long as the page text does', async ({ page, isMobile }) => {
+  const home = page.locator('[data-page-node="home"]');
+  const strip = home.locator('.trusted-by');
+  // Above and below the card threshold, then partway through the prose fade.
+  for (const scale of [0.79, 0.393, 0.26]) {
+    await open(page, (isMobile ? '/?c=220,750,' : '/?c=360,720,') + scale);
+    await expect(home).not.toHaveClass(/is-focused/);
+    await expect(strip).toBeInViewport();
+    await expect(strip.locator('.client-skeleton')).toBeHidden();
+    await expect(strip.locator('.client-track')).toHaveCSS('animation-play-state', 'paused');
+    await expect(strip.locator('img').first()).toBeVisible();
+    const opacity = await home.evaluate(node => Number(getComputedStyle(node).opacity));
+    expect(opacity).toBeGreaterThan(0);
+    if (scale === 0.26) expect(opacity).toBeLessThan(1);
+  }
+});
+
+test('the distant map draws one row of client blocks with the text bands', async ({ page, isMobile }) => {
+  await open(page, isMobile ? '/?c=220,750,0.15' : '/?c=360,720,0.15');
   const strip = page.locator('[data-page-node="home"] .trusted-by');
-  const marks = strip.locator('.client-skeleton span:visible');
-  await expect(strip).toBeInViewport();
+  await expect(page.locator('.surface')).toHaveClass(/is-distant/);
   await expect(strip.locator('.client-track')).toBeHidden();
-  await expect(strip.locator('button')).toBeHidden();
-  await expect(marks).toHaveCount(isMobile ? 3 : 5);
-  expect(await marks.evaluateAll(elements => new Set(elements.map(el => el.getBoundingClientRect().top)).size)).toBe(1);
-  await expect(marks.first()).toHaveCSS('background-color', 'rgba(2, 2, 2, 0.25)');
+  // The DOM only supplies geometry. Check the actual ink in the canvas.
+  await expect.poll(() => strip.evaluate(el => {
+    const canvas = document.querySelector<HTMLCanvasElement>('.overlay-layer')!;
+    const ctx = canvas.getContext('2d')!;
+    const box = canvas.getBoundingClientRect();
+    const marks = [...el.querySelectorAll('.client-skeleton span')]
+      .map(mark => mark.getBoundingClientRect()).filter(r => r.width > 0);
+    if (new Set(marks.map(r => r.top)).size !== 1) return 0;
+    return marks.filter(r => {
+      const x = (r.left + r.width / 2 - box.left) * canvas.width / box.width;
+      const y = (r.top + r.height / 2 - box.top) * canvas.height / box.height;
+      return ctx.getImageData(x, y, 1, 1).data[3] > 80;
+    }).length;
+  })).toBe(isMobile ? 3 : 5);
 });
 
 test('reduced motion fits every client inside the same four lines', async ({ page }) => {

@@ -160,8 +160,9 @@ artwork to [public/clients](public/clients) and set its display width in
 [trusted-by.tsx](app/canvas/trusted-by.tsx).
 
 One row moves left while the page is in focus and the strip is in view.
-Hovering over the logos pauses the marquee. Inactive and zoomed-out
-pages show a single row of gray blocks, also used in the canvas map.
+Hovering over the logos or moving focus away pauses the marquee.
+The logos fade with the surrounding text as you zoom out. The canvas draws
+one row of gray blocks at the same zoom levels as the text bands.
 Reduced motion and the no-script layout show all the logos in a static list
 at reading size.
 
