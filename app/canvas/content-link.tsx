@@ -29,6 +29,11 @@ const destinations: Record<string, { icon: Icon; summary: string; color?: string
   'write-with-open-access': { icon: PenNibIcon, summary: 'Find Smithsonian objects as you write.' },
 };
 
+export function cardColor(link: LinkTarget | undefined, colors: ReadonlyMap<string, string>) {
+  if (link?.kind === 'internal') return colors.get(link.pageId);
+  if (link && 'href' in link) return destinations[link.href]?.color;
+}
+
 // The incoming text uses the same slide as the project button. Only the
 // original label contributes to the accessible name and the map preview.
 function CardText({ children }: { children: ReactNode }) {
@@ -63,7 +68,7 @@ export function ContentLink({ link, cardColors, hangStart, marquee, children }: 
     return <a {...target} className={`link link-${link.kind}`} data-hang-start={hangStart}>{children}</a>;
   }
 
-  const color = link.kind === 'internal' ? cardColors.get(link.pageId) : card.color;
+  const color = cardColor(link, cardColors);
   const Mark = card.icon;
   const title = <CardText>{children}</CardText>;
   return (

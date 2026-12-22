@@ -30,7 +30,7 @@ test('each direct route frames its full page on the same map', async ({ page }) 
   await expect(page.locator('.viewport')).toHaveCount(0);
 });
 
-test('cards occupy one centered row with dots only when they overflow', async ({ page, isMobile }) => {
+test('cards occupy one row with a preview only in mobile carousels', async ({ page, isMobile }) => {
   const layout = isMobile ? layouts.phone : layouts.desktop;
   for (const [id, counts] of [['home', [3, 2]], ['about', [2]], ['projects', [2]], ['offerings', [1, 2]], ['contact', [3]]] as const) {
     await open(page, '/' + id);
@@ -41,8 +41,10 @@ test('cards occupy one centered row with dots only when they overflow', async ({
     for (const [index, count] of counts.entries()) {
       const group = groups.nth(index);
       const shown = Math.min(count, isMobile ? 1 : 2);
+      const peeking = isMobile && count > 1;
       await expect(group.getByRole('link')).toHaveCount(shown);
       await expect(group.locator('.card-dot')).toHaveCount(count > shown ? count : 0);
+      await expect(group.locator('.card-peek')).toHaveCount(peeking ? 1 : 0);
       await expect(group).not.toContainText(/[·•]/);
       const cards = await group.locator('.link-card').evaluateAll(links => links.map(link => {
         const { page, edgeId } = (link as HTMLElement).dataset;
@@ -79,7 +81,18 @@ test('cards occupy one centered row with dots only when they overflow', async ({
       }));
       expect(cards).toHaveLength(count);
       expect(new Set(cards.map(card => card.top)).size).toBe(1);
-      expect(cards[0].left).toBeCloseTo(cards[shown - 1].right, 0);
+      if (peeking) {
+        expect(cards[0].left).toBeCloseTo(0, 0);
+        expect(cards[1].left).toBeGreaterThan(0);
+        expect(cards[1].right).toBeLessThan(0);
+        expect(await group.evaluate(el => {
+          const peek = el.querySelector('.card-peek')!.getBoundingClientRect();
+          const next = el.querySelectorAll('.link-card')[1].getBoundingClientRect();
+          return Math.abs(peek.left - next.left) < 1 && Math.abs(peek.right - el.getBoundingClientRect().right) < 1;
+        })).toBe(true);
+      } else {
+        expect(cards[0].left).toBeCloseTo(cards[shown - 1].right, 0);
+      }
       for (const card of cards) {
         expect(card).toMatchObject({ fits: true, flat: true, filled: true, titleMatchesBody: true,
           descriptionSizes: ['16px', '16px'],
@@ -119,7 +132,8 @@ test('the carousel advances one card, pauses for interaction and loops without m
     await page.clock.fastForward(6000);
     await check(1);
   }
-  await buttons.nth(2).click();
+  if (isMobile) await buttons.nth(2).tap();
+  else await buttons.nth(2).click();
   await check(2);
   if (!isMobile) await page.mouse.move(0, 0);
   // Resume the normal four-second rotation after a second of quiet.
@@ -128,13 +142,63 @@ test('the carousel advances one card, pauses for interaction and loops without m
   await check(2);
   await page.clock.fastForward(1100);
   await check(0);
-  await expect(group.getByRole('button')).toHaveCount(3);
-  await page.keyboard.press('Tab');
+  await expect(group.locator('.card-dot')).toHaveCount(3);
+  // Switch to keyboard input without tabbing beyond the last dot, which
+  // would intentionally pan the canvas to the next link on the page.
+  await page.keyboard.press('ArrowLeft');
   await buttons.nth(1).focus();
   await page.keyboard.press('Enter');
   await page.clock.fastForward(1200);
   await page.clock.fastForward(6000);
   await check(1);
+});
+
+test('a mobile preview advances the row and only the full card opens a page', async ({ page, isMobile }) => {
+  await page.setViewportSize({ width: 1280, height: 960 });
+  await open(page, '/home');
+  const group = page.locator('.is-focused .card-carousel').first();
+  const active = group.getByRole('link');
+  const peek = group.locator('.card-peek');
+  // Completing a slide on desktop must not leave the phone link disabled.
+  await group.locator('.card-dot').nth(1).click();
+  await expect(active.first()).toHaveAccessibleName('Our Projects');
+  await expect.poll(() => group.evaluate(el => el.getAnimations({ subtree: true }).length)).toBe(0);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(peek).toBeVisible();
+  await expect(active).toHaveCSS('pointer-events', 'auto');
+  for (const title of ['Our Offerings', 'Let’s Work Together', 'Our Projects']) {
+    await expect(peek).toHaveAccessibleName('Show next card, ' + title);
+    if (isMobile) await peek.tap();
+    else await peek.click();
+    await expect(active).toHaveAccessibleName(title);
+    await expect(active).toBeInViewport({ ratio: 0.99 });
+    await expect(active).toHaveCSS('pointer-events', 'auto');
+    await expect(page).toHaveURL('/home');
+  }
+  if (isMobile) await active.tap();
+  else await active.click();
+  await expect(page).toHaveURL('/projects');
+  await focused(page, 'projects');
+});
+
+test('two mobile cards keep a preview in both directions, including with reduced motion', async ({ page, isMobile }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page, '/offerings#lets-find-the-right-starting-point');
+  const group = page.locator('.is-focused .card-carousel');
+  for (const motion of ['no-preference', 'reduce'] as const) {
+    await page.emulateMedia({ reducedMotion: motion });
+    for (const destination of ['/projects', '/contact']) {
+      const peek = group.locator('.card-peek');
+      if (isMobile) await peek.tap();
+      else await peek.click();
+      const active = group.getByRole('link');
+      await expect(active).toHaveAttribute('href', destination);
+      await expect(active).toBeInViewport({ ratio: 0.99 });
+      await expect(group.locator('.card-slot')).toHaveCount(2);
+      await expect(group.locator('.card-slot[inert] .card-icon')).toBeInViewport({ ratio: 0.99 });
+      await expect(page).toHaveURL('/offerings#lets-find-the-right-starting-point');
+    }
+  }
 });
 
 test('cards recover their full height when switching between phone and desktop', async ({ page }) => {
@@ -560,18 +624,25 @@ test('the work ring lets the reader take over until the next camera entry', asyn
   const ring = cycle.locator('.work-ring');
   const copy = cycle.locator('.work-copy:visible');
   const steps = cycle.getByRole('radio');
-  const links = page.locator('[data-block="cycle"] + [data-block="link-cards"] .link-card');
-  await expect(links).toHaveCount(2);
-  await expect(links.first()).toHaveAccessibleName('Let’s Talk');
-  await expect(links.first()).toHaveAttribute('href', '/contact');
-  await expect(links.last()).toHaveAccessibleName('Follow us on Substack');
-  await expect(links.last()).toHaveAttribute('href', 'https://jonofyi.substack.com/');
-  await expect(links.last()).toHaveAttribute('target', '_blank');
-  await expect(links.last()).toHaveAttribute('rel', /noopener/);
-  await expect(links.last()).not.toHaveAttribute('data-page');
+  const links = page.locator('[data-block="cycle"] + [data-block="link-cards"] .link-cards');
+  await expect(links.locator('.link-card')).toHaveCount(2);
+  await expect(links.getByRole('link', { name: 'Let’s Talk' })).toHaveAttribute('href', '/contact');
+  const substack = links.getByRole('link', { name: 'Follow us on Substack' });
+  if (isMobile) {
+    await expect(substack).toHaveCount(0);
+    await links.locator('.card-peek').tap();
+    await expect(substack).toBeInViewport({ ratio: 0.99 });
+    expect(page.context().pages()).toHaveLength(1);
+    const color = await substack.locator('svg').evaluate(el => getComputedStyle(el).color);
+    await expect(links.locator('.card-dot[aria-current]')).toHaveCSS('color', color);
+  }
+  await expect(substack).toHaveAttribute('href', 'https://jonofyi.substack.com/');
+  await expect(substack).toHaveAttribute('target', '_blank');
+  await expect(substack).toHaveAttribute('rel', /noopener/);
+  await expect(substack).not.toHaveAttribute('data-page');
   await expect(ring.locator('svg')).toHaveCount(1);
   await page.evaluate(() => document.fonts.ready);
-  const y = await links.first().evaluate(el => el.getBoundingClientRect().top);
+  const y = await links.evaluate(el => el.getBoundingClientRect().top);
   if (isMobile) await steps.nth(1).tap();
   else await steps.nth(1).click();
   await expect(copy.locator('p')).toHaveCount(2);
@@ -589,7 +660,7 @@ test('the work ring lets the reader take over until the next camera entry', asyn
   await expect(steps.last()).toBeChecked();
   await expect(copy).toHaveText('Put the work in your hands.');
   await expect(page).toHaveURL('/#how-we-work');
-  expect(await links.first().evaluate(el => el.getBoundingClientRect().top)).toBeCloseTo(y, 1);
+  expect(await links.evaluate(el => el.getBoundingClientRect().top)).toBeCloseTo(y, 1);
   const layout = isMobile ? layouts.phone : layouts.desktop;
   expect(await cycle.evaluate(el => el.closest('article')!.offsetHeight)).toBe(layout.pages.home.contentHeight - 120);
 
@@ -718,7 +789,7 @@ test('reduced motion skips the intro and opens Home immediately', async ({ page 
   await expect(page.locator('#closing-the-gap')).toBeInViewport();
   await expect(page.locator('.wordmark .o2')).toHaveCSS('font-style', 'italic');
   const group = page.locator('.is-focused .card-carousel').first();
-  await expect(group.getByRole('button')).toHaveCount(3);
+  await expect(group.locator('.card-dot')).toHaveCount(3);
   await group.getByRole('button', { name: /Show Our Offerings/ }).click();
   expect(await group.evaluate(el => el.getAnimations({ subtree: true }).length)).toBe(0);
   await group.getByRole('link', { name: 'Our Offerings' }).click();

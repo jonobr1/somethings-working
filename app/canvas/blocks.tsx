@@ -4,7 +4,7 @@ import { quoteEdges } from '@/lib/typography.mjs';
 import { TrustedBy } from './trusted-by';
 import { WorkCycle } from './work-cycle';
 import { InteractiveHoverButton } from './interactive-hover-button';
-import { ContentLink } from './content-link';
+import { cardColor, ContentLink } from './content-link';
 import { CardCarousel } from './card-carousel';
 
 /**
@@ -219,7 +219,7 @@ export function BlockView({ block, focused, width, colors }: {
       if (runs.length > capacity) {
         const cards = runs.map(run => ({
           label: run.text,
-          color: run.link?.kind === 'internal' ? colors.get(run.link.pageId) : undefined,
+          color: cardColor(run.link, colors),
           content: <Runs runs={[run]} hang={false} cardColors={colors} />,
         }));
         return <CardCarousel cards={cards} capacity={capacity} focused={focused} />;

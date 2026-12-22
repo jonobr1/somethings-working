@@ -117,6 +117,8 @@ icon beside the text. On phones, both show only the icon and title.
 
 Rows with more than two desktop cards or one phone card become a
 [carousel](app/canvas/card-carousel.tsx). The dots select the leading card.
+On phones the next card peeks in from the right. Tapping the preview brings
+it fully into view. Tapping the full card follows the link.
 While in view, the row advances one card every four seconds. Hover or
 keyboard focus suspends rotation. After a click, tap or pointer exit,
 the timer restarts after one second of quiet. Reduced motion leaves the

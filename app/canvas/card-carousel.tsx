@@ -49,11 +49,14 @@ export function CardCarousel({ cards, capacity, focused }: {
     return () => window.clearInterval(timer);
   }, [count, focused, visible, motion, hovered, keyboard, interacting]);
 
-  // Keep the original links available in server HTML and without scripting.
-  // During a forward slide the outgoing card occupies slot zero and slides
-  // out to the left. No duplicate links are needed at the loop boundary.
-  const leading = slide.direction === 1 ? 1 : 0;
+  // On phones the next card peeks out on the right. A two-card loop needs
+  // an inert copy for just the time the same card is exiting on the left.
+  const phone = capacity === 1;
+  const next = (slide.index + 1) % count;
+  const direction = motion ? slide.direction : 0;
+  const leading = direction === 1 ? 1 : 0;
   const first = (slide.index - leading + count) % count;
+  const slots = phone && count === 2 && leading ? 3 : count;
   return (
     <nav
       className="cta link-cards card-carousel"
@@ -72,16 +75,32 @@ export function CardCarousel({ cards, capacity, focused }: {
         if (!event.currentTarget.contains(event.relatedTarget)) setKeyboard(false);
       }}
     >
-      <div className="card-window" key={slide.index} data-direction={slide.direction}>
-        {cards.map((_, slot) => {
+      <div className="card-window" data-direction={direction}>
+        {Array.from({ length: slots }, (_, slot) => {
           const index = (first + slot) % count;
           const outside = motion !== null && (slot < leading || slot >= leading + capacity);
           return (
-            <div className="card-slot" key={index} inert={outside} aria-hidden={outside || undefined}>
+            <div
+              className="card-slot"
+              key={`${slide.index}-${leading && slot === 0 ? 'exit' : index}`}
+              inert={outside}
+              aria-hidden={outside || undefined}
+              onAnimationEnd={slot === 0 && direction !== 0
+                ? () => setSlide({ index: slide.index, direction: 0 })
+                : undefined}
+            >
               {cards[index].content}
             </div>
           );
         })}
+        {phone && (
+          <button
+            className="card-peek"
+            type="button"
+            aria-label={`Show next card, ${cards[next].label}`}
+            onClick={() => setSlide({ index: next, direction: 1 })}
+          />
+        )}
       </div>
       <div className="card-controls">
         {cards.map(({ label, color }, index) => (

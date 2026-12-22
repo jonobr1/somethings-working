@@ -268,7 +268,7 @@
 .cta.link-cards, .offering { container-type: inline-size; }
 /* Stretching a flex row can leave WebKit with a stale height after a
  * phone-to-desktop resize. Let each card resolve its own aspect ratio. */
-.cta.link-cards { justify-content: center; align-items: flex-start; }
+.cta.link-cards { --card-width: 330px; justify-content: center; align-items: flex-start; }
 .link-card {
   --spread: 80;
   -webkit-tap-highlight-color: transparent;
@@ -292,7 +292,7 @@
   text-wrap: balance;
 }
 .link-cards .link-card {
-  flex: 0 0 330px;
+  flex: 0 0 var(--card-width);
   aspect-ratio: 5 / 2;
   grid-template-rows: auto 1fr auto;
   margin-block: 9px;
@@ -301,19 +301,19 @@
 /* The document fallback wraps normally. The canvas shows a single row
  * with one extra baseline for the controls, including on a phone. */
 .card-window, .card-slot { display: contents; }
-.card-controls { display: none; }
+.card-controls, .card-peek { display: none; }
 @media (scripting: enabled) {
   .card-window {
     --gap: 18px;
     display: flex;
     align-items: flex-start;
     gap: var(--gap);
-    width: calc(2 * 330px + var(--gap) + 12px);
+    width: calc(2 * var(--card-width) + var(--gap) + 12px);
     padding-inline: 6px;
     overflow: clip;
   }
   .card-slot {
-    flex: 0 0 330px;
+    flex: 0 0 var(--card-width);
     display: flex;
     align-items: flex-start;
   }
@@ -345,8 +345,27 @@
   .card-dot[aria-current]::before { width: 10px; height: 10px; background: currentColor; }
   .card-dot:focus-visible::before, .card-dot:active::before { background: currentColor; }
   @container (width < 720px) {
-    .card-window { width: 342px; }
-    .card-slot .link-card:focus-visible { outline-offset: 1px; }
+    .card-window {
+      --gap: 12px;
+      position: relative;
+      width: 100%;
+      padding-inline: 0;
+    }
+    /* Only the visible slice advances the carousel. The link underneath
+     * stays inert until its full card occupies the first position. */
+    .card-peek {
+      display: block;
+      position: absolute;
+      inset: 3px 0 3px calc(var(--card-width) + var(--gap));
+      padding: 0;
+      border: 0;
+      border-radius: 12px 0 0 12px;
+      background: transparent;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .card-peek:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+    .card-slot .link-card:focus-visible { outline-offset: -2px; }
   }
 }
 @media (hover: hover) {
@@ -361,6 +380,10 @@
     animation: card-shift 350ms cubic-bezier(0.37, 0, 0.63, 1);
   }
   .card-window[data-direction='-1'] .card-slot { animation-direction: reverse; }
+  @container (width < 720px) {
+    /* An incoming link is only actionable once its whole title is in place. */
+    .card-window:not([data-direction='0']) .card-slot { pointer-events: none; }
+  }
 }
 
 .card-icon {
@@ -437,7 +460,7 @@
   .offering-case .card-icon { grid-row: auto; }
   .link-cards .link-card {
     --spread: 140;
-    flex-basis: max(75%, min(330px, 100%));
+    flex-basis: max(75%, min(var(--card-width), 100%));
     aspect-ratio: auto;
     grid-template-columns: auto minmax(0, 1fr);
     grid-template-rows: auto;
