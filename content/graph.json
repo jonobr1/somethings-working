@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-22T20:23:27.577Z",
+  "generatedAt": "2026-12-22T20:39:43.941Z",
   "source": {
     "kind": "google-doc",
     "documentId": "1uANOTinoeWcaUaQ9Im08fZ5qUlIZumx6-9Y3pZ5k3PI"
@@ -344,7 +344,7 @@
         "timescale": null,
         "stage": null,
         "updated": "2026-12-22",
-        "words": 666,
+        "words": 661,
         "readingMinutes": 3
       },
       "blocks": [
@@ -469,7 +469,7 @@
               "label": "evidence",
               "runs": [
                 {
-                  "text": "See it in action: Miami City Ballet",
+                  "text": "Imagining Swan Lake Beyond the Stage",
                   "link": {
                     "kind": "internal",
                     "id": "offerings:6:0",
@@ -523,7 +523,7 @@
               "label": "evidence",
               "runs": [
                 {
-                  "text": "See it in action: Dataland",
+                  "text": "Dataland, Beyond the Museum Walls",
                   "link": {
                     "kind": "internal",
                     "id": "offerings:7:0",
@@ -577,7 +577,7 @@
               "label": "evidence",
               "runs": [
                 {
-                  "text": "See it in action: Dataland",
+                  "text": "Dataland, Beyond the Museum Walls",
                   "link": {
                     "kind": "internal",
                     "id": "offerings:8:0",
@@ -631,7 +631,7 @@
               "label": "evidence",
               "runs": [
                 {
-                  "text": "See it in action: Write with Open Access",
+                  "text": "Write with Open Access",
                   "link": {
                     "kind": "internal",
                     "id": "offerings:9:0",
@@ -685,7 +685,7 @@
               "label": "evidence",
               "runs": [
                 {
-                  "text": "See it in action: Dataland",
+                  "text": "Dataland, Beyond the Museum Walls",
                   "link": {
                     "kind": "internal",
                     "id": "offerings:10:0",
@@ -1771,8 +1771,8 @@
         "timescale": "Multiyear · 2022–2026",
         "stage": "Research and prototypes, followed by continued development through the museum’s opening",
         "updated": "2026-12-22",
-        "words": 1408,
-        "readingMinutes": 6
+        "words": 1435,
+        "readingMinutes": 7
       },
       "blocks": [
         {
@@ -1818,7 +1818,7 @@
           "type": "p",
           "runs": [
             {
-              "text": "More than 4,000 people tried "
+              "text": "While the galleries were still under construction, you could pick a plant in "
             },
             {
               "text": "Living Encyclopedia",
@@ -1828,37 +1828,37 @@
               }
             },
             {
-              "text": " across two editions of "
+              "text": " and make an image with the "
             },
             {
-              "text": "Grand Ave Arts: All Access",
-              "link": {
-                "kind": "external",
-                "href": "https://dataland.art/gaaaa"
-              }
-            },
-            {
-              "text": " in Los Angeles. Every visitor to "
-            },
-            {
-              "text": "Dataland",
-              "link": {
-                "kind": "external",
-                "href": "https://www.dataland.art/"
-              }
-            },
-            {
-              "text": " — more than 70,000 people so far — has used it to explore the "
-            },
-            {
-              "text": "Large Nature Model",
+              "text": "model behind Dataland’s art",
               "link": {
                 "kind": "external",
                 "href": "https://www.dataland.art/about/living-encyclopedia"
               }
             },
             {
-              "text": " behind the museum’s art. Visitors can keep exploring from home."
+              "text": ". Our "
+            },
+            {
+              "text": "research",
+              "link": {
+                "kind": "external",
+                "href": "https://docs.google.com/presentation/d/1Rs1sVOFNbxtlPEJkevuDMaBjvaUCQfbX_hkB2oyuLso/edit?slide=id.g1eefa02227c_0_173"
+              }
+            },
+            {
+              "text": " helped the museum’s leadership choose a ticketing platform. With "
+            },
+            {
+              "text": "Use All Five",
+              "link": {
+                "kind": "external",
+                "href": "https://www.useallfive.com/work/dataland"
+              }
+            },
+            {
+              "text": ", we built the website where you plan your visit and reserve a time. On your way out, a kiosk turns your path through the galleries into a design you can print on a T-shirt."
             }
           ]
         },
@@ -1893,27 +1893,7 @@
           "type": "p",
           "runs": [
             {
-              "text": "We worked with "
-            },
-            {
-              "text": "Refik Anadol Studio",
-              "link": {
-                "kind": "external",
-                "href": "https://refikanadolstudio.com/"
-              }
-            },
-            {
-              "text": " and its partners on "
-            },
-            {
-              "text": "Living Encyclopedia",
-              "link": {
-                "kind": "external",
-                "href": "https://lnm.dataland.art/"
-              }
-            },
-            {
-              "text": " and "
+              "text": "The decisions we made with "
             },
             {
               "text": "Dataland",
@@ -1923,15 +1903,17 @@
               }
             },
             {
-              "text": "’s website. The museum adopted our ticketing recommendation. Those choices still shape how Dataland handles memberships and admission. Visitors use one QR code to enter and collect a biosensor. They can turn their route through the galleries into a T-shirt design."
-            }
-          ]
-        },
-        {
-          "type": "p",
-          "runs": [
+              "text": " and "
+            },
             {
-              "text": "The approach came from graphic design: organizing information, establishing visual relationships, and giving an idea a form people could understand. That work continued into software, where layout, motion, sound, and interaction could become part of the experience itself."
+              "text": "Refik Anadol Studio",
+              "link": {
+                "kind": "external",
+                "href": "https://refikanadolstudio.com/"
+              }
+            },
+            {
+              "text": " before opening day still shape how the museum welcomes visitors. Members can reserve tickets at their member rate online. At the door, one QR code lets visitors enter and pick up a biosensor."
             }
           ]
         },
@@ -1967,7 +1949,7 @@
                   "text": "Emerging Technology Survey",
                   "link": {
                     "kind": "internal",
-                    "id": "dataland:7:0",
+                    "id": "dataland:6:0",
                     "pageId": "offerings",
                     "anchor": "emerging-technology-survey"
                   }
@@ -1979,7 +1961,7 @@
                   "text": "Build the Proof",
                   "link": {
                     "kind": "internal",
-                    "id": "dataland:7:1",
+                    "id": "dataland:6:1",
                     "pageId": "offerings",
                     "anchor": "build-the-proof"
                   }
@@ -2236,7 +2218,7 @@
               "text": "Emerging Technology Survey",
               "link": {
                 "kind": "internal",
-                "id": "dataland:17:0",
+                "id": "dataland:16:0",
                 "pageId": "offerings",
                 "anchor": "emerging-technology-survey"
               }
@@ -2403,17 +2385,7 @@
           "type": "p",
           "runs": [
             {
-              "text": "We simplified the chat in Research Mode and made Dream Mode run more smoothly. In Create Mode, people could now find images they’d made earlier and send a friend a link. We brought that version to "
-            },
-            {
-              "text": "Grand Ave Arts: All Access",
-              "link": {
-                "kind": "external",
-                "href": "https://dataland.art/gaaaa"
-              }
-            },
-            {
-              "text": " in October 2025."
+              "text": "We simplified the chat in Research Mode and made Dream Mode run more smoothly. In Create Mode, people could now find images they’d made earlier and send a friend a link. We brought that version to Los Angeles for a public demonstration in October 2025."
             }
           ]
         },
@@ -2430,6 +2402,54 @@
                   "text": "Setting up the pop-up at The Grand in Los Angeles, October 24, 2025."
                 }
               ]
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "More than 4,000 people tried "
+            },
+            {
+              "text": "Living Encyclopedia",
+              "link": {
+                "kind": "external",
+                "href": "https://lnm.dataland.art/"
+              }
+            },
+            {
+              "text": " across two editions of "
+            },
+            {
+              "text": "Grand Ave Arts: All Access",
+              "link": {
+                "kind": "external",
+                "href": "https://dataland.art/gaaaa"
+              }
+            },
+            {
+              "text": ". Since opening day, every visitor to "
+            },
+            {
+              "text": "Dataland",
+              "link": {
+                "kind": "external",
+                "href": "https://www.dataland.art/"
+              }
+            },
+            {
+              "text": " — more than 70,000 people so far — has used it to explore the "
+            },
+            {
+              "text": "Large Nature Model",
+              "link": {
+                "kind": "external",
+                "href": "https://www.dataland.art/about/living-encyclopedia"
+              }
+            },
+            {
+              "text": " behind the museum’s art. Visitors can keep exploring from home."
             }
           ]
         },
@@ -4868,7 +4888,7 @@
           "y": -1680,
           "width": 720,
           "height": 10560,
-          "contentHeight": 10530,
+          "contentHeight": 10500,
           "anchors": {
             "dataland-beyond-the-museum-walls": {
               "y": 120,
@@ -4876,57 +4896,57 @@
               "title": "Dataland, Beyond the Museum Walls"
             },
             "a-website-with-a-larger-role": {
-              "y": 1650,
+              "y": 1470,
               "docId": null,
               "title": "A website with a larger role"
             },
             "emerging-technology-survey": {
-              "y": 2070,
+              "y": 1890,
               "docId": null,
               "title": "Emerging Technology Survey"
             },
             "evaluate-through-the-visitor": {
-              "y": 2190,
+              "y": 2010,
               "docId": null,
               "title": "Evaluate the technology through the visitor’s experience"
             },
             "build-the-proof": {
-              "y": 3240,
+              "y": 3060,
               "docId": null,
               "title": "Build the Proof"
             },
             "before-the-building-opens": {
-              "y": 3360,
+              "y": 3180,
               "docId": null,
               "title": "Let people encounter the idea before the building opens"
             },
             "revise-around-what-people-need": {
-              "y": 4920,
+              "y": 4740,
               "docId": null,
               "title": "Revise the experience around what people need"
             },
             "carry-the-design-into-everyday-use": {
-              "y": 5910,
+              "y": 5880,
               "docId": null,
               "title": "Carry the design into everyday use"
             },
             "a-graphic-system-to-publish-with": {
-              "y": 6690,
+              "y": 6660,
               "docId": null,
               "title": "A graphic system that staff could publish with"
             },
             "connect-the-visit-afterward": {
-              "y": 7320,
+              "y": 7290,
               "docId": null,
               "title": "Connect the visit to what happens afterward"
             },
             "what-the-collaboration-produced": {
-              "y": 8340,
+              "y": 8310,
               "docId": null,
               "title": "What the collaboration produced"
             },
             "credits": {
-              "y": 9090,
+              "y": 9060,
               "docId": null,
               "title": "Credits"
             }
@@ -5561,7 +5581,7 @@
           }
         },
         {
-          "id": "dataland:7:0",
+          "id": "dataland:6:0",
           "label": "Emerging Technology Survey",
           "kind": "inline",
           "from": {
@@ -5597,7 +5617,7 @@
           }
         },
         {
-          "id": "dataland:7:1",
+          "id": "dataland:6:1",
           "label": "Build the Proof",
           "kind": "inline",
           "from": {
@@ -5633,7 +5653,7 @@
           }
         },
         {
-          "id": "dataland:17:0",
+          "id": "dataland:16:0",
           "label": "Emerging Technology Survey",
           "kind": "note",
           "from": {
@@ -6138,7 +6158,7 @@
         },
         {
           "id": "offerings:6:0",
-          "label": "See it in action: Miami City Ballet",
+          "label": "Imagining Swan Lake Beyond the Stage",
           "kind": "inline",
           "from": {
             "pageId": "offerings",
@@ -6174,7 +6194,7 @@
         },
         {
           "id": "offerings:7:0",
-          "label": "See it in action: Dataland",
+          "label": "Dataland, Beyond the Museum Walls",
           "kind": "inline",
           "from": {
             "pageId": "offerings",
@@ -6210,7 +6230,7 @@
         },
         {
           "id": "offerings:8:0",
-          "label": "See it in action: Dataland",
+          "label": "Dataland, Beyond the Museum Walls",
           "kind": "inline",
           "from": {
             "pageId": "offerings",
@@ -6246,7 +6266,7 @@
         },
         {
           "id": "offerings:9:0",
-          "label": "See it in action: Write with Open Access",
+          "label": "Write with Open Access",
           "kind": "inline",
           "from": {
             "pageId": "offerings",
@@ -6282,7 +6302,7 @@
         },
         {
           "id": "offerings:10:0",
-          "label": "See it in action: Dataland",
+          "label": "Dataland, Beyond the Museum Walls",
           "kind": "inline",
           "from": {
             "pageId": "offerings",
@@ -6949,32 +6969,32 @@
               "title": "Dataland, Beyond the Museum Walls"
             },
             "a-website-with-a-larger-role": {
-              "y": 1920,
+              "y": 1710,
               "docId": null,
               "title": "A website with a larger role"
             },
             "emerging-technology-survey": {
-              "y": 2490,
+              "y": 2280,
               "docId": null,
               "title": "Emerging Technology Survey"
             },
             "evaluate-through-the-visitor": {
-              "y": 2610,
+              "y": 2400,
               "docId": null,
               "title": "Evaluate the technology through the visitor’s experience"
             },
             "build-the-proof": {
-              "y": 3720,
+              "y": 3510,
               "docId": null,
               "title": "Build the Proof"
             },
             "before-the-building-opens": {
-              "y": 3840,
+              "y": 3630,
               "docId": null,
               "title": "Let people encounter the idea before the building opens"
             },
             "revise-around-what-people-need": {
-              "y": 5430,
+              "y": 5220,
               "docId": null,
               "title": "Revise the experience around what people need"
             },
@@ -7634,7 +7654,7 @@
           }
         },
         {
-          "id": "dataland:7:0",
+          "id": "dataland:6:0",
           "label": "Emerging Technology Survey",
           "kind": "inline",
           "from": {
@@ -7670,7 +7690,7 @@
           }
         },
         {
-          "id": "dataland:7:1",
+          "id": "dataland:6:1",
           "label": "Build the Proof",
           "kind": "inline",
           "from": {
@@ -7706,7 +7726,7 @@
           }
         },
         {
-          "id": "dataland:17:0",
+          "id": "dataland:16:0",
           "label": "Emerging Technology Survey",
           "kind": "note",
           "from": {
@@ -8211,7 +8231,7 @@
         },
         {
           "id": "offerings:6:0",
-          "label": "See it in action: Miami City Ballet",
+          "label": "Imagining Swan Lake Beyond the Stage",
           "kind": "inline",
           "from": {
             "pageId": "offerings",
@@ -8247,7 +8267,7 @@
         },
         {
           "id": "offerings:7:0",
-          "label": "See it in action: Dataland",
+          "label": "Dataland, Beyond the Museum Walls",
           "kind": "inline",
           "from": {
             "pageId": "offerings",
@@ -8283,7 +8303,7 @@
         },
         {
           "id": "offerings:8:0",
-          "label": "See it in action: Dataland",
+          "label": "Dataland, Beyond the Museum Walls",
           "kind": "inline",
           "from": {
             "pageId": "offerings",
@@ -8319,7 +8339,7 @@
         },
         {
           "id": "offerings:9:0",
-          "label": "See it in action: Write with Open Access",
+          "label": "Write with Open Access",
           "kind": "inline",
           "from": {
             "pageId": "offerings",
@@ -8355,7 +8375,7 @@
         },
         {
           "id": "offerings:10:0",
-          "label": "See it in action: Dataland",
+          "label": "Dataland, Beyond the Museum Walls",
           "kind": "inline",
           "from": {
             "pageId": "offerings",

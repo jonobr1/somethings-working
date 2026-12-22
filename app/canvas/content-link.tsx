@@ -12,7 +12,7 @@ import { NewspaperIcon } from '@phosphor-icons/react/dist/ssr/Newspaper';
 import { pageHref, type LinkTarget } from '@/lib/graph';
 import { Marquee } from './marquee';
 
-const destinations: Record<string, { icon: Icon; summary: string; color?: string }> = {
+const destinations: Record<string, { icon: Icon; summary?: string; color?: string }> = {
   contact: { icon: PaperPlaneTiltIcon, summary: 'Tell us who you want to reach.' },
   projects: { icon: StackIcon, summary: 'Explore three case studies.' },
   offerings: { icon: ShapesIcon, summary: 'Compare five ways to start.' },
@@ -23,11 +23,10 @@ const destinations: Record<string, { icon: Icon; summary: string; color?: string
     summary: 'Read Jono’s studio notes.',
     color: '#b7430b',
   },
-  'miami-city-ballet': { icon: MaskHappyIcon, summary: 'Imagine Swan Lake beyond the stage.' },
-  dataland: { icon: VectorThreeIcon, summary: 'Explore Living Encyclopedia.' },
-  'dataland#connect-the-visit-afterward': { icon: VectorThreeIcon, summary: 'Follow a visit from kiosk to printed shirt.' },
-  'dataland#emerging-technology-survey': { icon: TicketIcon, summary: 'See how Dataland chose a ticketing system.' },
-  'write-with-open-access': { icon: PenNibIcon, summary: 'Find Smithsonian objects as you write.' },
+  'miami-city-ballet': { icon: MaskHappyIcon },
+  dataland: { icon: VectorThreeIcon },
+  'dataland#emerging-technology-survey': { icon: TicketIcon },
+  'write-with-open-access': { icon: PenNibIcon },
 };
 
 export function cardColor(link: LinkTarget | undefined, colors: ReadonlyMap<string, string>) {
@@ -82,15 +81,17 @@ export function ContentLink({ link, cardColors, hangStart, marquee, coverLabel, 
       className="link-card"
       style={{ ['--destination' as string]: color }}
       aria-labelledby={`${id}-title`}
-      aria-describedby={`${id}-description`}
+      aria-describedby={card.summary ? `${id}-description` : undefined}
     >
       <span className="card-icon" aria-hidden="true"><Mark size={21} weight="fill" /></span>
       <span className="card-title" id={`${id}-title`}>
         {marquee ? <Marquee>{title}</Marquee> : title}
       </span>
-      <span className="card-description" id={`${id}-description`}>
-        <CardText>{card.summary}</CardText>
-      </span>
+      {card.summary && (
+        <span className="card-description" id={`${id}-description`}>
+          <CardText>{card.summary}</CardText>
+        </span>
+      )}
     </a>
   );
 }

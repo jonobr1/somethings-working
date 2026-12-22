@@ -396,19 +396,18 @@
   .link-card:is(:active, :focus-visible) :is(.card-icon, .card-label) { color: white; border-color: white; }
 }
 
-/* Compact case links put the icon beside the title and description. */
+/* Case links use the same icon and title layout at both measures. */
 .offering-case .link-card {
   --spread: 115;
   width: 75%;
   margin-inline: auto;
   grid-template-columns: auto minmax(0, 1fr);
-  gap: 2px 10px;
+  gap: 10px;
   padding: 4px 12px;
   min-height: 54px;
   border-radius: 12px;
 }
-.offering-case .card-icon { width: 32px; height: 32px; grid-row: span 2; }
-.offering-case .card-description { grid-column: 2; }
+.offering-case .card-icon { width: 32px; height: 32px; }
 
 /* The repeat sits outside the measured track. Without motion or scripting,
  * the complete title wraps inside the same card. */
@@ -442,7 +441,6 @@
  * occupies two baselines in the canvas layout. */
 @container (width < 720px) {
   .card-description { display: none; }
-  .offering-case .card-icon { grid-row: auto; }
   .link-cards .link-card {
     --spread: 140;
     flex-basis: max(75%, min(var(--card-width), 100%));

@@ -284,7 +284,13 @@ test('a card fills from the icon, reverses on exit and follows the section link'
 
 test('the accordion changes one panel at a time without moving the following heading', async ({ page, isMobile }) => {
   await open(page, '/offerings#explore-a-possibility');
-  const studies = ['Miami City Ballet', 'Dataland', 'Dataland', 'Write with Open Access', 'Dataland'];
+  const studies = [
+    '/miami-city-ballet',
+    '/dataland#build-the-proof',
+    '/dataland#connect-the-visit-afterward',
+    '/write-with-open-access',
+    '/dataland#emerging-technology-survey',
+  ];
   const rows = page.locator('.offering');
   const buttons = rows.locator('button');
   await expect(buttons).toHaveCount(5);
@@ -310,33 +316,33 @@ test('the accordion changes one panel at a time without moving the following hea
         parseFloat(getComputedStyle(end).marginInlineEnd) < 0 && /\S+”$/.test(end.textContent!);
     })).toBe(true);
     const card = rows.nth(index).locator('.offering-case .link-card');
-    if (studies[index]) {
-      await expect(card).toHaveCount(1);
-      await expect(card).toHaveAccessibleName('See it in action: ' + studies[index]);
-      const ticker = isMobile && studies[index] !== 'Dataland';
-      await expect(card.locator('.marquee-repeat')).toHaveCount(ticker ? 1 : 0);
-      await expect(card).toHaveCSS('width', isMobile ? '270px' : '450px');
-      await expect(card).toHaveCSS('height', '54px');
-      expect(await card.evaluate(el => {
-        const icon = el.querySelector('.card-icon')!.getBoundingClientRect();
-        return [...el.querySelectorAll('.card-title, .card-description')].every(text =>
-          !text.getClientRects().length || icon.right < text.getBoundingClientRect().left);
-      })).toBe(true);
-      const bodySize = await card.evaluate(el => getComputedStyle(el.closest('.page-node')!).fontSize);
-      await expect(card.locator('.card-title')).toHaveCSS('font-size', bodySize);
-      await expect(card.locator('.card-title')).toHaveCSS('height', '21px');
-      await expect(card.locator('.card-description')).toHaveCSS('font-size', '16px');
-      await expect(card.locator('.card-description')).toBeVisible({ visible: !isMobile });
-      const chip = page.locator(`.page-label[data-page="${await card.getAttribute('data-page')}"]`);
-      const color = await chip.evaluate(el => getComputedStyle(el).backgroundColor);
-      await expect(card.locator('svg')).toHaveCSS('color', color);
-      if (!isMobile && index === 1) {
-        await card.hover();
-        await expect(card).toHaveCSS('background-color', color);
-        await expect(card.locator('svg')).toHaveCSS('fill', 'rgb(255, 255, 255)');
-      }
-    } else {
-      await expect(card).toHaveCount(0);
+    const id = studies[index].slice(1).split('#')[0];
+    const study = pages.find(page => page.id === id)!;
+    await expect(card).toHaveCount(1);
+    await expect(card).toHaveAttribute('href', studies[index]);
+    await expect(card).toHaveAccessibleName(study.title);
+    await expect(card).toHaveAccessibleDescription('');
+    await expect(card.locator('.card-description')).toHaveCount(0);
+    const overflows = await card.locator('.marquee-track').evaluate((track: HTMLElement) =>
+      track.offsetWidth > track.parentElement!.clientWidth + 1);
+    await expect(card.locator('.marquee-repeat')).toHaveCount(overflows ? 1 : 0);
+    await expect(card).toHaveCSS('width', isMobile ? '270px' : '450px');
+    await expect(card).toHaveCSS('height', '54px');
+    expect(await card.evaluate(el => {
+      const icon = el.querySelector('.card-icon')!.getBoundingClientRect();
+      const title = el.querySelector('.card-title')!.getBoundingClientRect();
+      return icon.right < title.left && Math.abs(icon.top + icon.height / 2 - title.top - title.height / 2) < 1;
+    })).toBe(true);
+    const bodySize = await card.evaluate(el => getComputedStyle(el.closest('.page-node')!).fontSize);
+    await expect(card.locator('.card-title')).toHaveCSS('font-size', bodySize);
+    await expect(card.locator('.card-title')).toHaveCSS('height', '21px');
+    const chip = page.locator(`.page-label[data-page="${id}"]`);
+    const color = await chip.evaluate(el => getComputedStyle(el).backgroundColor);
+    await expect(card.locator('svg')).toHaveCSS('color', color);
+    if (!isMobile && index === 1) {
+      await card.hover();
+      await expect(card).toHaveCSS('background-color', color);
+      await expect(card.locator('svg')).toHaveCSS('fill', 'rgb(255, 255, 255)');
     }
     const spacing = await rows.nth(index).evaluate(row => {
       const box = row.getBoundingClientRect();
@@ -359,12 +365,12 @@ test('the accordion changes one panel at a time without moving the following hea
 
 test('overflowing case titles loop at a steady speed and fit again on resize', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await open(page, '/offerings#signature-interaction');
-  const card = page.locator('#signature-interaction .link-card');
+  await open(page, '/offerings#explore-a-possibility');
+  const card = page.locator('#explore-a-possibility .link-card');
   const track = card.locator('.marquee-track');
   await page.evaluate(() => document.fonts.ready);
   await expect(track.locator('.marquee-repeat')).toHaveAttribute('aria-hidden', 'true');
-  await expect(card).toHaveAccessibleName('See it in action: Write with Open Access');
+  await expect(card).toHaveAccessibleName('Imagining Swan Lake Beyond the Stage');
   await expect.poll(() => track.evaluate(el => el.getAnimations().length)).toBe(1);
   const loop = await track.evaluate(el => {
     const animation = el.getAnimations()[0];
@@ -393,7 +399,7 @@ test('overflowing case titles loop at a steady speed and fit again on resize', a
   await page.setViewportSize({ width: 1280, height: 960 });
   await expect(track.locator('.marquee-repeat')).toHaveCount(0);
   await expect(track).toHaveCSS('height', '21px');
-  await expect(card.locator('.card-description')).toBeVisible();
+  await expect(card.locator('.card-description')).toHaveCount(0);
   expect(await track.evaluate(el => el.getAnimations().length)).toBe(0);
 });
 
@@ -1062,8 +1068,8 @@ test.describe('without scripting', () => {
     await page.goto('/offerings');
     await expect(page.locator('.offering-detail:visible')).toHaveCount(5);
     await page.evaluate(() => document.fonts.ready);
-    await expect(page.locator('.is-focused .card-description:visible')).toHaveCount(isMobile ? 0 : 8);
-    const title = page.locator('.offering-case [data-page="write-with-open-access"] .card-title');
+    await expect(page.locator('.is-focused .card-description:visible')).toHaveCount(isMobile ? 0 : 3);
+    const title = page.locator('.offering-case [data-page="miami-city-ballet"] .card-title');
     await expect(title).toHaveCSS('height', isMobile ? '42px' : '21px');
     expect(await title.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
     const links = page.locator('.labels');

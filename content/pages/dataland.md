@@ -20,14 +20,12 @@ Case study · Build the Proof + Emerging Technology Survey
 ::lede
 How could every encounter with [Dataland](https://www.dataland.art/) feel like a visit, even before the museum opened?
 
-More than 4,000 people tried [Living Encyclopedia](https://lnm.dataland.art/) across two editions of [Grand Ave Arts: All Access](https://dataland.art/gaaaa) in Los Angeles. Every visitor to [Dataland](https://www.dataland.art/) — more than 70,000 people so far — has used it to explore the [Large Nature Model](https://www.dataland.art/about/living-encyclopedia) behind the museum’s art. Visitors can keep exploring from home.
+While the galleries were still under construction, you could pick a plant in [Living Encyclopedia](https://lnm.dataland.art/) and make an image with the [model behind Dataland’s art](https://www.dataland.art/about/living-encyclopedia). Our [research](https://docs.google.com/presentation/d/1Rs1sVOFNbxtlPEJkevuDMaBjvaUCQfbX_hkB2oyuLso/edit?slide=id.g1eefa02227c_0_173) helped the museum’s leadership choose a ticketing platform. With [Use All Five](https://www.useallfive.com/work/dataland), we built the website where you plan your visit and reserve a time. On your way out, a kiosk turns your path through the galleries into a design you can print on a T-shirt.
 
 ::cover
 research-beta.webp | A chat about crown vetch sits beside a map of the model with turkey berry selected. | In the December 2024 beta, picking a plant in [Research Mode](https://jonofyi.substack.com/p/living-encyclopedia-research-mode) started a chat and generated an image.
 
-We worked with [Refik Anadol Studio](https://refikanadolstudio.com/) and its partners on [Living Encyclopedia](https://lnm.dataland.art/) and [Dataland](https://www.dataland.art/)'s website. The museum adopted our ticketing recommendation. Those choices still shape how Dataland handles memberships and admission. Visitors use one QR code to enter and collect a biosensor. They can turn their route through the galleries into a T-shirt design.
-
-The approach came from graphic design: organizing information, establishing visual relationships, and giving an idea a form people could understand. That work continued into software, where layout, motion, sound, and interaction could become part of the experience itself.
+The decisions we made with [Dataland](https://www.dataland.art/) and [Refik Anadol Studio](https://refikanadolstudio.com/) before opening day still shape how the museum welcomes visitors. Members can reserve tickets at their member rate online. At the door, one QR code lets visitors enter and pick up a biosensor.
 
 ::meta
 Client: [Dataland](https://www.dataland.art/) / [Refik Anadol Studio](https://refikanadolstudio.com/)
@@ -81,10 +79,12 @@ dream.mp4 | The view zooms in on a point labeled “Island Alumroot.” A flower
 
 [Living Encyclopedia](https://lnm.dataland.art/) opened to the public in December 2024. The beta let us see how people moved between modes and where they got stuck.
 
-We simplified the chat in Research Mode and made Dream Mode run more smoothly. In Create Mode, people could now find images they’d made earlier and send a friend a link. We brought that version to [Grand Ave Arts: All Access](https://dataland.art/gaaaa) in October 2025.
+We simplified the chat in Research Mode and made Dream Mode run more smoothly. In Create Mode, people could now find images they’d made earlier and send a friend a link. We brought that version to Los Angeles for a public demonstration in October 2025.
 
 ::media
 grand-ave.webp | Two projections light up an empty room beyond a wall marked “Dataland Prelude.” | Setting up the pop-up at The Grand in Los Angeles, October 24, 2025.
+
+More than 4,000 people tried [Living Encyclopedia](https://lnm.dataland.art/) across two editions of [Grand Ave Arts: All Access](https://dataland.art/gaaaa). Since opening day, every visitor to [Dataland](https://www.dataland.art/) — more than 70,000 people so far — has used it to explore the [Large Nature Model](https://www.dataland.art/about/living-encyclopedia) behind the museum’s art. Visitors can keep exploring from home.
 
 ::cta
 [Read the public demonstration retrospective](https://jonofyi.substack.com/p/in-review-dataland-at-grand-ave-arts)

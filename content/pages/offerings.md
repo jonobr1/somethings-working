@@ -28,7 +28,7 @@ situation: "We see an opportunity, but don't yet know what the experience should
 what: Meetings to frame the question, investigate relevant technology, and make a small set of experiential sketches.
 resolves: Between seeing an opportunity and knowing what it could become.
 receive: Illustrated concepts your team can compare, with a sense of what each would take to produce. Use them to decide what to pursue, what to set aside, and who else to bring in.
-evidence: [See it in action: Miami City Ballet](page:miami-city-ballet)
+evidence: [Imagining Swan Lake Beyond the Stage](page:miami-city-ballet)
 
 ::offering #build-the-proof doc=h.3k4d6achfrbt
 ### Build the Proof
@@ -36,7 +36,7 @@ situation: "We have a promising concept, but there are too many hypotheticals."
 what: A working prototype of the defining experience, with appropriate technical investigation, feedback, and a recommendation for what comes next.
 resolves: Between believing in an idea and having something real to evaluate. This process often reveals the real questions core to stakeholders.
 receive: A working prototype you can put in people's hands, plus our recommendation for what to build, change, or test next.
-evidence: [See it in action: Dataland](page:dataland#build-the-proof)
+evidence: [Dataland, Beyond the Museum Walls](page:dataland#build-the-proof)
 
 ::offering #bring-it-to-life
 ### Bring it to Life
@@ -44,7 +44,7 @@ situation: "We believe in the idea. Now we need to deliver it without losing wha
 what: Design and engineering of a defined pilot, launch, or features, including the critical interactions, integrations, and collaboration with the client's team.
 resolves: Between a promising prototype and a production-ready working experience in people's hands.
 receive: A working pilot or feature, with the code and design files your team needs to release and maintain it.
-evidence: [See it in action: Dataland](page:dataland#connect-the-visit-afterward)
+evidence: [Dataland, Beyond the Museum Walls](page:dataland#connect-the-visit-afterward)
 
 ::offering #signature-interaction doc=h.3hirjfikwstx
 ### Signature Interaction
@@ -52,7 +52,7 @@ situation: "We have a working product, but it's missing the spark that our brand
 what: Design and implement the interactions that give it character: motion, sound, feedback, generative visuals, or an unusual mode of participation.
 resolves: Between a functional experience and one that is uniquely you or your brand.
 receive: A custom interaction built for your product, ready for your team to integrate. It might be the way an image responds to a gesture or a word reveals an object.
-evidence: [See it in action: Write with Open Access](page:write-with-open-access)
+evidence: [Write with Open Access](page:write-with-open-access)
 
 ::offering #emerging-technology-survey doc=h.1lr1kdfnk1zt
 ### Emerging Technology Survey
@@ -60,7 +60,7 @@ situation: "What does this new capability, technology, or dataset mean for our a
 what: We compare possible uses of the technology against what your audience needs to do, such as reserving a timed ticket with a membership.
 resolves: Between a new technical capability and a meaningful application for your audience.
 receive: A presentation comparing what the technology could let your audience do, where it falls short, and which possibilities are worth exploring.
-evidence: [See it in action: Dataland](page:dataland#emerging-technology-survey)
+evidence: [Dataland, Beyond the Museum Walls](page:dataland#emerging-technology-survey)
 
 # A shared way of working {#a-shared-way-of-working}
 

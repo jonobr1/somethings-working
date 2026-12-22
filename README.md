@@ -172,8 +172,8 @@ disabled the same HTML reads as a document.
 
 On studio pages, a `::cta` block with an internal link creates a centered
 card. Separate links with `·` or `•` to create a row. On desktop, 5:2 cards
-stack the icon, title and description. Compact case study cards place the
-icon beside the text. On phones, both show only the icon and title.
+stack the icon, title and description. Phone cards and case study cards
+at any width show only the icon and title.
 
 Rows with more than two desktop cards or one phone card become a
 [carousel](app/canvas/card-carousel.tsx). The dots select the leading card.
@@ -186,14 +186,14 @@ dots available for manual navigation. Without JavaScript, all links wrap.
 
 Home pairs a contact card with an external Substack card. Each offering
 with a published case study uses a compact card for its evidence link.
-Use “See it in action: Project Name” as the link text in the Markdown.
+Use the case study’s full page title as the link text, even when linking to a section.
 [Marquee](app/canvas/marquee.tsx) scrolls the title only when it exceeds
 the available width and the card is in view. With reduced motion or
 scripting disabled, the full title can wrap inside the card.
 
 [ContentLink](app/canvas/content-link.tsx) pairs each destination with a
-filled Phosphor icon and a short description. A section can have its own
-description, as in the two Dataland links. The link text comes from Markdown.
+filled Phosphor icon and an optional description. A section can have its own
+icon, as in the Dataland ticketing link. The link text comes from Markdown.
 Internal cards use the page label color. For an external card, add its URL
 and color to the destination list. Hover or focus a card to expand that color
 from the icon and slide in white text. Card titles and project buttons match
