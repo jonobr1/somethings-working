@@ -130,7 +130,6 @@ Use “See it in action: Project Name” as the link text in the Markdown.
 [Marquee](app/canvas/marquee.tsx) scrolls the title only when it exceeds
 the available width and the card is in view. With reduced motion or
 scripting disabled, the full title can wrap inside the card.
-Case study buttons, email links and external-only rows keep their own styles.
 
 [ContentLink](app/canvas/content-link.tsx) pairs each destination with a
 filled Phosphor icon and a short description. A section can have its own
@@ -183,11 +182,14 @@ with `|`. The longest description determines the height of the shared area.
 
 ## Project links and credits
 
-On case studies, put the primary external link in a `::cta` block. It renders
-as a large [Interactive Hover Button](app/canvas/interactive-hover-button.tsx)
+For case studies and external resources, put the main link first in a
+`::cta` block. It renders as a centered
+[Interactive Hover Button](app/canvas/interactive-hover-button.tsx)
 adapted from [Magic UI](https://magicui.design/docs/components/interactive-hover-button)
-under the [MIT license](docs/licenses/magic-ui.md). An optional internal link
-after `·` appears below the button. Inline links and sources keep their usual styles.
+under the [MIT license](docs/licenses/magic-ui.md). An external link after
+`·` appears as a smaller link below the button, as on Home for Two.js.
+Case studies can also use an internal follow-up link. Email links, inline
+links and sources keep their usual styles.
 
 Each `::sources` block renders a numbered bibliography in the main column.
 Use one reference per line. Separate fields with a vertical bar and leave

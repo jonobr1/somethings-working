@@ -421,7 +421,6 @@ function CanvasWorld({ graph, routeId }: { graph: Graph; routeId: string }) {
               colors={colors}
               offering={offering}
               onSelectOffering={selectOffering}
-              onOpen={() => goTo(page.id, null)}
             />
           ))}
         </div>
@@ -455,7 +454,6 @@ function PageNode({
   open,
   focused,
   colors,
-  onOpen,
   offering,
   onSelectOffering,
 }: {
@@ -465,7 +463,6 @@ function PageNode({
   open: boolean;
   focused: boolean;
   colors: ReadonlyMap<string, string>;
-  onOpen: () => void;
   offering: string;
   onSelectOffering: (anchor: string) => void;
 }) {
@@ -568,11 +565,6 @@ function PageNode({
             </div>
           );
         })}
-        {!open && (
-          <button type="button" className="open-page" onClick={onOpen}>
-            Open page
-          </button>
-        )}
       </article>
     </div>
   );

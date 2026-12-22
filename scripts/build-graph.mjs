@@ -156,13 +156,13 @@ function parsePage(file) {
       } else if (type === 'cta') {
         const runs = parseInline(inner.join(' '), ctx);
         const separator = run => !run.link && /^[·•]$/.test(run.text.trim());
-        // A page CTA can stand alone or share a row with an external link.
-        // Case studies keep their project buttons and secondary links.
-        const cards = fm.kind !== 'case-study' && runs.length % 2 === 1 &&
-          runs.some(run => run.link?.kind === 'internal') &&
+        const linkGroup = runs.length % 2 === 1 &&
           runs.every((run, i) => i % 2 ? separator(run) :
             run.link?.kind === 'internal' || run.link?.kind === 'external');
-        if (cards || fm.kind === 'case-study') {
+        if (linkGroup) {
+          // Studio navigation uses cards. External resources and case studies
+          // share a primary button with any follow-up links underneath.
+          const cards = fm.kind !== 'case-study' && runs.some(run => run.link?.kind === 'internal');
           blocks.push({ type: cards ? 'link-cards' : 'project-cta', runs: runs.filter(run => !separator(run)) });
         } else {
           blocks.push({ type, attach: attrs.attach ?? null, runs });
@@ -361,7 +361,8 @@ function blockBox(block, d) {
       before: 1, after: 1,
     };
     case 'project-cta': return {
-      rows: block.runs.reduce((sum, run) => sum + (run.link?.kind === 'external' ? 2 : 1), block.runs.length - 1),
+      // Two lines for the button, then a gap and a line per follow-up.
+      rows: (block.runs[0].link.kind === 'external' ? 2 : 1) + 2 * (block.runs.length - 1),
       before: 1, after: 1,
     };
     case 'clients': return { rows: 4, before: 0, after: 1 };

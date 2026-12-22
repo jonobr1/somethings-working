@@ -32,10 +32,10 @@ export function Copy({ text }: { text: string }) {
 
 type PageColors = ReadonlyMap<string, string>;
 
-function Runs({ runs = [], hang = true, buttons = false, cardColors, marquee }: {
+function Runs({ runs = [], hang = true, primaryButton = false, cardColors, marquee }: {
   runs?: Run[];
   hang?: boolean;
-  buttons?: boolean;
+  primaryButton?: boolean;
   cardColors?: PageColors;
   marquee?: boolean;
 }) {
@@ -50,7 +50,7 @@ function Runs({ runs = [], hang = true, buttons = false, cardColors, marquee }: 
         const content = textWithClosingQuote(run.text, i === last ? end : undefined);
         const link = run.link;
         if (!link) return <span key={i} data-hang-start={hangingStart}>{content}</span>;
-        if (buttons && link.kind === 'external') {
+        if (primaryButton && i === 0 && link.kind === 'external') {
           return <InteractiveHoverButton key={i} href={link.href}>{run.text}</InteractiveHoverButton>;
         }
 
@@ -234,7 +234,7 @@ export function BlockView({ block, focused, width, colors }: {
     case 'cta':
       return (
         <nav className="cta" aria-label="Related">
-          <Runs runs={block.runs} hang={false} buttons={block.type === 'project-cta'} />
+          <Runs runs={block.runs} hang={false} primaryButton={block.type === 'project-cta'} />
         </nav>
       );
     case 'meta':

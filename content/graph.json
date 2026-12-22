@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-22T07:32:05.052Z",
+  "generatedAt": "2026-12-22T18:16:17.035Z",
   "source": {
     "kind": "google-doc",
     "documentId": "1uANOTinoeWcaUaQ9Im08fZ5qUlIZumx6-9Y3pZ5k3PI"
@@ -32,7 +32,7 @@
         "timescale": null,
         "stage": null,
         "updated": "2026-11-18",
-        "words": 372,
+        "words": 371,
         "readingMinutes": 2
       },
       "blocks": [
@@ -238,8 +238,7 @@
           ]
         },
         {
-          "type": "cta",
-          "attach": null,
+          "type": "project-cta",
           "runs": [
             {
               "text": "Explore Two.js",
@@ -247,9 +246,6 @@
                 "kind": "external",
                 "href": "https://two.js.org/"
               }
-            },
-            {
-              "text": " · "
             },
             {
               "text": "View the source code",
@@ -3403,7 +3399,7 @@
           "y": 0,
           "width": 720,
           "height": 2880,
-          "contentHeight": 2610,
+          "contentHeight": 2700,
           "anchors": {
             "closing-the-gap": {
               "y": 120,
@@ -3426,7 +3422,7 @@
               "title": "Tools worth building on"
             },
             "how-we-work": {
-              "y": 1500,
+              "y": 1590,
               "docId": null,
               "title": "How we work"
             }
@@ -5440,7 +5436,7 @@
           "y": 0,
           "width": 440,
           "height": 2880,
-          "contentHeight": 2760,
+          "contentHeight": 2850,
           "anchors": {
             "closing-the-gap": {
               "y": 120,
@@ -5463,7 +5459,7 @@
               "title": "Tools worth building on"
             },
             "how-we-work": {
-              "y": 1770,
+              "y": 1860,
               "docId": null,
               "title": "How we work"
             }

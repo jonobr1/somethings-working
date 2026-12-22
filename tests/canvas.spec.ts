@@ -434,6 +434,18 @@ test('keyboard focus stays on the visible page and follows accordion headings', 
   await expect(page).toHaveURL('/offerings#build-the-proof');
 });
 
+test('a preview opens from its title without a separate Open page button', async ({ page }) => {
+  // Frame About between the map chip and automatic expansion at reading size.
+  await open(page, '/?c=-2500,-2000,0.4');
+  const about = page.locator('[data-page-node="about"]');
+  await expect(about.locator('.is-preview')).toBeInViewport();
+  await expect(page.getByRole('button', { name: 'Open page', includeHidden: true })).toHaveCount(0);
+  await about.getByRole('link', { name: 'About', exact: true }).click();
+  await expect(page).toHaveURL('/about');
+  await focused(page, 'about');
+  await expect(about.locator('#where-do-you-start')).toBeAttached();
+});
+
 test('bookmarks keep their targets and new map links have clean paths', async ({ page }) => {
   await open(page, '/?p=about&a=where-do-you-start');
   await expect(page).toHaveURL('/about#where-do-you-start');
@@ -705,7 +717,31 @@ test('Projects shows the published studies and keeps its closing links', async (
   await expect(body.locator('.interactive-hover-button')).toHaveCount(0);
 });
 
-test('only main external case study links get interactive buttons', async ({ page, isMobile }) => {
+test('Home centers the Two.js button above its source link', async ({ page }) => {
+  await open(page, '/#tools-worth-building-on');
+  const group = page.locator('.is-focused [data-block="project-cta"] .cta');
+  await expect(group.getByRole('link')).toHaveCount(2);
+  await expect(group).not.toContainText(/[·•]/);
+  const button = group.locator('.interactive-hover-button');
+  const source = group.locator('.link-external');
+  await expect(button).toHaveAccessibleName('Explore Two.js');
+  await expect(button).toHaveAttribute('href', 'https://two.js.org/');
+  await expect(source).toHaveAccessibleName('View the source code');
+  await expect(source).toHaveAttribute('href', 'https://github.com/jonobr1/two.js');
+  await expect(group.locator('a[target="_blank"][rel~="noopener"]')).toHaveCount(2);
+  await page.evaluate(() => document.fonts.ready);
+  const [column, primary, secondary] = await group.evaluate(el =>
+    [el.closest('article')!, ...el.querySelectorAll('a')].map(link => {
+      const box = link.getBoundingClientRect();
+      return { center: box.left + box.width / 2, top: box.top, bottom: box.bottom };
+    }));
+  expect(primary.center).toBeCloseTo(column.center, 0);
+  expect(secondary.center).toBeCloseTo(column.center, 0);
+  expect(secondary.top).toBeGreaterThan(primary.bottom);
+  expect(await group.evaluate(el => el.clientHeight)).toBe(4 * units.baseline);
+});
+
+test('only main links get interactive buttons within case studies', async ({ page, isMobile }) => {
   for (const [id, count] of [['dataland', 3], ['miami-city-ballet', 2], ['write-with-open-access', 2]] as const) {
     await open(page, '/' + id + (id === 'dataland' ? '#build-the-proof' : '#credits'));
     const body = page.locator('.is-focused .prose');
