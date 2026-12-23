@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { mediaSize } from '../lib/media.mjs';
 import { smartQuotes, typesetPageCopy } from '../lib/typography.mjs';
-import { EXTERNAL_ICON, EXTERNAL_ICON_EM, face, wrapLines, packLines, widthOf } from './font-metrics.mjs';
+import { face, wrapLines, packLines, widthOf } from './font-metrics.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PAGES_DIR = join(ROOT, 'content/pages');
@@ -44,10 +44,9 @@ function runsToText(runs) {
 }
 
 function measuredText(runs) {
-  return (runs ?? []).map(r => {
-    const text = r.noWrap ? r.text.replaceAll(' ', '\u00a0').replaceAll('-', '\u2011') : r.text;
-    return text + (r.link?.kind === 'external' ? EXTERNAL_ICON : '');
-  }).join('');
+  return (runs ?? []).map(r =>
+    r.noWrap ? r.text.replaceAll(' ', '\u00a0').replaceAll('-', '\u2011') : r.text
+  ).join('');
 }
 
 const INLINE = /\[([^\]]+)\]\(([^)]+)\)|\{\{[^{}]+\}\}/g;
@@ -348,8 +347,6 @@ function sourceRows(source, d) {
       space = 0;
     }
   }
-  // One link wraps the whole reference, regardless of its final typeface.
-  if (used + EXTERNAL_ICON_EM * TYPE.value.size > width) rows++;
   return rows + 1 + wrapLines(source.note, width, specFor('annotation', d));
 }
 

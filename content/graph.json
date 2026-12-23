@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-22T22:39:44.757Z",
+  "generatedAt": "2026-12-23T03:36:48.887Z",
   "source": {
     "kind": "google-doc",
     "documentId": "1uANOTinoeWcaUaQ9Im08fZ5qUlIZumx6-9Y3pZ5k3PI"
@@ -5016,7 +5016,7 @@
           "y": -1680,
           "width": 720,
           "height": 10560,
-          "contentHeight": 10530,
+          "contentHeight": 10500,
           "anchors": {
             "dataland-beyond-the-museum-walls": {
               "y": 120,
@@ -5029,52 +5029,52 @@
               "title": "A website with a larger role"
             },
             "emerging-technology-survey": {
-              "y": 1920,
+              "y": 1890,
               "docId": null,
               "title": "Emerging Technology Survey"
             },
             "evaluate-through-the-visitor": {
-              "y": 2040,
+              "y": 2010,
               "docId": null,
               "title": "Evaluate the technology through the visitor’s experience"
             },
             "build-the-proof": {
-              "y": 3090,
+              "y": 3060,
               "docId": null,
               "title": "Build the Proof"
             },
             "before-the-building-opens": {
-              "y": 3210,
+              "y": 3180,
               "docId": null,
               "title": "Let people encounter the idea before the building opens"
             },
             "revise-around-what-people-need": {
-              "y": 4770,
+              "y": 4740,
               "docId": null,
               "title": "Revise the experience around what people need"
             },
             "carry-the-design-into-everyday-use": {
-              "y": 5910,
+              "y": 5880,
               "docId": null,
               "title": "Carry the design into everyday use"
             },
             "a-graphic-system-to-publish-with": {
-              "y": 6690,
+              "y": 6660,
               "docId": null,
               "title": "A graphic system that staff could publish with"
             },
             "connect-the-visit-afterward": {
-              "y": 7320,
+              "y": 7290,
               "docId": null,
               "title": "Connect the visit to what happens afterward"
             },
             "what-the-collaboration-produced": {
-              "y": 8340,
+              "y": 8310,
               "docId": null,
               "title": "What the collaboration produced"
             },
             "credits": {
-              "y": 9090,
+              "y": 9060,
               "docId": null,
               "title": "Credits"
             }
@@ -5119,7 +5119,7 @@
           "y": 480,
           "width": 720,
           "height": 6720,
-          "contentHeight": 6630,
+          "contentHeight": 6600,
           "anchors": {
             "art-and-technology-wayfinding": {
               "y": 120,
@@ -7089,7 +7089,7 @@
           "y": -1680,
           "width": 440,
           "height": 12000,
-          "contentHeight": 11670,
+          "contentHeight": 11550,
           "anchors": {
             "dataland-beyond-the-museum-walls": {
               "y": 150,
@@ -7097,57 +7097,57 @@
               "title": "Dataland, Beyond the Museum Walls"
             },
             "a-website-with-a-larger-role": {
-              "y": 1740,
+              "y": 1710,
               "docId": null,
               "title": "A website with a larger role"
             },
             "emerging-technology-survey": {
-              "y": 2310,
+              "y": 2280,
               "docId": null,
               "title": "Emerging Technology Survey"
             },
             "evaluate-through-the-visitor": {
-              "y": 2430,
+              "y": 2400,
               "docId": null,
               "title": "Evaluate the technology through the visitor’s experience"
             },
             "build-the-proof": {
-              "y": 3540,
+              "y": 3510,
               "docId": null,
               "title": "Build the Proof"
             },
             "before-the-building-opens": {
-              "y": 3660,
+              "y": 3630,
               "docId": null,
               "title": "Let people encounter the idea before the building opens"
             },
             "revise-around-what-people-need": {
-              "y": 5250,
+              "y": 5220,
               "docId": null,
               "title": "Revise the experience around what people need"
             },
             "carry-the-design-into-everyday-use": {
-              "y": 6360,
+              "y": 6330,
               "docId": null,
               "title": "Carry the design into everyday use"
             },
             "a-graphic-system-to-publish-with": {
-              "y": 7050,
+              "y": 7020,
               "docId": null,
               "title": "A graphic system that staff could publish with"
             },
             "connect-the-visit-afterward": {
-              "y": 7620,
+              "y": 7590,
               "docId": null,
               "title": "Connect the visit to what happens afterward"
             },
             "what-the-collaboration-produced": {
-              "y": 8640,
+              "y": 8580,
               "docId": null,
               "title": "What the collaboration produced"
             },
             "credits": {
-              "y": 9660,
+              "y": 9600,
               "docId": null,
               "title": "Credits"
             }
@@ -7192,7 +7192,7 @@
           "y": 480,
           "width": 440,
           "height": 7680,
-          "contentHeight": 7380,
+          "contentHeight": 7320,
           "anchors": {
             "art-and-technology-wayfinding": {
               "y": 120,
@@ -7200,42 +7200,42 @@
               "title": "Imagining Swan Lake Beyond the Stage"
             },
             "the-question-behind-the-engagement": {
-              "y": 1710,
+              "y": 1650,
               "docId": null,
               "title": "The question behind the engagement"
             },
             "start-with-the-experience": {
-              "y": 2310,
+              "y": 2250,
               "docId": null,
               "title": "Start with the experience, then describe the technology"
             },
             "give-the-possibilities-a-specific-form": {
-              "y": 3120,
+              "y": 3060,
               "docId": null,
               "title": "Give the possibilities a specific form"
             },
             "broadcasting-swan-lake": {
-              "y": 3390,
+              "y": 3330,
               "docId": null,
               "title": "Broadcasting Swan Lake to the sky"
             },
             "writing-a-message-through-ballet": {
-              "y": 3960,
+              "y": 3900,
               "docId": null,
               "title": "Writing a message through ballet"
             },
             "connect-the-ideas-to-production": {
-              "y": 4590,
+              "y": 4530,
               "docId": null,
               "title": "Connect the ideas to production"
             },
             "what-the-engagement-delivered": {
-              "y": 5400,
+              "y": 5340,
               "docId": null,
               "title": "What the engagement delivered"
             },
             "credits": {
-              "y": 6240,
+              "y": 6180,
               "docId": null,
               "title": "Credits"
             }

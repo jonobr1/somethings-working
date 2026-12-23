@@ -70,11 +70,7 @@ export function ContentLink({ link, cardColors, hangStart, marquee, coverLabel, 
     return <a {...target} className="project-cover" data-media-link aria-label={coverLabel} draggable={false}>{children}</a>;
   }
   if (!card) {
-    return (
-      <a {...target} className={`link link-${link.kind}`} data-hang-start={hangStart}>
-        {children}{link.kind === 'external' && <ExternalIcon />}
-      </a>
-    );
+    return <a {...target} className={`link link-${link.kind}`} data-hang-start={hangStart}>{children}</a>;
   }
 
   const color = cardColor(link, cardColors);

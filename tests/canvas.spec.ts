@@ -48,15 +48,16 @@ test('About keeps names together while the surrounding copy wraps', async ({ pag
   await expect(founder).toHaveAttribute('href', 'https://www.jono.fyi/');
 });
 
-test('only outbound links carry a single external page icon', async ({ page }) => {
+test('only outbound buttons, cards and links beside media controls carry an external icon', async ({ page }) => {
   for (const { id } of pages) {
     await open(page, '/' + id);
     const mismatches = await page.locator('.is-focused a[href]').evaluateAll(links =>
       links.flatMap(link => {
         const url = new URL(link.getAttribute('href')!, location.href);
         const external = /^https?:$/.test(url.protocol) && url.origin !== location.origin;
+        const action = link.matches('.interactive-hover-button, .link-card, .hosted-controls > a');
         const icons = link.querySelectorAll('.external-icon[aria-hidden="true"] svg');
-        return icons.length === Number(external) ? [] : [{ href: url.href, icons: icons.length }];
+        return icons.length === Number(external && action) ? [] : [{ href: url.href, icons: icons.length }];
       })
     );
     expect(mismatches, id).toEqual([]);

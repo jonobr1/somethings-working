@@ -231,16 +231,6 @@
 .founder-heading { display: flex; align-items: center; gap: 16px; }
 .founder-heading h1 { margin: 0; }
 .founder-heading a, .founder-heading img { display: block; border-radius: 50%; }
-.founder-heading a { position: relative; }
-.founder-heading .external-icon {
-  position: absolute;
-  right: -3px;
-  bottom: -2px;
-  padding: 3px;
-  border-radius: 50%;
-  font-size: 14px;
-  background: var(--paper);
-}
 .founder-heading img { object-fit: cover; }
 .founder-heading a:is(:hover, :focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
 .prose h2 { margin: calc(var(--line) * 2) 0 var(--line); font: 400 27px/var(--line) var(--serif); letter-spacing: -0.022em; }
@@ -604,9 +594,7 @@
 :where(.surface[data-measure='phone']) .client-track li { width: 25%; height: 36px; }
 .client-track a { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
 .client-track a:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
-.client-track img { display: block; max-width: calc(100% - 30px); max-height: 76%; object-fit: contain; }
-.client-track .external-icon { margin-left: 4px; color: var(--soft); font-size: 14px; }
-.client-track a:is(:hover, :focus-visible) .external-icon { color: var(--ink); }
+.client-track img { display: block; max-width: 82%; max-height: 76%; object-fit: contain; }
 /* Let the page paper show through the light matte on the two PNGs. */
 .client-track img[src$='.png'] { mix-blend-mode: darken; }
 .client-track ul[aria-hidden] { display: none; }
@@ -925,19 +913,6 @@ a[data-media-link]:focus-visible { outline: 2px solid var(--ink); outline-offset
 }
 
 .hosted-frame { position: relative; width: 100%; }
-/* With scripting, the poster plays here. Only the provider link leaves the site. */
-.hosted-frame .external-icon { display: none; }
-@media (scripting: none) {
-  .hosted-frame a .external-icon {
-    display: flex;
-    position: absolute;
-    top: 8px;
-    right: 8px;
-    padding: 5px;
-    border-radius: 50%;
-    background: var(--paper);
-  }
-}
 .hosted-frame:has(iframe) a { visibility: hidden; }
 .hosted-frame iframe, .media-dialog iframe { display: block; width: 100%; border: 0; background: #000; }
 .hosted-frame iframe { position: absolute; inset: 0; height: 100%; }
@@ -1089,21 +1064,6 @@ a[data-media-link]:focus-visible { outline: 2px solid var(--ink); outline-offset
 .link-contact { text-decoration-style: solid; }
 
 .external-icon { display: flex; flex: none; pointer-events: none; }
-/* Inline padding travels with the final word, even when a link spans lines.
- * Its advance also feeds the build's line measurements in font-metrics.mjs. */
-:is(.link-external, .sources a) .external-icon {
-  display: inline;
-  position: relative;
-  padding-inline-end: 0.9em;
-}
-:is(.link-external, .sources a) .external-icon svg {
-  position: absolute;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 0.8em;
-  height: 0.8em;
-}
 
 /* Use each face's quote advance to align the letters with the column. */
 :is(.page-name, .prose h1, .prose h2, .prose .pull, .entry h3) {

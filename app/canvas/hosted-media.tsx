@@ -73,7 +73,6 @@ export function HostedMedia({ embed, label, focused, children }: {
             }}
           >
             {children}
-            <ExternalIcon />
           </a>
           {view === 'inline' && player}
         </div>

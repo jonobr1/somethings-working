@@ -288,11 +288,6 @@ function kerning(gpos) {
  * added after every character including the last one on a line, so it is part
  * of each character's own width rather than something applied between them. */
 
-// The object replacement character represents a non-text inline box during
-// measurement only. Match the padding on inline .external-icon in canvas.css.
-export const EXTERNAL_ICON = '\uFFFC';
-export const EXTERNAL_ICON_EM = 0.9;
-
 /** The width of one unbroken line of text, in CSS pixels. */
 export function widthOf(text, spec) {
   const s = spec.uppercase ? text.toUpperCase() : text;
@@ -301,11 +296,6 @@ export function widthOf(text, spec) {
   let w = 0;
   let prev = null;
   for (const ch of s) {
-    if (ch === EXTERNAL_ICON) {
-      w += EXTERNAL_ICON_EM * spec.size;
-      prev = null;
-      continue;
-    }
     const code = ch.codePointAt(0);
     w += (f.widths.get(code) ?? f.fallback) * spec.size + ls;
     const at = f.glyphs.get(code) ?? null;
