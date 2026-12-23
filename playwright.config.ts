@@ -8,7 +8,8 @@ export default defineConfig({
   use: { baseURL },
   webServer: {
     command: 'npm run build && npm run start -- --hostname 127.0.0.1 --port 3286',
-    env: { NEXT_DIST_DIR: '.next-prod' },
+    // Never send the browser suite's traffic to a configured GA4 property.
+    env: { NEXT_DIST_DIR: '.next-prod', GOOGLE_TAG_ID: '' },
     url: baseURL,
     timeout: 120_000,
   },

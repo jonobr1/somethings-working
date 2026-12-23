@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { loadGraph } from "@/lib/graph.server";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { CanvasRoot } from "./canvas/canvas-root";
+import { GoogleAnalytics } from "./google-analytics";
 import "@fontsource/instrument-serif/400.css";
 import "@fontsource/instrument-serif/400-italic.css";
 import "@fontsource/instrument-sans/400.css";
@@ -28,11 +29,10 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   return (
     // The editor sets its own --tweaks-gui-scale on <html> before hydration.
     <html lang="en" suppressHydrationWarning={editor}>
-      {editor && (
-        <head>
-          <script src="http://localhost:7348/__docked__/iframe.js" />
-        </head>
-      )}
+      <head>
+        <GoogleAnalytics />
+        {editor && <script src="http://localhost:7348/__docked__/iframe.js" />}
+      </head>
       <body>
         {/* The scene survives route changes, including a trip back to Home. */}
         <CanvasRoot graph={graph} />

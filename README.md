@@ -32,6 +32,24 @@ NEXT_DIST_DIR=.next-prod npm run build
 NEXT_DIST_DIR=.next-prod npx next start -p 3001
 ```
 
+## Google Analytics
+
+The [Google tag](https://developers.google.com/tag-platform/gtagjs) for
+`somethingsworking.com` uses the Vercel **Production** variable
+`GOOGLE_TAG_ID` (`GTM-N27N75VT`). The container routes traffic to GA4
+stream `G-EJR8YQ9PY9`. Redeploy after changing the variable. The tag stays
+off in development, on Vercel previews and in builds without a container ID.
+
+Keep [history-based page views](https://developers.google.com/analytics/devguides/collection/ga4/single-page-applications)
+enabled under **Enhanced measurement → Page views → Show advanced settings**.
+The shared layout loads the tag once. GA4 tracks the initial visit and
+subsequent routes as the canvas updates browser history. To verify, open
+the live site, follow a link to another page and check both page views
+in **Reports → Realtime**.
+
+The tag disables Google signals and ad personalization. It uses standard
+analytics cookies and starts without a consent prompt.
+
 ## Edit the opening animation
 
 ```bash
