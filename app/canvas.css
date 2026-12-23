@@ -1,6 +1,8 @@
 /* Canvas surface — Figma chrome, Medium measure. */
 
 :root {
+  /* Safari's Adaptive Dark Mode recolors the page but leaves the canvas unchanged. */
+  color-scheme: light only;
   --ink: #020202;
   --paper: #f3f3f5;
   --rule: rgba(2, 2, 2, 0.14);
