@@ -907,11 +907,16 @@ test('only main links get interactive buttons within case studies', async ({ pag
       const { backgroundColor, color, fontFamily, fontWeight, fontSize } = getComputedStyle(el);
       const paper = getComputedStyle(el.closest('.viewport')!).backgroundColor;
       const body = getComputedStyle(el.closest('.page-node')!);
+      const fill = getComputedStyle(el, '::before');
       const label = el.querySelector('.button-label')!;
+      const text = document.createRange();
+      text.selectNodeContents(label);
+      const icon = el.querySelector('.external-icon')!.getBoundingClientRect();
       const box = el.getBoundingClientRect();
       const column = el.closest('article')!.getBoundingClientRect();
       return backgroundColor === 'rgb(0, 0, 0)' && color === paper &&
-        getComputedStyle(el, '::before').backgroundColor === paper &&
+        fill.backgroundColor === paper && new DOMMatrix(fill.transform).a === 0 &&
+        Math.abs((text.getBoundingClientRect().left - box.left) - (box.right - icon.right)) < 1 &&
         fontFamily === body.fontFamily && fontWeight === body.fontWeight && fontSize === body.fontSize &&
         box.left >= column.left && box.right <= column.right && el.clientHeight >= 58 &&
         label.clientHeight === 24 && label.clientWidth >= label.scrollWidth;

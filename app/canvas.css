@@ -491,8 +491,8 @@
   text-decoration: none;
 }
 
-/* Magic UI's expanding dot starts at the project button's leading dot or
- * the center of the card icon. The two text layers slide in sync with it. */
+/* The hover fill expands from the start of the button label or the
+ * center of the card icon. Both text layers slide in sync with it. */
 .interactive-hover-button::before, .card-icon::before {
   content: '';
   position: absolute;
@@ -500,6 +500,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
+  transform: scale(0);
   pointer-events: none;
 }
 .interactive-hover-button::before {
@@ -511,7 +512,6 @@
   z-index: -1;
   left: calc(50% - 4px);
   background: var(--destination);
-  transform: scale(0);
 }
 .button-label, .button-hover {
   position: relative;
@@ -521,7 +521,6 @@
   justify-content: center;
   gap: 8px;
 }
-.button-label { padding-left: 16px; }
 .button-hover { color: #000; }
 .button-hover, .card-hover { opacity: 0; transform: translateX(48px); }
 .interactive-hover-button .external-icon { position: relative; grid-area: 1 / 3; margin-left: 5px; }
