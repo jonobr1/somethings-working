@@ -1098,7 +1098,7 @@ a[data-media-link]:focus-visible { outline: 2px solid var(--ink); outline-offset
 .gutter {
   position: absolute;
   top: 0;
-  left: calc(100% + 60px);
+  left: calc(100% + var(--gutter-gap, 60px));
   width: var(--gutter, 320px);
   display: flex;
   flex-direction: column;

@@ -118,6 +118,7 @@ export const Scene = memo(function Scene({
   graph,
   layout,
   readingScale,
+  readingCenterX,
   bridge,
   surfaceEl,
   viewportEl,
@@ -127,6 +128,7 @@ export const Scene = memo(function Scene({
   graph: Graph;
   layout: Layout;
   readingScale: number;
+  readingCenterX: number;
   bridge: React.MutableRefObject<SceneBridge>;
   surfaceEl: React.RefObject<HTMLDivElement | null>;
   viewportEl: React.RefObject<HTMLDivElement | null>;
@@ -657,7 +659,8 @@ export const Scene = memo(function Scene({
     if (bridge.current.onPlace && movedByUser.current && !intro.current &&
         !flight.current && !drag.current && still.current >= SETTLE) {
       movedByUser.current = false;
-      const cx = (viewport.width / 2 - after.x) / s;
+      // The center of a spread can be in the fold, outside both columns.
+      const cx = (readingCenterX - after.x) / s;
       const cy = (viewport.height / 2 - after.y) / s;
       let pageId: string | null = null;
       for (const f of overlay.frames) {

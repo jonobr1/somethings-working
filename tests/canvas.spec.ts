@@ -15,6 +15,77 @@ async function focused(page: Page, id: string) {
     .toBe(id === 'home' ? '/' : '/' + id);
 }
 
+async function columnEdges(page: Page) {
+  return page.locator('.is-focused').evaluate(node =>
+    ['.prose', '.gutter'].flatMap(selector => {
+      const { left, right } = node.querySelector(selector)!.getBoundingClientRect();
+      return [Math.round(left), Math.round(right)];
+    }),
+  );
+}
+
+test.describe('951px landscape windows', () => {
+  test.use({ viewport: { width: 951, height: 537 }, deviceScaleFactor: 3, reducedMotion: 'reduce' });
+
+  test('a single-screen tablet or desktop keeps the original layout', async ({ page }) => {
+    await open(page, '/');
+    await expect.poll(() => columnEdges(page)).toEqual([57, 586, 630, 894]);
+  });
+
+  test('the flat Duo keeps columns separated through navigation and folding', async ({ page, isMobile }) => {
+    // Safari can continue reporting the cover display after unfolding.
+    await page.addInitScript(() => {
+      Object.defineProperties(screen, { width: { value: 466 }, height: { value: 678 } });
+    });
+    await open(page, '/');
+    if (!isMobile) {
+      await expect.poll(() => columnEdges(page)).toEqual([57, 586, 630, 894]);
+      return;
+    }
+    const spread = [29, 447, 504, 922];
+    await expect.poll(() => columnEdges(page)).toEqual(spread);
+    await page.locator('.is-focused .note a[data-page="about"]').first().tap();
+    await focused(page, 'about');
+    await expect.poll(() => columnEdges(page)).toEqual(spread);
+
+    await page.setViewportSize({ width: 382, height: 580 });
+    await expect.poll(() => columnEdges(page)).toEqual([15, 367, 415, 606]);
+    await page.setViewportSize({ width: 951, height: 620 });
+    await expect.poll(() => columnEdges(page)).toEqual(spread);
+    await page.goBack();
+    await focused(page, 'home');
+    await expect.poll(() => columnEdges(page)).toEqual(spread);
+
+    // A vertical pan must pick the article even though the viewport center is in the gap.
+    await page.mouse.move(200, 400);
+    await page.mouse.down();
+    await page.mouse.move(200, 300, { steps: 5 });
+    await expect(page.locator('.surface')).not.toHaveClass(/is-moving/);
+    await page.mouse.up();
+    await expect(page).toHaveURL('/#closing-the-gap');
+    await focused(page, 'home');
+  });
+});
+
+test('reported segments take precedence and respond to posture changes without resizing', async ({ page }) => {
+  await page.setViewportSize({ width: 1000, height: 650 });
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'devicePosture', { value: new EventTarget() });
+    Object.defineProperty(window, 'viewport', { value: {
+      segments: [new DOMRect(0, 0, 450, 650), new DOMRect(480, 0, 520, 650)],
+    } });
+  });
+  await open(page, '/about');
+  // 27px margins on each side of a 30px hinge, with unequal screen widths.
+  await expect.poll(() => columnEdges(page)).toEqual([27, 423, 507, 973]);
+  await page.evaluate(() => {
+    const viewport = (window as Window & { viewport?: { segments: DOMRect[] } }).viewport!;
+    viewport.segments = [new DOMRect(0, 0, 1000, 320), new DOMRect(0, 330, 1000, 320)];
+    (navigator as Navigator & { devicePosture: EventTarget }).devicePosture.dispatchEvent(new Event('change'));
+  });
+  await expect.poll(() => columnEdges(page)).toEqual([60, 616, 662, 940]);
+});
+
 test('each direct route frames its full page on the same map', async ({ page }) => {
   for (const { id } of pages) {
     await open(page, '/' + id);

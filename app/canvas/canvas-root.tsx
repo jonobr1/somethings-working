@@ -7,45 +7,20 @@ import {
   useMemo,
   useRef,
   useState,
-  useSyncExternalStore,
 } from 'react';
 import { useRouter, useSelectedLayoutSegment } from 'next/navigation';
 import { Canvas } from 'react-two.js';
-import type { Graph, Layout, LayoutName, Page, Placement } from '@/lib/graph';
+import type { Graph, Page, Placement } from '@/lib/graph';
 import { pageById, pageHref, runsToText, splitMarginalia } from '@/lib/graph';
 import { assignColors } from '@/lib/palette';
 import { BlockView, CitationBlock, Copy, MarginNote, Offering } from './blocks';
 import { BODY, LEGIBLE } from './overlay';
 import { Wordmark, wordmarkBox } from './wordmark';
 import { Scene, type FlightCommand, type Place, type SceneBridge } from './scene';
+import { useCanvasViewport } from './use-canvas-viewport';
 import { ActivePlayer, type Player } from './use-media-visibility';
 
 type Destination = Place & Pick<FlightCommand, 'viaEdge' | 'mode'>;
-
-/* Which measure this viewport gets.
- *
- * A media query rather than a user-agent string, because the thing that
- * decides is the viewport and not the device: a desktop window dragged narrow
- * should get the phone measure, and a user-agent read once at load cannot
- * know that it happened. The second clause is the navigator half of it —
- * `pointer: coarse` catches a phone held in landscape, which is 812 wide and
- * would otherwise be handed a desktop column it has no height for. */
-const PHONE = '(max-width: 760px), (pointer: coarse) and (max-width: 940px)';
-
-function useMeasure(): LayoutName {
-  return useSyncExternalStore(
-    (notify) => {
-      const mq = window.matchMedia(PHONE);
-      mq.addEventListener('change', notify);
-      return () => mq.removeEventListener('change', notify);
-    },
-    () => (window.matchMedia(PHONE).matches ? 'phone' : 'desktop'),
-    // The server has no viewport. It renders the desktop measure and the
-    // client corrects on mount; the prose is identical either way, so this
-    // costs a re-render and nothing a crawler can see.
-    () => 'desktop',
-  );
-}
 
 /** Blocks beyond the preview arrive in sequence rather than all at once. */
 const STAGGER = 42;
@@ -82,8 +57,9 @@ function CanvasWorld({ graph, routeId }: { graph: Graph; routeId: string }) {
   const labels = useRef<HTMLDivElement | null>(null);
   const activePlayer = useRef<Player | null>(null);
 
-  const measure = useMeasure();
-  const layout: Layout = graph.layouts[measure];
+  const size = useCanvasViewport(viewport);
+  const measure = size?.measure ?? 'desktop';
+  const layout = graph.layouts[measure];
 
   const bridge = useRef<SceneBridge>({
     command: null,
@@ -92,14 +68,20 @@ function CanvasWorld({ graph, routeId }: { graph: Graph; routeId: string }) {
     scale: 1,
   });
 
-  const [size, setSize] = useState<{ width: number; height: number } | null>(null);
-  // Page navigation and touch zoom share the same reading size. Include
-  // the notes only when the resulting type is still large enough to read.
+  // In book view, center the article in the left segment and give the
+  // notes the right segment. Each side of the fold gets half the usual gap.
   const width = size?.width ?? 0;
-  const spread = layout.measure + graph.units.gutterGap + layout.gutter;
-  const wide = (width * 0.88 * BODY) / spread >= LEGIBLE;
+  const fold = size?.fold;
+  const gap = graph.units.gutterGap;
+  const spread = layout.measure + gap + layout.gutter;
+  const wide = !fold && (width * 0.88 * BODY) / spread >= LEGIBLE;
   const framed = wide ? spread : layout.measure;
-  const readingScale = Math.min(graph.camera.maxZoom, Math.max(0.3, width * (wide ? 0.88 : 0.92) / framed));
+  const scale = fold ? fold.start / (layout.measure + gap) : width * (wide ? 0.88 : 0.92) / framed;
+  const readingScale = Math.min(graph.camera.maxZoom, Math.max(0.3, scale));
+  const readingCenterX = (fold?.start ?? width) / 2;
+  const gutterGap = fold ? gap + (fold.end - fold.start) / readingScale : gap;
+  const gutter = fold ? (width - fold.end) / readingScale - gap : layout.gutter;
+
   // Render the requested page in full on the server, then keep every page
   // visited by the camera mounted for the lifetime of the shared layout.
   const [open, setOpen] = useState(() => new Set([routeId]));
@@ -177,12 +159,10 @@ function CanvasWorld({ graph, routeId }: { graph: Graph; routeId: string }) {
   // Wait for the destination and the correct measure to be committed before
   // issuing a camera command. A resize during the intro updates its endpoint.
   const previousSize = useRef(size);
-  const previousMeasure = useRef(measure);
   useLayoutEffect(() => {
-    if (!size || (measure === 'phone') !== window.matchMedia(PHONE).matches) return;
-    const resized = previousSize.current !== size || previousMeasure.current !== measure;
+    if (!size) return;
+    const resized = previousSize.current !== size;
     previousSize.current = size;
-    previousMeasure.current = measure;
     const destination = pending ?? (resized && focus ? { ...focus, mode: 'resize' as const } : null);
     if (!destination || !open.has(destination.pageId)) return;
     const place = layout.pages[destination.pageId];
@@ -211,6 +191,8 @@ function CanvasWorld({ graph, routeId }: { graph: Graph; routeId: string }) {
       }
     }
 
+    // Camera targets are expressed relative to the whole viewport's center.
+    target.x += (size.width / 2 - readingCenterX) / target.scale;
     bridge.current.command = {
       target,
       mode: destination.mode,
@@ -220,34 +202,7 @@ function CanvasWorld({ graph, routeId }: { graph: Graph; routeId: string }) {
       setFocus({ pageId: pending.pageId, anchor: pending.anchor });
       setPending(null);
     }
-  }, [pending, open, focus, size, measure, layout, framed, readingScale]);
-
-  useLayoutEffect(() => {
-    const view = viewport.current;
-    if (!view) return;
-
-    // The Safari document has room for the drawing behind the browser bars.
-    // Keep its scroll position at the start of the interactive viewport.
-    const pinViewport = () => {
-      const top = view.offsetTop;
-      if (top > 0 && window.scrollY !== top) window.scrollTo(0, top);
-    };
-
-    const resize = () => {
-      pinViewport();
-      const { clientWidth: width, clientHeight: height } = view;
-      setSize((prev) => prev?.width === width && prev.height === height ? prev : { width, height });
-    };
-
-    resize();
-    const observer = new ResizeObserver(resize);
-    observer.observe(view);
-    if (view.offsetTop > 0) window.addEventListener('scroll', pinViewport, { passive: true });
-    return () => {
-      observer.disconnect();
-      window.removeEventListener('scroll', pinViewport);
-    };
-  }, []);
+  }, [pending, open, focus, size, layout, framed, readingScale, readingCenterX]);
 
   // The shared canvas handles clicks immediately. Browser history and
   // directly edited fragments enter here instead, without adding an entry.
@@ -418,6 +373,7 @@ function CanvasWorld({ graph, routeId }: { graph: Graph; routeId: string }) {
               graph={graph}
               layout={layout}
               readingScale={readingScale}
+              readingCenterX={readingCenterX}
               bridge={bridge}
               surfaceEl={surface}
               viewportEl={viewport}
@@ -428,7 +384,12 @@ function CanvasWorld({ graph, routeId }: { graph: Graph; routeId: string }) {
         )}
       </div>
 
-      <div className="surface" ref={surface} data-measure={measure}>
+      <div
+        className="surface"
+        ref={surface}
+        data-measure={measure}
+        style={{ ['--gutter' as string]: `${gutter}px`, ['--gutter-gap' as string]: `${gutterGap}px` }}
+      >
         <Wordmark box={wordmarkBox(layout, graph.units.cell)} />
         <ActivePlayer.Provider value={activePlayer}>
           <div className="pages">
@@ -437,7 +398,6 @@ function CanvasWorld({ graph, routeId }: { graph: Graph; routeId: string }) {
                 key={page.id}
                 page={page}
                 place={layout.pages[page.id]}
-                gutter={layout.gutter}
                 open={open.has(page.id)}
                 focused={focus?.pageId === page.id}
                 colors={colors}
@@ -473,7 +433,6 @@ function CanvasWorld({ graph, routeId }: { graph: Graph; routeId: string }) {
 function PageNode({
   page,
   place,
-  gutter,
   open,
   focused,
   colors,
@@ -482,7 +441,6 @@ function PageNode({
 }: {
   page: Page;
   place: Placement;
-  gutter: number;
   open: boolean;
   focused: boolean;
   colors: ReadonlyMap<string, string>;
@@ -529,7 +487,6 @@ function PageNode({
         width: place.width,
         minHeight: place.height,
         ['--page' as string]: colors.get(page.id) ?? 'var(--ink)',
-        ['--gutter' as string]: `${gutter}px`,
       }}
     >
       <header className="page-head">
